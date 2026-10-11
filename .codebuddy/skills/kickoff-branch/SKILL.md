@@ -4,11 +4,6 @@ model: haiku
 description: "Create an isolated Git worktree/branch or Jujutsu workspace, then verify a clean test baseline before code. Use when starting a feature or task."
 ---
 
-<!-- story: e51s03 -->
-<!-- story: e20s03 -->
-<!-- story: e82s02 -->
-
-
 # Kickoff Branch
 
 > **HARD GATE** — Direct Git work on `main`/`master` or reuse of an unrelated Jujutsu change is prohibited. Create a feature branch/worktree or Jujutsu workspace/change.

@@ -5,7 +5,6 @@ model: sonnet
 effort: standard
 ---
 
-<!-- story: e45s29 -->
 
 # Slice Tasks
 
@@ -66,4 +65,3 @@ Produce **epic capsule story tasks** in `specs/epics/eNN-slug/` — vertical sli
 → verify: `[ "$(find specs/epics -name '*-tasks.yaml' 2>/dev/null | wc -l | tr -d ' ')" -gt 0 ]`
 
 
-<!-- story: e03s01 -->

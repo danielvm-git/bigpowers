@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-09T17:09:59.193740+00:00",
+  "generated_at": "2026-11-19T08:33:15.345296+00:00",
   "matrix_version": "1.0",
   "stories": [
     {
@@ -1200,12 +1200,6 @@
           "method": "explicit_tag"
         },
         {
-          "file": "skills/run-benchmark/SKILL.md",
-          "line": 3,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
           "file": ".continue/rules/run-benchmark.md",
           "line": 0,
           "confidence": "medium",
@@ -1260,7 +1254,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 14
+      "link_count": 13
     },
     {
       "id": "e45s02",
@@ -1303,12 +1297,6 @@
         },
         {
           "file": "scripts/validate-skill-description.sh",
-          "line": 2,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/craft-skill/SKILL.md",
           "line": 2,
           "confidence": "high",
           "method": "explicit_tag"
@@ -1380,7 +1368,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 18
+      "link_count": 17
     },
     {
       "id": "e45s03",
@@ -1435,12 +1423,6 @@
         },
         {
           "file": "scripts/lib/plan-consistency-check.sh",
-          "line": 2,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/plan-work/SKILL.md",
           "line": 2,
           "confidence": "high",
           "method": "explicit_tag"
@@ -1536,7 +1518,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 18
+      "link_count": 17
     },
     {
       "id": "e45s05",
@@ -1548,98 +1530,8 @@
       "status": "done",
       "links": [
         {
-          "file": ".cline/skills/verify-work/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codebuddy/skills/verify-work/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codex/skills/verify-work/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".copilot/skills/verify-work/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/commands/prompts/verify-work.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/skills/verify-work/SKILL.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".kilocode/rules/verify-work.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".opencode/skills/verify-work/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/prompts/verify-work.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/skills/verify-work/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".qwen/skills/verify-work/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".trae/skills/verify-work/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".windsurf/rules/verify-work.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
           "file": "scripts/lib/completeness-critic.sh",
           "line": 2,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/gate-trace/SKILL.md",
-          "line": 3,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/verify-work/SKILL.md",
-          "line": 10,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -1662,7 +1554,19 @@
           "method": "file_heuristic"
         },
         {
+          "file": ".kilocode/rules/verify-work.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": ".windsurf/rules/gate-trace.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": ".windsurf/rules/verify-work.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -1818,7 +1722,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 45
+      "link_count": 32
     },
     {
       "id": "e45s06",
@@ -1828,21 +1732,8 @@
       "bcp": 2,
       "wsjf": 5.0,
       "status": "done",
-      "links": [
-        {
-          "file": "skills/develop-tdd/SKILL.md",
-          "line": 5,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/plan-work/SKILL.md",
-          "line": 3,
-          "confidence": "high",
-          "method": "explicit_tag"
-        }
-      ],
-      "link_count": 2
+      "links": [],
+      "link_count": 0
     },
     {
       "id": "e45s07",
@@ -1853,18 +1744,6 @@
       "wsjf": 5.0,
       "status": "done",
       "links": [
-        {
-          "file": "skills/request-review/SKILL.md",
-          "line": 2,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/request-review/SKILL.md",
-          "line": 3,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
         {
           "file": ".continue/rules/request-review.md",
           "line": 0,
@@ -2088,7 +1967,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 39
+      "link_count": 37
     },
     {
       "id": "e45s08",
@@ -2099,18 +1978,6 @@
       "wsjf": 5.0,
       "status": "done",
       "links": [
-        {
-          "file": "skills/develop-tdd/SKILL.md",
-          "line": 6,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/validate-fix/SKILL.md",
-          "line": 4,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
         {
           "file": ".continue/rules/develop-tdd.md",
           "line": 0,
@@ -2184,7 +2051,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 14
+      "link_count": 12
     },
     {
       "id": "e45s09",
@@ -2195,96 +2062,6 @@
       "wsjf": 5.0,
       "status": "done",
       "links": [
-        {
-          "file": ".cline/skills/verify-work/SKILL.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codebuddy/skills/verify-work/SKILL.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codex/skills/verify-work/SKILL.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".copilot/skills/verify-work/SKILL.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/commands/prompts/verify-work.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/skills/verify-work/SKILL.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".kilocode/rules/verify-work.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".opencode/skills/verify-work/SKILL.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/prompts/verify-work.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/skills/verify-work/SKILL.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".qwen/skills/verify-work/SKILL.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".trae/skills/verify-work/SKILL.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".windsurf/rules/verify-work.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/plan-work/SKILL.md",
-          "line": 4,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/verify-work/SKILL.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
         {
           "file": ".continue/rules/compose-workflow.md",
           "line": 0,
@@ -2340,6 +2117,12 @@
           "method": "file_heuristic"
         },
         {
+          "file": ".kilocode/rules/verify-work.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": ".windsurf/rules/compose-workflow.md",
           "line": 0,
           "confidence": "medium",
@@ -2364,7 +2147,7 @@
           "method": "file_heuristic"
         },
         {
-          "file": "GSD_WORKFLOW_ANALYSIS_VS_BIGPOWERS.md",
+          "file": ".windsurf/rules/verify-work.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -2730,7 +2513,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 89
+      "link_count": 75
     },
     {
       "id": "e45s10",
@@ -2802,91 +2585,19 @@
       "status": "done",
       "links": [
         {
-          "file": ".cline/skills/dispatch-agents/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codebuddy/skills/dispatch-agents/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codex/skills/dispatch-agents/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".copilot/skills/dispatch-agents/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/commands/prompts/dispatch-agents.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/skills/dispatch-agents/SKILL.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
+          "file": ".continue/rules/dispatch-agents.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
         },
         {
           "file": ".kilocode/rules/dispatch-agents.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".opencode/skills/dispatch-agents/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/prompts/dispatch-agents.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/skills/dispatch-agents/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".qwen/skills/dispatch-agents/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".trae/skills/dispatch-agents/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
         },
         {
           "file": ".windsurf/rules/dispatch-agents.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/dispatch-agents/SKILL.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".continue/rules/dispatch-agents.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -2904,7 +2615,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 17
+      "link_count": 5
     },
     {
       "id": "e45s12",
@@ -2916,98 +2627,8 @@
       "status": "done",
       "links": [
         {
-          "file": ".cline/skills/stocktake-skills/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codebuddy/skills/stocktake-skills/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codex/skills/stocktake-skills/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".copilot/skills/stocktake-skills/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/commands/prompts/stocktake-skills.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/skills/stocktake-skills/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".kilocode/rules/stocktake-skills.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".opencode/skills/stocktake-skills/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/prompts/stocktake-skills.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/skills/stocktake-skills/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".qwen/skills/stocktake-skills/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".trae/skills/stocktake-skills/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".windsurf/rules/stocktake-skills.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
           "file": "scripts/validate-skill-catalog.sh",
           "line": 2,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/craft-skill/SKILL.md",
-          "line": 3,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/stocktake-skills/SKILL.md",
-          "line": 11,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -3042,6 +2663,12 @@
           "method": "file_heuristic"
         },
         {
+          "file": ".kilocode/rules/stocktake-skills.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": ".windsurf/rules/craft-skill.md",
           "line": 0,
           "confidence": "medium",
@@ -3049,6 +2676,12 @@
         },
         {
           "file": ".windsurf/rules/search-skills.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": ".windsurf/rules/stocktake-skills.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -3186,7 +2819,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 45
+      "link_count": 32
     },
     {
       "id": "e45s13",
@@ -3198,91 +2831,19 @@
       "status": "done",
       "links": [
         {
-          "file": ".cline/skills/verify-work/SKILL.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codebuddy/skills/verify-work/SKILL.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codex/skills/verify-work/SKILL.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".copilot/skills/verify-work/SKILL.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/commands/prompts/verify-work.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/skills/verify-work/SKILL.md",
-          "line": 12,
-          "confidence": "high",
-          "method": "explicit_tag"
+          "file": ".continue/rules/verify-work.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
         },
         {
           "file": ".kilocode/rules/verify-work.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".opencode/skills/verify-work/SKILL.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/prompts/verify-work.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/skills/verify-work/SKILL.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".qwen/skills/verify-work/SKILL.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".trae/skills/verify-work/SKILL.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
         },
         {
           "file": ".windsurf/rules/verify-work.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/verify-work/SKILL.md",
-          "line": 12,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".continue/rules/verify-work.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -3366,7 +2927,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 28
+      "link_count": 16
     },
     {
       "id": "e45s14",
@@ -3380,12 +2941,6 @@
         {
           "file": "scripts/check-import-boundaries.sh",
           "line": 2,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/deepen-architecture/SKILL.md",
-          "line": 3,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -3426,7 +2981,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 8
+      "link_count": 7
     },
     {
       "id": "e45s15",
@@ -3438,97 +2993,19 @@
       "status": "done",
       "links": [
         {
-          "file": ".cline/skills/release-branch/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codebuddy/skills/release-branch/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codex/skills/release-branch/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".copilot/skills/release-branch/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/commands/prompts/release-branch.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/skills/release-branch/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
+          "file": ".continue/rules/release-branch.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
         },
         {
           "file": ".kilocode/rules/release-branch.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".opencode/skills/release-branch/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/prompts/release-branch.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/skills/release-branch/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".qwen/skills/release-branch/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".trae/skills/release-branch/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
         },
         {
           "file": ".windsurf/rules/release-branch.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/deploy/SKILL.md",
-          "line": 2,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/release-branch/SKILL.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".continue/rules/release-branch.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -3564,7 +3041,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 21
+      "link_count": 8
     },
     {
       "id": "e45s16",
@@ -3611,12 +3088,6 @@
       "wsjf": 5.0,
       "status": "done",
       "links": [
-        {
-          "file": "skills/request-review/SKILL.md",
-          "line": 4,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
         {
           "file": ".continue/rules/request-review.md",
           "line": 0,
@@ -3798,7 +3269,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 31
+      "link_count": 30
     },
     {
       "id": "e45s18",
@@ -3810,98 +3281,8 @@
       "status": "done",
       "links": [
         {
-          "file": ".cline/skills/security-review/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codebuddy/skills/security-review/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codex/skills/security-review/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".copilot/skills/security-review/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/commands/prompts/security-review.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/skills/security-review/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".kilocode/rules/security-review.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".opencode/skills/security-review/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/prompts/security-review.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/skills/security-review/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".qwen/skills/security-review/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".trae/skills/security-review/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".windsurf/rules/security-review.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
           "file": "scripts/lib/parallel-review-worktrees.sh",
           "line": 2,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/audit-code/SKILL.md",
-          "line": 3,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/security-review/SKILL.md",
-          "line": 14,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -3930,7 +3311,19 @@
           "method": "file_heuristic"
         },
         {
+          "file": ".kilocode/rules/security-review.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": ".windsurf/rules/audit-code.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": ".windsurf/rules/security-review.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -5472,7 +4865,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 277
+      "link_count": 264
     },
     {
       "id": "e45s19",
@@ -5557,109 +4950,55 @@
       "links": [
         {
           "file": ".cline/skills/seed-conventions/SKILL.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".cline/skills/seed-conventions/SKILL.md",
-          "line": 124,
+          "line": 116,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": ".codebuddy/skills/seed-conventions/SKILL.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codebuddy/skills/seed-conventions/SKILL.md",
-          "line": 124,
+          "line": 116,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": ".codex/skills/seed-conventions/SKILL.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codex/skills/seed-conventions/SKILL.md",
-          "line": 124,
+          "line": 116,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": ".copilot/skills/seed-conventions/SKILL.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".copilot/skills/seed-conventions/SKILL.md",
-          "line": 124,
+          "line": 116,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": ".gemini/extensions/bigpowers/commands/prompts/seed-conventions.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/commands/prompts/seed-conventions.md",
-          "line": 123,
+          "line": 115,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": ".gemini/extensions/bigpowers/skills/seed-conventions/SKILL.md",
-          "line": 12,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/skills/seed-conventions/SKILL.md",
-          "line": 125,
+          "line": 117,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": ".kilocode/rules/seed-conventions.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".kilocode/rules/seed-conventions.md",
-          "line": 124,
+          "line": 116,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": ".opencode/skills/seed-conventions/SKILL.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".opencode/skills/seed-conventions/SKILL.md",
-          "line": 124,
+          "line": 116,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": ".pi/prompts/seed-conventions.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/prompts/seed-conventions.md",
-          "line": 123,
+          "line": 115,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -5671,49 +5010,25 @@
         },
         {
           "file": ".pi/skills/seed-conventions/SKILL.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/skills/seed-conventions/SKILL.md",
-          "line": 124,
+          "line": 116,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": ".qwen/skills/seed-conventions/SKILL.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".qwen/skills/seed-conventions/SKILL.md",
-          "line": 124,
+          "line": 116,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": ".trae/skills/seed-conventions/SKILL.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".trae/skills/seed-conventions/SKILL.md",
-          "line": 124,
+          "line": 116,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": ".windsurf/rules/seed-conventions.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".windsurf/rules/seed-conventions.md",
-          "line": 124,
+          "line": 116,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -5726,12 +5041,6 @@
         {
           "file": "skills/seed-conventions/REFERENCE.md",
           "line": 2,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/seed-conventions/SKILL.md",
-          "line": 12,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -5760,7 +5069,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 34
+      "link_count": 20
     },
     {
       "id": "e45s22",
@@ -5814,84 +5123,6 @@
       "status": "done",
       "links": [
         {
-          "file": ".cline/skills/session-state/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codebuddy/skills/session-state/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codex/skills/session-state/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".copilot/skills/session-state/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/commands/prompts/session-state.md",
-          "line": 6,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/skills/session-state/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".kilocode/rules/session-state.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".opencode/skills/session-state/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/prompts/session-state.md",
-          "line": 6,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/skills/session-state/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".qwen/skills/session-state/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".trae/skills/session-state/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".windsurf/rules/session-state.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
           "file": "AGENTS.md",
           "line": 4,
           "confidence": "high",
@@ -5910,12 +5141,6 @@
           "method": "explicit_tag"
         },
         {
-          "file": "skills/session-state/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
           "file": "specs/agent-guide/learned-user-preferences.md",
           "line": 0,
           "confidence": "medium",
@@ -5928,7 +5153,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 19
+      "link_count": 5
     },
     {
       "id": "e45s24",
@@ -6006,66 +5231,6 @@
       "status": "done",
       "links": [
         {
-          "file": ".cline/skills/security-review/SKILL.md",
-          "line": 16,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codebuddy/skills/security-review/SKILL.md",
-          "line": 16,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codex/skills/security-review/SKILL.md",
-          "line": 16,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".copilot/skills/security-review/SKILL.md",
-          "line": 16,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/commands/prompts/security-review.md",
-          "line": 15,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/skills/security-review/SKILL.md",
-          "line": 17,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".kilocode/rules/security-review.md",
-          "line": 16,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".opencode/skills/security-review/SKILL.md",
-          "line": 16,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/prompts/security-review.md",
-          "line": 15,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/skills/security-review/SKILL.md",
-          "line": 16,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
           "file": ".pi/skills/security-review/fixtures/CWE-79-xss-negative.js",
           "line": 1,
           "confidence": "high",
@@ -6086,30 +5251,6 @@
         {
           "file": ".pi/skills/security-review/fixtures/CWE-89-sqli-positive.py",
           "line": 1,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".qwen/skills/security-review/SKILL.md",
-          "line": 16,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".trae/skills/security-review/SKILL.md",
-          "line": 16,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".windsurf/rules/security-review.md",
-          "line": 16,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/security-review/SKILL.md",
-          "line": 22,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -6139,6 +5280,18 @@
         },
         {
           "file": ".continue/rules/security-review.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": ".kilocode/rules/security-review.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": ".windsurf/rules/security-review.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -6174,7 +5327,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 28
+      "link_count": 16
     },
     {
       "id": "e45s27",
@@ -6184,93 +5337,8 @@
       "bcp": 2,
       "wsjf": 5.0,
       "status": "done",
-      "links": [
-        {
-          "file": ".cline/skills/compose-workflow/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codebuddy/skills/compose-workflow/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codex/skills/compose-workflow/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".copilot/skills/compose-workflow/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/commands/prompts/compose-workflow.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/skills/compose-workflow/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".kilocode/rules/compose-workflow.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".opencode/skills/compose-workflow/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/prompts/compose-workflow.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/skills/compose-workflow/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".qwen/skills/compose-workflow/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".trae/skills/compose-workflow/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".windsurf/rules/compose-workflow.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/compose-workflow/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        }
-      ],
-      "link_count": 14
+      "links": [],
+      "link_count": 0
     },
     {
       "id": "e45s28",
@@ -6282,91 +5350,19 @@
       "status": "done",
       "links": [
         {
-          "file": ".cline/skills/request-review/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codebuddy/skills/request-review/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codex/skills/request-review/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".copilot/skills/request-review/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/commands/prompts/request-review.md",
-          "line": 6,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/skills/request-review/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
+          "file": ".continue/rules/request-review.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
         },
         {
           "file": ".kilocode/rules/request-review.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".opencode/skills/request-review/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/prompts/request-review.md",
-          "line": 6,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/skills/request-review/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".qwen/skills/request-review/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".trae/skills/request-review/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
         },
         {
           "file": ".windsurf/rules/request-review.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/request-review/SKILL.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".continue/rules/request-review.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -6390,7 +5386,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 18
+      "link_count": 6
     },
     {
       "id": "e45s29",
@@ -6400,261 +5396,8 @@
       "bcp": 2,
       "wsjf": 5.0,
       "status": "done",
-      "links": [
-        {
-          "file": ".cline/skills/change-request/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".cline/skills/plan-work/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".cline/skills/slice-tasks/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codebuddy/skills/change-request/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codebuddy/skills/plan-work/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codebuddy/skills/slice-tasks/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codex/skills/change-request/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codex/skills/plan-work/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codex/skills/slice-tasks/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".copilot/skills/change-request/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".copilot/skills/plan-work/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".copilot/skills/slice-tasks/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/commands/prompts/change-request.md",
-          "line": 6,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/commands/prompts/plan-work.md",
-          "line": 6,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/commands/prompts/slice-tasks.md",
-          "line": 6,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/skills/change-request/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/skills/plan-work/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/skills/slice-tasks/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".kilocode/rules/change-request.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".kilocode/rules/plan-work.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".kilocode/rules/slice-tasks.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".opencode/skills/change-request/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".opencode/skills/plan-work/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".opencode/skills/slice-tasks/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/prompts/change-request.md",
-          "line": 6,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/prompts/plan-work.md",
-          "line": 6,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/prompts/slice-tasks.md",
-          "line": 6,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/skills/change-request/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/skills/plan-work/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/skills/slice-tasks/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".qwen/skills/change-request/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".qwen/skills/plan-work/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".qwen/skills/slice-tasks/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".trae/skills/change-request/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".trae/skills/plan-work/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".trae/skills/slice-tasks/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".windsurf/rules/change-request.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".windsurf/rules/plan-work.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".windsurf/rules/slice-tasks.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/change-request/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/plan-work/SKILL.md",
-          "line": 13,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/slice-tasks/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        }
-      ],
-      "link_count": 42
+      "links": [],
+      "link_count": 0
     },
     {
       "id": "e45s30",
@@ -6664,177 +5407,8 @@
       "bcp": 2,
       "wsjf": 5.0,
       "status": "done",
-      "links": [
-        {
-          "file": ".cline/skills/delegate-task/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".cline/skills/dispatch-agents/SKILL.md",
-          "line": 12,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codebuddy/skills/delegate-task/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codebuddy/skills/dispatch-agents/SKILL.md",
-          "line": 12,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codex/skills/delegate-task/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codex/skills/dispatch-agents/SKILL.md",
-          "line": 12,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".copilot/skills/delegate-task/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".copilot/skills/dispatch-agents/SKILL.md",
-          "line": 12,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/commands/prompts/delegate-task.md",
-          "line": 6,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/commands/prompts/dispatch-agents.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/skills/delegate-task/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/skills/dispatch-agents/SKILL.md",
-          "line": 13,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".kilocode/rules/delegate-task.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".kilocode/rules/dispatch-agents.md",
-          "line": 12,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".opencode/skills/delegate-task/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".opencode/skills/dispatch-agents/SKILL.md",
-          "line": 12,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/prompts/delegate-task.md",
-          "line": 6,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/prompts/dispatch-agents.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/skills/delegate-task/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/skills/dispatch-agents/SKILL.md",
-          "line": 12,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".qwen/skills/delegate-task/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".qwen/skills/dispatch-agents/SKILL.md",
-          "line": 12,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".trae/skills/delegate-task/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".trae/skills/dispatch-agents/SKILL.md",
-          "line": 12,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".windsurf/rules/delegate-task.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".windsurf/rules/dispatch-agents.md",
-          "line": 12,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/delegate-task/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/dispatch-agents/SKILL.md",
-          "line": 13,
-          "confidence": "high",
-          "method": "explicit_tag"
-        }
-      ],
-      "link_count": 28
+      "links": [],
+      "link_count": 0
     },
     {
       "id": "e45s31",
@@ -6847,18 +5421,6 @@
       "links": [
         {
           "file": "scripts/bp-churn-rank.sh",
-          "line": 2,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/audit-code/SKILL.md",
-          "line": 4,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/deepen-architecture/SKILL.md",
           "line": 2,
           "confidence": "high",
           "method": "explicit_tag"
@@ -8442,7 +7004,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 266
+      "link_count": 264
     },
     {
       "id": "e45s32",
@@ -8453,96 +7015,6 @@
       "wsjf": 5.0,
       "status": "done",
       "links": [
-        {
-          "file": ".cline/skills/release-branch/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codebuddy/skills/release-branch/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codex/skills/release-branch/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".copilot/skills/release-branch/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/commands/prompts/release-branch.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/skills/release-branch/SKILL.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".kilocode/rules/release-branch.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".opencode/skills/release-branch/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/prompts/release-branch.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/skills/release-branch/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".qwen/skills/release-branch/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".trae/skills/release-branch/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".windsurf/rules/release-branch.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/gate-trace/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/release-branch/SKILL.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
         {
           "file": "specs/tech-architecture/CATALOG-BASELINE-2026-07-23.yaml",
           "line": 182,
@@ -8568,7 +7040,19 @@
           "method": "file_heuristic"
         },
         {
+          "file": ".kilocode/rules/release-branch.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": ".windsurf/rules/gate-trace.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": ".windsurf/rules/release-branch.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -8688,7 +7172,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 39
+      "link_count": 26
     },
     {
       "id": "e45s33",
@@ -8706,19 +7190,13 @@
           "method": "explicit_tag"
         },
         {
-          "file": "skills/plan-work/SKILL.md",
-          "line": 5,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
           "file": "website/src/content/docs/guides/countable-story-format.md",
           "line": 6,
           "confidence": "high",
           "method": "explicit_tag"
         }
       ],
-      "link_count": 3
+      "link_count": 2
     },
     {
       "id": "e45s34",
@@ -8729,12 +7207,6 @@
       "wsjf": 5.0,
       "status": "done",
       "links": [
-        {
-          "file": "skills/develop-tdd/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
         {
           "file": ".continue/rules/develop-tdd.md",
           "line": 0,
@@ -8772,7 +7244,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 7
+      "link_count": 6
     },
     {
       "id": "e45s35",
@@ -8783,12 +7255,6 @@
       "wsjf": 5.0,
       "status": "done",
       "links": [
-        {
-          "file": "skills/plan-work/SKILL.md",
-          "line": 6,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
         {
           "file": ".continue/rules/plan-work.md",
           "line": 0,
@@ -8826,7 +7292,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 7
+      "link_count": 6
     },
     {
       "id": "e45s36",
@@ -8861,12 +7327,6 @@
       "wsjf": 5.0,
       "status": "done",
       "links": [
-        {
-          "file": "skills/run-evals/SKILL.md",
-          "line": 2,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
         {
           "file": ".continue/rules/run-evals.md",
           "line": 0,
@@ -8922,7 +7382,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 10
+      "link_count": 9
     },
     {
       "id": "e45s38",
@@ -8933,96 +7393,6 @@
       "wsjf": 5.0,
       "status": "done",
       "links": [
-        {
-          "file": ".cline/skills/dispatch-agents/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codebuddy/skills/dispatch-agents/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codex/skills/dispatch-agents/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".copilot/skills/dispatch-agents/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/commands/prompts/dispatch-agents.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/skills/dispatch-agents/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".kilocode/rules/dispatch-agents.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".opencode/skills/dispatch-agents/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/prompts/dispatch-agents.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/skills/dispatch-agents/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".qwen/skills/dispatch-agents/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".trae/skills/dispatch-agents/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".windsurf/rules/dispatch-agents.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/diagnose-stall/SKILL.md",
-          "line": 2,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/dispatch-agents/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
         {
           "file": "specs/bugs/BUG-2026-07-26-null-skill-adapters-install-nothing.md",
           "line": 0,
@@ -9036,7 +7406,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 17
+      "link_count": 2
     },
     {
       "id": "e45s39",
@@ -9046,93 +7416,8 @@
       "bcp": 2,
       "wsjf": 5.0,
       "status": "done",
-      "links": [
-        {
-          "file": ".cline/skills/release-branch/SKILL.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codebuddy/skills/release-branch/SKILL.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codex/skills/release-branch/SKILL.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".copilot/skills/release-branch/SKILL.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/commands/prompts/release-branch.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/skills/release-branch/SKILL.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".kilocode/rules/release-branch.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".opencode/skills/release-branch/SKILL.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/prompts/release-branch.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/skills/release-branch/SKILL.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".qwen/skills/release-branch/SKILL.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".trae/skills/release-branch/SKILL.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".windsurf/rules/release-branch.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/release-branch/SKILL.md",
-          "line": 12,
-          "confidence": "high",
-          "method": "explicit_tag"
-        }
-      ],
-      "link_count": 14
+      "links": [],
+      "link_count": 0
     },
     {
       "id": "e45s40",
@@ -9144,91 +7429,19 @@
       "status": "done",
       "links": [
         {
-          "file": ".cline/skills/verify-work/SKILL.md",
-          "line": 12,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codebuddy/skills/verify-work/SKILL.md",
-          "line": 12,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codex/skills/verify-work/SKILL.md",
-          "line": 12,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".copilot/skills/verify-work/SKILL.md",
-          "line": 12,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/commands/prompts/verify-work.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/skills/verify-work/SKILL.md",
-          "line": 13,
-          "confidence": "high",
-          "method": "explicit_tag"
+          "file": ".continue/rules/verify-work.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
         },
         {
           "file": ".kilocode/rules/verify-work.md",
-          "line": 12,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".opencode/skills/verify-work/SKILL.md",
-          "line": 12,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/prompts/verify-work.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/skills/verify-work/SKILL.md",
-          "line": 12,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".qwen/skills/verify-work/SKILL.md",
-          "line": 12,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".trae/skills/verify-work/SKILL.md",
-          "line": 12,
-          "confidence": "high",
-          "method": "explicit_tag"
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
         },
         {
           "file": ".windsurf/rules/verify-work.md",
-          "line": 12,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/verify-work/SKILL.md",
-          "line": 13,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".continue/rules/verify-work.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -9282,7 +7495,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 23
+      "link_count": 11
     },
     {
       "id": "e45s41",
@@ -9294,91 +7507,19 @@
       "status": "done",
       "links": [
         {
-          "file": ".cline/skills/security-review/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codebuddy/skills/security-review/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codex/skills/security-review/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".copilot/skills/security-review/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/commands/prompts/security-review.md",
-          "line": 6,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/skills/security-review/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
+          "file": ".continue/rules/security-review.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
         },
         {
           "file": ".kilocode/rules/security-review.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".opencode/skills/security-review/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/prompts/security-review.md",
-          "line": 6,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/skills/security-review/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".qwen/skills/security-review/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".trae/skills/security-review/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
         },
         {
           "file": ".windsurf/rules/security-review.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/security-review/SKILL.md",
-          "line": 13,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".continue/rules/security-review.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -9402,7 +7543,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 18
+      "link_count": 6
     },
     {
       "id": "e48s01",
@@ -14689,109 +12830,55 @@
       "links": [
         {
           "file": ".cline/skills/seed-conventions/SKILL.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".cline/skills/seed-conventions/SKILL.md",
-          "line": 123,
+          "line": 115,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": ".codebuddy/skills/seed-conventions/SKILL.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codebuddy/skills/seed-conventions/SKILL.md",
-          "line": 123,
+          "line": 115,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": ".codex/skills/seed-conventions/SKILL.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codex/skills/seed-conventions/SKILL.md",
-          "line": 123,
+          "line": 115,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": ".copilot/skills/seed-conventions/SKILL.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".copilot/skills/seed-conventions/SKILL.md",
-          "line": 123,
+          "line": 115,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": ".gemini/extensions/bigpowers/commands/prompts/seed-conventions.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/commands/prompts/seed-conventions.md",
-          "line": 122,
+          "line": 114,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": ".gemini/extensions/bigpowers/skills/seed-conventions/SKILL.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/skills/seed-conventions/SKILL.md",
-          "line": 124,
+          "line": 116,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": ".kilocode/rules/seed-conventions.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".kilocode/rules/seed-conventions.md",
-          "line": 123,
+          "line": 115,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": ".opencode/skills/seed-conventions/SKILL.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".opencode/skills/seed-conventions/SKILL.md",
-          "line": 123,
+          "line": 115,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": ".pi/prompts/seed-conventions.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/prompts/seed-conventions.md",
-          "line": 122,
+          "line": 114,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -14803,61 +12890,31 @@
         },
         {
           "file": ".pi/skills/seed-conventions/SKILL.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/skills/seed-conventions/SKILL.md",
-          "line": 123,
+          "line": 115,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": ".qwen/skills/seed-conventions/SKILL.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".qwen/skills/seed-conventions/SKILL.md",
-          "line": 123,
+          "line": 115,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": ".trae/skills/seed-conventions/SKILL.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".trae/skills/seed-conventions/SKILL.md",
-          "line": 123,
+          "line": 115,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": ".windsurf/rules/seed-conventions.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".windsurf/rules/seed-conventions.md",
-          "line": 123,
+          "line": 115,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": "skills/seed-conventions/REFERENCE.md",
           "line": 1,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/seed-conventions/SKILL.md",
-          "line": 11,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -14940,7 +12997,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 42
+      "link_count": 28
     },
     {
       "id": "e51s03",
@@ -14951,174 +13008,6 @@
       "wsjf": 7.0,
       "status": "done",
       "links": [
-        {
-          "file": ".cline/skills/kickoff-branch/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".cline/skills/verify-work/SKILL.md",
-          "line": 13,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codebuddy/skills/kickoff-branch/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codebuddy/skills/verify-work/SKILL.md",
-          "line": 13,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codex/skills/kickoff-branch/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codex/skills/verify-work/SKILL.md",
-          "line": 13,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".copilot/skills/kickoff-branch/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".copilot/skills/verify-work/SKILL.md",
-          "line": 13,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/commands/prompts/kickoff-branch.md",
-          "line": 6,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/commands/prompts/verify-work.md",
-          "line": 12,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/skills/kickoff-branch/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/skills/verify-work/SKILL.md",
-          "line": 14,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".kilocode/rules/kickoff-branch.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".kilocode/rules/verify-work.md",
-          "line": 13,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".opencode/skills/kickoff-branch/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".opencode/skills/verify-work/SKILL.md",
-          "line": 13,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/prompts/kickoff-branch.md",
-          "line": 6,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/prompts/verify-work.md",
-          "line": 12,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/skills/kickoff-branch/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/skills/verify-work/SKILL.md",
-          "line": 13,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".qwen/skills/kickoff-branch/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".qwen/skills/verify-work/SKILL.md",
-          "line": 13,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".trae/skills/kickoff-branch/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".trae/skills/verify-work/SKILL.md",
-          "line": 13,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".windsurf/rules/kickoff-branch.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".windsurf/rules/verify-work.md",
-          "line": 13,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/kickoff-branch/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/verify-work/SKILL.md",
-          "line": 14,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
         {
           "file": "specs/epics/archive/e51-always-green-shift-left/e51s03-preflight-hard-block.md",
           "line": 1,
@@ -15145,6 +13034,30 @@
         },
         {
           "file": ".continue/rules/verify-work.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": ".kilocode/rules/kickoff-branch.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": ".kilocode/rules/verify-work.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": ".windsurf/rules/kickoff-branch.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": ".windsurf/rules/verify-work.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -15378,7 +13291,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 71
+      "link_count": 47
     },
     {
       "id": "e51s04",
@@ -15391,30 +13304,6 @@
       "links": [
         {
           "file": "scripts/golden-g12-status-consistency.sh",
-          "line": 2,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/audit-code/SKILL.md",
-          "line": 2,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/develop-tdd/SKILL.md",
-          "line": 4,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/fix-bug/SKILL.md",
-          "line": 2,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/quick-fix/SKILL.md",
           "line": 2,
           "confidence": "high",
           "method": "explicit_tag"
@@ -17364,7 +15253,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 329
+      "link_count": 325
     },
     {
       "id": "e51s05",
@@ -22596,12 +20485,6 @@
           "method": "explicit_tag"
         },
         {
-          "file": "skills/craft-skill/SKILL.md",
-          "line": 4,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
           "file": "specs/epics/e79-agentic-ste/e79s02-tasks.yaml",
           "line": 13,
           "confidence": "high",
@@ -22716,7 +20599,7 @@
           "method": "task_reference"
         }
       ],
-      "link_count": 21
+      "link_count": 20
     },
     {
       "id": "e79s03",
@@ -22727,90 +20610,6 @@
       "wsjf": 6.0,
       "status": "done",
       "links": [
-        {
-          "file": ".cline/skills/seed-conventions/SKILL.md",
-          "line": 12,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codebuddy/skills/seed-conventions/SKILL.md",
-          "line": 12,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codex/skills/seed-conventions/SKILL.md",
-          "line": 12,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".copilot/skills/seed-conventions/SKILL.md",
-          "line": 12,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/commands/prompts/seed-conventions.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/skills/seed-conventions/SKILL.md",
-          "line": 13,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".kilocode/rules/seed-conventions.md",
-          "line": 12,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".opencode/skills/seed-conventions/SKILL.md",
-          "line": 12,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/prompts/seed-conventions.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/skills/seed-conventions/SKILL.md",
-          "line": 12,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".qwen/skills/seed-conventions/SKILL.md",
-          "line": 12,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".trae/skills/seed-conventions/SKILL.md",
-          "line": 12,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".windsurf/rules/seed-conventions.md",
-          "line": 12,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/seed-conventions/SKILL.md",
-          "line": 13,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
         {
           "file": "specs/epics/e79-agentic-ste/e79s03-tasks.yaml",
           "line": 13,
@@ -22825,6 +20624,18 @@
         },
         {
           "file": ".continue/rules/seed-conventions.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": ".kilocode/rules/seed-conventions.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": ".windsurf/rules/seed-conventions.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -22848,7 +20659,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 20
+      "link_count": 8
     },
     {
       "id": "e79s04",
@@ -22859,90 +20670,6 @@
       "wsjf": 6.0,
       "status": "done",
       "links": [
-        {
-          "file": ".cline/skills/stocktake-skills/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codebuddy/skills/stocktake-skills/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codex/skills/stocktake-skills/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".copilot/skills/stocktake-skills/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/commands/prompts/stocktake-skills.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/skills/stocktake-skills/SKILL.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".kilocode/rules/stocktake-skills.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".opencode/skills/stocktake-skills/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/prompts/stocktake-skills.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/skills/stocktake-skills/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".qwen/skills/stocktake-skills/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".trae/skills/stocktake-skills/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".windsurf/rules/stocktake-skills.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/stocktake-skills/SKILL.md",
-          "line": 12,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
         {
           "file": "specs/epics/e79-agentic-ste/e79s04-tasks.yaml",
           "line": 14,
@@ -22957,6 +20684,18 @@
         },
         {
           "file": ".continue/rules/stocktake-skills.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": ".kilocode/rules/stocktake-skills.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": ".windsurf/rules/stocktake-skills.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -22980,7 +20719,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 20
+      "link_count": 8
     },
     {
       "id": "e80s01",
@@ -22999,30 +20738,6 @@
         },
         {
           "file": "scripts/verify-tdd-red-commit.sh",
-          "line": 2,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/develop-tdd/SKILL.md",
-          "line": 2,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/enforce-first/SKILL.md",
-          "line": 2,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/gate-trace/SKILL.md",
-          "line": 2,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/validate-fix/SKILL.md",
           "line": 2,
           "confidence": "high",
           "method": "explicit_tag"
@@ -23556,7 +21271,7 @@
           "method": "task_reference"
         }
       ],
-      "link_count": 94
+      "link_count": 90
     },
     {
       "id": "e80s02",
@@ -23569,18 +21284,6 @@
       "links": [
         {
           "file": "scripts/validate-contracts.sh",
-          "line": 2,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/smoke-test/SKILL.md",
-          "line": 2,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/validate-contracts/SKILL.md",
           "line": 2,
           "confidence": "high",
           "method": "explicit_tag"
@@ -23778,7 +21481,7 @@
           "method": "task_reference"
         }
       ],
-      "link_count": 35
+      "link_count": 33
     },
     {
       "id": "e80s03",
@@ -23789,12 +21492,6 @@
       "wsjf": 7.5,
       "status": "done",
       "links": [
-        {
-          "file": "skills/develop-tdd/SKILL.md",
-          "line": 3,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
         {
           "file": "specs/epics/e80-verify-arc-hardening/epic.yaml",
           "line": 69,
@@ -23850,7 +21547,7 @@
           "method": "task_reference"
         }
       ],
-      "link_count": 10
+      "link_count": 9
     },
     {
       "id": "e80s04",
@@ -23864,12 +21561,6 @@
         {
           "file": "scripts/verify-generalize-sweep.sh",
           "line": 2,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/validate-fix/SKILL.md",
-          "line": 3,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -24054,7 +21745,7 @@
           "method": "task_reference"
         }
       ],
-      "link_count": 32
+      "link_count": 31
     },
     {
       "id": "e80s05",
@@ -24252,342 +21943,6 @@
       "status": "done",
       "links": [
         {
-          "file": ".cline/skills/commit-message/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".cline/skills/kickoff-branch/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".cline/skills/release-branch/SKILL.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".cline/skills/survey-context/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codebuddy/skills/commit-message/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codebuddy/skills/kickoff-branch/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codebuddy/skills/release-branch/SKILL.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codebuddy/skills/survey-context/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codex/skills/commit-message/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codex/skills/kickoff-branch/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codex/skills/release-branch/SKILL.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".codex/skills/survey-context/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".copilot/skills/commit-message/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".copilot/skills/kickoff-branch/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".copilot/skills/release-branch/SKILL.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".copilot/skills/survey-context/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/commands/prompts/commit-message.md",
-          "line": 6,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/commands/prompts/kickoff-branch.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/commands/prompts/release-branch.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/commands/prompts/survey-context.md",
-          "line": 6,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/skills/commit-message/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/skills/kickoff-branch/SKILL.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/skills/release-branch/SKILL.md",
-          "line": 12,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".gemini/extensions/bigpowers/skills/survey-context/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".kilocode/rules/commit-message.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".kilocode/rules/kickoff-branch.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".kilocode/rules/release-branch.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".kilocode/rules/survey-context.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".opencode/skills/commit-message/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".opencode/skills/kickoff-branch/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".opencode/skills/release-branch/SKILL.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".opencode/skills/survey-context/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/prompts/commit-message.md",
-          "line": 6,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/prompts/kickoff-branch.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/prompts/release-branch.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/prompts/survey-context.md",
-          "line": 6,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/skills/commit-message/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/skills/kickoff-branch/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/skills/release-branch/SKILL.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".pi/skills/survey-context/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".qwen/skills/commit-message/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".qwen/skills/kickoff-branch/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".qwen/skills/release-branch/SKILL.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".qwen/skills/survey-context/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".trae/skills/commit-message/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".trae/skills/kickoff-branch/SKILL.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".trae/skills/release-branch/SKILL.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".trae/skills/survey-context/SKILL.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".windsurf/rules/commit-message.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".windsurf/rules/kickoff-branch.md",
-          "line": 9,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".windsurf/rules/release-branch.md",
-          "line": 11,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": ".windsurf/rules/survey-context.md",
-          "line": 7,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/commit-message/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/kickoff-branch/SKILL.md",
-          "line": 10,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/release-branch/SKILL.md",
-          "line": 13,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "skills/survey-context/SKILL.md",
-          "line": 8,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
           "file": "specs/epics/e82-fork-innovations/epic.yaml",
           "line": 2,
           "confidence": "high",
@@ -24613,6 +21968,54 @@
         },
         {
           "file": ".continue/rules/survey-context.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": ".kilocode/rules/commit-message.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": ".kilocode/rules/kickoff-branch.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": ".kilocode/rules/release-branch.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": ".kilocode/rules/survey-context.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": ".windsurf/rules/commit-message.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": ".windsurf/rules/kickoff-branch.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": ".windsurf/rules/release-branch.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": ".windsurf/rules/survey-context.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -24786,7 +22189,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 89
+      "link_count": 41
     },
     {
       "id": "e82s03",
@@ -24978,12 +22381,6 @@
           "method": "file_heuristic"
         },
         {
-          "file": "GSD_WORKFLOW_ANALYSIS_VS_BIGPOWERS.md",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
           "file": "docs/archive/file-structure/projected-structure-bigpowers-evolved.md",
           "line": 0,
           "confidence": "medium",
@@ -25062,7 +22459,7 @@
           "method": "task_reference"
         }
       ],
-      "link_count": 18
+      "link_count": 17
     },
     {
       "id": "e83s03",
@@ -26231,9 +23628,15 @@
   ],
   "summary": {
     "total_stories": 171,
-    "tagged_stories": 142,
-    "dark_stories": [],
-    "dark_count": 0,
+    "tagged_stories": 123,
+    "dark_stories": [
+      "e45s06",
+      "e45s27",
+      "e45s29",
+      "e45s30",
+      "e45s39"
+    ],
+    "dark_count": 5,
     "orphan_tags": [
       "e00s00",
       "e00s01",
@@ -26242,30 +23645,10 @@
       "e01s03",
       "e01s04",
       "e02s01",
-      "e02s02",
-      "e02s03",
-      "e02s04",
-      "e03s01",
-      "e03s02",
-      "e03s03",
-      "e04s01",
-      "e04s02",
-      "e04s03",
       "e05s01",
-      "e05s02",
-      "e05s03",
-      "e06s01",
       "e06s02",
-      "e06s03",
       "e07s01",
-      "e07s02",
-      "e07s03",
-      "e08s01",
-      "e09s01",
-      "e09s04",
-      "e09s05",
       "e10s01",
-      "e10s02",
       "e12s01",
       "e12s02",
       "e12s03",
@@ -26273,40 +23656,12 @@
       "e12s06",
       "e13s02",
       "e13s03",
-      "e14s01",
-      "e18s01",
-      "e18s05",
-      "e20s01",
-      "e20s02",
-      "e20s03",
-      "e20s04",
-      "e20s05",
-      "e20s06",
-      "e21s01",
-      "e21s02",
       "e21s03",
-      "e21s04",
       "e22s01",
       "e22s02",
       "e23s01",
       "e23s02",
-      "e23s03",
       "e24s01",
-      "e24s02",
-      "e24s03",
-      "e25s01",
-      "e25s02",
-      "e25s03",
-      "e25s04",
-      "e25s05",
-      "e25s06",
-      "e26s01",
-      "e26s02",
-      "e26s03",
-      "e26s04",
-      "e26s05",
-      "e26s06",
-      "e26s07",
       "e27s01",
       "e28s01",
       "e28s02",
@@ -26319,7 +23674,6 @@
       "e30s02",
       "e30s03",
       "e31s04",
-      "e31s07",
       "e32s01",
       "e32s02",
       "e32s03",
@@ -26340,18 +23694,14 @@
       "e35s07",
       "e35s08",
       "e35s09",
-      "e35s10",
       "e36s01",
       "e36s02",
       "e36s03",
       "e36s04",
       "e38s01",
-      "e38s02",
       "e38s03",
       "e38s04",
-      "e38s05",
       "e38s06",
-      "e38s07",
       "e38s08",
       "e38s09",
       "e39s01",
@@ -26375,7 +23725,6 @@
       "e44s05",
       "e44s06",
       "e46s01",
-      "e47s02",
       "e47s04",
       "e89s01",
       "e89s02",
@@ -26402,7 +23751,7 @@
       "e99s01",
       "e99s99"
     ],
-    "orphan_count": 166,
+    "orphan_count": 112,
     "stale_tags": [
       "e37s01",
       "e37s02",
@@ -26423,18 +23772,10 @@
       "e45s03",
       "e45s04",
       "e45s05",
-      "e45s06",
-      "e45s07",
-      "e45s08",
-      "e45s09",
       "e45s10",
-      "e45s11",
       "e45s12",
-      "e45s13",
       "e45s14",
-      "e45s15",
       "e45s16",
-      "e45s17",
       "e45s18",
       "e45s20",
       "e45s21",
@@ -26442,21 +23783,10 @@
       "e45s23",
       "e45s25",
       "e45s26",
-      "e45s27",
-      "e45s28",
-      "e45s29",
-      "e45s30",
       "e45s31",
       "e45s32",
       "e45s33",
-      "e45s34",
-      "e45s35",
       "e45s36",
-      "e45s37",
-      "e45s38",
-      "e45s39",
-      "e45s40",
-      "e45s41",
       "e48s01",
       "e48s03",
       "e48s07",
@@ -26543,10 +23873,10 @@
       "e86s01",
       "e86s02"
     ],
-    "stale_count": 138,
+    "stale_count": 119,
     "oracle_stats": {
-      "high": 969,
-      "medium": 2941,
+      "high": 498,
+      "medium": 2979,
       "low": 119
     }
   }

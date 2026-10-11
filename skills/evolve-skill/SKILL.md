@@ -4,10 +4,7 @@ description: Benchmark-gated skill evolution — consume bigpowers-benchmark rep
 model: opus
 effort: standard
 ---
-<!-- story: e23s03 -->
 
-<!-- story: e09s01 -->
-<!-- story: e09s05 -->
 
 # Evolve Skill
 
@@ -37,4 +34,3 @@ effort: standard
 See [REFERENCE.md](REFERENCE.md) for ADR template.
 
 
-<!-- story: e31s07 -->

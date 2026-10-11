@@ -40,4 +40,3 @@ Example — destructive op:
 
 
 
-<!-- story: e04s02 -->

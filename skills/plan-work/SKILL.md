@@ -1,16 +1,10 @@
 ---
-# story: e45s04
-# story: e45s06
-# story: e45s09
-# story: e45s33
-# story: e45s35
 name: plan-work
 model: opus
 effort: standard
 description: "PLANNING SPINE STEP 3 of 3 — Plan the work: write detailed implementation tasks into the active epic capsule (specs/epics/eNN-slug/). Produces countable-story-format .md specs and runnable -tasks.yaml files. Use after slice-tasks (step 2). Not a substitute for scope-work (step 1) or slice-tasks (step 2)."
 ---
 
-<!-- story: e45s29 -->
 
 # Plan Work
 
@@ -100,7 +94,3 @@ Gate: READY -> next: kickoff-branch
 Writes: state.yaml handoff.next_skill = kickoff-branch
 
 
-<!-- story: e01s01 -->
-<!-- story: e02s02 -->
-<!-- story: e06s01 -->
-<!-- story: e06s02 -->

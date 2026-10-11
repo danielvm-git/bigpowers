@@ -48,10 +48,6 @@ Protected-branch rules answer differently on `main` than on a feature branch, so
 
 Full JSON examples, merge rules, Antigravity deny-list entries, and test commands: [REFERENCE.md](REFERENCE.md).
 
-
-
-<!-- story: e01s03 -->
-
 ---
 
 # Git guardrails — reference

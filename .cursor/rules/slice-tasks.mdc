@@ -3,8 +3,6 @@ description: "PLANNING SPINE STEP 2 of 3 — Slice the work: break a scoped PRD 
 alwaysApply: false
 ---
 
-<!-- story: e45s29 -->
-
 # Slice Tasks
 
 > **Spine position:** Step 2 — scope-work → slice-tasks → plan-work.
@@ -62,6 +60,3 @@ Produce **epic capsule story tasks** in `specs/epics/eNN-slug/` — vertical sli
 ## Verify
 
 → verify: `[ "$(find specs/epics -name '*-tasks.yaml' 2>/dev/null | wc -l | tr -d ' ')" -gt 0 ]`
-
-
-<!-- story: e03s01 -->

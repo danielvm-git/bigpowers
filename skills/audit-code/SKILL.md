@@ -1,7 +1,4 @@
 ---
-# story: e51s04
-# story: e45s18
-# story: e45s31
 name: audit-code
 model: haiku
 effort: standard
@@ -145,6 +142,3 @@ In `--gate` mode, print one summary line per checklist section (`PASS Supply Cha
 Gate: READY -> next: commit-message
 Writes: state.yaml handoff.next_skill = commit-message
 
-<!-- story: e01s02 -->
-<!-- story: e06s03 -->
-<!-- story: e07s01 -->

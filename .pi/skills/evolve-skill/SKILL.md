@@ -4,11 +4,6 @@ model: opus
 description: "Benchmark-gated skill evolution — consume bigpowers-benchmark report, propose plan-work change, edit skill via craft-skill, re-run benchmark, record ADR. Use when a skill underperforms on benchmark or stocktake finds systemic gap."
 ---
 
-<!-- story: e23s03 -->
-
-<!-- story: e09s01 -->
-<!-- story: e09s05 -->
-
 # Evolve Skill
 
 > **HARD GATE** — No skill change ships without benchmark score ≥ pre-change baseline. Learning is measured and versioned — never implicit.
@@ -35,9 +30,6 @@ description: "Benchmark-gated skill evolution — consume bigpowers-benchmark re
 → verify: `test -d specs/benchmarks && test -f skills/run-benchmark/SKILL.md`
 
 See [REFERENCE.md](../../../skills/evolve-skill/REFERENCE.md) for ADR template.
-
-
-<!-- story: e31s07 -->
 
 ---
 

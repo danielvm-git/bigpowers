@@ -70,4 +70,3 @@ verify: test -f specs/state.yaml && test -f specs/release-plan.yaml && test -f s
 
 
 
-<!-- story: e05s03 -->

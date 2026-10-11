@@ -100,4 +100,3 @@ When the plan touches shared state, async, or multi-threaded code:
 
 
 
-<!-- story: e07s03 -->

@@ -57,6 +57,3 @@ Suggest: `verify-work` → `run-evals` → `audit-code` → `simulate-agents` �
 
 
 
-<!-- story: e02s03 -->
-<!-- story: e05s02 -->
-<!-- story: e08s01 -->

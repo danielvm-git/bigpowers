@@ -1,10 +1,4 @@
 ---
-# story: e80s01
-# story: e80s03
-# story: e51s04
-# story: e45s06
-# story: e45s08
-# story: e45s34
 name: develop-tdd
 model: sonnet
 effort: standard
@@ -137,4 +131,3 @@ At story completion, if the story was sized with BCP Plus (13-dimension breakdow
 → verify: `test -x scripts/verify-tdd-red-commit.sh && bash scripts/verify-tdd-red-commit.sh --self-test && grep -q 'verify-tdd-red-commit' skills/develop-tdd/SKILL.md && echo OK`
 
 
-<!-- story: e02s04 -->

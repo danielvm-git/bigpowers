@@ -5,8 +5,6 @@ description: "PLANNING SPINE STEP 3 of 3 — Plan the work: write detailed imple
 disable-model-invocation: true
 ---
 
-<!-- story: e45s29 -->
-
 # Plan Work
 
 > **Spine position:** Step 3 — scope-work → slice-tasks → plan-work.
@@ -93,12 +91,6 @@ After writing capsule tasks, suggest `kickoff-branch` (if not already on a featu
 
 Gate: READY -> next: kickoff-branch
 Writes: state.yaml handoff.next_skill = kickoff-branch
-
-
-<!-- story: e01s01 -->
-<!-- story: e02s02 -->
-<!-- story: e06s01 -->
-<!-- story: e06s02 -->
 
 ---
 

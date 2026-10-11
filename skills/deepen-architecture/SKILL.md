@@ -1,6 +1,4 @@
 ---
-# story: e45s31
-# story: e45s14
 name: deepen-architecture
 model: sonnet
 effort: standard
@@ -117,4 +115,3 @@ Run the check before proposing cross-module `source` edges. Convention docs alon
 
 
 
-<!-- story: e07s02 -->

@@ -37,9 +37,6 @@ disable-model-invocation: true
 
 → verify: `test -d specs/benchmarks && test -f specs/benchmarks/SCHEMA.md`
 
-
-<!-- story: e02s01 -->
-
 ---
 
 # Run Evals — Reference

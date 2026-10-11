@@ -5,8 +5,6 @@ description: "Per-task context bootstrap — reads existing specs/ and tech-arch
 disable-model-invocation: true
 ---
 
-<!-- story: e82s02 -->
-
 # Survey Context
 
 Read the project's current state and give a phase map + next-skill recommendation. This is the "where am I?" skill — run it at the start of every task.
@@ -136,6 +134,3 @@ Print `active_flow`, validate YAML, then show `git status` or `jj status` accord
 
 Gate: READY -> next: plan-work
 Writes: state.yaml handoff.next_skill = plan-work
-
-
-<!-- story: e03s03 -->

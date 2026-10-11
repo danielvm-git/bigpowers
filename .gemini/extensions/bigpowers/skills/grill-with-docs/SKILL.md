@@ -42,9 +42,6 @@ Never "grill yourself" — if the answer is in the docs, go fetch it. Only ask q
 
 See [REFERENCE.md](REFERENCE.md) for question templates.
 
-
-<!-- story: e03s01 -->
-
 ---
 
 # Grill With Docs — Question templates
