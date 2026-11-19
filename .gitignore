@@ -50,3 +50,7 @@ specs/benchmarks/reports/ab-live.jsonl
 
 # Generated render targets (not committed)
 .bigpowers/
+
+# Fork-only personal area (local tracking docs, personal tooling)
+personal/*
+!personal/README.md
