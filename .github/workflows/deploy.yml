@@ -23,10 +23,16 @@ concurrency:
 
 jobs:
   build:
+    # The pipeline only builds the site (uploads site-dist) on push and
+    # workflow_dispatch (see pages-build in test-build-release.yml). A schedule
+    # run has no artifact, so a schedule-triggered deploy can only fail —
+    # deploy only when the upstream run actually produced site-dist.
     if: >
       github.event_name == 'workflow_dispatch' ||
       (github.event.workflow_run.conclusion == 'success' &&
-       github.event.workflow_run.head_branch == 'main')
+       github.event.workflow_run.head_branch == 'main' &&
+       (github.event.workflow_run.event == 'push' ||
+        github.event.workflow_run.event == 'workflow_dispatch'))
     runs-on: ubuntu-22.04
     timeout-minutes: 15
     steps:
