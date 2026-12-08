@@ -1,106 +1,80 @@
 #!/usr/bin/env bash
+# story: BUG-2026-12-08-tier1-scripts-need-python
 # validate-specs-yaml.sh — real-parse gate + required keys for state,
 # release-plan, execution-status.
 #
 # BUG-2026-07-03-validate-specs-no-real-parser: this validator used to only
 # grep for key strings, so a structurally flattened/corrupt YAML file that
-# still contained those strings passed vacuously. It now really parses every
-# specs/**/*.yaml with PyYAML first, and runs the required-key checks
-# against the *parsed* objects, not against grep.
+# still contained those strings passed vacuously. It really parses every
+# specs/**/*.yaml first, and runs the required-key checks against the
+# *parsed* objects, not against grep. Node only (scripts/lib/bp-yaml.js).
 set -euo pipefail
-source "$(dirname "${BASH_SOURCE[0]}")/lib/python-env.sh"
 
-# Resolve REPO_ROOT from script location
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
 SPECS="${1:-$REPO_ROOT/specs}"
 
-err=0
+node - "$SCRIPT_DIR/lib/bp-yaml.js" "$SPECS" <<'JS'
+const fs = require('fs');
+const path = require('path');
+const { loadFile } = require(process.argv[2]);
+const specs = process.argv[3];
 
-# ── Phase 1: real parse pass — every specs/**/*.yaml must be valid YAML ──────
-parse_report="$($PYTHON -c "
-import sys, glob, os
-import yaml
-
-specs = sys.argv[1]
-bad = []
-for f in sorted(glob.glob(os.path.join(specs, '**', '*.yaml'), recursive=True)):
-    # Test fixtures (e.g. specs/verifications/fixtures/corrupt-yaml/) hold
-    # deliberately-broken YAML for the G-07/G-08 negative-path golden checks.
-    # Skip them when scanning a real specs/ tree — but still validate them
-    # when a fixture dir is itself the target (G-08 invokes this script
-    # with the fixture dir as $SPECS directly).
-    rel = os.path.relpath(f, specs)
-    if rel.startswith('verifications' + os.sep + 'fixtures' + os.sep):
-        continue
-    try:
-        yaml.safe_load(open(f))
-    except yaml.YAMLError as e:
-        bad.append((f, str(e).splitlines()[0] if str(e) else type(e).__name__))
-
-for f, msg in bad:
-    print(f'PARSE ERROR: {f}: {msg}')
-
-sys.exit(1 if bad else 0)
-" "$SPECS")" || err=1
-
-if [[ -n "$parse_report" ]]; then
-  echo "$parse_report"
-fi
-
-if [[ "$err" -ne 0 ]]; then
-  echo "validate-specs-yaml: FAIL — one or more specs/**/*.yaml files are not valid YAML"
-  exit 1
-fi
-
-# ── Phase 2: required-key checks against the parsed objects, not grep ────────
-need_key() {
-  local file="$1" py_check="$2" msg="$3"
-  if [[ ! -f "$file" ]]; then
-    echo "missing: $file"
-    err=1
-    return
-  fi
-  if ! $PYTHON -c "
-import sys, yaml
-d = yaml.safe_load(open(sys.argv[1])) or {}
-sys.exit(0 if ($py_check) else 1)
-" "$file" 2>/dev/null; then
-    echo "$file: $msg"
-    err=1
-  fi
+function yamlFiles(dir) {
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) return yamlFiles(p);
+    return e.isFile() && e.name.endsWith('.yaml') ? [p] : [];
+  }).sort();
 }
 
-need_key "$SPECS/state.yaml" "'active_flow' in d and (d.get('active_flow') is None or isinstance(d.get('active_flow'), str))" 'missing or invalid active_flow'
-need_key "$SPECS/release-plan.yaml" "isinstance(d.get('release'), dict)" 'missing release block'
-need_key "$SPECS/release-plan.yaml" "isinstance(d.get('release'), dict) and 'version' in d['release']" 'missing release.version'
-need_key "$SPECS/release-plan.yaml" "isinstance(d.get('epics'), list) and len(d['epics']) > 0" 'missing epics list'
-need_key "$SPECS/execution-status.yaml" "isinstance(d.get('development_status'), dict)" 'missing development_status'
+// ── Phase 1: real parse pass — every specs/**/*.yaml must be valid YAML ──────
+// Test fixtures (specs/verifications/fixtures/) hold deliberately-broken YAML
+// for the G-07/G-08 negative-path checks: skip them in a real specs/ tree, but
+// still validate them when a fixture dir is itself the target.
+const fixtures = path.join('verifications', 'fixtures') + path.sep;
+const bad = [];
+for (const f of yamlFiles(specs)) {
+  if (path.relative(specs, f).startsWith(fixtures)) continue;
+  try { loadFile(f); } catch (err) { bad.push(`PARSE ERROR: ${err.message.replace(/: PARSE ERROR: /, ': ')}`); }
+}
+if (bad.length) {
+  console.log(bad.join('\n'));
+  console.log('validate-specs-yaml: FAIL — one or more specs/**/*.yaml files are not valid YAML');
+  process.exit(1);
+}
 
-# ── Phase 3: every epic's `file` reference must exist, read from the parsed object ──
-if [[ -f "$SPECS/release-plan.yaml" ]]; then
-  missing_files="$($PYTHON -c "
-import sys, os, yaml
-specs = sys.argv[1]
-d = yaml.safe_load(open(os.path.join(specs, 'release-plan.yaml'))) or {}
-for epic in d.get('epics') or []:
-    if not isinstance(epic, dict):
-        continue
-    f = epic.get('file')
-    if f and not os.path.isfile(os.path.join(specs, f)):
-        print(os.path.join(specs, f))
-" "$SPECS")"
-  if [[ -n "$missing_files" ]]; then
-    while IFS= read -r path; do
-      [[ -z "$path" ]] && continue
-      echo "release-plan: missing epic file $path"
-      err=1
-    done <<< "$missing_files"
-  fi
-fi
+// ── Phase 2: required-key checks against the parsed objects, not grep ────────
+const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+const checks = [
+  ['state.yaml', (d) => 'active_flow' in d && (d.active_flow === null || typeof d.active_flow === 'string'), 'missing or invalid active_flow'],
+  ['release-plan.yaml', (d) => isObj(d.release), 'missing release block'],
+  ['release-plan.yaml', (d) => isObj(d.release) && 'version' in d.release, 'missing release.version'],
+  ['release-plan.yaml', (d) => Array.isArray(d.epics) && d.epics.length > 0, 'missing epics list'],
+  ['execution-status.yaml', (d) => isObj(d.development_status), 'missing development_status'],
+];
+let err = 0;
+for (const [name, check, msg] of checks) {
+  const file = path.join(specs, name);
+  if (!fs.existsSync(file)) { console.log(`missing: ${file}`); err = 1; continue; }
+  if (!check(loadFile(file) || {})) { console.log(`${file}: ${msg}`); err = 1; }
+}
 
-if [[ "$err" -ne 0 ]]; then
-  exit 1
-fi
-echo "validate-specs-yaml: OK"
+// ── Phase 3: every epic's `file` reference must exist ─────────────────────────
+const plan = path.join(specs, 'release-plan.yaml');
+if (fs.existsSync(plan)) {
+  for (const epic of loadFile(plan).epics || []) {
+    if (!isObj(epic) || !epic.file) continue;
+    const target = path.join(specs, epic.file);
+    if (!fs.existsSync(target) || !fs.statSync(target).isFile()) {
+      console.log(`release-plan: missing epic file ${target}`);
+      err = 1;
+    }
+  }
+}
+
+if (err) process.exit(1);
+console.log('validate-specs-yaml: OK');
+JS

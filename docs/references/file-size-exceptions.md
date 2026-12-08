@@ -7,6 +7,6 @@ The 300-line file cap exists to ensure files fit in a single agent context windo
 |------|-------|-----------|-------------|
 | `scripts/audit-compliance.sh` | 300 | Gherkin harness with embedded judge logic and waiver subsystem; splitting judge loop from reporting requires fragile state-passing. At 300-line cap; monitor. | 2026-10-01 |
 
-**Historical note:** `scripts/trace-stories.sh` was refactored into a 69-line orchestrator delegating to `scripts/lib/trace-stories.py`. `scripts/lib/trace-matrix.py` was split into `simple_yaml.py` + `trace_renderer.py` (252 lines). Prior exception rows for both were removed as both are under the 300-line cap.
+**Historical note:** `scripts/trace-stories.sh` is a thin orchestrator delegating to `scripts/lib/trace-stories.js`, which renders through `trace-render.js` (both Node, both under the cap). The older Python engine (`trace-stories.py`, and the unused `trace-matrix.py` / `trace_renderer.py` split) was removed in the Node port (BUG-2026-12-08-tier1-scripts-need-python). Prior exception rows were removed as everything is under the 300-line cap.
 
 Any new exception requires an entry in this table with rationale and a review date.

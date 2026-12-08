@@ -120,6 +120,20 @@ and the shared YAML CLI shrinks that further.
   (catalog-freeze procedure, e56), `generate-context-bundle.sh` (ADR-0007), `verify-e83.sh` (recorded e83 verification).
   Python helpers and Python-only gates wait for the port.
 
+- **Step 4 done for inline Python (branch `feat/bp-yaml-tier1`):** `scripts/lib/bp-yaml.js` (js-yaml) replaces
+  `yaml-tools.py`; `migrate-bundle.js` and `extract-story-verify.js` replace the migrate-version and story-verify
+  Python. Ported: bp-yaml-set, bp-timing, sync-version-mirrors, check-stale-locks, bp-opensrc-check,
+  record-cycle-time, validate-specs-yaml, validate-contracts, check-spec-drift, generate-allure-report,
+  sync-status-from-epics, check-import-boundaries, run-smoke, check-spec-version-gap, run-story-verify,
+  plan-consistency-check and migrate-version. Each was diffed against the Python output on real data
+  (byte-identical where the output is a file). Tests: `test-bp-yaml.js` is golden gate `bp-yaml`.
+  The port found BUG-2026-12-08-migrate-verify-never-runs (fixed; migration-content gaps logged there).
+  Trace and blind-spot engines ported too (`trace-stories.js`, `trace-render.js`, `blind-spots.js`,
+  shared `py-compat.js`); 5 Python modules deleted. Trace runs in ~1.2 s (was ~6.3 s). The port found
+  BUG-2026-12-08-blind-spots-status-parser-vacuous (open).
+  **Still Python in Tier 1:** only `ste_lint.py` / `grid_tokens.py`, which ship inside their skills.
+  Step 4 tests: `test_trace_stories.py` moved to `node:test`; other regression tests not yet.
+
 ## Already done in this worktree (before this map)
 
 - The global Claude git guard (`block-dangerous-git.sh` + `lib/`) is no longer installed. Install removes stale links and the

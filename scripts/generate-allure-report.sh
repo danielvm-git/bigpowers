@@ -1,146 +1,101 @@
 #!/usr/bin/env bash
 # story: e76
+# story: BUG-2026-12-08-tier1-scripts-need-python
 set -euo pipefail
-source "$(dirname "${BASH_SOURCE[0]}")/lib/python-env.sh"
-ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || ROOT="$(dirname "${BASH_SOURCE[0]}")/.."
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || ROOT="$SCRIPT_DIR/.."
 
 mkdir -p "$ROOT/allure-results"
 
-$PYTHON - "$ROOT" <<'PY'
-import json
-import sys
-import xml.etree.ElementTree as ET
-from pathlib import Path
+node - "$SCRIPT_DIR/lib/bp-yaml.js" "$ROOT" <<'JS'
+const fs = require('fs');
+const path = require('path');
+const { loadFile } = require(process.argv[2]);
+const root = process.argv[3];
+const out = path.join(root, 'allure-results');
 
-root = Path(sys.argv[1])
-out = root / "allure-results"
-
-exec_status_file = root / "specs" / "execution-status.yaml"
-release_plan_file = root / "specs" / "release-plan.yaml"
-cycle_times_file = root / "specs" / "metrics" / "cycle-times.yaml"
-bugs_registry_file = root / "specs" / "bugs" / "registry.yaml"
-
-sys.path.insert(0, str(root / "scripts" / "lib"))
-from simple_yaml import parse_simple_yaml
-
-exec_status = parse_simple_yaml(exec_status_file.read_text()) if exec_status_file.exists() else {}
-release_plan = parse_simple_yaml(release_plan_file.read_text()) if release_plan_file.exists() else {}
-cycle_times = parse_simple_yaml(cycle_times_file.read_text()) if cycle_times_file.exists() else {"stories": []}
-bugs_registry = parse_simple_yaml(bugs_registry_file.read_text()) if bugs_registry_file.exists() else {"bugs": []}
-
-# Build cycle-times lookup
-ct_lookup = {}
-for ct in cycle_times.get("stories", []):
-    if isinstance(ct, dict):
-        ct_lookup[ct.get("id", "")] = ct
-
-# Build JUnit XML
-stories = exec_status.get("stories", {})
-total_stories = len(stories)
-incomplete = sum(1 for s in stories.values() if isinstance(s, dict) and s.get("status") != "done")
-
-testsuite = ET.Element("testsuite", {
-    "name": "bigpowers-epic-progress",
-    "tests": str(total_stories),
-    "failures": str(incomplete),
-    "errors": "0",
-    "skipped": "0",
-})
-
-for story_id in sorted(stories.keys()):
-    story = stories[story_id]
-    if not isinstance(story, dict):
-        continue
-
-    epic_id = story.get("epic", "unknown")
-    title = story.get("title", story_id)
-    bcps = story.get("bcps", 0)
-    status = story.get("status", "backlog")
-    risk_max = story.get("risk_max", "none")
-    security_max = story.get("security_max", "none")
-
-    ct_data = ct_lookup.get(story_id, {})
-    cycle_minutes = ct_data.get("cycle_minutes", 0) if isinstance(ct_data, dict) else 0
-    bcp_per_hour = ct_data.get("bcp_per_hour", 0) if isinstance(ct_data, dict) else 0
-
-    time_seconds = cycle_minutes * 60.0 if cycle_minutes else 0.0
-
-    testcase = ET.SubElement(testsuite, "testcase", {
-        "classname": epic_id,
-        "name": f"{story_id}: {title}",
-        "time": str(round(time_seconds, 3)),
-    })
-
-    props = ET.SubElement(testcase, "properties")
-    ET.SubElement(props, "property", {"name": "risk", "value": risk_max})
-    ET.SubElement(props, "property", {"name": "security", "value": security_max})
-    ET.SubElement(props, "property", {"name": "bcps", "value": str(bcps)})
-    ET.SubElement(props, "property", {"name": "status", "value": status})
-    ET.SubElement(props, "property", {"name": "bcp_per_hour", "value": str(bcp_per_hour)})
-    ET.SubElement(props, "property", {"name": "lead_time_minutes", "value": str(cycle_minutes)})
-
-    if status != "done":
-        ET.SubElement(testcase, "failure", {
-            "message": f"Story {story_id} is {status} [risk={risk_max}, security={security_max}]",
-            "type": "StoryIncomplete"
-        })
-
-tree = ET.ElementTree(testsuite)
-ET.indent(tree, space="  ")
-tree.write(str(out / "junit-results.xml"), encoding="utf-8", xml_declaration=True)
-
-# Categories JSON
-epics = exec_status.get("epics", {})
-categories = []
-
-for epic_id in sorted(epics.keys()):
-    epic = epics[epic_id]
-    if isinstance(epic, dict) and epic.get("status") != "done":
-        categories.append({
-            "name": f"Epic: {epic.get('title', epic_id)}",
-            "matchedStatuses": ["failed"],
-            "messageRegex": f".*{epic_id}:.*"
-        })
-
-categories.append({
-    "name": "P0 Risk",
-    "matchedStatuses": ["failed"],
-    "messageRegex": ".*risk.*P0.*"
-})
-categories.append({
-    "name": "Security Review",
-    "matchedStatuses": ["failed"],
-    "messageRegex": ".*security.*(?:medium|high).*"
-})
-
-bug_list = bugs_registry.get("bugs", [])
-bug_count = len(bug_list) if isinstance(bug_list, list) else 0
-open_bugs = sum(1 for b in bug_list if isinstance(b, dict) and b.get("status") not in ("fixed", "closed", None))
-if open_bugs > 0:
-    categories.append({
-        "name": "Open Bugs",
-        "matchedStatuses": ["failed"],
-        "messageRegex": ".*Bug.*"
-    })
-
-(out / "categories.json").write_text(json.dumps(categories, indent=2))
-
-# Executor JSON
-rl = release_plan.get("release", {})
-if not isinstance(rl, dict):
-    rl = {}
-executor = {
-    "name": "bigpowers",
-    "type": "bigpowers",
-    "buildName": rl.get("version", "unknown"),
-    "buildOrder": len(exec_status.get("development_status", {})),
+/** Load a specs YAML file; a missing or unparsable file yields the fallback. */
+function load(rel, fallback) {
+  const file = path.join(root, 'specs', rel);
+  if (!fs.existsSync(file)) return fallback;
+  try {
+    return loadFile(file) || fallback;
+  } catch {
+    return fallback;
+  }
 }
-(out / "executor.json").write_text(json.dumps(executor, indent=2))
+const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+const str = (v) => (Number.isInteger(v) && typeof v === 'number' ? `${v}` : String(v));
+const xmlAttr = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const tag = (name, attrs, selfClose) =>
+  `<${name} ${Object.entries(attrs).map(([k, v]) => `${k}="${xmlAttr(v)}"`).join(' ')}${selfClose ? ' />' : '>'}`;
 
-epic_count = len([e for e in epics.values() if isinstance(e, dict) and e.get("status") == "done"])
-total_epics = len(epics)
-print(f"generate-allure-report: {total_stories} stories, {epic_count}/{total_epics} epics done, {bug_count} bugs")
-print(f"  -> {out}/junit-results.xml")
-print(f"  -> {out}/categories.json")
-print(f"  -> {out}/executor.json")
-PY
+const execStatus = load('execution-status.yaml', {});
+const releasePlan = load('release-plan.yaml', {});
+const cycleTimes = load(path.join('metrics', 'cycle-times.yaml'), { stories: [] });
+const bugsRegistry = load(path.join('bugs', 'registry.yaml'), { bugs: [] });
+
+const ctLookup = {};
+for (const ct of Array.isArray(cycleTimes.stories) ? cycleTimes.stories : []) {
+  if (isObj(ct)) ctLookup[ct.id || ''] = ct;
+}
+
+// JUnit XML
+const stories = isObj(execStatus.stories) ? execStatus.stories : {};
+const storyIds = Object.keys(stories).sort();
+const incomplete = storyIds.filter((id) => isObj(stories[id]) && stories[id].status !== 'done').length;
+const xml = ["<?xml version='1.0' encoding='utf-8'?>",
+  tag('testsuite', { name: 'bigpowers-epic-progress', tests: storyIds.length, failures: incomplete, errors: 0, skipped: 0 })];
+for (const storyId of storyIds) {
+  const story = stories[storyId];
+  if (!isObj(story)) continue;
+  const status = story.status ?? 'backlog';
+  const risk = story.risk_max ?? 'none';
+  const security = story.security_max ?? 'none';
+  const ct = ctLookup[storyId] || {};
+  const cycleMinutes = ct.cycle_minutes ?? 0;
+  const seconds = cycleMinutes ? Math.round(cycleMinutes * 60 * 1000) / 1000 : 0;
+  xml.push(`  ${tag('testcase', { classname: story.epic ?? 'unknown', name: `${storyId}: ${story.title ?? storyId}`, time: Number.isInteger(seconds) ? `${seconds}.0` : seconds })}`);
+  xml.push('    <properties>');
+  for (const [name, value] of [['risk', risk], ['security', security], ['bcps', story.bcps ?? 0], ['status', status],
+    ['bcp_per_hour', ct.bcp_per_hour ?? 0], ['lead_time_minutes', cycleMinutes]]) {
+    xml.push(`      ${tag('property', { name, value: str(value) }, true)}`);
+  }
+  xml.push('    </properties>');
+  if (status !== 'done') {
+    xml.push(`    ${tag('failure', { message: `Story ${storyId} is ${status} [risk=${risk}, security=${security}]`, type: 'StoryIncomplete' }, true)}`);
+  }
+  xml.push('  </testcase>');
+}
+xml.push('</testsuite>');
+fs.writeFileSync(path.join(out, 'junit-results.xml'), `${xml.join('\n')}\n`);
+
+// Categories JSON
+const epics = isObj(execStatus.epics) ? execStatus.epics : {};
+const categories = Object.keys(epics).sort()
+  .filter((id) => isObj(epics[id]) && epics[id].status !== 'done')
+  .map((id) => ({ name: `Epic: ${epics[id].title ?? id}`, matchedStatuses: ['failed'], messageRegex: `.*${id}:.*` }));
+categories.push({ name: 'P0 Risk', matchedStatuses: ['failed'], messageRegex: '.*risk.*P0.*' });
+categories.push({ name: 'Security Review', matchedStatuses: ['failed'], messageRegex: '.*security.*(?:medium|high).*' });
+const bugList = Array.isArray(bugsRegistry.bugs) ? bugsRegistry.bugs : [];
+const openBugs = bugList.filter((b) => isObj(b) && b.status != null && !['fixed', 'closed'].includes(b.status)).length;
+if (openBugs > 0) categories.push({ name: 'Open Bugs', matchedStatuses: ['failed'], messageRegex: '.*Bug.*' });
+fs.writeFileSync(path.join(out, 'categories.json'), JSON.stringify(categories, null, 2));
+
+// Executor JSON
+const release = isObj(releasePlan.release) ? releasePlan.release : {};
+const devStatus = execStatus.development_status;
+const executor = {
+  name: 'bigpowers',
+  type: 'bigpowers',
+  buildName: release.version ?? 'unknown',
+  buildOrder: isObj(devStatus) || Array.isArray(devStatus) ? Object.keys(devStatus).length : 0,
+};
+fs.writeFileSync(path.join(out, 'executor.json'), JSON.stringify(executor, null, 2));
+
+const epicsDone = Object.values(epics).filter((e) => isObj(e) && e.status === 'done').length;
+console.log(`generate-allure-report: ${storyIds.length} stories, ${epicsDone}/${Object.keys(epics).length} epics done, ${bugList.length} bugs`);
+console.log(`  -> ${out}/junit-results.xml`);
+console.log(`  -> ${out}/categories.json`);
+console.log(`  -> ${out}/executor.json`);
+JS

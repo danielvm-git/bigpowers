@@ -8,7 +8,7 @@ MIGRATE_VERSION_POST_LOADED=1
 migrate_stamp_version() {
   if [ -f "$SPECS_DIR/state.yaml" ]; then
     log_info "Stamping bigpowers_version=$INSTALLED in state.yaml"
-    $PYTHON "$YAML_TOOLS" set "$SPECS_DIR/state.yaml" "bigpowers_version" "$INSTALLED"
+    node "$BP_YAML" set "$SPECS_DIR/state.yaml" "bigpowers_version" "$INSTALLED"
     log_done "stamp applied"
   fi
 }
@@ -26,8 +26,8 @@ migrate_run_soft_gates() {
   fi
 
   if [ -f "$SCRIPT_DIR/validate-specs-yaml.sh" ]; then
-    log_info "Running global validate-specs-yaml.sh …"
-    if bash "$SCRIPT_DIR/validate-specs-yaml.sh" 2>&1; then
+    log_info "Running validate-specs-yaml.sh on $SPECS_DIR …"
+    if bash "$SCRIPT_DIR/validate-specs-yaml.sh" "$SPECS_DIR" 2>&1; then
       log_done "validate-specs-yaml: PASS"
     else
       log_fail "validate-specs-yaml: FAIL"

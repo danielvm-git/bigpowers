@@ -14,10 +14,6 @@ SCRIPT_LIB_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_LIB_DIR/../.." && pwd)"
 # shellcheck source=fail-open-detect.sh
 source "$SCRIPT_LIB_DIR/fail-open-detect.sh"
-# shellcheck source=python-env.sh
-source "$SCRIPT_LIB_DIR/python-env.sh"
-resolve_python >/dev/null 2>&1 || true
-PYTHON_BIN="${PYTHON:-python3}"
 
 EPIC_YAML="$CAPSULE/epic.yaml"
 CRITICAL=0
@@ -91,9 +87,9 @@ for tasks in "${TASKS[@]+"${TASKS[@]}"}"; do
   if ! grep -qE '^[[:space:]]*verify:' "$tasks"; then
     report CRITICAL "Story $sid tasks.yaml missing runnable verify: commands"
   else
-    verify_cmd="$("$PYTHON_BIN" "$SCRIPT_LIB_DIR/extract-story-verify.py" "$REPO_ROOT" 2>/dev/null \
+    verify_cmd="$(node "$SCRIPT_LIB_DIR/extract-story-verify.js" "$REPO_ROOT" 2>/dev/null \
       | awk -F'\t' -v s="$sid" '$1 == s && !found { print $4; found = 1 }')"
-    # awk reads to the end: exiting early closes the pipe, Python fails to flush and exits 120,
+    # awk reads to the end: exiting early closes the pipe, the extractor fails to flush (EPIPE),
     # and pipefail turns that into a random failure of this check.
     if [[ -n "$verify_cmd" ]]; then
       is_executable_verify "$verify_cmd" \
