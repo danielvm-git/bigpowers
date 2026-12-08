@@ -26,7 +26,10 @@ jobs:
     if: >
       github.event_name == 'workflow_dispatch' ||
       (github.event.workflow_run.conclusion == 'success' &&
-       github.event.workflow_run.head_branch == 'main')
+       github.event.workflow_run.head_branch == 'main' &&
+       contains(fromJSON('["push","workflow_dispatch"]'), github.event.workflow_run.event))
+    # Mirror pages-build's event gate: scheduled pipeline runs skip pages-build,
+    # so they upload no site-dist and there is nothing to deploy.
     runs-on: ubuntu-22.04
     timeout-minutes: 15
     steps:
