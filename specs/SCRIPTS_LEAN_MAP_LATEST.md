@@ -1,0 +1,130 @@
+# Scripts Lean Map — before the Node-only port
+
+Date: 2026-12-07. Status: proposal (nothing deleted or ported yet).
+
+Question: do we need all the scripts? Map the value streams first, remove waste, and port to Node
+only what survives.
+
+## Inventory
+
+| Item | Count |
+|------|-------|
+| Script files (`scripts/`, `tests/`, `hooks/`, `skills/*/scripts/`) | ~305 files, ~29k lines |
+| Python | 47 `.py` files, ~7.0k lines, plus inline `python3`/`$PYTHON` in ~35 shell scripts |
+| Verification gates (`run-verification-gates.sh`) | 66 gates, 255 s in CI. The top 4 take 170 s (67 %) |
+| Shipped to users | Everything. `.npmignore` does not exclude `scripts/` or `tests/` |
+| Linked into each user project | The whole `scripts/` tree (`bigpowers init`) |
+
+## Value stream A: end user (the customer)
+
+```
+npm i -g bigpowers
+  → bigpowers setup
+      → sync-skills.sh --distribute-only → srp-engine.py   ← PYTHON + jq + yq, renders 80 skills × N targets
+      → link skills/hooks into ~/.claude, ~/.gemini, …
+  → bigpowers init (per project)
+      → symlink ENTIRE scripts/ (~250 files) + specs/ scaffold
+  → daily: agent reads SKILL.md → `bash scripts/X.sh` in the user's project; hooks run on every tool call
+```
+
+| Waste (lean) | Evidence | Countermeasure |
+|--------------|----------|----------------|
+| **Overprocessing.** The package re-renders at install what it already ships rendered. | `install-run.js:57` runs `sync-skills.sh --distribute-only` → `srp-engine.py`. The rendered `.cursor/`, `.gemini/`, `.pi/`, … are in git and in the tarball. | Render once at publish time (`prepack` or the release job). Install only links files. **This removes Python from the install path with no port.** |
+| **Inventory.** Users get ~250 scripts, 66 gates, the A/B research harness and tests. | `.npmignore`, `initProject()` | Split the consumer tier from maintainer tooling. Ship and link only the consumer tier. |
+| **Defects.** Python environment problems become user bugs. | BUG-…-setup-pyyaml-missing, BUG-…-python-interpreter-fragility, `python-env.sh`, `simple_yaml.py` fallback, gates g11-gitignore-venv, setup-no-pyyaml | These go away when Python goes away. |
+| **Motion.** `bigpowers init` claims the user's `scripts/` directory. | `initProject` refuses when the user already has a `scripts/` | Link to `.bigpowers/scripts/` (or call through `bigpowers run <name>`). |
+
+## Value stream B: maintainer (develops bigpowers)
+
+```
+edit SKILL.md → sync-skills (render 13+ targets) → compliance (46 s) → 66 gates (255 s) → trace-stories
+  → CI repeats all of it (sync 78 s + gates 275 s + story-verify 87 s) → semantic-release
+```
+
+| Waste | Evidence | Countermeasure |
+|-------|----------|----------------|
+| **One gate per bug.** Every fix adds a `test-*.sh` and a gate. | 66 gates. 19 `golden-*` scripts and ~40 `test-*.sh` | When a script is ported, fold its regression tests into `node:test`. Keep gates that protect a customer outcome. |
+| **Gates that test gates.** | g04-selftest, g13/g14/g15/g16 `--self-test`, test-golden-gate-runner | Keep one runner self-test. |
+| **The orphan gate rewards wiring over deletion.** | G13 fails on any unreferenced script, so the fix becomes "add a reference". | After the cleanup, G13 should fail on dead code. Do not paper over it. |
+| **Research code in the product tree.** | A/B eval harness (e58): ~2.6k lines, 2.4k of them Python. It is not in a gate or in CI. | Move it to its own repo or branch, or delete it. |
+| **One-shot generators and migrations kept forever.** | wave_b hub codegen (786 Python lines, e45s22), convert-legado, enrich-epics-from-archive, okf-add-references, verify-e83 | Delete. Git history keeps them. |
+| **The same rule copied many times.** | Git guard rules: Python + TS + 2 shell hooks + git-guardrails-core + hermes Python + cline/kilocode TS + 5 copies of `pre-tool-git-guard.sh` | One JS module (`scripts/lib/git-argv.js`) that every harness hook calls. |
+
+## Proposed lean set
+
+### Tier 1: consumer runtime (ship, link in user projects, Node-only)
+
+Scripts that skills run against the **user's** project (~30 entry points):
+
+`bp-timing` · `bp-yaml-set` · `bp-yaml-snapshot` · `bp-read-agents` · `bp-churn-rank` · `bp-opensrc-check` ·
+`land-branch` · `sync-status-from-epics` · `validate-specs-yaml` · `audit-compliance` (+ runner/judge/report libs) ·
+`trace-stories` · `check-blind-spots` · `run-gate-trace-verify` · `check-spec-drift` · `record-cycle-time` ·
+`run-smoke` · `check-import-boundaries` · `check-stale-locks` · `cleanup-worktrees` · `wait-for-ci` ·
+`generate-allure-report` · `validate-contracts` · `verify-adversarial` · `verify-tdd-red-commit` ·
+`run-story-verify` · `wire-ci` · `migrate-version` (+ 5 libs) · `check-spec-version-gap` ·
+`skills/simple-english/scripts/ste_lint` · `skills/align-grid/scripts/grid_tokens` · `hooks/*` + `git-argv.js`
+
+Python to port in this tier: ~2.4k lines (trace + blind spots 1.5k, `ste_lint` 0.45k, `grid_tokens` 0.2k, `yaml-tools` 0.1k,
+`extract-story-verify` 0.1k) plus inline Python in ~15 shell scripts. Most inline Python only reads or writes YAML.
+**One Node CLI (`bp-yaml get|set|validate|json`, on `js-yaml`, which is already a dependency) replaces most of it.**
+Do not port each script one to one.
+
+**Decision needed:** some skills call bigpowers-internal tooling from a user project:
+`run-verification-gates.sh` (fix-bug, kickoff-branch), `sync-skills.sh`, `install.sh` (audit-code, seed-conventions).
+In a user project these run bigpowers' own 66 gates. They should run the project's own test command from its CLAUDE.md instead.
+
+### Tier 2: maintainer only (keep, do not ship, port when touched)
+
+Renderer (`sync-skills.sh`, `srp-engine.py` family ~0.8k Python, `adapters/`, `targets.yaml`), validators (`validate-doctrine`,
+`validate-skill-*`, `check-skill-links.py`, `check-catalog-drift`), `compile-rule-matrix`, docs/OKF/wiki generators, golden gates and tests,
+`install.sh` (from source), `verify-distribution`, MCP/OMP smoke tests.
+
+### Tier 3: delete
+
+| Cluster | Lines | Note |
+|---------|------:|------|
+| A/B eval harness (`ab-eval.py`, `ab_*.py`, `ab-sandbox*`, `run-ab-eval.sh`, `tests/test_ab_*.py`) | ~2,600 | Update the e58 epic verify commands so story-verify does not call them |
+| wave_b hub codegen (`generate-wave-b-hub.py`, `wave_b_hub_*.py`) | 786 | One-shot patcher |
+| Python scaffolding (`python-env.sh`, `simple_yaml.py`, `atomic_write.py`, `requirements.txt`) | ~320 | Use `fs.renameSync` for atomic writes |
+| Python-only gates (g11-gitignore-venv, test-golden-g11-worktree-venv, setup-no-pyyaml) | ~210 | No longer needed |
+| One-shots (`convert-legado`, `enrich-epics-from-archive`, `okf-add-references.py`, `verify-e83`, `snapshot-catalog-baseline`, `generate-viz-graph`) | ~620 | Check `generate-context-bundle` before deleting it |
+| Duplicate guard copies (5 × `pre-tool-git-guard.sh`, hermes `guard-git-plugin.py`, `git-guardrails-core.sh`, `block-dangerous-git.sh`) | ~400 | Thin wrappers around `git-argv.js` |
+
+**Effect:** about 3.6k of the ~7.0k Python lines are deleted, not ported. What remains is ~2.4k consumer lines plus ~1.1k maintainer lines,
+and the shared YAML CLI shrinks that further.
+
+## Port order (pull by customer value)
+
+0. **Fix main first.** CI on `main` failed its last 6 runs. Cause: a critical `cross-spawn` advisory (transitive) fails the
+   `prod-dependency-audit` gate. Fix with `npm audit fix` (quick-fix). Nothing else can merge green until this is done.
+1. **Render at publish, not at install.** Python, jq and yq leave the user install path. This is the biggest win for the smallest change.
+2. **Delete Tier 3** and the gates and epic verify entries that point at it.
+3. **Split Tier 1 from Tier 2.** `init` links only Tier 1, under `.bigpowers/`. `.npmignore` excludes Tier 2 and `tests/`.
+4. **Add the `bp-yaml` Node CLI** and port the Tier 1 Python. Move each ported script's regression tests to `node:test`.
+5. **Port the Tier 2 renderer and validators.** Then remove Python from CI and the docs.
+
+## Progress
+
+- **Step 0 done:** `fix/cross-spawn-advisory` (own branch from `origin/main`) bumps cross-spawn to 7.1.2.
+  `prod-dependency-audit` passes.
+- **Step 1 done:** `prepack` renders and stamps the package; setup skips the render when the stamp
+  matches (BUG-2026-12-07-setup-renders-at-install). `npm pack --dry-run` ships the stamp, the 172
+  Antigravity files and the Hermes/Zcode/Mimo renders. A git clone still renders at setup.
+
+- **Step 2 done (dead clusters):** deleted the A/B eval harness (7 Python modules, sandbox, runners,
+  10 `tests/test_ab_*.py`, harness inputs in `specs/benchmarks/ab/`; `ab/reports/` kept as history),
+  the wave_b hub codegen (5 Python files), `convert-legado.sh`, `enrich-epics-from-archive.sh` (+ npm script) and
+  `generate-viz-graph.sh`. The done e58 capsule moved to `specs/epics/archive/`, so story-verify no longer runs
+  its tests. About 10.2k lines removed, ~3.2k of them Python.
+  **Kept after checking callers:** `okf-add-references.py` (called by `okf-post-sync.sh`), `snapshot-catalog-baseline.sh`
+  (catalog-freeze procedure, e56), `generate-context-bundle.sh` (ADR-0007), `verify-e83.sh` (recorded e83 verification).
+  Python helpers and Python-only gates wait for the port.
+
+## Already done in this worktree (before this map)
+
+- The global Claude git guard (`block-dangerous-git.sh` + `lib/`) is no longer installed. Install removes stale links and the
+  settings entry. `scripts/test-install-helpers.js` passes.
+- `scripts/lib/git-argv.js` (Node port of `git-argv.py`) is in place. `hooks/pre-tool-use.sh` and `hooks/pre/bash.sh` call it and
+  fall back to literal patterns when Node is missing (before this change, a missing `python3` silently disabled the guard).
+  Gemini-mode `deny()` now exits after printing its JSON.
+  `git-argv.py` is not deleted yet. The parity test harness is still Python.

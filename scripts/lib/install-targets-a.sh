@@ -20,9 +20,10 @@ install_claude() {
   echo "Claude Code Hooks → $CLAUDE_HOOKS_DIR/"
   link "$REPO_ROOT/.gemini/extensions/bigpowers/hooks/session-start" "$CLAUDE_HOOKS_DIR/session-start"
   link "$REPO_ROOT/.gemini/extensions/bigpowers/hooks/run-hook.cmd" "$CLAUDE_HOOKS_DIR/run-hook.cmd"
-  # story: e60s01 e63 — canonical path is skills/guard-git (not bare guard-git/)
-  link "$REPO_ROOT/skills/guard-git/scripts/block-dangerous-git.sh" "$CLAUDE_HOOKS_DIR/block-dangerous-git.sh"
-  link "$REPO_ROOT/skills/guard-git/scripts/lib" "$CLAUDE_HOOKS_DIR/lib"
+  # The global git guard is no longer installed: agents run git freely.
+  # Remove links left by older installs (guard-git stays an opt-in skill).
+  unlink_if_managed "$CLAUDE_HOOKS_DIR/block-dangerous-git.sh" "$REPO_ROOT/"
+  unlink_if_managed "$CLAUDE_HOOKS_DIR/lib" "$REPO_ROOT/"
   link "$REPO_ROOT/scripts/hooks/rtk-rewrite.sh" "$CLAUDE_HOOKS_DIR/rtk-rewrite.sh"
   # story: e45s16
   chmod +x "$REPO_ROOT/scripts/hooks/rtk-rewrite.sh" 2>/dev/null || true
@@ -34,7 +35,7 @@ install_claude() {
       local tmp; tmp=$(mktemp)
       cat "$CLAUDE_SETTINGS" | jq '
         .hooks.SessionStart += [{"matcher":"startup|clear|compact","hooks":[{"type":"command","command":"\"'"$CLAUDE_HOOKS_DIR/run-hook.cmd"'\" session-start","async":false}]}] |
-        .hooks.PreToolUse += [{"matcher":"Bash","hooks":[{"type":"command","command":"\"'"$CLAUDE_HOOKS_DIR/block-dangerous-git.sh"'\""}]}] |
+        .hooks.PreToolUse = ((.hooks.PreToolUse // []) | map(select((.hooks // []) | map(.command // "") | any(test("block-dangerous-git\\.sh")) | not))) |
         .hooks.PreToolUse += [{"matcher":"Bash","hooks":[{"type":"command","command":"\"'"$CLAUDE_HOOKS_DIR/rtk-rewrite.sh"'\""}]}] |
         # deduplicate
         .hooks.SessionStart |= unique |

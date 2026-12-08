@@ -457,7 +457,7 @@ epics:
   title: Evals Over Compliance — Replace the 94% Gate with Outcome Proof
   wsjf: 5.3
   bcps: 0
-  capsule_dir: epics/e58-evals-over-compliance
+  capsule_dir: epics/archive/e58-evals-over-compliance
   mode: capsule
   status: done
   wsjf_rationale: 'BV 6 (proof by outcome, not self-compliance) + TC 4 + RR 6 (removes reliance on a magic-number

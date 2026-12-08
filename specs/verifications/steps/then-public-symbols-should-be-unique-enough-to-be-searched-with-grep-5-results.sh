@@ -4,8 +4,8 @@
 # Adapters are isolated plugin stubs — each defines the same contract (render_skill, wire_context).
 #
 # --include='*.sh': without a language filter this matched `pass(){...}` inside
-# a Python f-string in lib/wave_b_hub_codegen_helpers.py that emits bash text —
-# a false positive with no bash function actually defined.
+# a Python f-string that emits bash text (the since-deleted wave_b hub
+# generator) — a false positive with no bash function actually defined.
 VIOLATIONS=$(grep -rEoh --include='*.sh' '^[a-z_][a-z_0-9]*\s*\(\)' scripts/ specs/verifications/steps/ 2>/dev/null \
   --exclude-dir=adapters \
   | sed 's/[[:space:]]*()//' \

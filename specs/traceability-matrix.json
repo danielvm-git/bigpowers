@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-26T14:57:17.985591+00:00",
+  "generated_at": "2026-12-08T02:56:32.351382+00:00",
   "matrix_version": "1.0",
   "stories": [
     {
@@ -1434,12 +1434,6 @@
       "status": "done",
       "links": [
         {
-          "file": "scripts/generate-viz-graph.sh",
-          "line": 2,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
           "file": "scripts/lib/plan-consistency-check.sh",
           "line": 2,
           "confidence": "high",
@@ -1542,7 +1536,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 18
+      "link_count": 17
     },
     {
       "id": "e45s05",
@@ -3589,7 +3583,7 @@
         },
         {
           "file": "scripts/lib/install-targets-a.sh",
-          "line": 27,
+          "line": 28,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -5790,19 +5784,13 @@
           "method": "explicit_tag"
         },
         {
-          "file": "scripts/generate-wave-b-hub.py",
-          "line": 2,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
           "file": "specs/agent-guide/context-routing.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
         }
       ],
-      "link_count": 5
+      "link_count": 4
     },
     {
       "id": "e45s23",
@@ -8886,12 +8874,6 @@
           "method": "file_heuristic"
         },
         {
-          "file": "scripts/run-ab-eval.sh",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
           "file": "specs/bugs/BUG-2026-07-06-run-evals-golden-suite-oversized.md",
           "line": 0,
           "confidence": "medium",
@@ -8904,7 +8886,7 @@
           "method": "file_heuristic"
         },
         {
-          "file": "specs/epics/e58-evals-over-compliance/e58s01-ab-eval-runner.md",
+          "file": "specs/epics/archive/e58-evals-over-compliance/e58s01-ab-eval-runner.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -8922,7 +8904,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 10
+      "link_count": 9
     },
     {
       "id": "e45s38",
@@ -9504,12 +9486,6 @@
           "method": "file_heuristic"
         },
         {
-          "file": "scripts/enrich-epics-from-archive.sh",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
           "file": "scripts/okf-post-sync.sh",
           "line": 0,
           "confidence": "medium",
@@ -9648,7 +9624,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 39
+      "link_count": 38
     },
     {
       "id": "e48s02",
@@ -9709,12 +9685,6 @@
         },
         {
           "file": "specs/adr-wiki/0005-hard-gate-mandate.okf.md",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "specs/benchmarks/ab/tasks/ab-20-brand-discount/audit/test-audit/brand-audit.test.js",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -9876,7 +9846,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 36
+      "link_count": 35
     },
     {
       "id": "e48s03",
@@ -11418,6 +11388,18 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/bugs/BUG-2026-12-07-setup-renders-at-install.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-07-setup-renders-at-install.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/epics/archive/e26-security-review/e26s07-fix-bug-integration.md",
           "line": 0,
           "confidence": "medium",
@@ -11484,7 +11466,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 266
+      "link_count": 268
     },
     {
       "id": "e48s04",
@@ -12420,6 +12402,12 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/bugs/BUG-2026-12-07-setup-renders-at-install.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/epics-wiki/e01.okf.md",
           "line": 0,
           "confidence": "medium",
@@ -12960,7 +12948,7 @@
           "method": "file_heuristic"
         },
         {
-          "file": "specs/epics/e58-evals-over-compliance/e58s03-partial-credit-and-hard-tasks.md",
+          "file": "specs/epics/archive/e58-evals-over-compliance/e58s03-partial-credit-and-hard-tasks.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -13074,7 +13062,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 249
+      "link_count": 250
     },
     {
       "id": "e48s06",
@@ -13464,18 +13452,6 @@
           "method": "file_heuristic"
         },
         {
-          "file": "specs/benchmarks/ab/tasks/ab-20-brand-discount/audit/test-audit/brand-audit.test.js",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "specs/benchmarks/ab/tasks/ab-20-brand-discount/hidden/test-hidden/brand-discount.test.js",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
           "file": "specs/conventions-wiki/bcp-accounting-mandate-v2-0-0.md",
           "line": 0,
           "confidence": "medium",
@@ -13608,19 +13584,13 @@
           "method": "file_heuristic"
         },
         {
-          "file": "tests/test_ab_sandbox.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
           "file": "website/src/content/docs/skills/smoke-test.mdx",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
         }
       ],
-      "link_count": 37
+      "link_count": 34
     },
     {
       "id": "e48s12",
@@ -13992,12 +13962,6 @@
           "method": "explicit_tag"
         },
         {
-          "file": "scripts/enrich-epics-from-archive.sh",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
           "file": "scripts/sync-status-from-epics.sh",
           "line": 0,
           "confidence": "medium",
@@ -14034,7 +13998,7 @@
           "method": "task_reference"
         }
       ],
-      "link_count": 8
+      "link_count": 7
     },
     {
       "id": "e49s02",
@@ -14928,12 +14892,6 @@
           "method": "file_heuristic"
         },
         {
-          "file": "specs/benchmarks/ab/tasks/ab-15-config-precedence/fixture/src/defaults.js",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
           "file": "specs/conventions-wiki/always-green-shift-left.md",
           "line": 0,
           "confidence": "medium",
@@ -14970,7 +14928,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 42
+      "link_count": 41
     },
     {
       "id": "e51s03",
@@ -15306,7 +15264,7 @@
           "method": "file_heuristic"
         },
         {
-          "file": "specs/epics/e58-evals-over-compliance/e58s03-partial-credit-and-hard-tasks.md",
+          "file": "specs/epics/archive/e58-evals-over-compliance/e58s03-partial-credit-and-hard-tasks.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -18648,74 +18606,8 @@
       "status": "done",
       "links": [
         {
-          "file": "scripts/lib/ab-arm-bigpowers.sh",
-          "line": 2,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "scripts/lib/ab-eval.py",
-          "line": 2,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "scripts/lib/ab_metrics.py",
-          "line": 2,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "scripts/lib/ab_report.py",
-          "line": 2,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "scripts/run-ab-eval.sh",
-          "line": 2,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "specs/benchmarks/ab/config.yaml",
-          "line": 1,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "specs/benchmarks/ab/tasks/ab-01-email-validation/task.yaml",
-          "line": 1,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "specs/benchmarks/ab/tasks/ab-02-cart-discount-bug/task.yaml",
-          "line": 1,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "specs/benchmarks/ab/tasks/ab-03-red-suite-slugify/task.yaml",
-          "line": 1,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "specs/epics/e58-evals-over-compliance/e58s01-ab-eval-runner.md",
+          "file": "specs/epics/archive/e58-evals-over-compliance/e58s01-ab-eval-runner.md",
           "line": 3,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "tests/test_ab_eval.py",
-          "line": 2,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "tests/test_ab_tasks.py",
-          "line": 2,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -18726,13 +18618,13 @@
           "method": "file_heuristic"
         },
         {
-          "file": "specs/epics/e58-evals-over-compliance/e58s01-tasks.yaml",
+          "file": "specs/epics/archive/e58-evals-over-compliance/e58s01-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
         }
       ],
-      "link_count": 14
+      "link_count": 3
     },
     {
       "id": "e58s02",
@@ -18744,49 +18636,19 @@
       "status": "done",
       "links": [
         {
-          "file": "specs/benchmarks/ab/tasks/ab-04-rate-limiter-window/task.yaml",
-          "line": 1,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "specs/benchmarks/ab/tasks/ab-05-users-pagination/task.yaml",
-          "line": 1,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "specs/benchmarks/ab/tasks/ab-06-stepdown-refactor/task.yaml",
-          "line": 1,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "specs/benchmarks/ab/tasks/ab-07-retry-backoff/task.yaml",
-          "line": 1,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "specs/benchmarks/ab/tasks/ab-08-cache-single-flight/task.yaml",
-          "line": 1,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "specs/epics/e58-evals-over-compliance/e58s02-opencode-and-legacy-tasks.md",
+          "file": "specs/epics/archive/e58-evals-over-compliance/e58s02-opencode-and-legacy-tasks.md",
           "line": 3,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
-          "file": "specs/epics/e58-evals-over-compliance/e58s02-tasks.yaml",
+          "file": "specs/epics/archive/e58-evals-over-compliance/e58s02-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
         }
       ],
-      "link_count": 7
+      "link_count": 2
     },
     {
       "id": "e58s03",
@@ -18798,26 +18660,8 @@
       "status": "done",
       "links": [
         {
-          "file": "specs/benchmarks/ab/tasks/ab-11-ledger-rounding/task.yaml",
-          "line": 1,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "specs/benchmarks/ab/tasks/ab-13-orders-split/task.yaml",
-          "line": 1,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "specs/epics/e58-evals-over-compliance/e58s03-partial-credit-and-hard-tasks.md",
+          "file": "specs/epics/archive/e58-evals-over-compliance/e58s03-partial-credit-and-hard-tasks.md",
           "line": 3,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "tests/test_ab_score.py",
-          "line": 2,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -18834,13 +18678,13 @@
           "method": "file_heuristic"
         },
         {
-          "file": "specs/epics/e58-evals-over-compliance/e58s03-tasks.yaml",
+          "file": "specs/epics/archive/e58-evals-over-compliance/e58s03-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
         }
       ],
-      "link_count": 7
+      "link_count": 4
     },
     {
       "id": "e58s04",
@@ -18852,14 +18696,8 @@
       "status": "done",
       "links": [
         {
-          "file": "specs/epics/e58-evals-over-compliance/e58s04-ablation-arms.md",
+          "file": "specs/epics/archive/e58-evals-over-compliance/e58s04-ablation-arms.md",
           "line": 3,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "tests/test_ab_ablation.py",
-          "line": 2,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -18870,13 +18708,13 @@
           "method": "file_heuristic"
         },
         {
-          "file": "specs/epics/e58-evals-over-compliance/e58s04-tasks.yaml",
+          "file": "specs/epics/archive/e58-evals-over-compliance/e58s04-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
         }
       ],
-      "link_count": 4
+      "link_count": 3
     },
     {
       "id": "e58s05",
@@ -18888,20 +18726,8 @@
       "status": "done",
       "links": [
         {
-          "file": "scripts/lib/ab_progress.py",
-          "line": 2,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "specs/epics/e58-evals-over-compliance/e58s05-live-progress.md",
+          "file": "specs/epics/archive/e58-evals-over-compliance/e58s05-live-progress.md",
           "line": 3,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "tests/test_ab_progress.py",
-          "line": 2,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -18918,13 +18744,13 @@
           "method": "file_heuristic"
         },
         {
-          "file": "specs/epics/e58-evals-over-compliance/e58s05-tasks.yaml",
+          "file": "specs/epics/archive/e58-evals-over-compliance/e58s05-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
         }
       ],
-      "link_count": 6
+      "link_count": 4
     },
     {
       "id": "e58s06",
@@ -18936,14 +18762,8 @@
       "status": "done",
       "links": [
         {
-          "file": "specs/epics/e58-evals-over-compliance/e58s06-pi-adapter.md",
+          "file": "specs/epics/archive/e58-evals-over-compliance/e58s06-pi-adapter.md",
           "line": 3,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "tests/test_ab_pi.py",
-          "line": 2,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -18972,13 +18792,13 @@
           "method": "file_heuristic"
         },
         {
-          "file": "specs/epics/e58-evals-over-compliance/e58s06-tasks.yaml",
+          "file": "specs/epics/archive/e58-evals-over-compliance/e58s06-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
         }
       ],
-      "link_count": 7
+      "link_count": 6
     },
     {
       "id": "e58s07",
@@ -18990,20 +18810,8 @@
       "status": "done",
       "links": [
         {
-          "file": "scripts/ab-sandbox.sh",
-          "line": 2,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "specs/epics/e58-evals-over-compliance/e58s07-docker-sandbox.md",
+          "file": "specs/epics/archive/e58-evals-over-compliance/e58s07-docker-sandbox.md",
           "line": 3,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "tests/test_ab_sandbox.py",
-          "line": 2,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -19128,13 +18936,13 @@
           "method": "file_heuristic"
         },
         {
-          "file": "specs/epics/e58-evals-over-compliance/e58s07-tasks.yaml",
+          "file": "specs/epics/archive/e58-evals-over-compliance/e58s07-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
         }
       ],
-      "link_count": 24
+      "link_count": 22
     },
     {
       "id": "e58s08",
@@ -19146,67 +18954,25 @@
       "status": "done",
       "links": [
         {
-          "file": "scripts/lib/ab_vsm.py",
-          "line": 2,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
           "file": "specs/benchmarks/TASK-REVIEW_LATEST.md",
           "line": 51,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
-          "file": "specs/benchmarks/ab/tasks/ab-09-inventory-reservations/task.yaml",
-          "line": 1,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "specs/benchmarks/ab/tasks/ab-17-payment-alias/task.yaml",
-          "line": 1,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "specs/benchmarks/ab/tasks/ab-19-catalog-segregation/task.yaml",
-          "line": 1,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "specs/benchmarks/ab/tasks/ab-20-brand-discount/task.yaml",
-          "line": 1,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "specs/benchmarks/ab/vsm.yaml",
-          "line": 1,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "specs/epics/e58-evals-over-compliance/e58s08-vsm-classifier.md",
+          "file": "specs/epics/archive/e58-evals-over-compliance/e58s08-vsm-classifier.md",
           "line": 3,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
-          "file": "tests/test_ab_vsm.py",
-          "line": 2,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "specs/epics/e58-evals-over-compliance/e58s08-tasks.yaml",
+          "file": "specs/epics/archive/e58-evals-over-compliance/e58s08-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
         }
       ],
-      "link_count": 10
+      "link_count": 3
     },
     {
       "id": "e58s09",
@@ -19218,31 +18984,19 @@
       "status": "done",
       "links": [
         {
-          "file": "scripts/lib/ab_waste.py",
-          "line": 2,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "specs/epics/e58-evals-over-compliance/e58s09-waste-metrics.md",
+          "file": "specs/epics/archive/e58-evals-over-compliance/e58s09-waste-metrics.md",
           "line": 3,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
-          "file": "tests/test_ab_waste.py",
-          "line": 2,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "specs/epics/e58-evals-over-compliance/e58s09-tasks.yaml",
+          "file": "specs/epics/archive/e58-evals-over-compliance/e58s09-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
         }
       ],
-      "link_count": 4
+      "link_count": 2
     },
     {
       "id": "e58s10",
@@ -19254,20 +19008,8 @@
       "status": "done",
       "links": [
         {
-          "file": "scripts/lib/ab_lean.py",
-          "line": 2,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "specs/epics/e58-evals-over-compliance/e58s10-lean-views.md",
+          "file": "specs/epics/archive/e58-evals-over-compliance/e58s10-lean-views.md",
           "line": 3,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "tests/test_ab_lean.py",
-          "line": 2,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -19291,12 +19033,6 @@
         },
         {
           "file": "docs/references/sandi-metz.md",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/ab-sandbox.sh",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -19363,36 +19099,6 @@
         },
         {
           "file": "specs/benchmarks/HANDOFF-k100-hard-tasks.md",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "specs/benchmarks/ab/tasks/ab-12-todo-due-dates/fixture/src/commands.js",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "specs/benchmarks/ab/tasks/ab-12-todo-due-dates/solution/src/commands.js",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "specs/benchmarks/ab/tasks/ab-20-brand-discount/audit/test-audit/brand-audit.test.js",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "specs/benchmarks/ab/tasks/ab-20-brand-discount/fixture/docs/SPEC-brand-discount.md",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "specs/benchmarks/ab/tasks/ab-20-brand-discount/hidden/test-hidden/brand-discount.test.js",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -19530,19 +19236,19 @@
           "method": "file_heuristic"
         },
         {
-          "file": "specs/epics/e58-evals-over-compliance/e58s02-opencode-and-legacy-tasks.md",
+          "file": "specs/epics/archive/e58-evals-over-compliance/e58s02-opencode-and-legacy-tasks.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
         },
         {
-          "file": "specs/epics/e58-evals-over-compliance/e58s03-partial-credit-and-hard-tasks.md",
+          "file": "specs/epics/archive/e58-evals-over-compliance/e58s03-partial-credit-and-hard-tasks.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
         },
         {
-          "file": "specs/epics/e58-evals-over-compliance/e58s07-docker-sandbox.md",
+          "file": "specs/epics/archive/e58-evals-over-compliance/e58s07-docker-sandbox.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -20052,25 +19758,19 @@
           "method": "file_heuristic"
         },
         {
-          "file": "tests/test_ab_sandbox.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
           "file": "website/src/content/docs/decisions/0005-hard-gate-mandate.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
         },
         {
-          "file": "specs/epics/e58-evals-over-compliance/e58s10-tasks.yaml",
+          "file": "specs/epics/archive/e58-evals-over-compliance/e58s10-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
         }
       ],
-      "link_count": 136
+      "link_count": 127
     },
     {
       "id": "e58s11",
@@ -20082,25 +19782,7 @@
       "status": "done",
       "links": [
         {
-          "file": "specs/benchmarks/ab/tasks/ab-12-todo-due-dates/task.yaml",
-          "line": 1,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "specs/benchmarks/ab/tasks/ab-15-config-precedence/task.yaml",
-          "line": 1,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "specs/benchmarks/ab/tasks/ab-16-site-tags-rss/task.yaml",
-          "line": 1,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "specs/epics/e58-evals-over-compliance/e58s11-discriminating-tasks.md",
+          "file": "specs/epics/archive/e58-evals-over-compliance/e58s11-discriminating-tasks.md",
           "line": 3,
           "confidence": "high",
           "method": "explicit_tag"
@@ -20112,13 +19794,13 @@
           "method": "file_heuristic"
         },
         {
-          "file": "specs/epics/e58-evals-over-compliance/e58s02-opencode-and-legacy-tasks.md",
+          "file": "specs/epics/archive/e58-evals-over-compliance/e58s02-opencode-and-legacy-tasks.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
         },
         {
-          "file": "specs/epics/e58-evals-over-compliance/e58s03-partial-credit-and-hard-tasks.md",
+          "file": "specs/epics/archive/e58-evals-over-compliance/e58s03-partial-credit-and-hard-tasks.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -20172,13 +19854,13 @@
           "method": "file_heuristic"
         },
         {
-          "file": "specs/epics/e58-evals-over-compliance/e58s11-tasks.yaml",
+          "file": "specs/epics/archive/e58-evals-over-compliance/e58s11-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
         }
       ],
-      "link_count": 16
+      "link_count": 13
     },
     {
       "id": "e60s01",
@@ -20204,12 +19886,6 @@
         {
           "file": "scripts/lib/install-helpers.js",
           "line": 2,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "scripts/lib/install-targets-a.sh",
-          "line": 23,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -20250,7 +19926,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 10
+      "link_count": 9
     },
     {
       "id": "e61s01",
@@ -20358,36 +20034,6 @@
           "method": "explicit_tag"
         },
         {
-          "file": "scripts/generate-wave-b-hub.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_codegen_helpers.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_codegen_install.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_config.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_patch.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
           "file": "scripts/test-install-hub.sh",
           "line": 0,
           "confidence": "medium",
@@ -20424,7 +20070,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 15
+      "link_count": 10
     },
     {
       "id": "e62s01",
@@ -20479,13 +20125,13 @@
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 380,
+          "line": 375,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 721,
+          "line": 716,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -20494,36 +20140,6 @@
           "line": 5,
           "confidence": "high",
           "method": "explicit_tag"
-        },
-        {
-          "file": "scripts/generate-wave-b-hub.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_codegen_helpers.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_codegen_install.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_config.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_patch.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
         },
         {
           "file": "scripts/test-install-hub.sh",
@@ -20562,7 +20178,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 17
+      "link_count": 12
     },
     {
       "id": "e64s01",
@@ -20688,7 +20304,7 @@
           "method": "file_heuristic"
         },
         {
-          "file": "specs/epics/e58-evals-over-compliance/e58s06-pi-adapter.md",
+          "file": "specs/epics/archive/e58-evals-over-compliance/e58s06-pi-adapter.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -20766,36 +20382,6 @@
           "method": "explicit_tag"
         },
         {
-          "file": "scripts/generate-wave-b-hub.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_codegen_helpers.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_codegen_install.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_config.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_patch.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
           "file": "scripts/test-install-hub.sh",
           "line": 0,
           "confidence": "medium",
@@ -20832,7 +20418,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 15
+      "link_count": 10
     },
     {
       "id": "e65s01",
@@ -20893,7 +20479,7 @@
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 675,
+          "line": 670,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -20902,36 +20488,6 @@
           "line": 12,
           "confidence": "high",
           "method": "explicit_tag"
-        },
-        {
-          "file": "scripts/generate-wave-b-hub.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_codegen_helpers.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_codegen_install.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_config.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_patch.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
         },
         {
           "file": "scripts/test-install-hub.sh",
@@ -20970,7 +20526,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 16
+      "link_count": 11
     },
     {
       "id": "e66s01",
@@ -21031,13 +20587,13 @@
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 307,
+          "line": 302,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 688,
+          "line": 683,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -21046,36 +20602,6 @@
           "line": 9,
           "confidence": "high",
           "method": "explicit_tag"
-        },
-        {
-          "file": "scripts/generate-wave-b-hub.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_codegen_helpers.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_codegen_install.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_config.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_patch.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
         },
         {
           "file": "scripts/test-install-hub.sh",
@@ -21114,7 +20640,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 17
+      "link_count": 12
     },
     {
       "id": "e67s01",
@@ -21175,13 +20701,13 @@
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 327,
+          "line": 322,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 699,
+          "line": 694,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -21190,36 +20716,6 @@
           "line": 8,
           "confidence": "high",
           "method": "explicit_tag"
-        },
-        {
-          "file": "scripts/generate-wave-b-hub.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_codegen_helpers.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_codegen_install.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_config.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_patch.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
         },
         {
           "file": "scripts/test-install-hub.sh",
@@ -21258,7 +20754,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 17
+      "link_count": 12
     },
     {
       "id": "e68s01",
@@ -21282,18 +20778,6 @@
           "method": "explicit_tag"
         },
         {
-          "file": "scripts/lib/wave_b_hub_codegen_helpers.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_codegen_install.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
           "file": "specs/epics/e74-integration-antigravity/e74s01-wave-a-adapter-research.md",
           "line": 0,
           "confidence": "medium",
@@ -21306,7 +20790,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 6
+      "link_count": 4
     },
     {
       "id": "e68s02",
@@ -21337,13 +20821,13 @@
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 287,
+          "line": 282,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 680,
+          "line": 675,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -21358,36 +20842,6 @@
           "line": 11,
           "confidence": "high",
           "method": "explicit_tag"
-        },
-        {
-          "file": "scripts/generate-wave-b-hub.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_codegen_helpers.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_codegen_install.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_config.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_patch.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
         },
         {
           "file": "scripts/test-install-hub.sh",
@@ -21426,7 +20880,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 18
+      "link_count": 13
     },
     {
       "id": "e69s01",
@@ -21468,18 +20922,6 @@
           "method": "explicit_tag"
         },
         {
-          "file": "scripts/lib/wave_b_hub_codegen_helpers.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_codegen_install.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
           "file": "specs/epics/archive/e37-reach/e37s10-wave-b-skills-dir.md",
           "line": 0,
           "confidence": "medium",
@@ -21498,7 +20940,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 10
+      "link_count": 8
     },
     {
       "id": "e69s02",
@@ -21526,36 +20968,6 @@
           "line": 47,
           "confidence": "high",
           "method": "explicit_tag"
-        },
-        {
-          "file": "scripts/generate-wave-b-hub.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_codegen_helpers.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_codegen_install.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_config.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_patch.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
         },
         {
           "file": "scripts/test-install-hub.sh",
@@ -21594,7 +21006,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 14
+      "link_count": 9
     },
     {
       "id": "e70s01",
@@ -21655,13 +21067,13 @@
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 344,
+          "line": 339,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 705,
+          "line": 700,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -21670,36 +21082,6 @@
           "line": 7,
           "confidence": "high",
           "method": "explicit_tag"
-        },
-        {
-          "file": "scripts/generate-wave-b-hub.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_codegen_helpers.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_codegen_install.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_config.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_patch.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
         },
         {
           "file": "scripts/test-install-hub.sh",
@@ -21738,7 +21120,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 17
+      "link_count": 12
     },
     {
       "id": "e71s01",
@@ -21793,13 +21175,13 @@
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 389,
+          "line": 384,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 725,
+          "line": 720,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -21808,36 +21190,6 @@
           "line": 4,
           "confidence": "high",
           "method": "explicit_tag"
-        },
-        {
-          "file": "scripts/generate-wave-b-hub.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_codegen_helpers.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_codegen_install.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_config.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_patch.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
         },
         {
           "file": "scripts/test-install-hub.sh",
@@ -21876,7 +21228,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 17
+      "link_count": 12
     },
     {
       "id": "e72s01",
@@ -21937,13 +21289,13 @@
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 304,
+          "line": 299,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 685,
+          "line": 680,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -21952,36 +21304,6 @@
           "line": 10,
           "confidence": "high",
           "method": "explicit_tag"
-        },
-        {
-          "file": "scripts/generate-wave-b-hub.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_codegen_helpers.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_codegen_install.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_config.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_patch.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
         },
         {
           "file": "scripts/test-install-hub.sh",
@@ -22020,7 +21342,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 17
+      "link_count": 12
     },
     {
       "id": "e73s01",
@@ -22081,13 +21403,13 @@
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 371,
+          "line": 366,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 716,
+          "line": 711,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -22096,36 +21418,6 @@
           "line": 6,
           "confidence": "high",
           "method": "explicit_tag"
-        },
-        {
-          "file": "scripts/generate-wave-b-hub.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_codegen_helpers.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_codegen_install.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_config.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_patch.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
         },
         {
           "file": "scripts/test-install-hub.sh",
@@ -22164,7 +21456,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 17
+      "link_count": 12
     },
     {
       "id": "e74s01",
@@ -22254,54 +21546,6 @@
           "method": "explicit_tag"
         },
         {
-          "file": "scripts/lib/wave_b_hub_patch.py",
-          "line": 58,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_patch.py",
-          "line": 59,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_patch.py",
-          "line": 80,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_patch.py",
-          "line": 81,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_patch.py",
-          "line": 130,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_patch.py",
-          "line": 131,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_patch.py",
-          "line": 160,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_patch.py",
-          "line": 161,
-          "confidence": "high",
-          "method": "explicit_tag"
-        },
-        {
           "file": "scripts/verify-install.sh",
           "line": 3,
           "confidence": "high",
@@ -22330,30 +21574,6 @@
           "line": 41,
           "confidence": "high",
           "method": "explicit_tag"
-        },
-        {
-          "file": "scripts/generate-wave-b-hub.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_codegen_helpers.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_codegen_install.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_config.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
         },
         {
           "file": "scripts/test-install-hub.sh",
@@ -22386,7 +21606,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 26
+      "link_count": 14
     },
     {
       "id": "e76s01",
@@ -22488,36 +21708,6 @@
           "method": "explicit_tag"
         },
         {
-          "file": "scripts/generate-wave-b-hub.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_codegen_helpers.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_codegen_install.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_config.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/lib/wave_b_hub_patch.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
           "file": "scripts/test-install-hub.sh",
           "line": 0,
           "confidence": "medium",
@@ -22554,7 +21744,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 16
+      "link_count": 11
     },
     {
       "id": "e79s01",
@@ -23682,18 +22872,6 @@
           "method": "file_heuristic"
         },
         {
-          "file": "specs/benchmarks/ab/tasks/ab-20-brand-discount/audit/test-audit/brand-audit.test.js",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "specs/benchmarks/ab/tasks/ab-20-brand-discount/hidden/test-hidden/brand-discount.test.js",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
           "file": "specs/bugs/BUG-2026-07-03-validate-specs-no-real-parser.md",
           "line": 0,
           "confidence": "medium",
@@ -23790,12 +22968,6 @@
           "method": "file_heuristic"
         },
         {
-          "file": "tests/test_ab_sandbox.py",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
           "file": "website/src/content/docs/skills/smoke-test.mdx",
           "line": 0,
           "confidence": "medium",
@@ -23814,7 +22986,7 @@
           "method": "task_reference"
         }
       ],
-      "link_count": 35
+      "link_count": 32
     },
     {
       "id": "e80s03",
@@ -25032,12 +24204,6 @@
           "method": "file_heuristic"
         },
         {
-          "file": "scripts/lib/ab-arm-bigpowers.sh",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
           "file": "scripts/test-bigpowers-cli-version.sh",
           "line": 0,
           "confidence": "medium",
@@ -25098,7 +24264,7 @@
           "method": "task_reference"
         }
       ],
-      "link_count": 18
+      "link_count": 17
     },
     {
       "id": "e83s03",
@@ -25710,18 +24876,6 @@
           "method": "file_heuristic"
         },
         {
-          "file": "specs/benchmarks/ab/tasks/ab-20-brand-discount/fixture/docs/SPEC-brand-discount.md",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "specs/benchmarks/ab/tasks/ab-20-brand-discount/hidden/test-hidden/brand-discount.test.js",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
           "file": "specs/conventions-wiki/bcp-accounting-mandate-v2-0-0.md",
           "line": 0,
           "confidence": "medium",
@@ -25764,7 +24918,7 @@
           "method": "task_reference"
         }
       ],
-      "link_count": 11
+      "link_count": 9
     },
     {
       "id": "e86s01",
@@ -26581,8 +25735,8 @@
     ],
     "stale_count": 138,
     "oracle_stats": {
-      "high": 969,
-      "medium": 2947,
+      "high": 919,
+      "medium": 2856,
       "low": 119
     }
   }

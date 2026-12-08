@@ -54,19 +54,19 @@ try {
   assert.ok(/id:\s*'pi'/.test(setupSrc), 'bin/setup.js TOOLS must include pi');
   assert.ok(!/const ALL_ID/.test(setupSrc), 'dead ALL_ID constant must be removed');
 
+  // The global Claude git guard (block-dangerous-git.sh + lib/) is no longer
+  // installed: agents may run git freely. A stale link from an older install
+  // must be cleaned up by the next install.
+  const linked = path.join(tmpHome, '.claude', 'hooks', 'block-dangerous-git.sh');
+  const libLinked = path.join(tmpHome, '.claude', 'hooks', 'lib');
+  fs.mkdirSync(path.dirname(linked), { recursive: true });
+  fs.symlinkSync(hookSrc, linked);
+  fs.symlinkSync(path.join(ROOT, 'skills', 'guard-git', 'scripts', 'lib'), libLinked);
+
   installGlobal({ id: 'claude', name: 'Claude Code' }, ROOT);
 
-  const linked = path.join(tmpHome, '.claude', 'hooks', 'block-dangerous-git.sh');
-  assertLinkedFile(linked, hookSrc, 'block-dangerous-git.sh must link to skills/guard-git');
-
-  const libLinked = path.join(tmpHome, '.claude', 'hooks', 'lib');
-  const libSrc = path.join(ROOT, 'skills', 'guard-git', 'scripts', 'lib');
-  assert.ok(fs.lstatSync(libLinked).isSymbolicLink(), 'guard-git lib/ must be symlinked for hook runtime');
-  assert.strictEqual(fs.readlinkSync(libLinked), libSrc, 'lib symlink must point at skills/guard-git/scripts/lib');
-  assert.ok(
-    fs.existsSync(path.join(libSrc, 'git-guardrails-core.sh')),
-    'git-guardrails-core.sh must exist under linked lib'
-  );
+  assert.ok(!fs.existsSync(linked), 'install must not link (and must remove stale) block-dangerous-git.sh');
+  assert.ok(!fs.existsSync(libLinked), 'install must not link (and must remove stale) guard-git lib/');
 
   const rtkLinked = path.join(tmpHome, '.claude', 'hooks', 'rtk-rewrite.sh');
   assertLinkedFile(rtkLinked, rtkSrc, 'rtk-rewrite.sh must link to scripts/hooks source');
@@ -77,17 +77,16 @@ try {
     // uninstall must remove the copies and clear them from the manifest.
     const manifest = path.join(tmpHome, '.bigpowers', 'managed-copies.json');
     const tracked = () => (fs.existsSync(manifest) ? JSON.parse(fs.readFileSync(manifest, 'utf8')) : []);
-    for (const p of [linked, rtkLinked]) {
+    for (const p of [rtkLinked]) {
       if (!fs.lstatSync(p).isSymbolicLink()) {
         assert.ok(tracked().includes(p), `Windows copy must be tracked in the manifest: ${p}`);
       }
     }
     installGlobal({ id: 'claude', name: 'Claude Code' }, ROOT); // idempotent reinstall
     uninstallTool('claude', ROOT);
-    assert.ok(!fs.existsSync(linked), 'uninstall must remove the block-dangerous-git hook');
     assert.ok(!fs.existsSync(rtkLinked), 'uninstall must remove the rtk-rewrite hook');
     assert.deepStrictEqual(
-      tracked().filter((p) => p === linked || p === rtkLinked),
+      tracked().filter((p) => p === rtkLinked),
       [],
       'uninstall must clear removed copies from the manifest'
     );
@@ -276,8 +275,12 @@ try {
   ];
   const installSh = installPaths.map((p) => fs.readFileSync(p, 'utf8')).join('\n');
   assert.ok(
-    installSh.includes('skills/guard-git/scripts/block-dangerous-git.sh'),
-    'install surface must use skills/guard-git hook path'
+    !/link "\$REPO_ROOT\/skills\/guard-git\/scripts\/block-dangerous-git\.sh"/.test(installSh),
+    'install surface must not link the global Claude git guard'
+  );
+  assert.ok(
+    !/PreToolUse \+= \[[^\n]*block-dangerous-git/.test(installSh),
+    'install surface must not register block-dangerous-git.sh as a PreToolUse hook'
   );
   assert.ok(
     !/REPO_ROOT\/guard-git\//.test(installSh),
@@ -440,3 +443,51 @@ try {
 } finally {
   rmSync(tmpHome, { recursive: true, force: true });
 }
+
+// story: BUG-2026-12-07-setup-renders-at-install
+// A published package is rendered at `prepack` time. setup must link it, not
+// re-render it (the render needs python3 + bash adapters on the user's machine).
+// A clone without the stamp still renders, so maintainer installs keep working.
+(async () => {
+  const { syncAndInstall } = require('../scripts/lib/install-run.js');
+  const { writeStamp, isPrerendered } = require('../scripts/lib/render-stamp.js');
+  const pkgRoot = mkdtempSync(path.join(os.tmpdir(), 'bp-prerendered-'));
+  const silentUi = { start() {}, message() {}, stop() {} };
+  const run = async () => {
+    const calls = { render: 0, install: 0 };
+    await syncAndInstall({ scope: 'global', tools: ['claude'] }, {
+      root: pkgRoot,
+      catalogue: [{ id: 'claude', name: 'Claude Code', globalPath: '~/.claude' }],
+      installGlobal: () => { calls.install += 1; },
+      installLocal: () => { calls.install += 1; },
+      uninstallTool: () => {},
+      runInheritedAsync: async () => { calls.render += 1; return ''; },
+      ui: silentUi,
+      hadExisting: false,
+    });
+    return calls;
+  };
+  try {
+    fs.writeFileSync(path.join(pkgRoot, 'package.json'), JSON.stringify({ version: '9.9.9' }));
+    assert.strictEqual(isPrerendered(pkgRoot), false, 'no stamp: not pre-rendered');
+    assert.deepStrictEqual(await run(), { render: 1, install: 1 }, 'git clone (no stamp) must render');
+
+    writeStamp(pkgRoot);
+    assert.strictEqual(isPrerendered(pkgRoot), true, 'stamp for this version: pre-rendered');
+    assert.deepStrictEqual(await run(), { render: 0, install: 1 }, 'packaged install must not render');
+
+    fs.writeFileSync(path.join(pkgRoot, 'package.json'), JSON.stringify({ version: '9.9.10' }));
+    assert.deepStrictEqual(await run(), { render: 1, install: 1 }, 'stamp from another version must render');
+
+    const scripts = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).scripts;
+    assert.match(scripts.prepack || '', /sync-skills\.sh --distribute-only.*render-stamp\.js --write/,
+      'prepack must render and then write the stamp');
+    assert.match(scripts.postpack || '', /render-stamp\.js --remove/, 'postpack must remove the stamp');
+    console.log('test-install-helpers: prerendered install PASS');
+  } finally {
+    rmSync(pkgRoot, { recursive: true, force: true });
+  }
+})().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

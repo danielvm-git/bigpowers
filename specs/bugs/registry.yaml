@@ -947,3 +947,13 @@ bugs:
     scope: installer
     title: "Antigravity global installer targets undiscoverable ~/.gemini/antigravity-cli/skills instead of ~/.gemini/config/plugins/bigpowers"
     file: bugs/BUG-2026-11-26-agy-plugin-install.md
+  - id: BUG-2026-12-07-setup-renders-at-install
+    status: fixed
+    severity: high
+    scope: cli / installer / packaging
+    title: "`bigpowers setup` re-renders every skill on the user's machine, so a published install needs Python (and bash, jq, yq) to work"
+    file: bugs/BUG-2026-12-07-setup-renders-at-install.md
+    files_changed: "package.json, scripts/lib/render-stamp.js, scripts/lib/install-run.js, scripts/test-install-helpers.js, specs/SCRIPTS_LEAN_MAP_LATEST.md"
+    approach: "Render once at publish time: `prepack` runs sync-skills.sh --distribute-only and writes a version stamp into .bigpowers/rendered/; `postpack` removes it. setup skips the render when the stamp matches package.json and renders as before when it does not (git clones)."
+    risk_level: "medium"
+    commit_message: "fix(setup): render skills at publish time, not on every install"

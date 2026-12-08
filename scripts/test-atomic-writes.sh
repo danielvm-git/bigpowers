@@ -107,7 +107,6 @@ WATCHED=(
   "scripts/lib/trace_renderer.py"
   "scripts/lib/blind-spots.py"
   "scripts/lib/blind-spot-checks.py"
-  "scripts/lib/ab_report.py"
   "scripts/lib/run-benchmark.py"
   "scripts/okf-add-references.py"
   "scripts/lib/srp_engine_okf.py"
