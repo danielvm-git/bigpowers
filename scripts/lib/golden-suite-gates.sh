@@ -79,6 +79,9 @@ GOLDEN_GATES=(
   "epics-wiki-zero-stories:bash scripts/test-generate-epics-wiki-zero-stories.sh:false"
   "golden-g11-worktree-venv:bash scripts/test-golden-g11-worktree-venv.sh:false"
   "install-helpers:bash scripts/test-install-helpers.sh:false"
+  # bp-yaml.js replaced yaml-tools.py and the inline python in consumer scripts
+  # (BUG-2026-12-08-tier1-scripts-need-python): coercion, atomic writes, schema.
+  "bp-yaml:node scripts/test-bp-yaml.js:false"
   # install.sh --uninstall matched only the literal link text against
   # $REPO_ROOT/, so a checkout uninstall of an npm install removed 0 of N.
   # The manifest + resolved-path matching fix is guarded here (#219).

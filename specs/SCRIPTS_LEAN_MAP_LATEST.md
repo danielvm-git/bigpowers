@@ -120,6 +120,18 @@ and the shared YAML CLI shrinks that further.
   (catalog-freeze procedure, e56), `generate-context-bundle.sh` (ADR-0007), `verify-e83.sh` (recorded e83 verification).
   Python helpers and Python-only gates wait for the port.
 
+- **Step 4 done for inline Python (branch `feat/bp-yaml-tier1`):** `scripts/lib/bp-yaml.js` (js-yaml) replaces
+  `yaml-tools.py`; `migrate-bundle.js` and `extract-story-verify.js` replace the migrate-version and story-verify
+  Python. Ported: bp-yaml-set, bp-timing, sync-version-mirrors, check-stale-locks, bp-opensrc-check,
+  record-cycle-time, validate-specs-yaml, validate-contracts, check-spec-drift, generate-allure-report,
+  sync-status-from-epics, check-import-boundaries, run-smoke, check-spec-version-gap, run-story-verify,
+  plan-consistency-check and migrate-version. Each was diffed against the Python output on real data
+  (byte-identical where the output is a file). Tests: `test-bp-yaml.js` is golden gate `bp-yaml`.
+  The port found BUG-2026-12-08-migrate-verify-never-runs (fixed; migration-content gaps logged there).
+  **Still Python in Tier 1:** `trace-stories.sh` (3 modules) and `check-blind-spots.sh` (2 modules) — next PR;
+  `ste_lint.py` / `grid_tokens.py` ship inside their skills.
+  Not done from step 4: moving regression tests to `node:test`.
+
 ## Already done in this worktree (before this map)
 
 - The global Claude git guard (`block-dangerous-git.sh` + `lib/`) is no longer installed. Install removes stale links and the
