@@ -10,7 +10,6 @@
     "doctrine": "bash scripts/validate-doctrine.sh",
     "sync": "bash scripts/sync-skills.sh",
     "validate-specs": "bash scripts/validate-specs-yaml.sh",
-    "enrich-epics": "bash scripts/enrich-epics-from-archive.sh",
     "version": "bash scripts/sync-skills.sh && git add .gemini/extensions/bigpowers/gemini-extension.json specs/SKILL-SEARCH-INDEX_LATEST.md",
     "release": "semantic-release",
     "prepack": "bash scripts/sync-skills.sh --distribute-only && node scripts/lib/render-stamp.js --write",

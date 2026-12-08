@@ -64,7 +64,6 @@ def scenario_pass_rate(scenario: dict, runs: int, with_skill: bool) -> tuple[flo
         return (-1.0, "missing_command")
     if not with_skill:
         # No agent runs here, so there is no honest without-skill number (e58s01).
-        # Real with/without deltas come from scripts/run-ab-eval.sh.
         return (-1.0, "unmeasured")
     passes = sum(1 for _ in range(runs) if run_code_grader(command, REPO_ROOT))
     return (passes / runs, "code")
@@ -93,7 +92,7 @@ def delta_of(with_score: float | None, without_score: float | None) -> float | N
 
 def delta_summary(val_delta: float | None) -> str:
     if val_delta is None:
-        return "UNMEASURED: no without-skill agent run — use scripts/run-ab-eval.sh for a real delta"
+        return "UNMEASURED: no without-skill agent run, so there is no real delta"
     if val_delta < 0:
         return f"REGRESSION: validation Δ {val_delta} — do NOT ship"
     if val_delta < 0.05:

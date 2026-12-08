@@ -1,6 +1,6 @@
 # Traceability Matrix
 
-**Generated:** 2026-11-26 14:57:17 UTC
+**Generated:** 2026-12-08 02:56:32 UTC
 **Total stories:** 171
 **Tagged stories:** 142
 **Dark stories:** 0
@@ -9,8 +9,8 @@
 
 ## Oracle Stats
 
-- **High** (explicit tag): 969
-- **Medium** (file heuristic): 2947
+- **High** (explicit tag): 919
+- **Medium** (file heuristic): 2856
 - **Low** (task reference): 119
 
 ## Story Coverage
@@ -36,7 +36,7 @@
 | e45s01 | run-benchmark: add train/validation-split + with/without-ski | e45 | 3 | 5.0 | done | 14 |
 | e45s02 | craft-skill: CSO description discipline + completion-honesty | e45 | 2 | 5.0 | done | 18 |
 | e45s03 | CLAUDE.md token mgmt: mechanical PreToolUse hook backstop | e45 | 3 | 5.0 | done | 4 |
-| e45s04 | slice-tasks / plan-work: pre-build cross-artifact consistenc | e45 | 3 | 5.0 | done | 18 |
+| e45s04 | slice-tasks / plan-work: pre-build cross-artifact consistenc | e45 | 3 | 5.0 | done | 17 |
 | e45s05 | verify-work / gate-trace: adversarial gap-finding completene | e45 | 4 | 5.0 | done | 45 |
 | e45s06 | tasks.yaml: literal failing→passing task ledger | e45 | 2 | 5.0 | done | 2 |
 | e45s07 | request-review: dual-blind AND-gate review (Santa Method) | e45 | 2 | 5.0 | done | 39 |
@@ -54,7 +54,7 @@
 | e45s19 | Context7: bounded retry cap and explicit fallback block | e45 | 2 | 5.0 | done | 7 |
 | e45s20 | Context7 / bts docs: wrap in ETag-revalidated fetch cache | e45 | 2 | 5.0 | done | 1 |
 | e45s21 | seed-conventions / AGENTS.md: self-installing fenced markers | e45 | 2 | 5.0 | done | 34 |
-| e45s22 | CLAUDE.md: context-aware directory routing | e45 | 2 | 5.0 | done | 5 |
+| e45s22 | CLAUDE.md: context-aware directory routing | e45 | 2 | 5.0 | done | 4 |
 | e45s23 | CLAUDE.md: live Learned User Preferences / Workspace Facts | e45 | 2 | 5.0 | done | 19 |
 | e45s24 | REFERENCE.md files: embedded line-range navigation guides | e45 | 2 | 5.0 | done | 2 |
 | e45s25 | CONVENTIONS.md risk tiers: compile to versioned, diffable ru | e45 | 4 | 5.0 | done | 5 |
@@ -69,27 +69,27 @@
 | e45s34 | develop-tdd: snapshot-before-transition hardening | e45 | 2 | 5.0 | done | 7 |
 | e45s35 | plan-work: 5 fixed EARS sentence patterns | e45 | 2 | 5.0 | done | 7 |
 | e45s36 | specs: Documentation Responsibilities table | e45 | 2 | 5.0 | done | 2 |
-| e45s37 | run-evals: graduated eval-strictness tiers | e45 | 2 | 5.0 | done | 10 |
+| e45s37 | run-evals: graduated eval-strictness tiers | e45 | 2 | 5.0 | done | 9 |
 | e45s38 | orchestration: why-did-this-stall diagnostic skill | e45 | 2 | 5.0 | done | 17 |
 | e45s39 | PR generation: literal provenance marker | e45 | 2 | 5.0 | done | 14 |
 | e45s40 | verify-work: mandatory real-browser verification | e45 | 2 | 5.0 | done | 23 |
 | e45s41 | security-review: proven authorship SQL-safety doctrine | e45 | 2 | 5.0 | done | 18 |
-| e48s01 | Generate epics-wiki and adr-wiki as OKF concept bundles from | e48 | 2 | 2.5 | done | 39 |
-| e48s02 | Emit verification reports as OKF bundles from run-golden-sui | e48 | 2 | 2.5 | done | 36 |
-| e48s03 | OKF-ify bug-registry: specs/bugs/registry.yaml emits concept | e48 | 1 | 2.5 | done | 266 |
+| e48s01 | Generate epics-wiki and adr-wiki as OKF concept bundles from | e48 | 2 | 2.5 | done | 38 |
+| e48s02 | Emit verification reports as OKF bundles from run-golden-sui | e48 | 2 | 2.5 | done | 35 |
+| e48s03 | OKF-ify bug-registry: specs/bugs/registry.yaml emits concept | e48 | 1 | 2.5 | done | 268 |
 | e48s04 | Create viz.html — interactive force-layout graph companion f | e48 | 2 | 2.5 | done | 12 |
-| e48s05 | Wire OKF validation into CI (sync-skills.yml) and document i | e48 | 1 | 2.5 | done | 249 |
+| e48s05 | Wire OKF validation into CI (sync-skills.yml) and document i | e48 | 1 | 2.5 | done | 250 |
 | e48s06 | Add tier: field (core/extended/specialized) to OKF wiki inde | e48 | 2 | 2.5 | done | 15 |
 | e48s07 | Create publish-to-wiki kernel tool | e48 | 3 | 2.5 | done | 2 |
 | e48s08 | Add GitHub Action Template for publish-wiki.yml [HARD GATE] | e48 | 1 | 2.5 | done | 8 |
 | e48s09 | Create Wiki Scaffold Templates and provenance header injecti | e48 | 2 | 2.5 | done | 2 |
 | e48s10 | Extend bigspec init with --with-wiki flag | e48 | 2 | 2.5 | done | 15 |
-| e48s11 | BCP Plus counter integration — install and smoke-test big-co | e48 | 5 | 2.5 | done | 37 |
+| e48s11 | BCP Plus counter integration — install and smoke-test big-co | e48 | 5 | 2.5 | done | 34 |
 | e48s12 | BCP Plus template — 13-dimension breakdown in story specs | e48 | 5 | 2.5 | done | 9 |
 | e48s13 | NFR Gate integration — security-review and wire-observabilit | e48 | 4 | 2.5 | done | 19 |
 | e48s14 | Build-epic integration — BCP Plus in story sizing workflow | e48 | 4 | 2.5 | done | 14 |
 | e48s15 | Refactor Skills Render Pipeline to Hybrid JSON Seam | e48 | 4 | 2.5 | done | 9 |
-| e49s01 | Epic board e00–e99 computed per request from specs/ and git | e49 | 0 | 2.6 | backlog | 8 |
+| e49s01 | Epic board e00–e99 computed per request from specs/ and git | e49 | 0 | 2.6 | backlog | 7 |
 | e49s02 | bigpowers cockpit: runs in any project and follows its chang | e49 | 0 | 2.6 | backlog | 12 |
 | e49s03 | Status-consistency rules and an opt-in --check for CI | e49 | 0 | 2.6 | backlog | 16 |
 | e49s04 | Evidence-freshness rules: tags, receipts, ledger, matrix | e49 | 0 | 2.6 | backlog | 1 |
@@ -100,7 +100,7 @@
 | e49s09 | Roadmap view from value_rank and coverage points | e49 | 0 | 2.6 | backlog | 4 |
 | e49s10 | dashboard/ TUI and web reuse the same cockpit model | e49 | 0 | 2.6 | backlog | 30 |
 | e51s01 | CONVENTIONS — Always Green, Shift Left, Discovered Defects,  | e51 | 3 | 7.0 | done | 8 |
-| e51s02 | seed-conventions — Preflight default, solo-git default, embe | e51 | 3 | 7.0 | done | 42 |
+| e51s02 | seed-conventions — Preflight default, solo-git default, embe | e51 | 3 | 7.0 | done | 41 |
 | e51s03 | kickoff-branch + verify-work — Preflight hard block and CI g | e51 | 2 | 7.0 | done | 71 |
 | e51s04 | audit-code, develop-tdd, quick-fix, fix-bug — fix-or-log rou | e51 | 2 | 7.0 | done | 329 |
 | e51s05 | CLAUDE.md — solo-default agent rules + bigpowers Preflight c | e51 | 2 | 7.0 | done | 9 |
@@ -114,52 +114,52 @@
 | e55s01 | Map every current doctrine source to a B0-B10 + Capstone blo | e55 | 0 | 6.0 | done | 5 |
 | e55s02 | Write constitution.md from the mapping, CLAUDE.md/CONVENTION | e55 | 0 | 6.0 | done | 4 |
 | e55s03 | Point CLAUDE.md/CONVENTIONS.md at constitution.md, don't del | e55 | 0 | 6.0 | done | 8 |
-| e58s01 | Outcome A/B eval runner — vanilla agent vs bigpowers | e58 | 0 | 5.3 | done | 14 |
-| e58s02 | opencode adapter + the five legacy benchmark tasks | e58 | 0 | 5.3 | done | 7 |
-| e58s03 | partial-credit scoring + two hard tasks (ab-11, ab-13) | e58 | 0 | 5.3 | done | 7 |
-| e58s04 | ablation arms — which part of bigpowers produces the gain | e58 | 0 | 5.3 | done | 4 |
-| e58s05 | live progress, interleaved runs and saved transcripts | e58 | 0 | 5.3 | done | 6 |
-| e58s06 | pi adapter (default), OpenCode Go deepseek-v4.1-flash | e58 | 0 | 5.3 | done | 7 |
-| e58s07 | Docker sandbox for agent runs and grading | e58 | 0 | 5.3 | done | 24 |
-| e58s08 | value stream map per run (stage classifier) | e58 | 0 | 5.3 | done | 10 |
-| e58s09 | lean waste metrics per run | e58 | 0 | 5.3 | done | 4 |
-| e58s10 | value stream and waste views in progress and reports | e58 | 0 | 5.3 | done | 136 |
-| e58s11 | three tasks with changing, spread and implied requirements | e58 | 0 | 5.3 | done | 16 |
-| e60s01 | Interactive installer with ASCII banner, global/local, tool  | e60 | 0 | 9.0 | done | 10 |
+| e58s01 | Outcome A/B eval runner — vanilla agent vs bigpowers | e58 | 0 | 5.3 | done | 3 |
+| e58s02 | opencode adapter + the five legacy benchmark tasks | e58 | 0 | 5.3 | done | 2 |
+| e58s03 | partial-credit scoring + two hard tasks (ab-11, ab-13) | e58 | 0 | 5.3 | done | 4 |
+| e58s04 | ablation arms — which part of bigpowers produces the gain | e58 | 0 | 5.3 | done | 3 |
+| e58s05 | live progress, interleaved runs and saved transcripts | e58 | 0 | 5.3 | done | 4 |
+| e58s06 | pi adapter (default), OpenCode Go deepseek-v4.1-flash | e58 | 0 | 5.3 | done | 6 |
+| e58s07 | Docker sandbox for agent runs and grading | e58 | 0 | 5.3 | done | 22 |
+| e58s08 | value stream map per run (stage classifier) | e58 | 0 | 5.3 | done | 3 |
+| e58s09 | lean waste metrics per run | e58 | 0 | 5.3 | done | 2 |
+| e58s10 | value stream and waste views in progress and reports | e58 | 0 | 5.3 | done | 127 |
+| e58s11 | three tasks with changing, spread and implied requirements | e58 | 0 | 5.3 | done | 13 |
+| e60s01 | Interactive installer with ASCII banner, global/local, tool  | e60 | 0 | 9.0 | done | 9 |
 | e61s01 | Hermes adapter + hook templates (Wave A) | e61 | 0 | 5.0 | done | 10 |
-| e61s02 | Install hub wiring (Wave B) | e61 | 0 | 5.0 | done | 15 |
+| e61s02 | Install hub wiring (Wave B) | e61 | 0 | 5.0 | done | 10 |
 | e62s01 | Integration: OpenCode adapter (Wave A) | e62 | 0 | 4.0 | done | 2 |
-| e62s02 | Install hub wiring (Wave B) | e62 | 0 | 4.0 | done | 17 |
+| e62s02 | Install hub wiring (Wave B) | e62 | 0 | 4.0 | done | 12 |
 | e64s01 | Gemini hooks adapter — event docs, templates, adapter comple | e64 | 0 | 6.0 | done | 26 |
-| e64s02 | Install hub wiring (Wave B) | e64 | 0 | 6.0 | done | 15 |
+| e64s02 | Install hub wiring (Wave B) | e64 | 0 | 6.0 | done | 10 |
 | e65s01 | Integration: Codex CLI adapter (Wave A) | e65 | 0 | 6.0 | done | 3 |
-| e65s02 | Install hub wiring (Wave B) | e65 | 0 | 6.0 | done | 16 |
+| e65s02 | Install hub wiring (Wave B) | e65 | 0 | 6.0 | done | 11 |
 | e66s01 | Integration: Cline adapter (Wave A) | e66 | 0 | 5.0 | done | 3 |
-| e66s02 | Install hub wiring (Wave B) | e66 | 0 | 5.0 | done | 17 |
+| e66s02 | Install hub wiring (Wave B) | e66 | 0 | 5.0 | done | 12 |
 | e67s01 | Integration: Kilo adapter (Wave A) | e67 | 0 | 5.0 | done | 3 |
-| e67s02 | Install hub wiring (Wave B) | e67 | 0 | 5.0 | done | 17 |
-| e68s01 | Integration: Qwen Code adapter (Wave A) | e68 | 0 | 6.0 | done | 6 |
-| e68s02 | Install hub wiring (Wave B) | e68 | 0 | 6.0 | done | 18 |
-| e69s01 | MiMo Code adapter — Wave A skills-dir (.mimocode/skills/) | e69 | 0 | 5.0 | done | 10 |
-| e69s02 | Install hub wiring (Wave B) | e69 | 0 | 5.0 | done | 14 |
+| e67s02 | Install hub wiring (Wave B) | e67 | 0 | 5.0 | done | 12 |
+| e68s01 | Integration: Qwen Code adapter (Wave A) | e68 | 0 | 6.0 | done | 4 |
+| e68s02 | Install hub wiring (Wave B) | e68 | 0 | 6.0 | done | 13 |
+| e69s01 | MiMo Code adapter — Wave A skills-dir (.mimocode/skills/) | e69 | 0 | 5.0 | done | 8 |
+| e69s02 | Install hub wiring (Wave B) | e69 | 0 | 5.0 | done | 9 |
 | e70s01 | Integration: Trae adapter (Wave A) | e70 | 0 | 5.0 | done | 3 |
-| e70s02 | Install hub wiring (Wave B) | e70 | 0 | 5.0 | done | 17 |
+| e70s02 | Install hub wiring (Wave B) | e70 | 0 | 5.0 | done | 12 |
 | e71s01 | Integration: Copilot adapter (Wave A) | e71 | 0 | 4.0 | done | 2 |
-| e71s02 | Install hub wiring (Wave B) | e71 | 0 | 4.0 | done | 17 |
+| e71s02 | Install hub wiring (Wave B) | e71 | 0 | 4.0 | done | 12 |
 | e72s01 | Integration: CodeBuddy adapter (Wave A) | e72 | 0 | 6.0 | done | 3 |
-| e72s02 | Install hub wiring (Wave B) | e72 | 0 | 6.0 | done | 17 |
+| e72s02 | Install hub wiring (Wave B) | e72 | 0 | 6.0 | done | 12 |
 | e73s01 | Integration: Windsurf adapter (Wave A) | e73 | 0 | 5.0 | done | 3 |
-| e73s02 | Install hub wiring (Wave B) | e73 | 0 | 5.0 | done | 17 |
+| e73s02 | Install hub wiring (Wave B) | e73 | 0 | 5.0 | done | 12 |
 | e74s01 | Wave A — Antigravity CLI adapter research and agy.sh stub | e74 | 0 | 4.0 | done | 7 |
-| e74s02 | Install hub wiring (Wave B) | e74 | 0 | 4.0 | done | 26 |
+| e74s02 | Install hub wiring (Wave B) | e74 | 0 | 4.0 | done | 14 |
 | e76s01 | ZCode adapter — Wave A greenfield skills-dir | e76 | 0 | 5.0 | done | 8 |
-| e76s02 | Install hub wiring (Wave B) | e76 | 0 | 5.0 | done | 16 |
+| e76s02 | Install hub wiring (Wave B) | e76 | 0 | 5.0 | done | 11 |
 | e79s01 | AGENTIC-STE ruleset document | e79 | 0 | 6.0 | done | 8 |
 | e79s02 | Validator script + craft-skill HARD GATE | e79 | 0 | 6.0 | done | 21 |
 | e79s03 | seed-conventions applies ruleset | e79 | 0 | 6.0 | done | 20 |
 | e79s04 | stocktake-skills violation scanner | e79 | 0 | 6.0 | done | 20 |
 | e80s01 | Core verify skills → verify directives | e80 | 0 | 7.5 | done | 94 |
-| e80s02 | smoke-test and validate-contracts real bodies | e80 | 0 | 7.5 | done | 35 |
+| e80s02 | smoke-test and validate-contracts real bodies | e80 | 0 | 7.5 | done | 32 |
 | e80s03 | develop-tdd RED commit isolation check | e80 | 0 | 7.5 | done | 10 |
 | e80s04 | generalize-fix phase in validate-fix | e80 | 0 | 7.5 | done | 32 |
 | e80s05 | security-review fixture table growth | e80 | 0 | 7.5 | done | 13 |
@@ -169,14 +169,14 @@
 | e82s03 | OMP plugin extension — bigpowers as native oh-my-posh/OMP en | e82 | 0 | 6.0 | done | 7 |
 | e82s04 | Community attribution — CONTRIBUTORS.md + CHANGELOG credit e | e82 | 0 | 6.0 | done | 2 |
 | e83s01 | Release mirror stamps last_tag and skill counts | e83 | 0 | 6.0 | done | 11 |
-| e83s02 | bigpowers status counts only bigpowers-owned skills | e83 | 0 | 6.0 | done | 18 |
+| e83s02 | bigpowers status counts only bigpowers-owned skills | e83 | 0 | 6.0 | done | 17 |
 | e83s03 | Receipts read the cycle-time ledger and label sources honest | e83 | 0 | 6.0 | done | 44 |
 | e83s04 | VISION refreshed and catalog-freeze breaks resolved | e83 | 0 | 6.0 | done | 10 |
 | e83s05 | Investigate spec-version-gap blocked with no active flow | e83 | 0 | 6.0 | done | 6 |
 | e84s01 | AGENTS.md is the canonical instruction file in this repo | e84 | 0 | 10.5 | done | 12 |
 | e84s02 | seed-conventions writes AGENTS.md-first by default | e84 | 0 | 10.5 | backlog | 8 |
 | e85s01 | Count the 10 functional dimensions with worked-example self- | e85 | 0 | 4.3 | backlog | 6 |
-| e85s02 | NFR dimensions, maturity gate and count provenance | e85 | 0 | 4.3 | backlog | 11 |
+| e85s02 | NFR dimensions, maturity gate and count provenance | e85 | 0 | 4.3 | backlog | 9 |
 | e86s01 | Generated paths are blocked at edit time | e86 | 0 | 4.2 | done | 3 |
 | e86s02 | Tests are locked during a fix after the RED commit | e86 | 0 | 4.2 | done | 11 |
 | e86s03 | Secrets are blocked before commit | e86 | 0 | 4.2 | backlog | 1 |
