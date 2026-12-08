@@ -35,19 +35,15 @@ migrate_validate_version() {
 
 migrate_yaml_get() {
   local file="$1" key="$2"
-  "$PYTHON" -c "
-import yaml, sys
-try:
-    d = yaml.safe_load(open(sys.argv[1]))
-    val = d
-    for k in sys.argv[2].split('.'):
-        if not isinstance(val, dict): sys.exit(1)
-        val = val.get(k)
-    if val is None: sys.exit(1)
-    print(val)
-except: sys.exit(1)
-" "$file" "$key" 2>/dev/null
+  local val
+  [ -f "$file" ] || return 1
+  val="$(node "$BP_YAML" get "$file" "$key" 2>/dev/null)" || return 1
+  [ "$val" = "null" ] && return 1
+  printf '%s\n' "$val"
 }
+
+# migrate_json_field <json> <key> — one field of a JSON object ('' when missing)
+migrate_json_field() { node "$BP_YAML" field "$2" <<< "$1"; }
 
 log_info()  { echo "  [INFO] $*"; }
 log_warn()  { echo "  [WARN] $*"; }

@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # story: e44s03 e44s04
+# story: BUG-2026-12-08-tier1-scripts-need-python
 # migrate-version.sh — one-shot ordered migration engine with triple safety net.
 set -euo pipefail
-source "$(dirname "${BASH_SOURCE[0]}")/lib/python-env.sh"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 BIGPOWERS_ROOT="$REPO_ROOT"
-YAML_TOOLS="$REPO_ROOT/scripts/lib/bp-yaml.js"
+BP_YAML="$SCRIPT_DIR/lib/bp-yaml.js"
+MIGRATE_BUNDLE="$SCRIPT_DIR/lib/migrate-bundle.js"
 SPECS_DIR="$REPO_ROOT/specs"
 MIGRATIONS_DIR="$SPECS_DIR/migrations"
 REGISTRY="$MIGRATIONS_DIR/registry.okf.md"

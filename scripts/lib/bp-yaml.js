@@ -9,8 +9,8 @@
  * File commands (YAML or JSON files; keys are dotted paths, e.g. release.version):
  *   get <file> <key>               print the value; exit 1 when the key is missing
  *   has <file> <key>               exit 0 when the key exists, 1 otherwise
- *   set <file> <key> <value>...    set one or more key/value pairs (true/false/numbers
- *                                  coerced) in one atomic write
+ *   set <file> <key> <value>...    set one or more key/value pairs (true/false/numbers/
+ *                                  null coerced) in one atomic write
  *   delete <file> <key>            remove one key, atomic write
  *   rename <file> <old> <new>      move a key's value to a new key, atomic write
  *   json <file>                    print the whole file as JSON
@@ -83,8 +83,9 @@ function parentFor(data, key) {
   return [cur, parts[parts.length - 1]];
 }
 
-/** Same coercion as the old yaml-tools.py: booleans, ints, floats, else a string. */
+/** yaml-tools.py coercion (booleans, ints, floats, else a string), plus null/~ as null. */
 function coerce(value) {
+  if (value === 'null' || value === '~') return null;
   if (/^(true|false)$/i.test(value)) return value.toLowerCase() === 'true';
   if (/^[+-]?\d+$/.test(value)) return Number.parseInt(value, 10);
   if (/^[+-]?(\d+\.\d*|\.\d+|\d+)([eE][+-]?\d+)?$/.test(value)) return Number(value);
@@ -164,8 +165,9 @@ const fileCommands = {
   },
   delete([file, key]) {
     const data = loadFile(file);
-    const [parent, last] = parentFor(data, key);
-    delete parent[last];
+    const parts = key.split('.');
+    const parent = parts.length > 1 ? getPath(data, parts.slice(0, -1).join('.')) : data;
+    if (parent !== null && typeof parent === 'object') delete parent[parts[parts.length - 1]];
     writeFileAtomic(file, data);
     return null;
   },

@@ -19,11 +19,8 @@ cd "$REPO_ROOT"
 
 # shellcheck source=lib/fail-open-detect.sh
 source "$REPO_ROOT/scripts/lib/fail-open-detect.sh"
-# shellcheck source=lib/python-env.sh
-source "$REPO_ROOT/scripts/lib/python-env.sh"
 # shellcheck source=lib/story-verify-memo.sh
 source "$REPO_ROOT/scripts/lib/story-verify-memo.sh"
-resolve_python || exit 1
 
 VERIFY_TIMEOUT_SECONDS=120
 
@@ -50,7 +47,7 @@ PASS=0; FAIL=0; SKIP=0
 TARGET="${1:-}"
 
 extract_records() {
-  "$PYTHON" "$REPO_ROOT/scripts/lib/extract-story-verify.py" "${EXTRACT_ROOT:-$REPO_ROOT}"
+  node "$REPO_ROOT/scripts/lib/extract-story-verify.js" "${EXTRACT_ROOT:-$REPO_ROOT}"
 }
 
 # Report a story whose directive can never fail. Kept separate from execution so
@@ -211,7 +208,7 @@ stories:
 YAML
 
   local records
-  records=$("$PYTHON" "$REPO_ROOT/scripts/lib/extract-story-verify.py" "$tmp_root")
+  records=$(node "$REPO_ROOT/scripts/lib/extract-story-verify.js" "$tmp_root")
 
   local checked=0 problems=0
   local sid src status cmd

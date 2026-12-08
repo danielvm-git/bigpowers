@@ -32,8 +32,20 @@ Step 4 of `specs/SCRIPTS_LEAN_MAP_LATEST.md`.
 
 - `set` rewrites the file through js-yaml: comments are dropped (PyYAML did the same) and a float with no
   fractional part, such as `632.0`, is written back as `632`. The parsed values are equal.
+- Timestamps load as strings (CORE schema) and are written quoted, so PyYAML readers also see strings.
+- `set … null` (or `~`) now stores a real null. yaml-tools.py stored the text `None`/`null`, so a
+  migration step such as `handoff.next_skill = None` wrote the string `"None"`.
+- migrate-version's verify lists now run; see BUG-2026-12-08-migrate-verify-never-runs.
+
+## Not ported here
+
+- `trace-stories.sh` (trace-stories.py, trace-matrix.py, trace_renderer.py) and `check-blind-spots.sh`
+  (blind-spots.py, blind-spot-checks.py) are whole Python modules; they move in a follow-up.
+- `skills/simple-english/scripts/ste_lint.py` and `skills/align-grid/scripts/grid_tokens.py` ship with
+  their skills and need Python only when those skills run.
 
 ## Verify
 
 - `node scripts/test-bp-yaml.js`
+- `bash scripts/golden-g09-yaml-roundtrip.sh` and `bash tests/run-golden-migrate-version.sh`
 - Each ported script's existing test or gate still passes.

@@ -31,7 +31,7 @@ try {
   assert.strictEqual(bp(['has', state, 'absent']).code, 1);
 
   // set: coercion matches yaml-tools.py, nested keys are created, order is kept
-  for (const [raw, expected] of [['true', true], ['FALSE', false], ['42', 42], ['-3', -3], ['1.5', 1.5], ['"quoted"', 'quoted'], ['2.0.0', '2.0.0'], ['feat/x', 'feat/x']]) {
+  for (const [raw, expected] of [['true', true], ['FALSE', false], ['42', 42], ['-3', -3], ['1.5', 1.5], ['"quoted"', 'quoted'], ['2.0.0', '2.0.0'], ['feat/x', 'feat/x'], ['null', null], ['~', null], ['None', 'None']]) {
     assert.strictEqual(bp(['set', state, 'probe.value', raw]).code, 0);
     assert.strictEqual(bp(['json', state]).code, 0);
     assert.deepStrictEqual(JSON.parse(bp(['json', state]).out).probe.value, expected, `coerce ${raw}`);
@@ -63,6 +63,8 @@ try {
   assert.strictEqual(bp(['get', state, 'project.name']).out, 'demo');
   assert.strictEqual(bp(['has', state, 'name']).code, 1);
   assert.strictEqual(bp(['rename', state, 'ghost', 'x']).code, 1, 'renaming a missing key fails');
+  assert.strictEqual(bp(['delete', state, 'ghost.deep.key']).code, 0, 'deleting a missing key is a no-op');
+  assert.strictEqual(bp(['has', state, 'ghost']).code, 1, 'delete does not create parent maps');
   assert.strictEqual(bp(['delete', state, 'probe']).code, 0);
   assert.strictEqual(bp(['has', state, 'probe']).code, 1);
 

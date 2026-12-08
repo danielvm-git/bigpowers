@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # story: e83s05
+# story: BUG-2026-12-08-tier1-scripts-need-python
 # check-spec-version-gap.sh — detect spec format gap (e44s02)
 set -euo pipefail
-source "$(dirname "${BASH_SOURCE[0]}")/lib/python-env.sh"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BP_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+BP_YAML="$SCRIPT_DIR/lib/bp-yaml.js"
 
 gap_usage() {
   cat <<'EOF'
@@ -35,21 +36,35 @@ gap_emit_json() {
 }
 
 get_installed_version() {
-  $PYTHON -c "import json; d=json.load(open('$BP_ROOT/package.json')); print(d.get('version','unknown'))" 2>/dev/null || echo "unknown"
+  node "$BP_YAML" get "$BP_ROOT/package.json" version 2>/dev/null || echo "unknown"
 }
 
 gap_yaml_get() {
   [[ ! -f "$1" ]] && { echo ""; return; }
-  $PYTHON -c "
-import sys, yaml
-d = yaml.safe_load(open('$1')) or {}
-parts = '$2'.split('.')
-cur = d
-for p in parts:
-    if isinstance(cur, dict): cur = cur.get(p)
-    else: print(''); sys.exit(0)
-print('' if cur is None else cur)
-" 2>/dev/null
+  node "$BP_YAML" get "$1" "$2" 2>/dev/null || echo ""
+}
+
+# gap_json <applicable-migrations-json> <key=value>... — the result object,
+# printed with Python json.dumps spacing. Values that parse as JSON stay typed.
+gap_json() {
+  node -e '
+const [app, ...pairs] = process.argv.slice(1);
+const migrations = JSON.parse(app || "[]");
+const out = {};
+for (const pair of pairs) {
+  const [key, raw] = [pair.slice(0, pair.indexOf("=")), pair.slice(pair.indexOf("=") + 1)];
+  if (key === "applicable_migrations") {
+    out.applicable_migrations = migrations.length;
+    out.migration_ids = migrations.map((m) => m.id);
+    continue;
+  }
+  try { out[key] = JSON.parse(raw); } catch { out[key] = raw; }
+}
+const dumps = (v) => (Array.isArray(v) ? `[${v.map(dumps).join(", ")}]`
+  : v && typeof v === "object" ? `{${Object.entries(v).map(([k, x]) => `${JSON.stringify(k)}: ${dumps(x)}`).join(", ")}}`
+  : JSON.stringify(v));
+console.log(dumps(out));
+' "$@"
 }
 
 version_lt() {
@@ -96,21 +111,25 @@ is_blocking_active_flow() {
 find_migrations() {
   local ver="$1" reg="$BP_ROOT/specs/migrations/registry.okf.md"
   [[ ! -f "$reg" ]] && { echo "[]"; return; }
-  $PYTHON -c "
-import json, yaml
-def vt(v): return tuple(int(p) if p.isdigit() else 0 for p in v.lstrip('v').split('.')[:3])
-dt = vt('$ver')
-c = open('$reg').read()
-parts = c.split('---')
-fm = yaml.safe_load(parts[1]) if len(parts) >= 3 else {}
-out = []
-for m in fm.get('migrations', []):
-    if m.get('status') not in ('implemented','planned'): continue
-    st = vt(m.get('since_version','0'))
-    if dt < st:
-        out.append({'id': m['id'], 'since_version': m['since_version'], 'order': m.get('order',0), 'depends_on': m.get('depends_on',[]), 'actions_needed': m.get('actions_needed',[]), 'status': m.get('status','')})
-print(json.dumps(out))
-" 2>/dev/null
+  node - "$BP_YAML" "$ver" "$reg" <<'JS' 2>/dev/null
+const { frontmatter } = require(process.argv[2]);
+const [ver, reg] = process.argv.slice(3);
+// Python tuple order: (2, 1) < (2, 1, 0)
+const vt = (v) => String(v).replace(/^v+/, '').split('.').slice(0, 3).map((p) => (/^\d+$/.test(p) ? Number(p) : 0));
+const lt = (a, b) => {
+  for (let i = 0; i < Math.min(a.length, b.length); i += 1) if (a[i] !== b[i]) return a[i] < b[i];
+  return a.length < b.length;
+};
+const dt = vt(ver);
+const out = [];
+for (const m of frontmatter(reg).migrations || []) {
+  if (!['implemented', 'planned'].includes(m.status)) continue;
+  if (!lt(dt, vt(m.since_version ?? '0'))) continue;
+  out.push({ id: m.id, since_version: m.since_version, order: m.order ?? 0, depends_on: m.depends_on ?? [],
+    actions_needed: m.actions_needed ?? [], status: m.status ?? '' });
+}
+console.log(JSON.stringify(out));
+JS
 }
 
 # Echoes the trigger name that makes work "active", or "" when none fires.
@@ -142,8 +161,8 @@ if yaml_value_set "$SV"; then
     exit 0
   fi
   APP=$(find_migrations "$SV")
-  CNT=$(echo "$APP" | $PYTHON -c "import json,sys; print(len(json.load(sys.stdin)))" 2>/dev/null || echo 0)
-  gap_emit_json "$($PYTHON -c "import json; a=json.loads('''$APP'''); print(json.dumps({'gap':True,'stamp':True,'detected_version':'$SV','detection_method':'stamp','installed_version':'$IV','applicable_migrations':len(a),'migration_ids':[m['id'] for m in a],'confidence':'high','active_work_blocked':False}))")"
+  gap_emit_json "$(gap_json "$APP" gap=true stamp=true "detected_version=\"$SV\"" detection_method=stamp \
+    "installed_version=\"$IV\"" applicable_migrations= confidence=high active_work_blocked=false)"
   exit 1
 fi
 
@@ -170,8 +189,8 @@ if [[ "$DV" != "unknown" ]] && ! version_lt "$DV" "$IV"; then
 fi
 
 APP=$(find_migrations "$DV")
-CNT=$(echo "$APP" | $PYTHON -c "import json,sys; print(len(json.load(sys.stdin)))" 2>/dev/null || echo 0)
-MJ=$(printf '%s\n' "${MARKERS[@]}" | $PYTHON -c "import json,sys; print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))" 2>/dev/null || echo "[]")
+MJ=$(printf '%s\n' "${MARKERS[@]}" | node -e 'console.log(JSON.stringify(require("fs").readFileSync(0, "utf8").split("\n").map((l) => l.trim()).filter(Boolean)))' 2>/dev/null || echo "[]")
 
-gap_emit_json "$($PYTHON -c "import json; a=json.loads('''$APP'''); m=json.loads('''$MJ'''); print(json.dumps({'gap':True,'stamp':False,'detected_version':'$DV','detection_method':'fingerprint','installed_version':'$IV','applicable_migrations':len(a),'migration_ids':[x['id'] for x in a],'confidence':'$CONF','active_work_blocked':False,'matched_markers':m}))")"
+gap_emit_json "$(gap_json "$APP" gap=true stamp=false "detected_version=\"$DV\"" detection_method=fingerprint \
+  "installed_version=\"$IV\"" applicable_migrations= "confidence=\"$CONF\"" active_work_blocked=false "matched_markers=$MJ")"
 exit 1

@@ -957,3 +957,23 @@ bugs:
     approach: "Render once at publish time: `prepack` runs sync-skills.sh --distribute-only and writes a version stamp into .bigpowers/rendered/; `postpack` removes it. setup skips the render when the stamp matches package.json and renders as before when it does not (git clones)."
     risk_level: "medium"
     commit_message: "fix(setup): render skills at publish time, not on every install"
+  - id: BUG-2026-12-08-migrate-verify-never-runs
+    status: fixed
+    severity: high
+    scope: migrate-version
+    title: "migrate-version never ran a bundle's verify: commands (and crashed on v1.x upgrades); its final gate validated the bigpowers package's specs, not the project's"
+    file: bugs/BUG-2026-12-08-migrate-verify-never-runs.md
+    files_changed: "scripts/lib/migrate-bundle.js, scripts/lib/migrate-version-post.sh"
+    approach: "Read the bundle's top-level verify: list; pass $SPECS_DIR to validate-specs-yaml.sh"
+    risk_level: "medium"
+    commit_message: "fix(migrate): run bundle verify lists; validate the project's specs"
+  - id: BUG-2026-12-08-tier1-scripts-need-python
+    status: fixed
+    severity: high
+    scope: consumer scripts / skills
+    title: "Skill scripts that run in a user's project call python3 + PyYAML, so a Node-only user hits failures in session-state, build-epic, verify-work, migrate-version and others"
+    file: bugs/BUG-2026-12-08-tier1-scripts-need-python.md
+    files_changed: "scripts/lib/bp-yaml.js, scripts/test-bp-yaml.js, consumer-tier scripts listed in specs/SCRIPTS_LEAN_MAP_LATEST.md (Tier 1)"
+    approach: "One Node CLI (scripts/lib/bp-yaml.js, on js-yaml) for the YAML/JSON reads and writes; port each consumer script's inline python to it; port extract-story-verify.py to Node"
+    risk_level: "medium"
+    commit_message: "fix(scripts): run consumer-tier scripts on Node, not python3"
