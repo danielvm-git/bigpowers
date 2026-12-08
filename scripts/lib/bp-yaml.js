@@ -223,7 +223,7 @@ function run(argv) {
   return handler(args);
 }
 
-module.exports = { run, coerce, getPath, loadFile, frontmatter, validateSpecs, writeFileAtomic, BpYamlError };
+module.exports = { yaml, run, coerce, getPath, loadFile, frontmatter, validateSpecs, writeFileAtomic, BpYamlError };
 
 if (require.main === module) {
   try {
