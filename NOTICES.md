@@ -16,7 +16,7 @@ pass this repo's own STE gate and adapted to the bigpowers skill format.
 - Source: https://github.com/AminBlg/SimpleEnglish
 - License: MIT — Copyright (c) 2026 AminBlg
 - Absorbed: the 53-rule catalog, the slop-to-simple substitution table, the
-  modal ladder, the doc-type adaptations, and the `ste_lint.py` regex checks
+  modal ladder, the doc-type adaptations, and the `ste_lint.py` regex checks (now `scripts/ste-lint.js`)
   (sentence length, contractions, banned modals, perfect tense, "-ing"
   clauses, semicolons, Latin abbreviations, slop words, trailing conditions,
   synonym rotation).

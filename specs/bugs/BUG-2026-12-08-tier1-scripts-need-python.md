@@ -46,10 +46,11 @@ Step 4 of `specs/SCRIPTS_LEAN_MAP_LATEST.md`.
 - `tests/test_trace_stories.py` became `tests/trace-stories.test.js` (`node:test`, golden gate
   `trace-stories-unit`). The port found BUG-2026-12-08-blind-spots-status-parser-vacuous (open).
 
-## Not ported here
+## Skill scripts
 
-- `skills/simple-english/scripts/ste_lint.py` and `skills/align-grid/scripts/grid_tokens.py` ship with
-  their skills and need Python only when those skills run.
+- `skills/simple-english/scripts/ste_lint.py` became `ste-lint.js` and `skills/align-grid/scripts/grid_tokens.py`
+  became `grid-tokens.js`. Both have no dependencies, because each skill ships its `scripts/` on its own.
+  Output is byte-identical to the Python scripts. The `simple-english` verify gate now runs `node … --self-test`.
 
 ## Verify
 

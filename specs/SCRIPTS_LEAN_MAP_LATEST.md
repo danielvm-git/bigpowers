@@ -131,7 +131,9 @@ and the shared YAML CLI shrinks that further.
   Trace and blind-spot engines ported too (`trace-stories.js`, `trace-render.js`, `blind-spots.js`,
   shared `py-compat.js`); 5 Python modules deleted. Trace runs in ~1.2 s (was ~6.3 s). The port found
   BUG-2026-12-08-blind-spots-status-parser-vacuous (open).
-  **Still Python in Tier 1:** only `ste_lint.py` / `grid_tokens.py`, which ship inside their skills.
+  Skill scripts ported too: `ste_lint.py` → `skills/simple-english/scripts/ste-lint.js`, `grid_tokens.py` →
+  `skills/align-grid/scripts/grid-tokens.js` (both dependency-free; output byte-identical to the Python on
+  32 lint runs, edge cases and 3 grid configs). **Tier 1 has no Python left.**
   Step 4 tests: `test_trace_stories.py` moved to `node:test`; other regression tests not yet.
 
 ## Already done in this worktree (before this map)
