@@ -61,13 +61,13 @@ After installing, ask your agent to run the `using-bigpowers` skill — it is th
 ```bash
 # Global install (no lifecycle scripts — npm v10+ safe)
 npm install -g bigpowers@latest
-bigpowers setup     # runs sync + install, links skills to your tools
+bigpowers setup     # links the pre-rendered skills to your tools
 
 # Or one-shot with npx (always fetches the newest release)
 npx bigpowers@latest setup
 ```
 
-Both commands sync skill artifacts and link them to Claude Code, Gemini CLI, and Cursor (see [Prerequisites](#-prerequisites)).
+Both commands link the skills to Claude Code, Gemini CLI, and Cursor (see [Prerequisites](#-prerequisites)). The npm package ships every skill already rendered for each tool, so setup renders nothing on your machine. Only a git clone renders at setup time.
 
 > **Always pin `@latest`.** With bigpowers already installed globally, a bare `npx bigpowers setup` reuses the stale global binary and `npm update -g bigpowers` doesn't reliably cross to the newest release. `npm install -g bigpowers@latest` and `npx bigpowers@latest setup` force a registry fetch every time.
 
@@ -101,6 +101,7 @@ bash scripts/install.sh
 - **Bash**: Required for all scripts.
 - **Node.js**: v14+ (required for npm/npx).
 - **jq**: (Highly Recommended) Used for robust configuration of tool settings.
+- **Python 3**: Not needed to install. Some skill scripts still use it until the Node port is done (see `specs/SCRIPTS_LEAN_MAP_LATEST.md`).
 - **AI Tools**: One or more of:
   - [Claude Code](https://claude.ai/code)
   - [Gemini CLI](https://github.com/google/gemini-cli)

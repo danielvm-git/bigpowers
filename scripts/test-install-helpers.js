@@ -444,3 +444,50 @@ try {
   rmSync(tmpHome, { recursive: true, force: true });
 }
 
+// story: BUG-2026-12-07-setup-renders-at-install
+// A published package is rendered at `prepack` time. setup must link it, not
+// re-render it (the render needs python3 + bash adapters on the user's machine).
+// A clone without the stamp still renders, so maintainer installs keep working.
+(async () => {
+  const { syncAndInstall } = require('../scripts/lib/install-run.js');
+  const { writeStamp, isPrerendered } = require('../scripts/lib/render-stamp.js');
+  const pkgRoot = mkdtempSync(path.join(os.tmpdir(), 'bp-prerendered-'));
+  const silentUi = { start() {}, message() {}, stop() {} };
+  const run = async () => {
+    const calls = { render: 0, install: 0 };
+    await syncAndInstall({ scope: 'global', tools: ['claude'] }, {
+      root: pkgRoot,
+      catalogue: [{ id: 'claude', name: 'Claude Code', globalPath: '~/.claude' }],
+      installGlobal: () => { calls.install += 1; },
+      installLocal: () => { calls.install += 1; },
+      uninstallTool: () => {},
+      runInheritedAsync: async () => { calls.render += 1; return ''; },
+      ui: silentUi,
+      hadExisting: false,
+    });
+    return calls;
+  };
+  try {
+    fs.writeFileSync(path.join(pkgRoot, 'package.json'), JSON.stringify({ version: '9.9.9' }));
+    assert.strictEqual(isPrerendered(pkgRoot), false, 'no stamp: not pre-rendered');
+    assert.deepStrictEqual(await run(), { render: 1, install: 1 }, 'git clone (no stamp) must render');
+
+    writeStamp(pkgRoot);
+    assert.strictEqual(isPrerendered(pkgRoot), true, 'stamp for this version: pre-rendered');
+    assert.deepStrictEqual(await run(), { render: 0, install: 1 }, 'packaged install must not render');
+
+    fs.writeFileSync(path.join(pkgRoot, 'package.json'), JSON.stringify({ version: '9.9.10' }));
+    assert.deepStrictEqual(await run(), { render: 1, install: 1 }, 'stamp from another version must render');
+
+    const scripts = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).scripts;
+    assert.match(scripts.prepack || '', /sync-skills\.sh --distribute-only.*render-stamp\.js --write/,
+      'prepack must render and then write the stamp');
+    assert.match(scripts.postpack || '', /render-stamp\.js --remove/, 'postpack must remove the stamp');
+    console.log('test-install-helpers: prerendered install PASS');
+  } finally {
+    rmSync(pkgRoot, { recursive: true, force: true });
+  }
+})().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

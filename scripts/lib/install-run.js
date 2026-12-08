@@ -7,6 +7,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { isPrerendered } = require('./render-stamp');
 
 /** Non-interactive progress: plain lines instead of a spinner. */
 function consoleUi() {
@@ -33,6 +34,27 @@ function skillCount(root) {
 }
 
 /**
+ * A published package is rendered at `prepack` time (BUG-2026-12-07-setup-
+ * renders-at-install): link it as shipped. Only a clone without the stamp
+ * renders here, which needs python3 and the bash adapters.
+ */
+async function renderUnlessPrerendered(root, runInheritedAsync, ui) {
+  if (isPrerendered(root)) {
+    ui.message('Using pre-rendered skills from the package.');
+    return;
+  }
+  ui.message('Syncing skills...');
+  try {
+    const output = await runInheritedAsync('bash scripts/sync-skills.sh --distribute-only');
+    const summary = output.trim().split('\n').find((l) => l.includes('skills synced'));
+    if (summary) ui.message(summary.trim());
+  } catch (err) {
+    ui.stop('Sync failed.');
+    throw err;
+  }
+}
+
+/**
  * Remove stale links for the selected tools, sync the rendered artifacts, then
  * link each tool. Returns [{name, path, ok, error?}] — never throws for one
  * tool's failure, so the caller can report partial success honestly.
@@ -52,15 +74,7 @@ async function syncAndInstall({ scope, tools }, ctx) {
     }
   }
 
-  ui.message('Syncing skills...');
-  try {
-    const output = await runInheritedAsync('bash scripts/sync-skills.sh --distribute-only');
-    const summary = output.trim().split('\n').find((l) => l.includes('skills synced'));
-    if (summary) ui.message(summary.trim());
-  } catch (err) {
-    ui.stop('Sync failed.');
-    throw err;
-  }
+  await renderUnlessPrerendered(root, runInheritedAsync, ui);
 
   const results = [];
   for (const toolId of tools) {
