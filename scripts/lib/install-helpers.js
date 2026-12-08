@@ -184,15 +184,10 @@ function installGlobal(tool, repoRoot) {
 
       const hooksDir = path.join(homeDir, '.claude', 'hooks');
       fs.mkdirSync(hooksDir, { recursive: true });
-      linkHook(
-        path.join(repoRoot, 'skills', 'guard-git', 'scripts', 'block-dangerous-git.sh'),
-        path.join(hooksDir, 'block-dangerous-git.sh')
-      );
-      // story: e63 — hook sources SCRIPT_DIR/lib/git-guardrails-core.sh
-      linkDir(
-        path.join(repoRoot, 'skills', 'guard-git', 'scripts', 'lib'),
-        path.join(hooksDir, 'lib')
-      );
+      // The global git guard is no longer installed: agents run git freely.
+      // Remove links left by older installs (guard-git stays an opt-in skill).
+      removeSymlink(path.join(hooksDir, 'block-dangerous-git.sh'));
+      removeSymlink(path.join(hooksDir, 'lib'));
       linkHook(
         path.join(repoRoot, 'scripts', 'hooks', 'rtk-rewrite.sh'),
         path.join(hooksDir, 'rtk-rewrite.sh')

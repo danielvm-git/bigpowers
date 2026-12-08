@@ -30,34 +30,35 @@ MODE="${GIT_GUARDRAILS_MODE:-claude}"
 # Literal substring matching cannot see a global flag in front of the subcommand
 # or a flag between the subcommand and the destructive option: the destructive
 # tokens are all still there, only their position changed. The rules live in
-# scripts/lib/git-argv.py and are mirrored in extensions/omp-hooks.ts;
+# scripts/lib/git-argv.js and are mirrored in extensions/omp-hooks.ts;
 # scripts/test-guard-git-normalize.sh fails if the two disagree on any fixture.
 SELF_PATH="${BASH_SOURCE[0]}"
 # Only pay for realpath when the hook actually is a symlink (installed copies).
 # This hook runs on every tool call, so a spawn per invocation is real latency.
-if [ -L "$SELF_PATH" ] && command -v python3 >/dev/null 2>&1; then
-  SELF_PATH="$(python3 -c 'import os,sys;print(os.path.realpath(sys.argv[1]))' "$SELF_PATH" 2>/dev/null || echo "$SELF_PATH")"
+if [ -L "$SELF_PATH" ] && command -v node >/dev/null 2>&1; then
+  SELF_PATH="$(node -e 'process.stdout.write(require("fs").realpathSync(process.argv[1]))' "$SELF_PATH" 2>/dev/null || echo "$SELF_PATH")"
 fi
 GUARD_ROOT="$(cd "$(dirname "$SELF_PATH")/.." 2>/dev/null && pwd -P || true)"
-GIT_ARGV="$GUARD_ROOT/scripts/lib/git-argv.py"
+GIT_ARGV="$GUARD_ROOT/scripts/lib/git-argv.js"
 
 # classify_git_argv <command>: echoes "block: <reason>" or nothing.
 # Fast path: a command with no "git" token cannot contain a git invocation, so
-# the helper (a python start) is skipped. Falls back to the legacy literal
-# patterns when the helper is unreachable (hook symlinked outside the package).
+# the helper (a node start) is skipped. Returns 1 when the helper cannot run
+# (node missing, or hook symlinked outside the package): the caller must then
+# fall back to the legacy literal patterns instead of allowing everything.
 classify_git_argv() {
   local cmd="$1" out=""
   case "$cmd" in
     *git*) ;;
     *) return 0 ;;
   esac
-  if command -v python3 >/dev/null 2>&1 && [ -f "$GIT_ARGV" ]; then
-    out="$(python3 "$GIT_ARGV" --command "$cmd" 2>/dev/null || true)"
-    case "$out" in
-      block:*) printf '%s' "$out"; return 0 ;;
-      *) return 0 ;;
-    esac
-  fi
+  command -v node >/dev/null 2>&1 && [ -f "$GIT_ARGV" ] || return 1
+  out="$(node "$GIT_ARGV" --command "$cmd" 2>/dev/null || true)"
+  case "$out" in
+    block:*) printf '%s' "$out" ;;
+    allow) ;;
+    *) return 1 ;;
+  esac
   return 0
 }
 
@@ -65,6 +66,8 @@ deny() {
   local reason="$1"
   if [ "$MODE" = "gemini" ]; then
     jq -nc --arg reason "$reason" '{decision: "deny", reason: $reason}'
+    # Gemini reads one JSON verdict: stop here, or the trailing "allow" follows.
+    exit 0
   else
     echo "$reason" >&2
     exit 2
@@ -110,11 +113,11 @@ if [ -z "$COMMAND" ]; then
 fi
 
 # 1. Normalized git argv (git push is NOT blanket-blocked)
-GIT_VERDICT="$(classify_git_argv "$COMMAND")"
-if [ -n "$GIT_VERDICT" ]; then
-  deny "BLOCKED: ${GIT_VERDICT#block: }. Use a safer approach or ask the user."
-fi
-if [ ! -f "$GIT_ARGV" ]; then
+if GIT_VERDICT="$(classify_git_argv "$COMMAND")"; then
+  if [ -n "$GIT_VERDICT" ]; then
+    deny "BLOCKED: ${GIT_VERDICT#block: }. Use a safer approach or ask the user."
+  fi
+else
   for p in "${LEGACY_DANGEROUS[@]}"; do
     if echo "$COMMAND" | grep -qE "$p"; then
       deny "BLOCKED: '$COMMAND' matches dangerous pattern '$p'. Use a safer approach or ask the user."

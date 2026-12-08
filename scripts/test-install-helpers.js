@@ -54,19 +54,19 @@ try {
   assert.ok(/id:\s*'pi'/.test(setupSrc), 'bin/setup.js TOOLS must include pi');
   assert.ok(!/const ALL_ID/.test(setupSrc), 'dead ALL_ID constant must be removed');
 
+  // The global Claude git guard (block-dangerous-git.sh + lib/) is no longer
+  // installed: agents may run git freely. A stale link from an older install
+  // must be cleaned up by the next install.
+  const linked = path.join(tmpHome, '.claude', 'hooks', 'block-dangerous-git.sh');
+  const libLinked = path.join(tmpHome, '.claude', 'hooks', 'lib');
+  fs.mkdirSync(path.dirname(linked), { recursive: true });
+  fs.symlinkSync(hookSrc, linked);
+  fs.symlinkSync(path.join(ROOT, 'skills', 'guard-git', 'scripts', 'lib'), libLinked);
+
   installGlobal({ id: 'claude', name: 'Claude Code' }, ROOT);
 
-  const linked = path.join(tmpHome, '.claude', 'hooks', 'block-dangerous-git.sh');
-  assertLinkedFile(linked, hookSrc, 'block-dangerous-git.sh must link to skills/guard-git');
-
-  const libLinked = path.join(tmpHome, '.claude', 'hooks', 'lib');
-  const libSrc = path.join(ROOT, 'skills', 'guard-git', 'scripts', 'lib');
-  assert.ok(fs.lstatSync(libLinked).isSymbolicLink(), 'guard-git lib/ must be symlinked for hook runtime');
-  assert.strictEqual(fs.readlinkSync(libLinked), libSrc, 'lib symlink must point at skills/guard-git/scripts/lib');
-  assert.ok(
-    fs.existsSync(path.join(libSrc, 'git-guardrails-core.sh')),
-    'git-guardrails-core.sh must exist under linked lib'
-  );
+  assert.ok(!fs.existsSync(linked), 'install must not link (and must remove stale) block-dangerous-git.sh');
+  assert.ok(!fs.existsSync(libLinked), 'install must not link (and must remove stale) guard-git lib/');
 
   const rtkLinked = path.join(tmpHome, '.claude', 'hooks', 'rtk-rewrite.sh');
   assertLinkedFile(rtkLinked, rtkSrc, 'rtk-rewrite.sh must link to scripts/hooks source');
@@ -77,17 +77,16 @@ try {
     // uninstall must remove the copies and clear them from the manifest.
     const manifest = path.join(tmpHome, '.bigpowers', 'managed-copies.json');
     const tracked = () => (fs.existsSync(manifest) ? JSON.parse(fs.readFileSync(manifest, 'utf8')) : []);
-    for (const p of [linked, rtkLinked]) {
+    for (const p of [rtkLinked]) {
       if (!fs.lstatSync(p).isSymbolicLink()) {
         assert.ok(tracked().includes(p), `Windows copy must be tracked in the manifest: ${p}`);
       }
     }
     installGlobal({ id: 'claude', name: 'Claude Code' }, ROOT); // idempotent reinstall
     uninstallTool('claude', ROOT);
-    assert.ok(!fs.existsSync(linked), 'uninstall must remove the block-dangerous-git hook');
     assert.ok(!fs.existsSync(rtkLinked), 'uninstall must remove the rtk-rewrite hook');
     assert.deepStrictEqual(
-      tracked().filter((p) => p === linked || p === rtkLinked),
+      tracked().filter((p) => p === rtkLinked),
       [],
       'uninstall must clear removed copies from the manifest'
     );
@@ -276,8 +275,12 @@ try {
   ];
   const installSh = installPaths.map((p) => fs.readFileSync(p, 'utf8')).join('\n');
   assert.ok(
-    installSh.includes('skills/guard-git/scripts/block-dangerous-git.sh'),
-    'install surface must use skills/guard-git hook path'
+    !/link "\$REPO_ROOT\/skills\/guard-git\/scripts\/block-dangerous-git\.sh"/.test(installSh),
+    'install surface must not link the global Claude git guard'
+  );
+  assert.ok(
+    !/PreToolUse \+= \[[^\n]*block-dangerous-git/.test(installSh),
+    'install surface must not register block-dangerous-git.sh as a PreToolUse hook'
   );
   assert.ok(
     !/REPO_ROOT\/guard-git\//.test(installSh),
@@ -440,3 +443,4 @@ try {
 } finally {
   rmSync(tmpHome, { recursive: true, force: true });
 }
+
