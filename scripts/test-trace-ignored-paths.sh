@@ -11,11 +11,10 @@
 # Usage: bash scripts/test-trace-ignored-paths.sh
 
 set -euo pipefail
-source "$(dirname "${BASH_SOURCE[0]}")/lib/python-env.sh"
 source "$(dirname "${BASH_SOURCE[0]}")/lib/skill-common.sh"
 resolve_repo_root
 
-TRACE_ENGINE="$REPO_ROOT/scripts/lib/trace-stories.py"
+TRACE_ENGINE="$REPO_ROOT/scripts/lib/trace-stories.js"
 FAILURES=0
 
 ignored_pass() { echo "PASS $1"; }
@@ -63,12 +62,11 @@ FIXTURE_ROOT=$(mktemp -d)
 OUT_DIR=$(mktemp -d)
 trap 'rm -rf "$FIXTURE_ROOT" "$OUT_DIR"' EXIT
 write_ignored_fixture "$FIXTURE_ROOT"
-$PYTHON "$TRACE_ENGINE" "$FIXTURE_ROOT" "$OUT_DIR/matrix.json" "$OUT_DIR/trace.md" \
+node "$TRACE_ENGINE" "$FIXTURE_ROOT" "$OUT_DIR/matrix.json" "$OUT_DIR/trace.md" \
   "$OUT_DIR/wiki" 0 json >/dev/null 2>&1
 
-links=$($PYTHON -c 'import json,sys
-m = json.load(open(sys.argv[1]))
-print("\n".join(l["file"] for s in m["stories"] for l in s["links"]))' "$OUT_DIR/matrix.json")
+links=$(node -e 'const m = require(process.argv[1]);
+console.log(m.stories.flatMap((s) => s.links.map((l) => l.file)).join("\n"))' "$OUT_DIR/matrix.json")
 
 IGNORED_RE='^(\.claude/|specs/verifications/reports/)'
 if grep -Eq "$IGNORED_RE" <<<"$links"; then
@@ -90,9 +88,9 @@ fi
 
 echo ""
 echo "=== trace-ignored-paths: committed outputs ==="
-committed_links=$($PYTHON -c 'import json,sys
-m = json.load(open(sys.argv[1]))
-print("\n".join(sorted({l["file"] for s in m["stories"] for l in s["links"]})))' \
+committed_links=$(node -e 'const m = require(process.argv[1]);
+const files = [...new Set(m.stories.flatMap((s) => s.links.map((l) => l.file)))];
+console.log(files.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)).join("\n"))' \
   "$REPO_ROOT/specs/traceability-matrix.json")
 # check-ignore skips tracked files, so this lists only ignored-and-untracked links.
 ignored_links=$(git -C "$REPO_ROOT" check-ignore --stdin <<<"$committed_links" || true)

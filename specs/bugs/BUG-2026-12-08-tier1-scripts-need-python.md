@@ -37,10 +37,17 @@ Step 4 of `specs/SCRIPTS_LEAN_MAP_LATEST.md`.
   migration step such as `handoff.next_skill = None` wrote the string `"None"`.
 - migrate-version's verify lists now run; see BUG-2026-12-08-migrate-verify-never-runs.
 
+## Trace and blind-spot engines
+
+- `trace-stories.sh` now runs `lib/trace-stories.js` + `lib/trace-render.js`; `check-blind-spots.sh`
+  runs `lib/blind-spots.js`. `lib/py-compat.js` holds the Python-output helpers (float repr, str(),
+  `json.dumps` ASCII escaping, ISO time). TRACE.md is byte-identical to the Python output; the matrix
+  and blind-spot findings match as sets (task-reference links are now sorted, so order is stable).
+- `tests/test_trace_stories.py` became `tests/trace-stories.test.js` (`node:test`, golden gate
+  `trace-stories-unit`). The port found BUG-2026-12-08-blind-spots-status-parser-vacuous (open).
+
 ## Not ported here
 
-- `trace-stories.sh` (trace-stories.py, trace-matrix.py, trace_renderer.py) and `check-blind-spots.sh`
-  (blind-spots.py, blind-spot-checks.py) are whole Python modules; they move in a follow-up.
 - `skills/simple-english/scripts/ste_lint.py` and `skills/align-grid/scripts/grid_tokens.py` ship with
   their skills and need Python only when those skills run.
 

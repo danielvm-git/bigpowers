@@ -128,9 +128,11 @@ and the shared YAML CLI shrinks that further.
   plan-consistency-check and migrate-version. Each was diffed against the Python output on real data
   (byte-identical where the output is a file). Tests: `test-bp-yaml.js` is golden gate `bp-yaml`.
   The port found BUG-2026-12-08-migrate-verify-never-runs (fixed; migration-content gaps logged there).
-  **Still Python in Tier 1:** `trace-stories.sh` (3 modules) and `check-blind-spots.sh` (2 modules) — next PR;
-  `ste_lint.py` / `grid_tokens.py` ship inside their skills.
-  Not done from step 4: moving regression tests to `node:test`.
+  Trace and blind-spot engines ported too (`trace-stories.js`, `trace-render.js`, `blind-spots.js`,
+  shared `py-compat.js`); 5 Python modules deleted. Trace runs in ~1.2 s (was ~6.3 s). The port found
+  BUG-2026-12-08-blind-spots-status-parser-vacuous (open).
+  **Still Python in Tier 1:** only `ste_lint.py` / `grid_tokens.py`, which ship inside their skills.
+  Step 4 tests: `test_trace_stories.py` moved to `node:test`; other regression tests not yet.
 
 ## Already done in this worktree (before this map)
 

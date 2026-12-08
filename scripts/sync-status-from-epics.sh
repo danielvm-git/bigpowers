@@ -20,26 +20,13 @@ EPICS="$SPECS/epics"
 node - "$SCRIPT_DIR/lib/bp-yaml.js" "$EPICS" "$OUT" <<'JS'
 const fs = require('fs');
 const path = require('path');
-// bp-yaml's js-yaml: resolves from the bigpowers package even through a scripts/ symlink.
-const { yaml } = require(process.argv[2]);
+// py-compat keeps Python's output byte for byte: a YAML float stays a float (7.0, not 7).
+const { PyFloat, loadYaml } = require(path.join(path.dirname(process.argv[2]), 'py-compat.js'));
 const [epicsDir, out] = process.argv.slice(3);
 const specsDir = path.dirname(epicsDir);
 
-// Output must match the former Python writer byte for byte: a YAML float keeps
-// its float-ness (Python prints 7.0, not 7), and `a or b` uses Python truthiness.
-class PyFloat {
-  constructor(value) { this.value = value; }
-  toString() { return Number.isInteger(this.value) ? this.value.toFixed(1) : String(this.value); }
-}
-const floatType = new yaml.Type('tag:yaml.org,2002:float', {
-  kind: 'scalar',
-  resolve: yaml.types.float.resolve,
-  construct: (data) => new PyFloat(yaml.types.float.construct(data)),
-});
-const SCHEMA = yaml.CORE_SCHEMA.extend({ implicit: [floatType] });
-const tryLoad = (file) => {
-  try { return yaml.load(fs.readFileSync(file, 'utf8'), { schema: SCHEMA }) ?? {}; } catch { return undefined; }
-};
+const tryLoad = (file) => { try { return loadYaml(file); } catch { return undefined; } };
+// `a or b` with Python truthiness (0.0 is falsy).
 const truthy = (v) => (v instanceof PyFloat ? v.value !== 0 : Boolean(v));
 const pyOr = (a, b) => (truthy(a) ? a : b) ?? null;
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v) && !(v instanceof PyFloat);
@@ -50,7 +37,7 @@ const listMatching = (dir, re, wantDir) => (isDir(dir) ? fs.readdirSync(dir, { w
   .filter((e) => re.test(e.name) && e.isDirectory() === wantDir)
   .map((e) => path.join(dir, e.name)).sort(byName);
 
-/** Python str() of a scalar: keeps `5.0`-style floats out of reach, prints bools as True/False. */
+/** Python str() of a scalar (PyFloat prints 7.0; bools print True/False). */
 const pyStr = (v) => (typeof v === 'boolean' ? (v ? 'True' : 'False') : String(v));
 function yamlStr(s) {
   if (!s) return "''";

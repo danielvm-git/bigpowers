@@ -14,7 +14,6 @@
 # Usage: bash scripts/test-trace-strict.sh
 
 set -euo pipefail
-source "$(dirname "${BASH_SOURCE[0]}")/lib/python-env.sh"
 source "$(dirname "${BASH_SOURCE[0]}")/lib/skill-common.sh"
 resolve_repo_root
 
@@ -22,7 +21,7 @@ RED='\033[0;31m'
 GREEN='\033[0;32m'
 NC='\033[0m'
 
-TRACE_ENGINE="$REPO_ROOT/scripts/lib/trace-stories.py"
+TRACE_ENGINE="$REPO_ROOT/scripts/lib/trace-stories.js"
 FAILURES=0
 
 trace_strict_pass() { echo -e "${GREEN}PASS${NC} $1"; }
@@ -38,7 +37,7 @@ run_strict() {
   okf_dir=$(mktemp -d)
   set +e
   local output
-  output=$($PYTHON "$TRACE_ENGINE" "$root" "$matrix_json" "$trace_md" "$okf_dir" 1 "" 2>&1)
+  output=$(node "$TRACE_ENGINE" "$root" "$matrix_json" "$trace_md" "$okf_dir" 1 "" 2>&1)
   local exit_code=$?
   set -e
   rm -f "$matrix_json" "$trace_md"

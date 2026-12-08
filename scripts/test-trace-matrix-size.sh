@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # test-trace-matrix-size.sh — recurrence guard for BUG-2026-07-06-gate-trace-matrix-oversized
 #
-# Asserts trace-matrix.py and its extracted modules stay under the 300-line cap.
+# Asserts the trace engine (trace-stories.js) and its modules stay under the 300-line cap.
 #
 # Usage: bash scripts/test-trace-matrix-size.sh
 
@@ -31,9 +31,10 @@ check_lines() {
 }
 
 for f in \
-  scripts/lib/trace-matrix.py \
-  scripts/lib/simple_yaml.py \
-  scripts/lib/trace_renderer.py
+  scripts/lib/trace-stories.js \
+  scripts/lib/trace-render.js \
+  scripts/lib/py-compat.js \
+  scripts/lib/blind-spots.js
 do
   check_lines "$f"
 done

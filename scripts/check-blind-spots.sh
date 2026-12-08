@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # story: e38s04
 # check-blind-spots.sh — TEA-inspired heuristic blind-spot detector.
-# Thin bash wrapper — the detection engine lives in scripts/lib/blind-spots.py.
+# Thin bash wrapper — the detection engine lives in scripts/lib/blind-spots.js (Node).
 # Reads execution-status.yaml + traceability-matrix.json, runs 7 structural
 # quality checks, and emits specs/blind-spots.json.
 # Also detects SC- scenario gaps (sc-gap).
@@ -10,7 +10,6 @@
 # Severities: HIGH / MEDIUM / LOW. Exit 1 on HIGH findings.
 
 set -euo pipefail
-source "$(dirname "${BASH_SOURCE[0]}")/lib/python-env.sh"
 source "$(dirname "${BASH_SOURCE[0]}")/lib/skill-common.sh"
 resolve_repo_root
 
@@ -51,5 +50,5 @@ if [[ ! -f "$EXEC_STATUS" ]]; then
   exit 1
 fi
 
-exec $PYTHON "$(dirname "${BASH_SOURCE[0]}")/lib/blind-spots.py" \
+exec node "$(dirname "${BASH_SOURCE[0]}")/lib/blind-spots.js" \
   "$REPO_ROOT" "$BLIND_SPOTS_JSON" "$EXEC_STATUS" "$MATRIX_JSON" "$VERIFICATIONS_DIR" "$EPICS_DIR"
