@@ -9,7 +9,6 @@
 # Runs BEFORE @semantic-release/git commits everything.
 
 set -euo pipefail
-source "$(dirname "${BASH_SOURCE[0]}")/lib/python-env.sh"
 
 VERSION="${1:?usage: sync-version-mirrors.sh <version>}"
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -17,14 +16,14 @@ REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 echo "sync-version-mirrors.sh: bumping mirrors to $VERSION"
 
 # ── 1. YAML mirror fields ──────────────────────────────────────────────
-$PYTHON "$REPO_ROOT/scripts/yaml-tools.py" set \
+node "$REPO_ROOT/scripts/lib/bp-yaml.js" set \
   "$REPO_ROOT/specs/state.yaml" bigpowers_version "$VERSION"
 
-$PYTHON "$REPO_ROOT/scripts/yaml-tools.py" set \
+node "$REPO_ROOT/scripts/lib/bp-yaml.js" set \
   "$REPO_ROOT/specs/release-plan.yaml" release.version "$VERSION"
 
 # release.last_tag mirrors the tag semantic-release is about to create (e83s01)
-$PYTHON "$REPO_ROOT/scripts/yaml-tools.py" set \
+node "$REPO_ROOT/scripts/lib/bp-yaml.js" set \
   "$REPO_ROOT/specs/state.yaml" release.last_tag "v$VERSION"
 
 # ── 2. Regenerate derived artifacts (reads already-bumped package.json) ─

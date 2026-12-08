@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# story: BUG-2026-12-08-tier1-scripts-need-python
 #
 # record-cycle-time.sh — deterministic, git-derived delivery metrics.
 #
@@ -36,10 +37,10 @@ set -euo pipefail
 IDLE_SECONDS=$(( 120 * 60 ))
 PAD_SECONDS=$(( 120 * 60 ))
 STORY_KEY="Story"
+BP_YAML="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib/bp-yaml.js"
 # git-hours engine — partition + whole_range_hours (additivity oracle)
 true && source "$(dirname "${BASH_SOURCE[0]}")/lib/git-hours.sh"
 true && source "$(dirname "${BASH_SOURCE[0]}")/lib/record-cycle-time-lib.sh"
-true && source "$(dirname "${BASH_SOURCE[0]}")/lib/python-env.sh"
 
 die() { record_cycle_die "$@"; }
 usage_cycle() { record_cycle_usage; }
@@ -256,24 +257,11 @@ cmd_append() {
     local bph
     bph="$(awk -v b="$bcps" -v e="$eff" 'BEGIN{if(e>0)printf "%.1f", b/e; else print "0.0"}')"
 
-    $PYTHON -c "
-import sys
-sys.path.insert(0, '$ROOT/scripts/lib')
-import yaml
-try:
-    with open('$exec_yaml') as f:
-        data = yaml.safe_load(f) or {}
-except: data = {}
-
-stories = data.setdefault('stories', {})
-entry = stories.setdefault('$story', {})
-entry['effort_hours'] = float('$eff')
-entry['lead_time_minutes'] = int('$lead_min')
-entry['bcp_per_hour'] = float('$bph')
-
-with open('$exec_yaml', 'w') as f:
-    yaml.dump(data, f, default_flow_style=False, sort_keys=False, allow_unicode=True)
-" 2>/dev/null || echo "WARN: could not update execution-status.yaml with cycle-time data" >&2
+    node "$BP_YAML" set "$exec_yaml" \
+      "stories.$story.effort_hours" "$eff" \
+      "stories.$story.lead_time_minutes" "$lead_min" \
+      "stories.$story.bcp_per_hour" "$bph" \
+      2>/dev/null || echo "WARN: could not update execution-status.yaml with cycle-time data" >&2
   fi
 }
 

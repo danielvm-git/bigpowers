@@ -8,7 +8,7 @@ MIGRATE_VERSION_POST_LOADED=1
 migrate_stamp_version() {
   if [ -f "$SPECS_DIR/state.yaml" ]; then
     log_info "Stamping bigpowers_version=$INSTALLED in state.yaml"
-    $PYTHON "$YAML_TOOLS" set "$SPECS_DIR/state.yaml" "bigpowers_version" "$INSTALLED"
+    node "$YAML_TOOLS" set "$SPECS_DIR/state.yaml" "bigpowers_version" "$INSTALLED"
     log_done "stamp applied"
   fi
 }

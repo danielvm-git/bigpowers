@@ -101,7 +101,7 @@ ATOMIC_PARTIALS=$(echo "$RACE" | awk '{print $2}')
 # Fixtures, one-off migration patchers and test harnesses may write freely; the
 # files that hold live spec state may not.
 WATCHED=(
-  "scripts/yaml-tools.py"
+  "scripts/lib/bp-yaml.js"
   "scripts/sync-bugs-registry.sh"
   "scripts/lib/trace-stories.py"
   "scripts/lib/trace_renderer.py"
@@ -115,8 +115,8 @@ HITS=""
 for f in "${WATCHED[@]}"; do
   [ -f "$f" ] || continue
   # bare truncating writes: .write_text(...) or open(..., "w"), minus tmp targets
-  found=$(grep -nE '\.write_text\(|\.open\(["'"'"']w["'"'"']|open\([^)]*["'"'"']w["'"'"']' "$f" \
-    | grep -vE 'atomic_write|\.tmp|tmp_name' || true)
+  found=$(grep -nE '\.write_text\(|writeFileSync\(|\.open\(["'"'"']w["'"'"']|open\([^)]*["'"'"']w["'"'"']' "$f" \
+    | grep -vE 'atomic_write|\.tmp|tmp_name|writeFileSync\(tmp' || true)
   [ -n "$found" ] && HITS+="$f:"$'\n'"$found"$'\n'
 done
 

@@ -112,7 +112,7 @@ with open(tgt, 'w') as f:
           return
         fi
       fi
-      $PYTHON "$YAML_TOOLS" set "$REPO_ROOT/$file" "$key" "$val"
+      node "$YAML_TOOLS" set "$REPO_ROOT/$file" "$key" "$val"
       log_done "$action: $file $key = $val"
       ;;
 
@@ -126,7 +126,7 @@ with open(tgt, 'w') as f:
         log_skip "$action: key '$old_key' not found in $file"
         SKIPPED+=("$action:$old_key"); return
       fi
-      $PYTHON "$YAML_TOOLS" set "$REPO_ROOT/$file" "$new_key" "$old_val"
+      node "$YAML_TOOLS" set "$REPO_ROOT/$file" "$new_key" "$old_val"
       $PYTHON -c "
 import yaml
 data = yaml.safe_load(open('$REPO_ROOT/$file'))

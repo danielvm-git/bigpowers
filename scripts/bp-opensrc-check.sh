@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
+# story: BUG-2026-12-08-tier1-scripts-need-python
 # bp-opensrc-check.sh — Check project dependencies against the local opensrc cache.
 # Usage: bash scripts/bp-opensrc-check.sh [package.json|requirements.txt]
 # Output: one line per dependency — FOUND or NOT CACHED, with local path when found.
 set -euo pipefail
-source "$(dirname "${BASH_SOURCE[0]}")/lib/python-env.sh"
 
 INPUT="${1:-package.json}"
 
@@ -21,12 +21,11 @@ extract_deps() {
   local file="$1"
   case "$file" in
     *.json)
-      $PYTHON -c "
-import json, sys
-data = json.load(open('$file'))
-deps = list(data.get('dependencies', {}).keys()) + list(data.get('devDependencies', {}).keys())
-print('\n'.join(deps))
-" 2>/dev/null || true
+      node -e '
+const data = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+const deps = [...Object.keys(data.dependencies || {}), ...Object.keys(data.devDependencies || {})];
+if (deps.length) console.log(deps.join("\n"));
+' "$file" 2>/dev/null || true
       ;;
     requirements*.txt)
       grep -v '^#' "$file" | grep -v '^$' | sed 's/[>=<!].*//' | tr -d ' ' || true
