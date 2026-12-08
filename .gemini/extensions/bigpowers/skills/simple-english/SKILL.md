@@ -62,7 +62,7 @@ Common slop replacements: `leverage`/`utilize` → `use`; `in order to` → `to`
 
 ## Verify
 
-→ verify: `test -x skills/simple-english/scripts/ste_lint.py && python3 skills/simple-english/scripts/ste_lint.py --self-test && echo OK`
+→ verify: `test -x skills/simple-english/scripts/ste-lint.js && node skills/simple-english/scripts/ste-lint.js --self-test`
 
 ## Reference
 
