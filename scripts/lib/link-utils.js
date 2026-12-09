@@ -19,6 +19,9 @@ const linkRe = () => new RegExp(LINK_SRC, 'g');
 // Scheme-prefixed URLs are never rewritten or resolved as local files.
 const EXTERNAL_RE = /^(https?|ftp|file|mailto):/i;
 
+/** A link target the rewriter and the link gate leave alone: a URL, an in-page anchor or an absolute path. */
+const isNonRelative = (target) => EXTERNAL_RE.test(target) || target.startsWith('#') || target.startsWith('/');
+
 // Machine-absolute paths must not appear in skill docs: macOS, Linux, Windows.
 const MACHINE_PATH_RE = /file:\/\/\/|\/Users\/|\/home\/|[A-Z]:\\Users/;
 
@@ -48,7 +51,7 @@ function rewriteLinksForPi(body, name) {
     result += body.slice(last, m.index);
     const [whole, text, rawTarget] = m;
     last = m.index + whole.length;
-    if (EXTERNAL_RE.test(rawTarget) || rawTarget.startsWith('#') || rawTarget.startsWith('/')) {
+    if (isNonRelative(rawTarget)) {
       result += body.slice(m.index, last);
       continue;
     }
@@ -66,4 +69,4 @@ function rewriteLinksForPi(body, name) {
   return result + body.slice(last);
 }
 
-module.exports = { linkRe, EXTERNAL_RE, MACHINE_PATH_RE, stripCodeSpans, rewriteLinksForPi, normpath };
+module.exports = { linkRe, isNonRelative, EXTERNAL_RE, MACHINE_PATH_RE, stripCodeSpans, rewriteLinksForPi, normpath };

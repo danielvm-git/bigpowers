@@ -84,6 +84,8 @@ GOLDEN_GATES=(
   "bp-yaml:node scripts/test-bp-yaml.js:false"
   # The renderer (srp-engine.js, link-utils.js) is Node; its unit tests moved off Python.
   "srp-engine-unit:node --test tests/srp-engine.test.js:false"
+  # audit-compliance-report.sh emits pass-warn for a score of 94-96; the OKF validator must accept it.
+  "okf-gate-status:bash tests/test-okf-gate-status.sh:false"
   # Step 3 of the lean map: the package ships what Tier 1 and the CLI reach and
   # none of the Tier 2 tests. Packs with --dry-run, so it needs no build.
   "package-contents:node scripts/test-package-contents.js:false"

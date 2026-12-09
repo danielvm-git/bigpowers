@@ -172,10 +172,13 @@ validate_verification_report() {
   [ "$errs" -gt 0 ] && { EXIT_CODE=1; return; }
 
   gs="$(echo "$fm" | $PYTHON -c "import json,sys; d=json.load(sys.stdin); print(d.get('gate_status',''))" 2>/dev/null)"
-  if ! echo "pass fail concerns waived" | grep -qw "$gs"; then
-    printf "${RED}FAIL${NC} %s: invalid gate_status '%s' — must be pass|fail|concerns|waived\n" "$name" "$gs"
-    EXIT_CODE=1; return
-  fi
+  # pass-warn is what audit-compliance-report.sh writes for a score of 94-96 (BUG-2026-12-09).
+  case "$gs" in
+    pass|pass-warn|fail|concerns|waived) ;;
+    *)
+      printf "${RED}FAIL${NC} %s: invalid gate_status '%s' — must be pass|pass-warn|fail|concerns|waived\n" "$name" "$gs"
+      EXIT_CODE=1; return ;;
+  esac
 
   score="$(echo "$fm" | $PYTHON -c "
 import json,sys

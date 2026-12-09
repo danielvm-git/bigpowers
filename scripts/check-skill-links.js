@@ -13,7 +13,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { linkRe, EXTERNAL_RE, MACHINE_PATH_RE, stripCodeSpans, normpath } = require('./lib/link-utils');
+const { linkRe, isNonRelative, MACHINE_PATH_RE, stripCodeSpans, normpath } = require('./lib/link-utils');
 const { pyStrip, pySplitlines, pySlice } = require('./lib/py-compat');
 
 const readText = (file) => fs.readFileSync(file, 'utf8').replace(/\r\n?/g, '\n');
@@ -46,7 +46,7 @@ function checkFileLinks(smd, root) {
   // Links: on the shadow (code spans blanked), so example paths in code do not count.
   for (const m of stripCodeSpans(text).matchAll(linkRe())) {
     const target = m[2].split('#')[0];
-    if (!target || EXTERNAL_RE.test(target) || target.startsWith('#') || target.startsWith('/')) continue;
+    if (!target || isNonRelative(target)) continue;
     if (!fs.existsSync(normpath(path.join(path.dirname(smd), target)))) problems.push(`${rel}: dangling link -> ${target}`);
   }
   return problems;
