@@ -83,6 +83,9 @@ GOLDEN_GATES=(
   # bp-yaml.js replaced yaml-tools.py and the inline python in consumer scripts
   # (BUG-2026-12-08-tier1-scripts-need-python): coercion, atomic writes, schema.
   "bp-yaml:node scripts/test-bp-yaml.js:false"
+  # Step 3 of the lean map: the package ships what Tier 1 and the CLI reach and
+  # none of the Tier 2 tests. Packs with --dry-run, so it needs no build.
+  "package-contents:node scripts/test-package-contents.js:false"
   # install.sh --uninstall matched only the literal link text against
   # $REPO_ROOT/, so a checkout uninstall of an npm install removed 0 of N.
   # The manifest + resolved-path matching fix is guarded here (#219).
