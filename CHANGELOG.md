@@ -1,3 +1,10 @@
+## [2.96.10](https://github.com/danielvm-git/bigpowers/compare/v2.96.9...v2.96.10) (2026-12-09)
+
+
+### Bug Fixes
+
+* **scripts:** run the OKF validator and YAML readers on Node ([88715a0](https://github.com/danielvm-git/bigpowers/commit/88715a009f444389fba3719c5f8b73f42116d10c))
+
 ## [2.96.9](https://github.com/danielvm-git/bigpowers/compare/v2.96.8...v2.96.9) (2026-12-09)
 
 
