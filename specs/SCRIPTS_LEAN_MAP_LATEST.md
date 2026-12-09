@@ -167,9 +167,27 @@ and the shared YAML CLI shrinks that further.
   **Finding:** `okf-add-references.py` writes the `references:` list of the OKF concept pages in a different order on each run (7 to 8 of
   80 pages differ between two runs, Node render or Python render alike). Not caused by the port. Make the order deterministic when that
   script is ported.
-  **Python left (all maintainer side):** `check-catalog-drift.py`, `okf-add-references.py`, `run-benchmark.py`, `atomic_write.py`,
+  **Python left after slice 1:** `check-catalog-drift.py`, `okf-add-references.py`, `run-benchmark.py`, `atomic_write.py`,
   `git-argv.py` (the Node port is live; its parity harness is Python), the two Hermes hook files (Hermes runs them as Python plugins),
   the `python-env.sh` users (about 40 shell scripts), `requirements.txt`, and the two `pip install` lines in CI.
+
+- **Step 5, slice 2 done (branch `feat/tier2-node-port-2`): the standalone Python helpers are Node.** `check-catalog-drift.js`,
+  `okf-add-references.js`, `okf-index.js` (was an inline heredoc in `okf-post-sync.sh`), `run-benchmark.js` and `sync-bugs-registry.js`
+  (was an inline heredoc in `sync-bugs-registry.sh`) replace `check-catalog-drift.py`, `okf-add-references.py`, `run-benchmark.py` and
+  `atomic_write.py`. `okf-post-sync.sh`, `check-catalog-drift.sh`, `run-benchmark.sh` and `sync-bugs-registry.sh` no longer load
+  `python-env.sh`. `py-compat.js` gained `pyRound`, a compact `json.dumps`, `repr`, and an atomic writer that fsyncs and keeps the mode.
+  `test-atomic-writes.sh` became `test-atomic-writes.js`; new unit tests in `tests/okf-benchmark.test.js` (golden gate `okf-benchmark-unit`).
+  Checked against the Python: check-catalog-drift on the real baseline plus a mutated catalog (additions, removals, field changes, a
+  freeze-exception marker, CRLF, quotes); the 80 OKF pages, the fallback references and `index.md` byte for byte; all 8 benchmark report
+  files for three skills plus `--baseline`, including two real code graders; `registry.yaml` and 127 bug bundles regenerate with no diff.
+  **Two bugs found and fixed by the port:** `run-benchmark.py` raised `NameError: name 'f' is not defined` on every real run (the
+  `run-benchmark` skill wrote nothing since the atomic-write change), and `okf-add-references.py` wrote the `references:` list in a
+  different order each run (a Python `set`). Both have bug records.
+  **Python left:** `git-argv.py` (the Node port is live; its parity harness `test-guard-git-normalize.sh` and the guard-git docs still name
+  it), the two Hermes hook files (Hermes loads them as Python plugins, so they may have to stay), about 35 shell scripts that still load
+  `python-env.sh` for inline `python3 -c`, `requirements.txt`, and the two `pip install` lines in CI.
+  **Not mine, noted:** `build-skill-graph.sh --json` needs the MCP `graph.jsonl` (`bigpowers-mcp`), so `okf-post-sync.sh` warns and uses
+  the committed `specs/skill-graph.json`. Same on a clean `main`.
 
 ## Already done in this worktree (before this map)
 

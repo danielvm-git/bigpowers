@@ -84,6 +84,7 @@ GOLDEN_GATES=(
   "bp-yaml:node scripts/test-bp-yaml.js:false"
   # The renderer (srp-engine.js, link-utils.js) is Node; its unit tests moved off Python.
   "srp-engine-unit:node --test tests/srp-engine.test.js:false"
+  "okf-benchmark-unit:node --test tests/okf-benchmark.test.js:false"
   # audit-compliance-report.sh emits pass-warn for a score of 94-96; the OKF validator must accept it.
   "okf-gate-status:bash tests/test-okf-gate-status.sh:false"
   # Step 3 of the lean map: the package ships what Tier 1 and the CLI reach and
@@ -139,7 +140,7 @@ GOLDEN_GATES=(
   # Pipefail SIGPIPE races: fix shapes hold, git output never feeds grep -q/head.
   "pipefail-pipe-race:bash scripts/test-pipefail-pipe-race.sh:false"
   # Atomic state writes: no reader ever sees a truncated YAML/JSON file (#181).
-  "atomic-writes:bash scripts/test-atomic-writes.sh:false"
+  "atomic-writes:node scripts/test-atomic-writes.js:false"
   # One pipeline, release needs: every gate, pinned runner and actions.
   "ci-pipeline-contract-selftest:bash scripts/test-ci-pipeline-contract.sh --self-test:false"
   "ci-pipeline-contract:bash scripts/test-ci-pipeline-contract.sh:false"
