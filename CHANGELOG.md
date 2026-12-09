@@ -1,3 +1,10 @@
+## [2.96.11](https://github.com/danielvm-git/bigpowers/compare/v2.96.10...v2.96.11) (2026-12-09)
+
+
+### Bug Fixes
+
+* **ci:** install Node deps before the wiki OKF validation ([09066c4](https://github.com/danielvm-git/bigpowers/commit/09066c48642adc7e74322aa7e3360ef0a082c008))
+
 ## [2.96.10](https://github.com/danielvm-git/bigpowers/compare/v2.96.9...v2.96.10) (2026-12-09)
 
 
