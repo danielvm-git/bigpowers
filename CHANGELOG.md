@@ -1,3 +1,10 @@
+## [2.96.8](https://github.com/danielvm-git/bigpowers/compare/v2.96.7...v2.96.8) (2026-12-09)
+
+
+### Bug Fixes
+
+* **scripts:** run the OKF, drift and benchmark helpers on Node ([#253](https://github.com/danielvm-git/bigpowers/issues/253)) ([edf7569](https://github.com/danielvm-git/bigpowers/commit/edf7569610eb7f2a860bc49696f30b37ae5ae404))
+
 ## [2.96.7](https://github.com/danielvm-git/bigpowers/compare/v2.96.6...v2.96.7) (2026-12-09)
 
 
