@@ -197,6 +197,19 @@ and the shared YAML CLI shrinks that further.
   **Python left:** the two Hermes hook files (Hermes loads them as Python plugins, so they may have to stay), about 35 shell scripts that
   still load `python-env.sh` for inline `python3 -c`, `requirements.txt`, and the two `pip install` lines in CI.
 
+- **Step 5, slice 4 done (branch `feat/tier2-node-port-4`): the OKF validator and four YAML readers are Node.** `scripts/validate-okf.js`
+  replaces `validate-okf.sh` (now a one-line wrapper) and `lib/validate-okf-kinds.sh` (deleted; it ran about 20 `python3 -c` calls per
+  bundle). `golden-suite-gates.sh`, `golden-suite-agent.sh`, `generate-adr-wiki.sh` and `tests/run-golden-migrate-version.sh` read YAML
+  through `bp-yaml.js` instead of inline PyYAML. Checked: 655 mutated bundles (every key of each of the five kinds deleted, nulled,
+  emptied, set to a list, string, negative, large, float, bool and object, plus nested `effort` and `fingerprint` keys and unparseable
+  files) give the same lines and exit code as the Python; the real OKF directories match; `specs/adr-wiki` regenerates with no diff; the
+  migrate-version gate passes 7 of 7. A side effect: `okf-bundles` no longer fails on a comma-decimal locale, because the score is
+  formatted in Node, not by bash `printf`.
+  **Python left:** about 20 shell scripts with an inline `python3` (`build-skill-graph`, `build-receipts`, `compile-rule-matrix`,
+  `decompose-conventions`, the four `generate-*` scripts, `golden-g12`, `golden-g14`, `verify-e83`, the tombstone scripts,
+  `validate-skill-catalog`, `test-ci-pipeline-contract`, `test-prod-dependency-audit`, `target-contracts.sh`), `lib/python-env.sh`, the two
+  Hermes hook files, `requirements.txt`, and the two `pip install` lines in CI.
+
 ## Already done in this worktree (before this map)
 
 - The global Claude git guard (`block-dangerous-git.sh` + `lib/`) is no longer installed. Install removes stale links and the

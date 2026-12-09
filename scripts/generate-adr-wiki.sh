@@ -3,7 +3,7 @@
 # story: e45s01 e45s06
 # generate-adr-wiki.sh — emit OKF concept bundles from specs/adr/*.md
 set -euo pipefail
-source "$(dirname "${BASH_SOURCE[0]}")/lib/python-env.sh"
+BP_YAML="$(dirname "${BASH_SOURCE[0]}")/lib/bp-yaml.js"
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ADRS="$ROOT/specs/adr"
@@ -32,22 +32,12 @@ for adr_file in "$ADRS"/*.md; do
   # Parse YAML frontmatter if present
   fm="{}"
   if head -1 "$adr_file" 2>/dev/null | grep -q '^---$'; then
-    fm=$($PYTHON -c "
-import sys, yaml, json
-content = open('$adr_file').read()
-parts = content.split('---')
-if len(parts) >= 3:
-    try:
-        d = yaml.safe_load(parts[1])
-        if d:
-            print(json.dumps(d))
-    except: pass
-" 2>/dev/null) || fm="{}"
+    fm=$(node "$BP_YAML" frontmatter "$adr_file" 2>/dev/null) || fm="{}"
   fi
-
-  title=$(echo "$fm" | $PYTHON -c "import json,sys; d=json.load(sys.stdin); print(d.get('title',''))" 2>/dev/null || echo "")
-  status=$(echo "$fm" | $PYTHON -c "import json,sys; d=json.load(sys.stdin); print(d.get('status','accepted'))" 2>/dev/null || echo "accepted")
-  decision=$(echo "$fm" | $PYTHON -c "import json,sys; d=json.load(sys.stdin); print(d.get('decision',''))" 2>/dev/null || echo "")
+  title="" status="" decision=""
+  { IFS= read -r title; IFS= read -r status; IFS= read -r decision; } \
+    < <(printf '%s' "$fm" | node "$BP_YAML" field title status decision 2>/dev/null) || true
+  [ -n "$status" ] || status="accepted"
 
   # Fallback title from first heading
   if [ -z "$title" ]; then

@@ -174,10 +174,10 @@ golden_agent_dry_run() {
     (( yaml_count += 1 ))
     story_id=$(basename "$yaml_file" .yaml)
 
-    if $PYTHON -c "import yaml; yaml.safe_load(open('$yaml_file'))" 2>/dev/null; then
+    if node scripts/lib/bp-yaml.js parse "$yaml_file" >/dev/null 2>&1; then
       local grader_type pass_k
-      grader_type=$($PYTHON -c "import yaml; d=yaml.safe_load(open('$yaml_file')); print(d.get('grader',{}).get('type',''))" 2>/dev/null)
-      pass_k=$($PYTHON -c "import yaml; d=yaml.safe_load(open('$yaml_file')); pk=d.get('pass_at_k',{}); print(f\"{pk.get('k',0)}-of-{pk.get('threshold',0)}\")" 2>/dev/null)
+      grader_type=$(node scripts/lib/bp-yaml.js get "$yaml_file" grader.type 2>/dev/null || true)
+      pass_k="$(node scripts/lib/bp-yaml.js get "$yaml_file" pass_at_k.k 2>/dev/null || echo 0)-of-$(node scripts/lib/bp-yaml.js get "$yaml_file" pass_at_k.threshold 2>/dev/null || echo 0)"
       echo -e "  ${GOLDEN_GREEN}OK${GOLDEN_NC}   $story_id — grader=$grader_type, pass@k=$pass_k"
       (( yaml_ok += 1 ))
     else
