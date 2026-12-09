@@ -123,7 +123,7 @@ GOLDEN_GATES=(
   # moved to .bigpowers/rendered/antigravity/skills (#209).
   "render-targets-not-discoverable:bash tests/test-render-targets-not-discoverable.sh:false"
   # Guard-git judges git argv, not substrings; shell and TS must agree (#184).
-  "guard-git-normalize:bash scripts/test-guard-git-normalize.sh:false"
+  "guard-git-normalize:node scripts/test-guard-git-normalize.js:false"
   # Guard reads branch from session cwd, not hook process cwd.
   "guard-session-cwd:bash scripts/test-guard-session-cwd.sh:false"
   "specs-parse:bash scripts/validate-specs-yaml.sh:false"

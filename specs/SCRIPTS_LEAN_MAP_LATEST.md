@@ -189,6 +189,14 @@ and the shared YAML CLI shrinks that further.
   **Not mine, noted:** `build-skill-graph.sh --json` needs the MCP `graph.jsonl` (`bigpowers-mcp`), so `okf-post-sync.sh` warns and uses
   the committed `specs/skill-graph.json`. Same on a clean `main`.
 
+- **Step 5, slice 3 done (branch `feat/tier2-node-port-3`): the git guard is Node end to end.** `scripts/lib/git-argv.py` is deleted.
+  `scripts/test-guard-git-normalize.sh` became `scripts/test-guard-git-normalize.js` (same four checks a–d, golden gate
+  `guard-git-normalize` now runs it with `node`). The guard-git SKILL.md, the hook comments and `extensions/omp-hooks.ts` name the Node
+  file. Checked: the old shell harness and the new one both pass 33 of 33 rows; `git-argv.py` and `git-argv.js` print the same verdict
+  and exit code on 45 commands (every fixture row plus quoting, env prefix, sudo, pipes); a flipped fixture row turns the new harness red.
+  **Python left:** the two Hermes hook files (Hermes loads them as Python plugins, so they may have to stay), about 35 shell scripts that
+  still load `python-env.sh` for inline `python3 -c`, `requirements.txt`, and the two `pip install` lines in CI.
+
 ## Already done in this worktree (before this map)
 
 - The global Claude git guard (`block-dangerous-git.sh` + `lib/`) is no longer installed. Install removes stale links and the
