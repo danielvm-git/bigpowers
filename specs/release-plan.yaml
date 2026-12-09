@@ -1,547 +1,551 @@
 release:
-  version: 2.96.4
+  version: 2.96.5
   codename: Foundation
   status: released
   next_release: Reach
   semantic_release: true
   bump_hint: minor
 build_order:
-- e45
-- e48
-- e51
-- e53
-- e54
-- e60
-- e63
-- e64
-- e65
-- e66
-- e67
-- e68
-- e61
-- e72
-- e70
-- e73
-- e62
-- e69
-- e71
-- e76
-- e74
-- e75
-- e77
-- e78
-- e79
-done_epics_summary:
-  count: 67
-  source: specs/execution-status.yaml (development_status) — authoritative for completed epics; not re-listed
-    here
-  audit: '2026-07-06 plan-release redo — code evidence verified: e33 (website/ deployed), e41 (receipts.astro
-    + receipts.json), e43 (bigpowers-showcase/), e44 (skills/migrate-spec/), e47 (install_pi in install.sh),
-    e28 (Parse→IR→Render in sync-skills.sh), e36 (verification audits), e39 (build-skill-graph.sh etc),
-    e42 (golden YAMLs + run-golden-suite.sh --agent), e46 (plan-tests skill + NFR gate).'
-  ids:
-  - e01
-  - e02
-  - e03
-  - e04
-  - e05
-  - e06
-  - e07
-  - e08
-  - e09
-  - e10
-  - e11
-  - e12
-  - e13
-  - e14
-  - e15
-  - e16
-  - e17
-  - e18
-  - e19
-  - e20
-  - e21
-  - e22
-  - e23
-  - e24
-  - e25
-  - e26
-  - e27
-  - e28
-  - e29
-  - e30
-  - e31
-  - e32
-  - e33
-  - e34
-  - e35
-  - e36
-  - e37
-  - e38
-  - e39
-  - e40
-  - e41
-  - e42
-  - e43
-  - e44
   - e45
-  - e46
-  - e47
   - e48
   - e51
+  - e53
+  - e54
   - e60
-  - e61
-  - e62
   - e63
   - e64
   - e65
   - e66
   - e67
   - e68
-  - e69
-  - e70
-  - e71
+  - e61
   - e72
+  - e70
   - e73
-  - e74
+  - e62
+  - e69
+  - e71
   - e76
+  - e74
+  - e75
   - e77
   - e78
   - e79
+done_epics_summary:
+  count: 67
+  source: >-
+    specs/execution-status.yaml (development_status) — authoritative for completed epics; not
+    re-listed here
+  audit: >-
+    2026-07-06 plan-release redo — code evidence verified: e33 (website/ deployed), e41
+    (receipts.astro + receipts.json), e43 (bigpowers-showcase/), e44 (skills/migrate-spec/), e47
+    (install_pi in install.sh), e28 (Parse→IR→Render in sync-skills.sh), e36 (verification audits),
+    e39 (build-skill-graph.sh etc), e42 (golden YAMLs + run-golden-suite.sh --agent), e46
+    (plan-tests skill + NFR gate).
+  ids:
+    - e01
+    - e02
+    - e03
+    - e04
+    - e05
+    - e06
+    - e07
+    - e08
+    - e09
+    - e10
+    - e11
+    - e12
+    - e13
+    - e14
+    - e15
+    - e16
+    - e17
+    - e18
+    - e19
+    - e20
+    - e21
+    - e22
+    - e23
+    - e24
+    - e25
+    - e26
+    - e27
+    - e28
+    - e29
+    - e30
+    - e31
+    - e32
+    - e33
+    - e34
+    - e35
+    - e36
+    - e37
+    - e38
+    - e39
+    - e40
+    - e41
+    - e42
+    - e43
+    - e44
+    - e45
+    - e46
+    - e47
+    - e48
+    - e51
+    - e60
+    - e61
+    - e62
+    - e63
+    - e64
+    - e65
+    - e66
+    - e67
+    - e68
+    - e69
+    - e70
+    - e71
+    - e72
+    - e73
+    - e74
+    - e76
+    - e77
+    - e78
+    - e79
 epics:
-- id: e84
-  title: AGENTS.md First — One Harness-Neutral Instruction File
-  wsjf: 10.5
-  bcps: 36
-  capsule_dir: epics/e84-agents-md-first
-  mode: capsule
-  status: scoped
-  wsjf_rationale: BV 8 + TC 8 + RR 5 / Job 2 ≈ 10.5
-  source: Playbook value-engineering pass 2026-10-30 — see specs/VALUE-ENGINEERING-playbook-compat.md
-- id: e83
-  title: Truth in the Cockpit — Fix the Drift the Red Team Found
-  wsjf: 6.0
-  bcps: 47
-  capsule_dir: epics/archive/e83-truth-in-the-cockpit
-  mode: capsule
-  status: done
-  wsjf_rationale: BV 5 + TC 5 + RR 8 / Job 3 ≈ 6.0
-  source: Playbook value-engineering pass 2026-10-30 — see specs/VALUE-ENGINEERING-playbook-compat.md
-- id: e85
-  title: Count BCP the 13D Way — A Procedure Any LLM Follows
-  wsjf: 4.3
-  bcps: 42
-  capsule_dir: epics/e85-count-bcp-13d
-  mode: capsule
-  status: scoped
-  wsjf_rationale: BV 5 + TC 3 + RR 5 / Job 3 ≈ 4.3
-  source: Playbook value-engineering pass 2026-10-30 — see specs/VALUE-ENGINEERING-playbook-compat.md
-- id: e86
-  title: Hooks Enforce — Turn Prose Nevers into Checks
-  wsjf: 4.2
-  bcps: 98
-  capsule_dir: epics/e86-hooks-enforce
-  mode: capsule
-  status: in_progress
-  wsjf_rationale: BV 8 + TC 5 + RR 8 / Job 5 ≈ 4.2
-  source: Playbook value-engineering pass 2026-10-30 — see specs/VALUE-ENGINEERING-playbook-compat.md
-- id: e49
-  title: Cockpit From the Data — Live in Every Project, No Build
-  wsjf: 2.6
-  bcps: 221
-  capsule_dir: epics/e49-cockpit-from-data
-  mode: capsule
-  status: scoped
-  wsjf_rationale: BV 8 + TC 6 + RR 7 / Job 8 ≈ 2.6
-  source: Cockpit revamp 2026-11-03 — prototype https://claude.ai/artifact/2g8uM6Fhb2R6DMQoqDVL5Q
-- id: e87
-  title: Agent at the PR — Opt-in Review, Triage and Rollback
-  wsjf: 2.6
-  bcps: 71
-  capsule_dir: epics/e87-agent-at-the-pr
-  mode: capsule
-  status: scoped
-  wsjf_rationale: BV 5 + TC 3 + RR 5 / Job 5 ≈ 2.6
-  source: Playbook value-engineering pass 2026-10-30 — see specs/VALUE-ENGINEERING-playbook-compat.md
-- id: e88
-  title: Maintain Loop Starts Itself — Bands, Scans, Diagnosis
-  wsjf: 2.4
-  bcps: 80
-  capsule_dir: epics/e88-maintain-loop-starts-itself
-  mode: capsule
-  status: scoped
-  wsjf_rationale: BV 8 + TC 3 + RR 8 / Job 8 ≈ 2.4
-  source: Playbook value-engineering pass 2026-10-30 — see specs/VALUE-ENGINEERING-playbook-compat.md
-- id: e82
-  title: Fork Innovations — Jujutsu VCS Support + OMP Plugin + Community Credit
-  wsjf: 6.0
-  bcps: 0
-  capsule_dir: epics/e82-fork-innovations
-  status: done
-  wsjf_rationale: BV 7 (real capability gaps — Jujutsu growing, OMP emerging) + TC 5 (favilo built it
-    because they needed it) + RR 6 (community health compounds) / Job 3 ≈ 6.0
-  source: Third-party fork audit 2026-09-01 — two forks (favilo/bigpowers by Kevin Oberlies; XcluEzy7/bigpowers)
-    contained upstream-worthy innovations; nine others superseded or passive mirrors.
-- id: e81
-  title: Agent code economy — 8-rules knowledge distillation
-  wsjf: 4.5
-  bcps: 2
-  capsule_dir: epics/archive/e81-agents-code-economy
-  mode: capsule
-  status: done
-  wsjf_rationale: BV 5 + TC 3 + RR 4 / Job 2 ≈ 6. Ships the 60B-token lesson to every seeded project.
-  source: X @ayi_ainotes/status/2084522269745820010 — Vercel engineer, 8-rule AGENTS.md; production warning
-    on rule 1.
-- id: e80
-  title: Verify arc hardening (#97 +
-  wsjf: 7.5
-  bcps: 10
-  capsule_dir: epics/e80-verify-arc-hardening
-  mode: capsule
-  status: done
-  wsjf_rationale: BV 8 + TC 6 + RR 7 / Job 3 ≈ 7.5. Core verify skills + generalize-fix; GH
-  source: GH
-  github_issues:
-  - 97
-  - 98
-- id: e79
-  title: Agentic Controlled English (STE-style instruction precision)
-  wsjf: 6.0
-  bcps: 8
-  capsule_dir: epics/e79-agentic-ste
-  mode: capsule
-  status: done
-  wsjf_rationale: BV 6 + TC 4 + RR 5 / Job 2 ≈ 7.5. Reduces agent misparse loops.
-  source: GH
-- id: e78
-  title: 'Integration: Cursor — Rules (No Hooks)'
-  wsjf: 7.0
-  bcps: 0
-  capsule_dir: epics/e78-integration-cursor
-  mode: capsule
-  status: done
-  wsjf_rationale: BV 7 + TC 4 + RR 4 / Job 1 ≈ 15.0. Already supported.
-  source: Research session 2026-07-23. Rules at ~/.cursor/rules/. No hooks.
-- id: e77
-  title: 'Integration: pi — Skills (No Hooks)'
-  wsjf: 8.0
-  bcps: 0
-  capsule_dir: epics/e77-integration-pi
-  mode: capsule
-  status: done
-  wsjf_rationale: BV 8 + TC 4 + RR 4 / Job 1 ≈ 16.0. Already supported.
-  source: Research session 2026-07-23. Skills at ~/.pi/agent/skills/.
-- id: e76
-  title: 'Integration: ZCode — Skills + Plugin Hooks'
-  wsjf: 5.0
-  bcps: 0
-  capsule_dir: epics/e76-integration-zcode
-  mode: capsule
-  status: done
-  wsjf_rationale: BV 5 + TC 3 + RR 4 / Job 2 ≈ 6.0. Skills + plugin hooks.
-  source: Research session 2026-07-23. Skills at ~/.zcode/skills/. Plugin-scoped hooks.
-- id: e75
-  title: 'Integration: Augment — Unknown Capabilities'
-  wsjf: 3.0
-  bcps: 0
-  capsule_dir: epics/e75-integration-augment
-  mode: capsule
-  status: scoped
-  wsjf_rationale: BV 3 + TC 2 + RR 2 / Job 3 ≈ 2.3. Unknown capabilities.
-  source: Research session 2026-07-23. Minimal documentation.
-- id: e74
-  title: 'Integration: Antigravity CLI — Google''s New CLI'
-  wsjf: 4.0
-  bcps: 0
-  capsule_dir: epics/e74-integration-antigravity
-  mode: capsule
-  status: done
-  wsjf_rationale: BV 4 + TC 3 + RR 3 / Job 3 ≈ 3.3. Minimal docs.
-  source: Research session 2026-07-23. Google new CLI. 1.7K stars.
-- id: e73
-  title: 'Integration: Windsurf — Skills + Cascade Hooks'
-  wsjf: 5.0
-  bcps: 5
-  capsule_dir: epics/e73-integration-windsurf
-  mode: capsule
-  status: done
-  wsjf_rationale: BV 5 + TC 3 + RR 4 / Job 3 ≈ 4.0. Different naming convention.
-  source: Research session 2026-07-23. 12 events with different naming.
-- id: e72
-  title: 'Integration: CodeBuddy — Skills + 27+ Hook Events'
-  wsjf: 6.0
-  bcps: 5
-  capsule_dir: epics/e72-integration-codebuddy
-  mode: capsule
-  status: done
-  wsjf_rationale: BV 6 + TC 4 + RR 5 / Job 2 ≈ 7.5. 27+ events.
-  source: Research session 2026-07-23. Full hooks support.
-- id: e71
-  title: 'Integration: Copilot — Instructions (No Hooks)'
-  wsjf: 4.0
-  bcps: 4
-  capsule_dir: epics/e71-integration-copilot
-  mode: capsule
-  status: done
-  wsjf_rationale: BV 4 + TC 3 + RR 3 / Job 2 ≈ 5.0. Hooks unknown.
-  source: Research session 2026-07-23. Instructions at .copilot/.
-- id: e70
-  title: 'Integration: Trae — Skills + Hooks'
-  wsjf: 5.0
-  bcps: 5
-  capsule_dir: epics/e70-integration-trae
-  mode: capsule
-  status: done
-  wsjf_rationale: BV 5 + TC 3 + RR 4 / Job 2 ≈ 6.0. Claude-compatible.
-  source: Research session 2026-07-23. ByteDance tool. 12K stars.
-- id: e69
-  title: 'Integration: MiMo Code — Skills + Plugins (No Hooks)'
-  wsjf: 5.0
-  bcps: 0
-  capsule_dir: epics/e69-integration-mimo-code
-  mode: capsule
-  status: done
-  wsjf_rationale: BV 5 + TC 3 + RR 4 / Job 2 ≈ 6.0. No hooks found.
-  source: Research session 2026-07-23. Xiaomi tool. 12K stars.
-- id: e68
-  title: 'Integration: Qwen Code — Skills + Full Hooks'
-  wsjf: 6.0
-  bcps: 5
-  capsule_dir: epics/e68-integration-qwen-code
-  mode: capsule
-  status: done
-  wsjf_rationale: BV 6 + TC 4 + RR 5 / Job 2 ≈ 7.5. 16 events.
-  source: Research session 2026-07-23. Claude-compatible. 26K stars.
-- id: e67
-  title: 'Integration: Kilo — Skills + Plugin Hooks'
-  wsjf: 5.0
-  bcps: 5
-  capsule_dir: epics/e67-integration-kilo
-  mode: capsule
-  status: done
-  wsjf_rationale: BV 5 + TC 3 + RR 4 / Job 3 ≈ 4.0. TypeScript plugins.
-  source: Research session 2026-07-23. 26K stars.
-- id: e66
-  title: 'Integration: Cline — Plugins + Plugin Hooks'
-  wsjf: 5.0
-  bcps: 5
-  capsule_dir: epics/e66-integration-cline
-  mode: capsule
-  status: done
-  wsjf_rationale: BV 6 + TC 3 + RR 4 / Job 3 ≈ 4.3. VS Code extension.
-  source: Research session 2026-07-23. 65K stars.
-- id: e65
-  title: 'Integration: Codex CLI — AGENTS.md + Hooks'
-  wsjf: 6.0
-  bcps: 5
-  capsule_dir: epics/e65-integration-codex
-  mode: capsule
-  status: done
-  wsjf_rationale: BV 8 + TC 4 + RR 5 / Job 2 ≈ 8.5. Claude-compatible.
-  source: Research session 2026-07-23. 101K stars.
-- id: e64
-  title: 'Integration: Gemini CLI — Extensions + Hooks'
-  wsjf: 6.0
-  bcps: 0
-  capsule_dir: epics/e64-integration-gemini
-  mode: capsule
-  status: done
-  wsjf_rationale: BV 8 + TC 4 + RR 5 / Job 2 ≈ 8.5. Different naming.
-  source: Research session 2026-07-23. 106K stars.
-- id: e63
-  title: 'Integration: Claude Code — Skills + Hooks (Primary)'
-  wsjf: 9.0
-  bcps: 0
-  capsule_dir: epics/e63-integration-claude-code
-  mode: capsule
-  status: done
-  wsjf_rationale: BV 10 + TC 5 + RR 5 / Job 1 ≈ 20.0. Primary integration.
-  source: Research session 2026-07-23. 139K stars.
-- id: e62
-  title: 'Integration: OpenCode — Skills + No Hooks'
-  wsjf: 4.0
-  bcps: 4
-  capsule_dir: epics/e62-integration-opencode
-  mode: capsule
-  status: done
-  wsjf_rationale: BV 4 + TC 3 + RR 3 / Job 2 ≈ 5.0. Skills only.
-  source: Research session 2026-07-23. 189K stars.
-- id: e61
-  title: 'Integration: Hermes Agent — Skills + 3 Hook Systems'
-  wsjf: 5.0
-  bcps: 0
-  capsule_dir: epics/e61-integration-hermes
-  mode: capsule
-  status: done
-  wsjf_rationale: BV 5 + TC 3 + RR 4 / Job 3 ≈ 4.0. Python plugins.
-  source: Research session 2026-07-23. 219K stars.
-- id: e60
-  title: Interactive Installer — BMAD-Polished Setup for bigpowers
-  wsjf: 9.0
-  bcps: 3
-  capsule_dir: epics/e60-interactive-installer
-  mode: capsule
-  status: done
-  wsjf_rationale: BV 8 (major UX improvement) + TC 5 (active pain) + RR 5 (reduces install errors) / Job
-    2 (done) ≈ 9.0
-  source: Competitive analysis of OpenSpec, BMAD, Spec Kit, GSD. User requested GSD simplicity + BMAD
-    polish. Implemented 2026-07-23.
-- id: e53
-  title: Establish Migration Baseline — bigpowers-to-bigspec Readiness
-  wsjf: 8.0
-  bcps: 9
-  capsule_dir: epics/archive/e53-establish-migration-baseline
-  mode: capsule
-  status: done
-  wsjf_rationale: BV 6 (unblocks the whole migration) + TC 9 (nothing else can safely start) + RR 9 (closes
-    3 red-teamed NOT READY gaps) / Job 3 ≈ 8.0
-  source: Fable wayfinding session (2026-07-18) + red-teamed /audit-plan (NOT READY, 3 blocking gaps)
-    + wayfinder doc-templates session (23 tickets, 25 artifacts, closed). Formerly numbered e52; renumbered
-    to e53 after e52 was found to collide with a retired historical planning name ("Integration Registry,"
-    merged into e37 2026-07-06).
-- id: e51
-  title: Always Green — Shift Left, Preflight Hard Block & Fix-or-Log Doctrine
-  wsjf: 7.0
-  bcps: 12
-  capsule_dir: epics/archive/e51-always-green-shift-left
-  mode: capsule
-  status: done
-  wsjf_rationale: BV 8 (solo-dev trust — agents dismiss defects as pre-existing) + TC 5 (active pain)
-    + RR 8 (Shift Left across all seeded projects) / Job 3 ≈ 7.0
-  source: grill-me session 2026-07-06 — Preflight hard block, fix-or-log, banned phrases
-- id: e37
-  title: Reach — Universal Agent Portability
-  wsjf: 7.0
-  bcps: 45
-  capsule_dir: epics/archive/e37-reach
-  mode: capsule
-  status: done
-  source_issue: https://github.com/danielvm-git/bigpowers/issues/52
-  wsjf_rationale: 'BV 8 (AGENTS.md spine + registry unblocks OSS reach) + TC 5 (active) + RR 8 (always-green
-    across runtimes) / Job 3 ≈ 7.0. Merges former e50+e52 into one arc: spine s01–s04 → registry s05–s08
-    → OSS waves s09–s13 → optional Codex s14–s16.'
-- id: e54
-  title: Freeze Catalog Drift — Stable Baseline Before Skill Reclassification
-  wsjf: 6.7
-  bcps: 6
-  capsule_dir: epics/archive/e54-freeze-catalog-drift
-  mode: capsule
-  status: done
-  wsjf_rationale: 'BV 5 (precondition, not direct value) + TC 8 (blocks every later migration phase) +
-    RR 7 (prevents drift-during-migration risk) / Job 3 ≈ 6.7. Phase 0 of the migration sequence.
-
-    '
-  source: 'bigspec architecture.md §1 verdicts the 80-skill catalog DROP as a feature (target ~28 procedures,
-    e56) — that reclassification needs a stable baseline to diff against, not a moving target. Second
-    phase of the bigpowers-to-bigspec migration sequence.
-
-    '
-- id: e55
-  title: Extract Constitution — Consolidate Doctrine into One File
-  wsjf: 6.0
-  bcps: 0
-  capsule_dir: epics/e55-extract-constitution
-  mode: capsule
-  status: done
-  wsjf_rationale: 'BV 6 (single source of rules) + TC 6 (e56 needs a target to move rules into) + RR 6
-    (removes 27-doc restatement drift) / Job 3 ≈ 6.0. Provisional — zero real stories sliced yet, so bcps
-    is 0 (epic.yaml carries a bcps_projected estimate of 7, not a real count, per B9).
-
-    '
-  source: 'bigspec constitution.md — "this file is the only place principles are stated... if a rule appears
-    in two files, this one wins and the other is a bug." architecture.md §1 verdicts bigpowers'' ~27 reference
-    docs DROP in favor of one constitution.md. Third phase of the sequence.
-
-    '
-- id: e58
-  title: Evals Over Compliance — Replace the 94% Gate with Outcome Proof
-  wsjf: 5.3
-  bcps: 0
-  capsule_dir: epics/archive/e58-evals-over-compliance
-  mode: capsule
-  status: done
-  wsjf_rationale: 'BV 6 (proof by outcome, not self-compliance) + TC 4 + RR 6 (removes reliance on a magic-number
-    gate) / Job 3 ≈ 5.3. Provisional — zero real stories sliced yet, so bcps is 0 (epic.yaml carries a
-    bcps_projected estimate of 9).
-
-    '
-  source: 'bigspec constitution Capstone — "self-compliance is not the quality gate... replaces the legacy
-    94% Gherkin self-compliance gate." Depends only on e53 (its own dependency map, e53s03, is the precondition
-    for safely flipping the gate). Sixth phase of the sequence, WSJF-promoted ahead of e56/e57/e59 since
-    its precondition is already built.
-
-    '
-- id: e45
-  title: Quality Core — Skill Hardening & Verification Patterns
-  wsjf: 5.0
-  bcps: 45
-  capsule_dir: epics/archive/e45-quality-core
-  mode: capsule
-  status: done
-  wsjf_rationale: BV 7 (skill quality compounds) + TC 4 (OSS pattern debt) + RR 6 (benchmark/evidence
-    parity) / Job 4 ≈ 5.0. Curated P1 from former e48; P2 optional wave.
-- id: e57
-  title: Adopt OKF Envelope — Apply the Wayfinder Templates Across the Live Repo
-  wsjf: 5.0
-  bcps: 0
-  capsule_dir: epics/e57-adopt-okf-envelope
-  mode: capsule
-  status: scoped
-  wsjf_rationale: 'BV 6 (universal envelope per constitution B8) + TC 4 + RR 5 / Job 3 ≈ 5.0. Provisional
-    — zero real stories sliced yet, so bcps is 0 (epic.yaml carries a bcps_projected estimate of 8). Only
-    depends on e54, not e55/e56 — document-envelope adoption is largely orthogonal to doctrine consolidation
-    or skill reclassification.
-
-    '
-  source: 'bigspec constitution B8 — "every generated file is an OKF bundle... one envelope, one validator."
-    Already has its target shape fully designed — the wayfinder session (24 tickets, 26 templates) produced
-    the blueprint this epic applies. Fifth phase of the sequence.
-
-    '
-- id: e56
-  title: Reclassify Catalog — Purify Skill to Mean Only Procedure
-  wsjf: 3.8
-  bcps: 0
-  capsule_dir: epics/e56-reclassify-catalog
-  mode: capsule
-  status: scoped
-  wsjf_rationale: 'BV 8 (the headline transformation) + TC 5 + RR 6 / Job 5 ≈ 3.8. Highest value in the
-    sequence but the largest job size — reclassifying and safely renaming/merging dozens of skills is
-    real work, not a quick pass. Provisional — zero real stories sliced yet, so bcps is 0 (epic.yaml carries
-    a bcps_projected estimate of 13).
-
-    '
-  source: 'bigspec architecture.md §1 — "a skill is only a procedure — rules move to the constitution,
-    tools move to the kernel... target ≈28 procedures," down from 80. Uses e53s02''s tombstone-alias mechanism
-    for every rename/merge. Fourth phase of the sequence.
-
-    '
-- id: e59
-  title: Absorb Fresh References — Stay in Sync with bigspec's Ongoing Evolution
-  wsjf: 3.7
-  bcps: 0
-  capsule_dir: epics/e59-absorb-fresh-references
-  mode: capsule
-  status: scoped
-  wsjf_rationale: 'BV 4 + TC 3 + RR 4 / Job 3 ≈ 3.7. Lowest in the sequence — an ongoing maintenance capability,
-    not a one-time blocking transformation. Provisional — zero real stories sliced yet, so bcps is 0 (epic.yaml
-    carries a bcps_projected estimate of 6). Intent user-confirmed 2026-07-22 (stay synced with bigspec)
-    — was held at low confidence until then since its content was inferred, not derived from existing
-    bigpowers text the way e54-e58 are.
-
-    '
-  source: 'state.yaml''s 6-phase migration list names this phase but does not define its content. bigspec
-    is a living, separately-evolving repo (architecture.md §8''s own M0-M5 sequence) — this epic is inferred
-    as the ongoing mechanism that keeps bigpowers from drifting away from that target again after e54-e58
-    close it. Sixth and final named phase of the sequence.
-
-    '
-- id: e48
-  title: Foundation — Knowledge Layer + Process Maturity
-  wsjf: 2.5
-  bcps: 36
-  capsule_dir: epics/archive/e48-foundation
-  mode: capsule
-  status: done
-  wsjf_rationale: BV 5 (discoverability + honest sizing) + TC 3 (internal tooling) + RR 4 (OKF/wiki parity)
-    / Job 5 ≈ 2.5. Merges former e45 OKF, e49 wiki, e37 BCP Plus.
+  - id: e84
+    title: AGENTS.md First — One Harness-Neutral Instruction File
+    wsjf: 10.5
+    bcps: 36
+    capsule_dir: epics/e84-agents-md-first
+    mode: capsule
+    status: scoped
+    wsjf_rationale: BV 8 + TC 8 + RR 5 / Job 2 ≈ 10.5
+    source: Playbook value-engineering pass 2026-10-30 — see specs/VALUE-ENGINEERING-playbook-compat.md
+  - id: e83
+    title: Truth in the Cockpit — Fix the Drift the Red Team Found
+    wsjf: 6
+    bcps: 47
+    capsule_dir: epics/archive/e83-truth-in-the-cockpit
+    mode: capsule
+    status: done
+    wsjf_rationale: BV 5 + TC 5 + RR 8 / Job 3 ≈ 6.0
+    source: Playbook value-engineering pass 2026-10-30 — see specs/VALUE-ENGINEERING-playbook-compat.md
+  - id: e85
+    title: Count BCP the 13D Way — A Procedure Any LLM Follows
+    wsjf: 4.3
+    bcps: 42
+    capsule_dir: epics/e85-count-bcp-13d
+    mode: capsule
+    status: scoped
+    wsjf_rationale: BV 5 + TC 3 + RR 5 / Job 3 ≈ 4.3
+    source: Playbook value-engineering pass 2026-10-30 — see specs/VALUE-ENGINEERING-playbook-compat.md
+  - id: e86
+    title: Hooks Enforce — Turn Prose Nevers into Checks
+    wsjf: 4.2
+    bcps: 98
+    capsule_dir: epics/e86-hooks-enforce
+    mode: capsule
+    status: in_progress
+    wsjf_rationale: BV 8 + TC 5 + RR 8 / Job 5 ≈ 4.2
+    source: Playbook value-engineering pass 2026-10-30 — see specs/VALUE-ENGINEERING-playbook-compat.md
+  - id: e49
+    title: Cockpit From the Data — Live in Every Project, No Build
+    wsjf: 2.6
+    bcps: 221
+    capsule_dir: epics/e49-cockpit-from-data
+    mode: capsule
+    status: scoped
+    wsjf_rationale: BV 8 + TC 6 + RR 7 / Job 8 ≈ 2.6
+    source: Cockpit revamp 2026-11-03 — prototype https://claude.ai/artifact/2g8uM6Fhb2R6DMQoqDVL5Q
+  - id: e87
+    title: Agent at the PR — Opt-in Review, Triage and Rollback
+    wsjf: 2.6
+    bcps: 71
+    capsule_dir: epics/e87-agent-at-the-pr
+    mode: capsule
+    status: scoped
+    wsjf_rationale: BV 5 + TC 3 + RR 5 / Job 5 ≈ 2.6
+    source: Playbook value-engineering pass 2026-10-30 — see specs/VALUE-ENGINEERING-playbook-compat.md
+  - id: e88
+    title: Maintain Loop Starts Itself — Bands, Scans, Diagnosis
+    wsjf: 2.4
+    bcps: 80
+    capsule_dir: epics/e88-maintain-loop-starts-itself
+    mode: capsule
+    status: scoped
+    wsjf_rationale: BV 8 + TC 3 + RR 8 / Job 8 ≈ 2.4
+    source: Playbook value-engineering pass 2026-10-30 — see specs/VALUE-ENGINEERING-playbook-compat.md
+  - id: e82
+    title: Fork Innovations — Jujutsu VCS Support + OMP Plugin + Community Credit
+    wsjf: 6
+    bcps: 0
+    capsule_dir: epics/e82-fork-innovations
+    status: done
+    wsjf_rationale: >-
+      BV 7 (real capability gaps — Jujutsu growing, OMP emerging) + TC 5 (favilo built it because
+      they needed it) + RR 6 (community health compounds) / Job 3 ≈ 6.0
+    source: >-
+      Third-party fork audit 2026-09-01 — two forks (favilo/bigpowers by Kevin Oberlies;
+      XcluEzy7/bigpowers) contained upstream-worthy innovations; nine others superseded or passive
+      mirrors.
+  - id: e81
+    title: Agent code economy — 8-rules knowledge distillation
+    wsjf: 4.5
+    bcps: 2
+    capsule_dir: epics/archive/e81-agents-code-economy
+    mode: capsule
+    status: done
+    wsjf_rationale: BV 5 + TC 3 + RR 4 / Job 2 ≈ 6. Ships the 60B-token lesson to every seeded project.
+    source: >-
+      X @ayi_ainotes/status/2084522269745820010 — Vercel engineer, 8-rule AGENTS.md; production
+      warning on rule 1.
+  - id: e80
+    title: Verify arc hardening (#97 +
+    wsjf: 7.5
+    bcps: 10
+    capsule_dir: epics/e80-verify-arc-hardening
+    mode: capsule
+    status: done
+    wsjf_rationale: BV 8 + TC 6 + RR 7 / Job 3 ≈ 7.5. Core verify skills + generalize-fix; GH
+    source: GH
+    github_issues:
+      - 97
+      - 98
+  - id: e79
+    title: Agentic Controlled English (STE-style instruction precision)
+    wsjf: 6
+    bcps: 8
+    capsule_dir: epics/e79-agentic-ste
+    mode: capsule
+    status: done
+    wsjf_rationale: BV 6 + TC 4 + RR 5 / Job 2 ≈ 7.5. Reduces agent misparse loops.
+    source: GH
+  - id: e78
+    title: 'Integration: Cursor — Rules (No Hooks)'
+    wsjf: 7
+    bcps: 0
+    capsule_dir: epics/e78-integration-cursor
+    mode: capsule
+    status: done
+    wsjf_rationale: BV 7 + TC 4 + RR 4 / Job 1 ≈ 15.0. Already supported.
+    source: Research session 2026-07-23. Rules at ~/.cursor/rules/. No hooks.
+  - id: e77
+    title: 'Integration: pi — Skills (No Hooks)'
+    wsjf: 8
+    bcps: 0
+    capsule_dir: epics/e77-integration-pi
+    mode: capsule
+    status: done
+    wsjf_rationale: BV 8 + TC 4 + RR 4 / Job 1 ≈ 16.0. Already supported.
+    source: Research session 2026-07-23. Skills at ~/.pi/agent/skills/.
+  - id: e76
+    title: 'Integration: ZCode — Skills + Plugin Hooks'
+    wsjf: 5
+    bcps: 0
+    capsule_dir: epics/e76-integration-zcode
+    mode: capsule
+    status: done
+    wsjf_rationale: BV 5 + TC 3 + RR 4 / Job 2 ≈ 6.0. Skills + plugin hooks.
+    source: Research session 2026-07-23. Skills at ~/.zcode/skills/. Plugin-scoped hooks.
+  - id: e75
+    title: 'Integration: Augment — Unknown Capabilities'
+    wsjf: 3
+    bcps: 0
+    capsule_dir: epics/e75-integration-augment
+    mode: capsule
+    status: scoped
+    wsjf_rationale: BV 3 + TC 2 + RR 2 / Job 3 ≈ 2.3. Unknown capabilities.
+    source: Research session 2026-07-23. Minimal documentation.
+  - id: e74
+    title: 'Integration: Antigravity CLI — Google''s New CLI'
+    wsjf: 4
+    bcps: 0
+    capsule_dir: epics/e74-integration-antigravity
+    mode: capsule
+    status: done
+    wsjf_rationale: BV 4 + TC 3 + RR 3 / Job 3 ≈ 3.3. Minimal docs.
+    source: Research session 2026-07-23. Google new CLI. 1.7K stars.
+  - id: e73
+    title: 'Integration: Windsurf — Skills + Cascade Hooks'
+    wsjf: 5
+    bcps: 5
+    capsule_dir: epics/e73-integration-windsurf
+    mode: capsule
+    status: done
+    wsjf_rationale: BV 5 + TC 3 + RR 4 / Job 3 ≈ 4.0. Different naming convention.
+    source: Research session 2026-07-23. 12 events with different naming.
+  - id: e72
+    title: 'Integration: CodeBuddy — Skills + 27+ Hook Events'
+    wsjf: 6
+    bcps: 5
+    capsule_dir: epics/e72-integration-codebuddy
+    mode: capsule
+    status: done
+    wsjf_rationale: BV 6 + TC 4 + RR 5 / Job 2 ≈ 7.5. 27+ events.
+    source: Research session 2026-07-23. Full hooks support.
+  - id: e71
+    title: 'Integration: Copilot — Instructions (No Hooks)'
+    wsjf: 4
+    bcps: 4
+    capsule_dir: epics/e71-integration-copilot
+    mode: capsule
+    status: done
+    wsjf_rationale: BV 4 + TC 3 + RR 3 / Job 2 ≈ 5.0. Hooks unknown.
+    source: Research session 2026-07-23. Instructions at .copilot/.
+  - id: e70
+    title: 'Integration: Trae — Skills + Hooks'
+    wsjf: 5
+    bcps: 5
+    capsule_dir: epics/e70-integration-trae
+    mode: capsule
+    status: done
+    wsjf_rationale: BV 5 + TC 3 + RR 4 / Job 2 ≈ 6.0. Claude-compatible.
+    source: Research session 2026-07-23. ByteDance tool. 12K stars.
+  - id: e69
+    title: 'Integration: MiMo Code — Skills + Plugins (No Hooks)'
+    wsjf: 5
+    bcps: 0
+    capsule_dir: epics/e69-integration-mimo-code
+    mode: capsule
+    status: done
+    wsjf_rationale: BV 5 + TC 3 + RR 4 / Job 2 ≈ 6.0. No hooks found.
+    source: Research session 2026-07-23. Xiaomi tool. 12K stars.
+  - id: e68
+    title: 'Integration: Qwen Code — Skills + Full Hooks'
+    wsjf: 6
+    bcps: 5
+    capsule_dir: epics/e68-integration-qwen-code
+    mode: capsule
+    status: done
+    wsjf_rationale: BV 6 + TC 4 + RR 5 / Job 2 ≈ 7.5. 16 events.
+    source: Research session 2026-07-23. Claude-compatible. 26K stars.
+  - id: e67
+    title: 'Integration: Kilo — Skills + Plugin Hooks'
+    wsjf: 5
+    bcps: 5
+    capsule_dir: epics/e67-integration-kilo
+    mode: capsule
+    status: done
+    wsjf_rationale: BV 5 + TC 3 + RR 4 / Job 3 ≈ 4.0. TypeScript plugins.
+    source: Research session 2026-07-23. 26K stars.
+  - id: e66
+    title: 'Integration: Cline — Plugins + Plugin Hooks'
+    wsjf: 5
+    bcps: 5
+    capsule_dir: epics/e66-integration-cline
+    mode: capsule
+    status: done
+    wsjf_rationale: BV 6 + TC 3 + RR 4 / Job 3 ≈ 4.3. VS Code extension.
+    source: Research session 2026-07-23. 65K stars.
+  - id: e65
+    title: 'Integration: Codex CLI — AGENTS.md + Hooks'
+    wsjf: 6
+    bcps: 5
+    capsule_dir: epics/e65-integration-codex
+    mode: capsule
+    status: done
+    wsjf_rationale: BV 8 + TC 4 + RR 5 / Job 2 ≈ 8.5. Claude-compatible.
+    source: Research session 2026-07-23. 101K stars.
+  - id: e64
+    title: 'Integration: Gemini CLI — Extensions + Hooks'
+    wsjf: 6
+    bcps: 0
+    capsule_dir: epics/e64-integration-gemini
+    mode: capsule
+    status: done
+    wsjf_rationale: BV 8 + TC 4 + RR 5 / Job 2 ≈ 8.5. Different naming.
+    source: Research session 2026-07-23. 106K stars.
+  - id: e63
+    title: 'Integration: Claude Code — Skills + Hooks (Primary)'
+    wsjf: 9
+    bcps: 0
+    capsule_dir: epics/e63-integration-claude-code
+    mode: capsule
+    status: done
+    wsjf_rationale: BV 10 + TC 5 + RR 5 / Job 1 ≈ 20.0. Primary integration.
+    source: Research session 2026-07-23. 139K stars.
+  - id: e62
+    title: 'Integration: OpenCode — Skills + No Hooks'
+    wsjf: 4
+    bcps: 4
+    capsule_dir: epics/e62-integration-opencode
+    mode: capsule
+    status: done
+    wsjf_rationale: BV 4 + TC 3 + RR 3 / Job 2 ≈ 5.0. Skills only.
+    source: Research session 2026-07-23. 189K stars.
+  - id: e61
+    title: 'Integration: Hermes Agent — Skills + 3 Hook Systems'
+    wsjf: 5
+    bcps: 0
+    capsule_dir: epics/e61-integration-hermes
+    mode: capsule
+    status: done
+    wsjf_rationale: BV 5 + TC 3 + RR 4 / Job 3 ≈ 4.0. Python plugins.
+    source: Research session 2026-07-23. 219K stars.
+  - id: e60
+    title: Interactive Installer — BMAD-Polished Setup for bigpowers
+    wsjf: 9
+    bcps: 3
+    capsule_dir: epics/e60-interactive-installer
+    mode: capsule
+    status: done
+    wsjf_rationale: >-
+      BV 8 (major UX improvement) + TC 5 (active pain) + RR 5 (reduces install errors) / Job 2
+      (done) ≈ 9.0
+    source: >-
+      Competitive analysis of OpenSpec, BMAD, Spec Kit, GSD. User requested GSD simplicity + BMAD
+      polish. Implemented 2026-07-23.
+  - id: e53
+    title: Establish Migration Baseline — bigpowers-to-bigspec Readiness
+    wsjf: 8
+    bcps: 9
+    capsule_dir: epics/archive/e53-establish-migration-baseline
+    mode: capsule
+    status: done
+    wsjf_rationale: >-
+      BV 6 (unblocks the whole migration) + TC 9 (nothing else can safely start) + RR 9 (closes 3
+      red-teamed NOT READY gaps) / Job 3 ≈ 8.0
+    source: >-
+      Fable wayfinding session (2026-07-18) + red-teamed /audit-plan (NOT READY, 3 blocking gaps) +
+      wayfinder doc-templates session (23 tickets, 25 artifacts, closed). Formerly numbered e52;
+      renumbered to e53 after e52 was found to collide with a retired historical planning name
+      ("Integration Registry," merged into e37 2026-07-06).
+  - id: e51
+    title: Always Green — Shift Left, Preflight Hard Block & Fix-or-Log Doctrine
+    wsjf: 7
+    bcps: 12
+    capsule_dir: epics/archive/e51-always-green-shift-left
+    mode: capsule
+    status: done
+    wsjf_rationale: >-
+      BV 8 (solo-dev trust — agents dismiss defects as pre-existing) + TC 5 (active pain) + RR 8
+      (Shift Left across all seeded projects) / Job 3 ≈ 7.0
+    source: grill-me session 2026-07-06 — Preflight hard block, fix-or-log, banned phrases
+  - id: e37
+    title: Reach — Universal Agent Portability
+    wsjf: 7
+    bcps: 45
+    capsule_dir: epics/archive/e37-reach
+    mode: capsule
+    status: done
+    source_issue: https://github.com/danielvm-git/bigpowers/issues/52
+    wsjf_rationale: >-
+      BV 8 (AGENTS.md spine + registry unblocks OSS reach) + TC 5 (active) + RR 8 (always-green
+      across runtimes) / Job 3 ≈ 7.0. Merges former e50+e52 into one arc: spine s01–s04 → registry
+      s05–s08 → OSS waves s09–s13 → optional Codex s14–s16.
+  - id: e54
+    title: Freeze Catalog Drift — Stable Baseline Before Skill Reclassification
+    wsjf: 6.7
+    bcps: 6
+    capsule_dir: epics/archive/e54-freeze-catalog-drift
+    mode: capsule
+    status: done
+    wsjf_rationale: >
+      BV 5 (precondition, not direct value) + TC 8 (blocks every later migration phase) + RR 7
+      (prevents drift-during-migration risk) / Job 3 ≈ 6.7. Phase 0 of the migration sequence.
+    source: >
+      bigspec architecture.md §1 verdicts the 80-skill catalog DROP as a feature (target ~28
+      procedures, e56) — that reclassification needs a stable baseline to diff against, not a moving
+      target. Second phase of the bigpowers-to-bigspec migration sequence.
+  - id: e55
+    title: Extract Constitution — Consolidate Doctrine into One File
+    wsjf: 6
+    bcps: 0
+    capsule_dir: epics/e55-extract-constitution
+    mode: capsule
+    status: done
+    wsjf_rationale: >
+      BV 6 (single source of rules) + TC 6 (e56 needs a target to move rules into) + RR 6 (removes
+      27-doc restatement drift) / Job 3 ≈ 6.0. Provisional — zero real stories sliced yet, so bcps
+      is 0 (epic.yaml carries a bcps_projected estimate of 7, not a real count, per B9).
+    source: >
+      bigspec constitution.md — "this file is the only place principles are stated... if a rule
+      appears in two files, this one wins and the other is a bug." architecture.md §1 verdicts
+      bigpowers' ~27 reference docs DROP in favor of one constitution.md. Third phase of the
+      sequence.
+  - id: e58
+    title: Evals Over Compliance — Replace the 94% Gate with Outcome Proof
+    wsjf: 5.3
+    bcps: 0
+    capsule_dir: epics/archive/e58-evals-over-compliance
+    mode: capsule
+    status: done
+    wsjf_rationale: >
+      BV 6 (proof by outcome, not self-compliance) + TC 4 + RR 6 (removes reliance on a magic-number
+      gate) / Job 3 ≈ 5.3. Provisional — zero real stories sliced yet, so bcps is 0 (epic.yaml
+      carries a bcps_projected estimate of 9).
+    source: >
+      bigspec constitution Capstone — "self-compliance is not the quality gate... replaces the
+      legacy 94% Gherkin self-compliance gate." Depends only on e53 (its own dependency map, e53s03,
+      is the precondition for safely flipping the gate). Sixth phase of the sequence, WSJF-promoted
+      ahead of e56/e57/e59 since its precondition is already built.
+  - id: e45
+    title: Quality Core — Skill Hardening & Verification Patterns
+    wsjf: 5
+    bcps: 45
+    capsule_dir: epics/archive/e45-quality-core
+    mode: capsule
+    status: done
+    wsjf_rationale: >-
+      BV 7 (skill quality compounds) + TC 4 (OSS pattern debt) + RR 6 (benchmark/evidence parity) /
+      Job 4 ≈ 5.0. Curated P1 from former e48; P2 optional wave.
+  - id: e57
+    title: Adopt OKF Envelope — Apply the Wayfinder Templates Across the Live Repo
+    wsjf: 5
+    bcps: 0
+    capsule_dir: epics/e57-adopt-okf-envelope
+    mode: capsule
+    status: scoped
+    wsjf_rationale: >
+      BV 6 (universal envelope per constitution B8) + TC 4 + RR 5 / Job 3 ≈ 5.0. Provisional — zero
+      real stories sliced yet, so bcps is 0 (epic.yaml carries a bcps_projected estimate of 8). Only
+      depends on e54, not e55/e56 — document-envelope adoption is largely orthogonal to doctrine
+      consolidation or skill reclassification.
+    source: >
+      bigspec constitution B8 — "every generated file is an OKF bundle... one envelope, one
+      validator." Already has its target shape fully designed — the wayfinder session (24 tickets,
+      26 templates) produced the blueprint this epic applies. Fifth phase of the sequence.
+  - id: e56
+    title: Reclassify Catalog — Purify Skill to Mean Only Procedure
+    wsjf: 3.8
+    bcps: 0
+    capsule_dir: epics/e56-reclassify-catalog
+    mode: capsule
+    status: scoped
+    wsjf_rationale: >
+      BV 8 (the headline transformation) + TC 5 + RR 6 / Job 5 ≈ 3.8. Highest value in the sequence
+      but the largest job size — reclassifying and safely renaming/merging dozens of skills is real
+      work, not a quick pass. Provisional — zero real stories sliced yet, so bcps is 0 (epic.yaml
+      carries a bcps_projected estimate of 13).
+    source: >
+      bigspec architecture.md §1 — "a skill is only a procedure — rules move to the constitution,
+      tools move to the kernel... target ≈28 procedures," down from 80. Uses e53s02's
+      tombstone-alias mechanism for every rename/merge. Fourth phase of the sequence.
+  - id: e59
+    title: Absorb Fresh References — Stay in Sync with bigspec's Ongoing Evolution
+    wsjf: 3.7
+    bcps: 0
+    capsule_dir: epics/e59-absorb-fresh-references
+    mode: capsule
+    status: scoped
+    wsjf_rationale: >
+      BV 4 + TC 3 + RR 4 / Job 3 ≈ 3.7. Lowest in the sequence — an ongoing maintenance capability,
+      not a one-time blocking transformation. Provisional — zero real stories sliced yet, so bcps is
+      0 (epic.yaml carries a bcps_projected estimate of 6). Intent user-confirmed 2026-07-22 (stay
+      synced with bigspec) — was held at low confidence until then since its content was inferred,
+      not derived from existing bigpowers text the way e54-e58 are.
+    source: >
+      state.yaml's 6-phase migration list names this phase but does not define its content. bigspec
+      is a living, separately-evolving repo (architecture.md §8's own M0-M5 sequence) — this epic is
+      inferred as the ongoing mechanism that keeps bigpowers from drifting away from that target
+      again after e54-e58 close it. Sixth and final named phase of the sequence.
+  - id: e48
+    title: Foundation — Knowledge Layer + Process Maturity
+    wsjf: 2.5
+    bcps: 36
+    capsule_dir: epics/archive/e48-foundation
+    mode: capsule
+    status: done
+    wsjf_rationale: >-
+      BV 5 (discoverability + honest sizing) + TC 3 (internal tooling) + RR 4 (OKF/wiki parity) /
+      Job 5 ≈ 2.5. Merges former e45 OKF, e49 wiki, e37 BCP Plus.

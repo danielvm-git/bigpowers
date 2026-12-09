@@ -1,3 +1,13 @@
+## [2.96.5](https://github.com/danielvm-git/bigpowers/compare/v2.96.4...v2.96.5) (2026-12-09)
+
+
+### Bug Fixes
+
+* **ci:** skip Deploy for scheduled pipeline runs ([#249](https://github.com/danielvm-git/bigpowers/issues/249)) ([f426e2e](https://github.com/danielvm-git/bigpowers/commit/f426e2e3e6f7f590dc5da0b7a3791d8a31cf1e20))
+* **deps:** bump cross-spawn to 7.1.2 to clear critical advisory ([#245](https://github.com/danielvm-git/bigpowers/issues/245)) ([dc38cbc](https://github.com/danielvm-git/bigpowers/commit/dc38cbcd6d591f9b1041e9f77bb494625b5d011d))
+* **scripts:** run Tier-1 scripts on Node (bp-yaml, trace, blind spots) ([#247](https://github.com/danielvm-git/bigpowers/issues/247)) ([87caaff](https://github.com/danielvm-git/bigpowers/commit/87caafff9799a2ef8673746549f7e491ddbe525a)), closes [#246](https://github.com/danielvm-git/bigpowers/issues/246)
+* **skills:** port ste_lint and grid_tokens to Node ([#248](https://github.com/danielvm-git/bigpowers/issues/248)) ([1e65496](https://github.com/danielvm-git/bigpowers/commit/1e654962abb6a6d18d70e77739bc32e25b65f73e))
+
 ## [2.96.4](https://github.com/danielvm-git/bigpowers/compare/v2.96.3...v2.96.4) (2026-11-26)
 
 
