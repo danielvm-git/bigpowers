@@ -141,11 +141,11 @@ sync_post_regression_guards() {
     fi
   fi
 
-  validate_script="$REPO_ROOT/scripts/validate-skill-yaml.py"
-  if [[ -f "$validate_script" ]] && command -v $PYTHON &>/dev/null; then
-    if ! $PYTHON "$validate_script" > /dev/null 2>&1; then
+  validate_script="$REPO_ROOT/scripts/validate-skill-yaml.js"
+  if [[ -f "$validate_script" ]] && command -v node &>/dev/null; then
+    if ! node "$validate_script" > /dev/null 2>&1; then
       echo "sync-skills: FAIL — YAML frontmatter validation failed" >&2
-      $PYTHON "$validate_script" >&2
+      node "$validate_script" >&2
       exit 1
     fi
   fi

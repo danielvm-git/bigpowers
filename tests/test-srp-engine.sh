@@ -1,21 +1,21 @@
 #!/usr/bin/env bash
 # story: e48s15
-# Tests srp-engine.py functionality
+# Tests srp-engine.js functionality
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
-echo "=== Running srp-engine.py Tests ==="
+echo "=== Running srp-engine.js Tests ==="
 
 # Check if script exists
-if [ ! -f "$REPO_ROOT/scripts/lib/srp-engine.py" ]; then
-  echo "FAIL: scripts/lib/srp-engine.py does not exist"
+if [ ! -f "$REPO_ROOT/scripts/lib/srp-engine.js" ]; then
+  echo "FAIL: scripts/lib/srp-engine.js does not exist"
   exit 1
 fi
 
 # Run dry-run parse on skills/plan-work/SKILL.md
-JSON_OUT=$(python3 "$REPO_ROOT/scripts/lib/srp-engine.py" "$REPO_ROOT/skills/plan-work/SKILL.md" --dry-run)
+JSON_OUT=$(node "$REPO_ROOT/scripts/lib/srp-engine.js" "$REPO_ROOT/skills/plan-work/SKILL.md" --dry-run)
 
 # Validate it is valid JSON and extract fields
 NAME=$(echo "$JSON_OUT" | jq -r '.name')
@@ -57,10 +57,10 @@ if [[ "$MDC_CONTENT" != *"description: \"test desc\""* ]] || [[ "$MDC_CONTENT" !
 fi
 rm -f "$REPO_ROOT/.cursor/rules/test-skill.mdc"
 
-# Test 3: Run full pipeline using --target cursor on srp-engine.py
+# Test 3: Run full pipeline using --target cursor on srp-engine.js
 echo "=== Test 3: Run full pipeline using --target cursor ==="
 rm -f "$REPO_ROOT/.cursor/rules/plan-work.mdc"
-python3 "$REPO_ROOT/scripts/lib/srp-engine.py" "$REPO_ROOT/skills/plan-work/SKILL.md" --target cursor
+node "$REPO_ROOT/scripts/lib/srp-engine.js" "$REPO_ROOT/skills/plan-work/SKILL.md" --target cursor
 
 if [ ! -f "$REPO_ROOT/.cursor/rules/plan-work.mdc" ]; then
   echo "FAIL: .cursor/rules/plan-work.mdc was not created by --target"
@@ -75,27 +75,27 @@ if [[ "$MDC_CONTENT_PW" != *"description:"* ]] || [[ "$MDC_CONTENT_PW" != *"Plan
 fi
 rm -f "$REPO_ROOT/.cursor/rules/plan-work.mdc"
 
-# Test 4: Run full pipeline using --target gemini on srp-engine.py
+# Test 4: Run full pipeline using --target gemini on srp-engine.js
 echo "=== Test 4: Run full pipeline using --target gemini ==="
 rm -rf "$REPO_ROOT/.gemini/extensions/bigpowers/skills/plan-work"
 rm -f "$REPO_ROOT/.gemini/extensions/bigpowers/commands/prompts/plan-work.md"
-GEMINI_EXT_DIR="$REPO_ROOT/.gemini/extensions/bigpowers" GEMINI_SKILLS="$REPO_ROOT/.gemini/extensions/bigpowers/skills" GEMINI_COMMANDS="$REPO_ROOT/.gemini/extensions/bigpowers/commands" python3 "$REPO_ROOT/scripts/lib/srp-engine.py" "$REPO_ROOT/skills/plan-work/SKILL.md" --target gemini
+GEMINI_EXT_DIR="$REPO_ROOT/.gemini/extensions/bigpowers" GEMINI_SKILLS="$REPO_ROOT/.gemini/extensions/bigpowers/skills" GEMINI_COMMANDS="$REPO_ROOT/.gemini/extensions/bigpowers/commands" node "$REPO_ROOT/scripts/lib/srp-engine.js" "$REPO_ROOT/skills/plan-work/SKILL.md" --target gemini
 
 if [ ! -f "$REPO_ROOT/.gemini/extensions/bigpowers/skills/plan-work/SKILL.md" ] || [ ! -f "$REPO_ROOT/.gemini/extensions/bigpowers/commands/prompts/plan-work.md" ]; then
   echo "FAIL: gemini artifacts were not created by --target"
   exit 1
 fi
 
-# Test 5: Run full pipeline using --target pi on srp-engine.py
+# Test 5: Run full pipeline using --target pi on srp-engine.js
 echo "=== Test 5: Run full pipeline using --target pi ==="
 rm -rf "$REPO_ROOT/.pi/skills/plan-work"
 rm -f "$REPO_ROOT/.pi/prompts/plan-work.md"
-PI_SKILLS="$REPO_ROOT/.pi/skills" PI_PROMPTS="$REPO_ROOT/.pi/prompts" python3 "$REPO_ROOT/scripts/lib/srp-engine.py" "$REPO_ROOT/skills/plan-work/SKILL.md" --target pi
+PI_SKILLS="$REPO_ROOT/.pi/skills" PI_PROMPTS="$REPO_ROOT/.pi/prompts" node "$REPO_ROOT/scripts/lib/srp-engine.js" "$REPO_ROOT/skills/plan-work/SKILL.md" --target pi
 
 if [ ! -f "$REPO_ROOT/.pi/skills/plan-work/SKILL.md" ] || [ ! -f "$REPO_ROOT/.pi/prompts/plan-work.md" ]; then
   echo "FAIL: pi artifacts were not created by --target"
   exit 1
 fi
 
-echo "PASS: srp-engine.py parses SKILL.md correctly"
+echo "PASS: srp-engine.js parses SKILL.md correctly"
 exit 0

@@ -33,7 +33,6 @@ const FORBIDDEN = [/^tests\//, /^scripts\/test-/, /^scripts\/golden-/, /^scripts
 const OPTIONAL = new Set([
   'scripts/yaml-tools.py', // comment in lib/bp-yaml.js: the file it replaced
   'scripts/golden-g12-status-consistency.sh', // comment in sync-status-from-epics.sh
-  'scripts/test-setup-no-pyyaml.sh', // docstring in validate-skill-yaml.py
 ]);
 
 function packedFiles() {

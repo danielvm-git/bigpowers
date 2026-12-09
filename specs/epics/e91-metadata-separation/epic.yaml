@@ -23,8 +23,8 @@ stories:
       (R4/R5) now prevents the form returning.
     files:
       - skills/*/SKILL.md
-      - scripts/validate-skill-yaml.py
-    verify: python3 scripts/validate-skill-yaml.py
+      - scripts/validate-skill-yaml.js
+    verify: node scripts/validate-skill-yaml.js
     tags: ["story: e91s01"]
   - id: e91s02
     title: "ADR — metadata: block vs sidecar"
@@ -60,7 +60,7 @@ stories:
       Add an allowlist rule so no non-spec key or HTML comment can enter the
       frontmatter block again; update craft-skill and the docs convention.
     files:
-      - scripts/validate-skill-yaml.py
+      - scripts/validate-skill-yaml.js
       - skills/craft-skill/SKILL.md
       - docs/references/traceability-gate.md
     verify: bash tests/test-skill-frontmatter-strict.sh

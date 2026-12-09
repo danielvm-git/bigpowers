@@ -25,7 +25,6 @@
 #                       specs/ or docs/ (see .npmignore), so that dev-only
 #                       maintenance step has nothing to operate on.
 set -euo pipefail
-source "$(dirname "${BASH_SOURCE[0]}")/lib/python-env.sh"
 
 OKF_MODE=0
 OPN_TARGET=""
@@ -95,8 +94,8 @@ fi
 OKF_FLAG=""
 [[ "$OKF_MODE" -eq 1 ]] && OKF_FLAG="--okf"
 
-# Run srp-engine.py --all to process all skills in Python
-"$PYTHON" "$REPO_ROOT/scripts/lib/srp-engine.py" --all $OKF_FLAG
+# Render every skill through the target adapters (srp-engine.js, Node only).
+node "$REPO_ROOT/scripts/lib/srp-engine.js" --all $OKF_FLAG
 
 # Count generated skills
 skill_count=$(find "$CURSOR_RULES" -maxdepth 1 -name "*.mdc" | wc -l | tr -d ' ')

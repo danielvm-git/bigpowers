@@ -24,7 +24,7 @@ stories:
       rejects (R4 HTML comment, R5 duplicate key) and accepts `#` comments.
       tests/test-skill-frontmatter-strict.sh drives it over fixture trees.
     files:
-      - scripts/validate-skill-yaml.py
+      - scripts/validate-skill-yaml.js
       - tests/test-skill-frontmatter-strict.sh
     verify: bash tests/test-skill-frontmatter-strict.sh
     tags: ["story: e89s01"]

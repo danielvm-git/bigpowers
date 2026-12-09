@@ -2,7 +2,7 @@
 # story: e37s05
 # golden-g14-adapter-dispatch.sh — an adapter that can render must be dispatched.
 #
-# scripts/lib/srp-engine.py builds its dispatch list from targets.yaml entries
+# scripts/lib/srp-engine.js builds its dispatch list from targets.yaml entries
 # carrying a skill.adapter. An adapter that defines render_skill() but is
 # declared `skill: null` therefore never runs during sync, while its install
 # function still reads a rendered directory that is never produced — the target

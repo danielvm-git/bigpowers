@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "setup": "node bin/setup.js",
-    "compliance": "bash scripts/audit-compliance.sh specs/verifications/features && bash scripts/validate-doctrine.sh && python3 scripts/check-skill-links.py",
+    "compliance": "bash scripts/audit-compliance.sh specs/verifications/features && bash scripts/validate-doctrine.sh && node scripts/check-skill-links.js",
     "audit:prod": "npm audit --omit=dev",
     "doctrine": "bash scripts/validate-doctrine.sh",
     "sync": "bash scripts/sync-skills.sh",
@@ -19,7 +19,7 @@
     "site:dev": "cd website && npm run dev",
     "site:build": "cd website && npm run build",
     "site:preview": "cd website && npm run preview",
-    "check:skill-links": "python3 scripts/check-skill-links.py"
+    "check:skill-links": "node scripts/check-skill-links.js"
   },
   "keywords": [
     "skills",
