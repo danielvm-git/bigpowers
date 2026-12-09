@@ -136,6 +136,23 @@ and the shared YAML CLI shrinks that further.
   32 lint runs, edge cases and 3 grid configs). **Tier 1 has no Python left.**
   Step 4 tests: `test_trace_stories.py` moved to `node:test`; other regression tests not yet.
 
+- **Step 3, first slice done (branch `feat/tier1-package-slice`):** `.npmignore` now leaves out `tests/`, `scripts/test-*`,
+  `scripts/golden-*`, `scripts/run-golden-suite.sh` and the MCP/OMP smoke probes (44 script files and 65 test files in git).
+  `bigpowers init` links the shipped `scripts/` tree, so consumer projects stop seeing them. New golden gate `package-contents`
+  (`scripts/test-package-contents.js`) packs with `--dry-run` and fails if a Tier 1 entry point, `bin/*`, the hooks or anything
+  they reference is missing from the package, or if a Tier 2 test ships. Checked end to end: `npm pack` (3.3 MB), install into a
+  clean project, `bigpowers init`, all 28 Tier 1 entry points run (`--help` only reaches the first lines of each), `init --remove`.
+  **Finding:** the Tier 1 closure is clean. The only Tier 1 to Tier 2 edge is `land-branch.sh` calling `sync-skills.sh`, and that call
+  is guarded by `[ -f scripts/sync-skills.sh ]`.
+  **Not done in step 3:**
+  - The render cluster (`sync-skills.sh`, `lib/sync-*`, `adapters/`, generators, validators, ~137 script files) still ships.
+    `lib/install-run.js` runs `sync-skills.sh --distribute-only` for a clone without the render stamp, and `okf-post-sync` and the
+    doc generators sit behind it. Drop it from the package when step 5 ports the renderer.
+  - Moving the link to `.bigpowers/scripts` means rewriting `bash scripts/...` in 46 SKILL.md files, every `→ verify:` line (they
+    also run in this repo, where `scripts/` is real) and the docs. It also fixes `init` refusing a project that already owns a
+    `scripts/` directory. Needs its own decision and PR.
+  - The "Decision needed" above (skills that call `run-verification-gates.sh`, `sync-skills.sh`, `install.sh` from a user project).
+
 ## Already done in this worktree (before this map)
 
 - The global Claude git guard (`block-dangerous-git.sh` + `lib/`) is no longer installed. Install removes stale links and the

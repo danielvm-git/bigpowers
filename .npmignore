@@ -9,3 +9,15 @@ docs/*
 .env
 .env.local
 website/
+
+# Tier 2 (maintainer only): regression tests and golden-gate scripts never run
+# in a user project. `bigpowers init` links the shipped scripts/ tree into the
+# project, so leaving these out keeps that link to what skills actually call.
+# See specs/SCRIPTS_LEAN_MAP_LATEST.md. scripts/test-package-contents.js guards this.
+tests/
+scripts/test-*
+scripts/golden-*
+scripts/run-golden-suite.sh
+scripts/mcp-smoke.ts
+scripts/omp-guard-probe.ts
+scripts/omp-smoke.ts
