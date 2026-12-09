@@ -11,7 +11,7 @@
  * the global options before the subcommand, and decides on (subcommand, args).
  *
  * extensions/omp-hooks.ts holds the same rules in TypeScript;
- * scripts/test-guard-git-normalize.sh fails if the two disagree on any row.
+ * scripts/test-guard-git-normalize.js fails if the two disagree on any row.
  *
  * Rule table (keep in sync with the TS port):
  *   reset     block when any argument is --hard

@@ -31,7 +31,7 @@ MODE="${GIT_GUARDRAILS_MODE:-claude}"
 # or a flag between the subcommand and the destructive option: the destructive
 # tokens are all still there, only their position changed. The rules live in
 # scripts/lib/git-argv.js and are mirrored in extensions/omp-hooks.ts;
-# scripts/test-guard-git-normalize.sh fails if the two disagree on any fixture.
+# scripts/test-guard-git-normalize.js fails if the two disagree on any fixture.
 SELF_PATH="${BASH_SOURCE[0]}"
 # Only pay for realpath when the hook actually is a symlink (installed copies).
 # This hook runs on every tool call, so a spawn per invocation is real latency.

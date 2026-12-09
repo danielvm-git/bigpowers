@@ -1,0 +1,140 @@
+#!/usr/bin/env node
+// story: BUG-2026-11-03-guard-git-flag-normalize
+// test-guard-git-normalize.js — the guard must judge git ARGV, not substrings (#184).
+//
+// Literal patterns miss `git -C repo <destructive>` and `reset -q --hard`: the
+// destructive tokens survive, only their position changes. One fixture table
+// pins four things:
+//
+//   (a) the shell hook (hooks/pre-tool-use.sh) reaches the expected verdict
+//   (b) the TS extension reaches the same verdict, through evaluateBashCall(),
+//       the function the tool_call handler calls, so protected-branch and commit
+//       rules are compared too, not only the destructive-argv table
+//   (c) the two agree with each other on every row
+//   (d) the rules that share the hook (commits, protected branch, JSON
+//       envelopes, the pi/OMP fallback) still behave
+//
+// Both sides run with GIT_BIGPOWERS_LAND stripped: land mode disables the
+// protected-branch block, so an inherited value would let a developer's shell
+// turn a red gate green (BUG-2026-11-03-guard-normalize-parity-vacuous).
+//
+// Both sides also run in a throwaway repo checked out on the row's `branch:`
+// (default: a feature branch): protected-branch rules answer differently on
+// `main` (BUG-2026-11-03-guard-normalize-branch-context).
+//
+// Usage: node scripts/test-guard-git-normalize.js
+
+'use strict';
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const { spawnSync } = require('child_process');
+const { loadYaml } = require('./lib/py-compat.js');
+
+const ROOT = path.resolve(__dirname, '..');
+process.chdir(ROOT);
+const FIXTURE = 'specs/verifications/fixtures/guard-git-normalize.yaml';
+const DEFAULT_BRANCH = 'fix/guard-git-normalize';
+const HOOK = path.join(ROOT, 'hooks/pre-tool-use.sh');
+const PI_HOOK = path.join(ROOT, 'hooks/pre/bash.sh');
+
+const ENV = { ...process.env };
+delete ENV.GIT_BIGPOWERS_LAND;
+
+let pass = 0;
+let fail = 0;
+const ok = (m) => { pass++; console.log(`  PASS: ${m}`); };
+const bad = (m) => { fail++; console.log(`  FAIL: ${m}`); };
+
+function git(repo, ...args) {
+  const r = spawnSync('git', ['-C', repo, ...args], { encoding: 'utf8' });
+  if (r.status !== 0) throw new Error(`git ${args.join(' ')}: ${r.stderr}`);
+}
+
+/** A throwaway repo on `branch`, so the hook resolves that branch as HEAD. */
+function makeRepo(root, branch) {
+  const repo = path.join(root, `repo-${fs.readdirSync(root).length}`);
+  spawnSync('git', ['init', '-q', '-b', 'main', repo], { encoding: 'utf8' });
+  git(repo, 'config', 'user.email', 'fixture@example.com');
+  git(repo, 'config', 'user.name', 'fixture');
+  git(repo, 'commit', '-q', '--allow-empty', '-m', 'init');
+  if (branch !== 'main') git(repo, 'checkout', '-q', '-b', branch);
+  return repo;
+}
+
+function runHook(hook, command, cwd, extraEnv = {}) {
+  return spawnSync('bash', [hook], {
+    input: JSON.stringify({ command }), encoding: 'utf8',
+    env: { ...ENV, ...extraEnv }, cwd,
+  });
+}
+
+console.log('=== test-guard-git-normalize.js ===');
+if (!fs.existsSync(FIXTURE)) {
+  bad(`fixture missing: ${FIXTURE}`);
+  console.log(`${pass} passed, ${fail} failed`);
+  process.exit(1);
+}
+
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'guard-norm-'));
+try {
+  const cases = loadYaml(FIXTURE).cases;
+  const rows = cases.map((c) => ({ command: c.command, branch: c.branch || DEFAULT_BRANCH }));
+
+  // (b) one node start for every row.
+  const probe = spawnSync('node', ['scripts/omp-guard-probe.ts'], { input: JSON.stringify(rows), encoding: 'utf8' });
+  if (probe.status !== 0) {
+    const last = probe.stderr.trim().split('\n').pop().slice(0, 300);
+    bad(`TS probe failed: ${last || 'no stderr'}`);
+  } else {
+    const lines = probe.stdout.trim().split('\n');
+    const ts = JSON.parse(lines[lines.length - 1]);
+    const repos = {};
+    let shellFails = 0, tsFails = 0, disagree = 0;
+    cases.forEach((c, i) => {
+      const { command, branch } = rows[i];
+      repos[branch] = repos[branch] || makeRepo(tmp, branch);
+      const shell = runHook(HOOK, command, repos[branch]).status === 2 ? 'block' : 'allow';
+      if (shell !== c.verdict) { shellFails++; console.log(`  SHELL_FAIL expected=${c.verdict} got=${shell} :: ${command}`); }
+      if (ts[i] !== c.verdict) { tsFails++; console.log(`  TS_FAIL expected=${c.verdict} got=${ts[i]} :: ${command}`); }
+      if (shell !== ts[i]) { disagree++; console.log(`  PARITY_FAIL shell=${shell} ts=${ts[i]} :: ${command}`); }
+    });
+    const n = cases.length;
+    shellFails === 0 ? ok(`(a) shell hook matches all ${n} fixture rows`) : bad(`(a) shell hook missed ${shellFails} of ${n} rows (see above)`);
+    tsFails === 0 ? ok(`(b) TS extension matches all ${n} fixture rows`) : bad(`(b) TS extension missed ${tsFails} of ${n} rows (see above)`);
+    disagree === 0 ? ok(`(c) shell and TS agree on all ${n} rows`) : bad(`(c) shell and TS disagree on ${disagree} of ${n} rows (see above)`);
+  }
+
+  // (d) the rules that share this hook must keep working.
+  const feature = makeRepo(tmp, DEFAULT_BRANCH);
+  const adjacent = (name, want, command) => {
+    const rc = runHook(HOOK, command, feature).status;
+    if (rc !== want) bad(`(d) ${name}: rc=${rc} (want ${want}) — ${command}`);
+  };
+  const FOOTER = ['Co-authored', 'by: agent <agent@example.com>'].join('-');
+  adjacent('plain status allowed', 0, 'git status');
+  adjacent('conventional commit allowed', 0, 'git commit -m "fix(scope): subject"');
+  adjacent('feature push allowed', 0, 'git push origin feature/x');
+  adjacent('non-conventional commit blocked', 2, 'git commit -m "bad message"');
+  adjacent('attribution footer in second -m blocked', 2, `git commit -m "fix(scope): subject" -m "${FOOTER}"`);
+  adjacent('attribution mention in prose still allowed', 0, 'git commit -m "fix(scope): see the Co-authored-by policy"');
+
+  const gem = runHook(HOOK, 'git reset --hard', ROOT, { GIT_GUARDRAILS_MODE: 'gemini' });
+  if (!/"decision": *"deny"/.test(gem.stdout + gem.stderr)) {
+    bad(`(d) gemini mode must emit deny JSON, got: ${(gem.stdout + gem.stderr).slice(0, 120)}`);
+  }
+  const pi = runHook(PI_HOOK, 'git reset --hard', ROOT);
+  if (!/"decision":"block"/.test(pi.stdout + pi.stderr)) {
+    bad(`(d) pi/OMP fallback must emit block JSON, got: ${(pi.stdout + pi.stderr).slice(0, 120)}`);
+  }
+  if (spawnSync('bash', ['-n', 'hooks/pre/bash.sh']).status !== 0) bad('(d) hooks/pre/bash.sh must parse');
+  if (!fs.readFileSync('hooks/pre/bash.sh', 'utf8').includes('classify_git_argv')) {
+    bad('(d) pi/OMP fallback must use the normalized classifier');
+  }
+  if (fail === 0) ok('(d) adjacent rules: commits, pushes, gemini JSON, pi fallback');
+} finally {
+  fs.rmSync(tmp, { recursive: true, force: true });
+}
+
+console.log(`${pass} passed, ${fail} failed`);
+process.exit(fail === 0 ? 0 : 1);

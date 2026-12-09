@@ -2,7 +2,7 @@
 // story: BUG-2026-11-03-guard-normalize-branch-context
 // omp-guard-probe.ts — evaluate shell commands through the extension's guard,
 // so the TypeScript rules can be held to the same fixture table as
-// hooks/pre-tool-use.sh (scripts/test-guard-git-normalize.sh).
+// hooks/pre-tool-use.sh (scripts/test-guard-git-normalize.js).
 //
 // Usage: echo '[{"command":"git status","branch":"main"}, …]' | node scripts/omp-guard-probe.ts
 // Prints a JSON array of "block" | "allow", one per input row.
