@@ -15,6 +15,7 @@ const { yaml } = require('./bp-yaml');
 class PyFloat {
   constructor(value) { this.value = value; }
   toString() {
+    if (Object.is(this.value, -0)) return '-0.0';
     if (Number.isInteger(this.value) && Math.abs(this.value) < 1e16) return this.value.toFixed(1);
     if (Number.isNaN(this.value)) return 'nan';
     if (!Number.isFinite(this.value)) return this.value > 0 ? 'inf' : '-inf';
@@ -87,12 +88,67 @@ const isoNow = () => new Date().toISOString().replace('Z', '000+00:00');
 /** First n code points, like Python's s[:n]. */
 const pySlice = (s, n) => [...String(s)].slice(0, n).join('');
 
-/** Write via temp file + rename, so readers never see a partial file. */
+/**
+ * Replace `file` atomically: write a same-directory temp file, fsync it, rename it over the target,
+ * then fsync the directory. A reader sees the old text or the new text, never a mix, and an
+ * interrupted write never leaves the target truncated (#181). The target's mode is kept.
+ */
 function writeTextAtomic(file, text) {
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  const tmp = path.join(path.dirname(file), `.${path.basename(file)}.${process.pid}.tmp`);
-  fs.writeFileSync(tmp, text);
-  fs.renameSync(tmp, file);
+  const dir = path.dirname(file);
+  fs.mkdirSync(dir, { recursive: true });
+  let mode;
+  try { mode = fs.statSync(file).mode & 0o7777; } catch { /* new file */ }
+  const tmp = path.join(dir, `.${path.basename(file)}.${process.pid}.tmp`);
+  try {
+    const fd = fs.openSync(tmp, 'w', mode);
+    try {
+      fs.writeFileSync(fd, text);
+      fs.fsyncSync(fd);
+    } finally {
+      fs.closeSync(fd);
+    }
+    if (mode !== undefined) fs.chmodSync(tmp, mode);
+    fs.renameSync(tmp, file);
+  } catch (err) {
+    try { fs.unlinkSync(tmp); } catch { /* already gone */ }
+    throw err;
+  }
+  try {
+    const dfd = fs.openSync(dir, 'r');
+    try { fs.fsyncSync(dfd); } finally { fs.closeSync(dfd); }
+  } catch { /* not every platform can fsync a directory */ }
+}
+
+/** round(x, nd): round half to even on the exact binary value, as Python does. */
+function pyRound(x, nd) {
+  const exact = Math.abs(x).toFixed(100);
+  const dot = exact.indexOf('.');
+  const tie = exact[dot + nd + 1] === '5' && /^0*$/.test(exact.slice(dot + nd + 2));
+  if (!tie) return Number(x.toFixed(nd));
+  const kept = nd === 0 ? exact.slice(0, dot) : exact.slice(0, dot + nd + 1);
+  const even = Number(kept[kept.length - 1]) % 2 === 0;
+  const mag = even ? Number(kept) : Number((Number(kept) + 10 ** -nd).toFixed(nd));
+  return x < 0 ? -mag : mag;
+}
+
+/** json.dumps(value, separators=(",", ":")): compact, ensure_ascii, Python float repr. */
+function pyDumpsCompact(value) {
+  if (value instanceof PyFloat) return value.toString();
+  if (Array.isArray(value)) return `[${value.map(pyDumpsCompact).join(',')}]`;
+  if (isPlainObject(value)) {
+    return `{${Object.entries(value).map(([k, v]) => `${asciiJson(k)}:${pyDumpsCompact(v)}`).join(',')}}`;
+  }
+  if (value === undefined) return 'null';
+  return typeof value === 'string' ? asciiJson(value) : JSON.stringify(value);
+}
+
+/** repr() of a str or None, as it appears in a Python f-string with !r. */
+function pyRepr(v) {
+  if (v === null || v === undefined) return 'None';
+  const s = String(v);
+  const quote = s.includes("'") && !s.includes('"') ? '"' : "'";
+  const body = s.replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/\r/g, '\\r').replace(/\t/g, '\\t');
+  return quote + (quote === "'" ? body.replace(/'/g, "\\'") : body) + quote;
 }
 
 /*
@@ -127,5 +183,5 @@ function pyTitle(s) {
 
 module.exports = {
   PyFloat, loadYaml, pyStr, toFloat, pyDumps, pySuffix, pyStem, isoNow, pySlice, writeTextAtomic,
-  PY_WS, pyStrip, pySplitlines, pyTitle,
+  PY_WS, pyStrip, pySplitlines, pyTitle, pyRound, pyDumpsCompact, pyRepr,
 };
