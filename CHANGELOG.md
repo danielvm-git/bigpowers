@@ -1,3 +1,10 @@
+## [2.96.7](https://github.com/danielvm-git/bigpowers/compare/v2.96.6...v2.96.7) (2026-12-09)
+
+
+### Bug Fixes
+
+* **scripts:** run the skill renderer and validators on Node ([#252](https://github.com/danielvm-git/bigpowers/issues/252)) ([cfbac49](https://github.com/danielvm-git/bigpowers/commit/cfbac49c205308e1fd1a1baae0d0fccf1adfbd3b))
+
 ## [2.96.6](https://github.com/danielvm-git/bigpowers/compare/v2.96.5...v2.96.6) (2026-12-09)
 
 
