@@ -1,3 +1,10 @@
+## [2.96.6](https://github.com/danielvm-git/bigpowers/compare/v2.96.5...v2.96.6) (2026-12-09)
+
+
+### Bug Fixes
+
+* **package:** leave Tier 2 tests out of the npm package ([#251](https://github.com/danielvm-git/bigpowers/issues/251)) ([0305c09](https://github.com/danielvm-git/bigpowers/commit/0305c09d213abcbea2bf4437458f426706fdf5d8))
+
 ## [2.96.5](https://github.com/danielvm-git/bigpowers/compare/v2.96.4...v2.96.5) (2026-12-09)
 
 
