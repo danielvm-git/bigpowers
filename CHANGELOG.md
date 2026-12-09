@@ -1,3 +1,10 @@
+## [2.96.9](https://github.com/danielvm-git/bigpowers/compare/v2.96.8...v2.96.9) (2026-12-09)
+
+
+### Bug Fixes
+
+* **scripts:** run the guard parity harness on Node, drop git-argv.py ([f265766](https://github.com/danielvm-git/bigpowers/commit/f265766359893318e9797b153601fb6e86e7c733))
+
 ## [2.96.8](https://github.com/danielvm-git/bigpowers/compare/v2.96.7...v2.96.8) (2026-12-09)
 
 
