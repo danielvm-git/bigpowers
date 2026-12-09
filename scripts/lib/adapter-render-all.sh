@@ -3,7 +3,7 @@
 # adapter-render-all.sh — render every skill through one adapter in a single
 # bash process.
 #
-# srp-engine.py --all used to spawn one `bash` (plus three `jq`) per
+# srp-engine.js --all used to spawn one `bash` (plus three `jq`) per
 # skill×adapter — ~1,539 bash and ~4,600 jq processes from one Python process.
 # On constrained Windows sessions that exhausts process-creation resources: the
 # run dies with STATUS_DLL_INIT_FAILED (0xC0000142) and then hangs on orphaned
@@ -11,7 +11,7 @@
 # the exact same rendering code while collapsing the process count to one per
 # adapter and removing the per-render jq calls.
 #
-# Input is a NUL-delimited stream written by srp-engine.py, five fields per
+# Input is a NUL-delimited stream written by srp-engine.js, five fields per
 # skill in order — name, description, model, body, pi body — each NUL-terminated
 # so field content may contain newlines.
 #

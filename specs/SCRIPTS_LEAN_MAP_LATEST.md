@@ -153,6 +153,24 @@ and the shared YAML CLI shrinks that further.
     `scripts/` directory. Needs its own decision and PR.
   - The "Decision needed" above (skills that call `run-verification-gates.sh`, `sync-skills.sh`, `install.sh` from a user project).
 
+- **Step 5, slice 1 done (branch `feat/tier2-node-port`): the renderer is Node.** `scripts/lib/srp-engine.js` (with the OKF concept page
+  and the Pi link rewrite), `scripts/lib/link-utils.js`, `scripts/validate-skill-yaml.js` and `scripts/check-skill-links.js` replace
+  `srp-engine.py`, `srp_engine_okf.py`, `srp_engine_links.py`, `link_utils.py`, `simple_yaml.py`, `validate-skill-yaml.py` and
+  `check-skill-links.py`. `sync-skills.sh` no longer sources `python-env.sh`. `py-compat.js` gained Python-exact `strip`, `splitlines`,
+  `title` and the `\s` class, because they feed the rendered bytes.
+  Checked: `--dry-run` JSON for all 80 skills with and without `--target pi` (160 runs) and both validators are byte-identical to the
+  Python; 4,000 random Markdown strings give identical link rewrites, code-span blanking, `strip()`, `splitlines()` and `title()`; a full
+  `sync-skills.sh --okf` render of 1,716 files across 17 roots matches the Python render, except the `generate-allure-report` outputs, which
+  changed on purpose (its `REFERENCE.md` still held a Python copy of a script that is Node now). The Python unit tests moved to
+  `tests/srp-engine.test.js` (golden gate `srp-engine-unit`, 35 tests). Golden gate `setup-no-pyyaml` and its script are deleted: the
+  renderer has no PyYAML to fall back from.
+  **Finding:** `okf-add-references.py` writes the `references:` list of the OKF concept pages in a different order on each run (7 to 8 of
+  80 pages differ between two runs, Node render or Python render alike). Not caused by the port. Make the order deterministic when that
+  script is ported.
+  **Python left (all maintainer side):** `check-catalog-drift.py`, `okf-add-references.py`, `run-benchmark.py`, `atomic_write.py`,
+  `git-argv.py` (the Node port is live; its parity harness is Python), the two Hermes hook files (Hermes runs them as Python plugins),
+  the `python-env.sh` users (about 40 shell scripts), `requirements.txt`, and the two `pip install` lines in CI.
+
 ## Already done in this worktree (before this map)
 
 - The global Claude git guard (`block-dangerous-git.sh` + `lib/`) is no longer installed. Install removes stale links and the

@@ -109,7 +109,6 @@ WATCHED=(
   "scripts/lib/blind-spots.js"
   "scripts/lib/run-benchmark.py"
   "scripts/okf-add-references.py"
-  "scripts/lib/srp_engine_okf.py"
 )
 HITS=""
 for f in "${WATCHED[@]}"; do

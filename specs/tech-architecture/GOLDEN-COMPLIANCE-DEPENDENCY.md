@@ -15,7 +15,7 @@ any of the 5 cited docs. That work is out of scope for this story and belongs to
 ## 1. What `compliance` measures
 
 `npm run compliance` runs `scripts/audit-compliance.sh specs/verifications/features`,
-`scripts/validate-doctrine.sh`, and `scripts/check-skill-links.py`. The headline
+`scripts/validate-doctrine.sh`, and `scripts/check-skill-links.js`. The headline
 number is a `PASS/TOTAL` Gherkin scenario count from `specs/verifications/features/`
 (currently reported as e.g. "97% (threshold 94%)"). The project must score at least
 94% for the gate to pass.

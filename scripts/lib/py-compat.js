@@ -95,6 +95,37 @@ function writeTextAtomic(file, text) {
   fs.renameSync(tmp, file);
 }
 
+/*
+ * Python str whitespace (\s, strip(), isspace()) is not JS whitespace: Python adds \x1c-\x1f and
+ * \x85, and leaves out \ufeff. PY_WS is a regex class body, for building patterns.
+ */
+const PY_WS = '\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000';
+const PY_STRIP = new RegExp(`^[${PY_WS}]+|[${PY_WS}]+$`, 'g');
+
+/** str.strip() */
+const pyStrip = (s) => String(s).replace(PY_STRIP, '');
+
+/** str.splitlines(): splits on \n \r \r\n \v \f \x1c-\x1e \x85 \u2028 \u2029, no trailing empty line. */
+function pySplitlines(s) {
+  const lines = String(s).split(/\r\n|[\n\r\x0b\x0c\x1c-\x1e\x85\u2028\u2029]/);
+  if (lines[lines.length - 1] === '') lines.pop();
+  return lines;
+}
+
+/** str.title(): a cased letter is upper after an uncased character, lower after a cased one. */
+function pyTitle(s) {
+  const cased = /[\p{Lu}\p{Ll}\p{Lt}]/u;
+  let prevCased = false;
+  let out = '';
+  for (const ch of String(s)) {
+    const isCased = cased.test(ch);
+    out += isCased ? (prevCased ? ch.toLowerCase() : ch.toUpperCase()) : ch;
+    prevCased = isCased;
+  }
+  return out;
+}
+
 module.exports = {
   PyFloat, loadYaml, pyStr, toFloat, pyDumps, pySuffix, pyStem, isoNow, pySlice, writeTextAtomic,
+  PY_WS, pyStrip, pySplitlines, pyTitle,
 };

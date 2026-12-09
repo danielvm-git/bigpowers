@@ -987,3 +987,13 @@ bugs:
     approach: "One Node CLI (scripts/lib/bp-yaml.js, on js-yaml) for the YAML/JSON reads and writes; port each consumer script's inline python to it; port extract-story-verify.py to Node"
     risk_level: "medium"
     commit_message: "fix(scripts): run consumer-tier scripts on Node, not python3"
+  - id: BUG-2026-12-09-okf-rejects-audit-pass-warn
+    status: fixed
+    severity: medium
+    scope: okf-bundles gate / audit-compliance
+    title: "The OKF validator rejects gate_status pass-warn, so a compliance score of 94-96 turns verification-gates red"
+    file: bugs/BUG-2026-12-09-okf-rejects-audit-pass-warn.md
+    files_changed: "scripts/lib/validate-okf-kinds.sh, tests/test-okf-gate-status.sh, scripts/lib/sync-render.sh"
+    approach: "Accept pass-warn in the validator; test that every status the audit can emit validates; delete the dead bash render_okf_concept"
+    risk_level: "low"
+    commit_message: "fix(okf): accept the pass-warn gate_status the audit writes"
