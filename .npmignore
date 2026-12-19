@@ -5,6 +5,17 @@ node_modules
 specs/
 docs/*
 !docs/templates/
+# Docs that shipped skills link to relatively (../../docs/...). A link target left out of the
+# tarball dangles in npm installs (#258). scripts/test-package-contents.js guards this.
+!docs/AGENTIC-STE.md
+!docs/PRINCIPLES.md
+!docs/countable-story-format.md
+!docs/references/
+docs/references/*
+!docs/references/feathers.md
+!docs/references/fowler.md
+!docs/references/kent-beck.md
+!docs/references/model-profiles.md
 .DS_Store
 .env
 .env.local
