@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 # story: e45s02
 # story: e45s12
 # story: e79s02

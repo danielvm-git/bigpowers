@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: wire-observability
 model: sonnet
 effort: standard

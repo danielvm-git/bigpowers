@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: define-success
 model: haiku
 effort: light

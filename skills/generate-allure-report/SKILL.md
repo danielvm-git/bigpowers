@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: generate-allure-report
 model: sonnet
 effort: standard

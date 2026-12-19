@@ -79,6 +79,9 @@ function parseSkill(skillMdPath) {
     description: get('description', ''),
     effort: get('effort', 'standard'),
     model: get('model', ''),
+    // Pi-native flag (FORK-003): kept out of the system prompt when true;
+    // only the pi adapter renders it back into frontmatter.
+    disableModelInvocation: get('disable-model-invocation', false) === true,
     body,
   };
 }
@@ -146,14 +149,14 @@ function dispatchToAdapter(skillData, target, repoRoot, { spawn = spawnSync, bas
   }
 }
 
-/** One NUL-delimited stream for the whole run: name, description, model, body, pi body per skill. */
+/** One NUL-delimited stream for the whole run: name, description, model, body, pi body, disable-model-invocation per skill. */
 function writeIrStream(records, { linkRewrite = rewriteLinksForPi } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bigpowers-ir-'));
   const streamPath = path.join(dir, 'ir.bin');
   const chunks = [];
   for (const data of records) {
     const piBody = linkRewrite(data.body, data.name);
-    for (const field of [data.name, data.description, data.model, data.body, piBody]) {
+    for (const field of [data.name, data.description, data.model, data.body, piBody, String(data.disableModelInvocation === true)]) {
       chunks.push(Buffer.from(String(field), 'utf8'), Buffer.from([0]));
     }
   }

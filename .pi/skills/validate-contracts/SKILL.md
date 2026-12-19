@@ -1,6 +1,7 @@
 ---
 name: validate-contracts
 model: sonnet
+disable-model-invocation: true
 description: "Assert data shape consistency across system boundaries — live API responses against JSON Schema, key-set comparison across layers, data shape validation for migrations and exports. Catches silent data corruption before deploy."
 ---
 

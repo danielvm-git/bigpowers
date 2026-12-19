@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 # story: e45s31
 # story: e45s14
 name: deepen-architecture
@@ -114,7 +115,6 @@ Run the check before proposing cross-module `source` edges. Convention docs alon
 ## Verify
 
 → verify: `test -f specs/import-boundaries.json && bash scripts/check-import-boundaries.sh`
-
 
 
 <!-- story: e07s02 -->

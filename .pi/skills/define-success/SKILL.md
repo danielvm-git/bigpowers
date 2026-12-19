@@ -1,6 +1,7 @@
 ---
 name: define-success
 model: haiku
+disable-model-invocation: true
 description: "TOMBSTONE — renamed/merged to plan-work. This stub resolves for one release then is removed."
 ---
 

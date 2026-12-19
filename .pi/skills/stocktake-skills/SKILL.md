@@ -1,6 +1,7 @@
 ---
 name: stocktake-skills
 model: sonnet
+disable-model-invocation: true
 description: "Sequential subagent batch audit of the bigpowers skill catalog — Quick Scan (changed only) or Full (all skills). Use during sustain phase, before a major release, or when catalog drift is suspected."
 ---
 

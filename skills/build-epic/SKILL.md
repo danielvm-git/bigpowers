@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: build-epic
 # story: e18s01 e18s02 e18s03 e38s02
 model: sonnet

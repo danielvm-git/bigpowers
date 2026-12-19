@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: seed-conventions
 model: sonnet
 effort: standard

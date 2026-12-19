@@ -61,6 +61,9 @@ render_pi_skill() {
     echo "name: $IR_NAME"
     echo "description: \"$IR_DESC_ESCAPED\""
     [[ -n "$IR_MODEL" ]] && echo "model: $IR_MODEL"
+    # FORK-003: carry the Pi-native flag through the render pipeline so hidden
+    # skills stay out of <available_skills> in the shipped .pi/skills copy.
+    [[ "${IR_DISABLE_MODEL_INVOCATION:-}" == "true" ]] && echo "disable-model-invocation: true"
     echo "---"
     echo ""
     echo "$IR_BODY"

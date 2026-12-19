@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: audit-plan
 model: sonnet
 effort: standard

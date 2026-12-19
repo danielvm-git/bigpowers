@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 # story: e80s02
 name: validate-contracts
 phase: verify

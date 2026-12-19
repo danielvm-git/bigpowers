@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: visual-dashboard
 model: sonnet
 effort: standard

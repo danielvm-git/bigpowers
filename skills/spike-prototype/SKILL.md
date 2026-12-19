@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: spike-prototype
 model: sonnet
 effort: standard

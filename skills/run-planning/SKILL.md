@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: run-planning
 model: sonnet
 effort: standard

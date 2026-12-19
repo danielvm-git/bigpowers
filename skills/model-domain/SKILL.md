@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: model-domain
 model: sonnet
 effort: standard

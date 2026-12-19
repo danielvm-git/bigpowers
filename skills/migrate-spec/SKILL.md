@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: migrate-spec
 model: sonnet
 effort: standard

@@ -1,6 +1,7 @@
 ---
 name: deepen-architecture
 model: sonnet
+disable-model-invocation: true
 description: "Find deepening opportunities in a codebase, informed by the domain language in specs/tech-architecture/tech-stack.md and the decisions in specs/adr/. Use when the user wants to improve architecture, find refactoring opportunities, consolidate tightly-coupled modules, or make a codebase more testable and AI-navigable."
 ---
 
@@ -111,7 +112,6 @@ Run the check before proposing cross-module `source` edges. Convention docs alon
 ## Verify
 
 → verify: `test -f specs/import-boundaries.json && bash scripts/check-import-boundaries.sh`
-
 
 
 <!-- story: e07s02 -->

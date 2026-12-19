@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: inspect-quality
 model: sonnet
 effort: standard

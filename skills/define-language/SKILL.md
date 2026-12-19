@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: define-language
 model: sonnet
 effort: standard

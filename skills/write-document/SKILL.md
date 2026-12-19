@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: write-document
 model: sonnet
 effort: standard

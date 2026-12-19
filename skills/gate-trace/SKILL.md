@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 # story: e80s01
 # story: e45s05
 name: gate-trace

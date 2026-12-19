@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 # story: e45s38
 name: diagnose-stall
 model: haiku

@@ -20,6 +20,9 @@ render_skill() {
       echo "---"
       echo "name: $IR_NAME"
       [[ -n "$IR_MODEL" ]] && echo "model: $IR_MODEL"
+      # FORK-003: carry the Pi-native flag through the render pipeline so hidden
+      # skills stay out of <available_skills> in the shipped .pi/skills copy.
+      [[ "${IR_DISABLE_MODEL_INVOCATION:-}" == "true" ]] && echo "disable-model-invocation: true"
       echo "description: \"$IR_DESC_ESCAPED\""
       echo "---"
       echo ""
@@ -55,6 +58,7 @@ if [[ "${BASH_SOURCE[0]}" == "${0}" ]] && [[ ! -t 0 ]]; then
     IR_MODEL=$(echo "$JSON_INPUT" | jq -r '.model')
     IR_DESCRIPTION=$(echo "$JSON_INPUT" | jq -r '.description')
     IR_BODY=$(echo "$JSON_INPUT" | jq -r '.body')
+    IR_DISABLE_MODEL_INVOCATION=$(echo "$JSON_INPUT" | jq -r '.disableModelInvocation // "false"')
     # Skill files get link-rewritten bodies (relative links repointed from
     # .pi/skills/<name>/ to the shipped source tree); prompts keep the raw body.
     IR_BODY_SKILL=$(echo "$JSON_INPUT" | jq -r '.body_pi_skill // .body')

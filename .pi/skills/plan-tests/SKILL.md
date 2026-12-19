@@ -1,6 +1,7 @@
 ---
 name: plan-tests
 model: opus
+disable-model-invocation: true
 description: "Design a risk-scaled test architecture for an epic before implementation begins. Produces prioritized scenarios, test level distribution, and fixture plans based on TEA and bigpowers principles."
 ---
 

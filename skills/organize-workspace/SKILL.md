@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: organize-workspace
 model: haiku
 effort: standard

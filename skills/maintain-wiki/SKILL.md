@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: maintain-wiki
 model: haiku
 effort: light

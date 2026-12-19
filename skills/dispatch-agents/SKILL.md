@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: dispatch-agents
 model: sonnet
 effort: standard
@@ -117,4 +118,3 @@ Report: which tasks succeeded, which need revision, overall verify status.
 
 ## Verify
 → verify: `test -f skills/dispatch-agents/SKILL.md && test -f scripts/lib/completeness-critic.sh`
-
