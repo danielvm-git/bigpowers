@@ -140,6 +140,9 @@ GOLDEN_GATES=(
   # The validator formatted scores with printf %.1f, which fails under
   # decimal-comma locales (BUG-2026-12-20-okf-printf-locale).
   "okf-locale:bash tests/test-okf-locale.sh:false"
+  # Gemini CLI and Antigravity both installed to ~/.gemini/config/plugins/bigpowers, so the
+  # last one won and uninstalling either removed the other (BUG-2026-12-20-gemini-agy-install-path-clash).
+  "gemini-agy-no-clash:bash tests/test-gemini-agy-no-clash.sh:false"
   # P1: hooks and land-branch.sh block AI attribution, but neither runs when a PR
   # is merged with `gh pr merge`, so the rule was enforced only on the solo-local
   # path. This gate covers the commits a change introduces.

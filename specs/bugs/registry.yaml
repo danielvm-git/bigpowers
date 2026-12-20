@@ -1043,3 +1043,13 @@ bugs:
     approach: "Either run website/scripts/prebuild.mjs before the CI diff (and in sync-skills), or untrack website/src/content/ to match .gitignore and drop it from the diff list"
     risk_level: "low"
     commit_message: "fix(ci): make the website docs drift check real"
+  - id: BUG-2026-12-20-gemini-agy-install-path-clash
+    status: fixed
+    severity: medium
+    scope: installer
+    title: "Gemini CLI and Antigravity install to the same path, ~/.gemini/config/plugins/bigpowers"
+    file: bugs/BUG-2026-12-20-gemini-agy-install-path-clash.md
+    files_changed: "scripts/lib/install-targets-a.sh, scripts/lib/install-helpers.js, scripts/check-host-artifacts.sh, bin/setup.js, scripts/install.sh"
+    approach: "Install Gemini CLI to ~/.gemini/extensions/bigpowers (where it loads extensions); keep Antigravity at config/plugins; migrate only Gemini's own old link"
+    risk_level: "medium"
+    commit_message: "fix(installer): stop Gemini CLI and Antigravity sharing one install path"

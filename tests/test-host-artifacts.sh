@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # story: e89s05
 # Installed-artifact conformance: after a real install into a scratch HOME, every host finds the
-# shape it documents (Claude Code, pi, Cursor, Gemini CLI / Antigravity), and the check fails
+# shape it documents (Claude Code, pi, Cursor, Gemini CLI, Antigravity), and the check fails
 # when each shape is broken. Issue #213.
 set -euo pipefail
 
@@ -44,7 +44,14 @@ plug="$WORK/home/.gemini/config/plugins/bigpowers"
 cp -RL "$plug" "$WORK/plug-copy" && rm "$plug" && mv "$WORK/plug-copy" "$plug"
 bash "$CHECK" "$WORK/home" >/dev/null 2>&1 && ok "T4a copied plugin still conforms" || bad "T4a copy breaks the check"
 node -e "const f='$plug/plugin.json',j=require(f);j.version='0.0.0';require('fs').writeFileSync(f,JSON.stringify(j))"
-expect_fail "T4 plugin version drift" "version"
+expect_fail "T4 plugin version drift" "antigravity.*version"
+
+# T4b — Gemini CLI extension: wrong version is caught, and it is a separate path from Antigravity.
+gem="$WORK/home/.gemini/extensions/bigpowers"
+cp -RL "$gem" "$WORK/gem-copy" && rm "$gem" && mv "$WORK/gem-copy" "$gem"
+node -e "const f='$gem/gemini-extension.json',j=require(f);j.version='0.0.0';require('fs').writeFileSync(f,JSON.stringify(j))"
+expect_fail "T4b gemini extension version drift" "gemini.*version"
+node -e "const f='$gem/gemini-extension.json',j=require(f);j.version=require('$REPO_ROOT/package.json').version;require('fs').writeFileSync(f,JSON.stringify(j))"
 
 # T5 — frontmatter: a skill whose name differs from its directory is caught (pi + Claude Code both key on it).
 node -e "const f='$plug/plugin.json',j=require(f);j.version=require('$REPO_ROOT/package.json').version;require('fs').writeFileSync(f,JSON.stringify(j))"
