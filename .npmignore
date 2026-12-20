@@ -29,6 +29,8 @@ tests/
 scripts/test-*
 scripts/golden-*
 scripts/run-golden-suite.sh
+scripts/run-host-conformance.sh
+scripts/check-host-artifacts.sh
 scripts/mcp-smoke.ts
 scripts/omp-guard-probe.ts
 scripts/omp-smoke.ts

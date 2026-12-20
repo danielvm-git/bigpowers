@@ -50,6 +50,10 @@ GOLDEN_GATES=(
   # bigpowers' own repo against its own package.json is the natural gate.
   "g16-spec-version-gap-selftest:bash scripts/golden-g16-spec-version-gap.sh --self-test:false"
   "g16-spec-version-gap:bash scripts/golden-g16-spec-version-gap.sh:false"
+  # Issue #213 / e89s04: every host check from a scratch HOME, so dev-machine leftovers cannot mask a defect.
+  "host-conformance-selftest:bash tests/test-run-host-conformance.sh:false"
+  "host-artifacts-selftest:bash tests/test-host-artifacts.sh:false"
+  "host-conformance:bash scripts/run-host-conformance.sh:false"
   "target-contracts:bash scripts/test-target-contracts.sh:false"
   # Registry-driven replacements for the 25 hand-written per-target scripts.
   "install-hub:bash scripts/test-install-hub.sh:false"

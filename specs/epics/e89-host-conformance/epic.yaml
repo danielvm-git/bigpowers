@@ -56,7 +56,7 @@ stories:
     tags: ["story: e89s03"]
   - id: e89s04
     title: single run-host-conformance entrypoint + sandboxed $HOME fixture
-    status: todo
+    status: done
     bcps: 3
     description: >
       One command runs every host check from a scratch HOME so dev-machine
@@ -68,7 +68,7 @@ stories:
     tags: ["story: e89s04"]
   - id: e89s05
     title: Claude Code / Cursor / Gemini CLI / Antigravity artifact conformance
-    status: todo
+    status: done
     bcps: 3
     description: >
       Assert each host's documented artifact shape (`.claude/skills/<name>/SKILL.md`,
