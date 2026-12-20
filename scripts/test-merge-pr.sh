@@ -64,6 +64,14 @@ run() {
   OUT="$(cd "$CLONE" && PATH="$BIN:$PATH" FX="$FX" GHLOG="$GHLOG" bash "$MERGE" "$@" 2>&1)" || CODE=$?
 }
 
+# run_without_node <args...>: the classifier cannot start, so it gives no verdict at all
+NONODE="$TMP/nonode"; mkdir -p "$NONODE"
+for t in bash env jq git sed cat head dirname grep tr mktemp; do ln -s "$(command -v "$t")" "$NONODE/$t"; done
+run_without_node() {
+  : > "$GHLOG"; CODE=0
+  OUT="$(cd "$CLONE" && PATH="$BIN:$NONODE" FX="$FX" GHLOG="$GHLOG" bash "$MERGE" "$@" 2>&1)" || CODE=$?
+}
+
 merged() { grep -q '^pr merge' "$GHLOG"; }
 
 expect() {
@@ -117,6 +125,9 @@ expect "a base without a readable policy is handed to the human" 3 no
 pr 12 0 "all pass" hooks/pre-tool-use.sh; run 12
 expect "a loosened working-tree policy does not lower the tier" 3 no
 ( cd "$CLONE" && git checkout -q -- specs/risk-paths.yaml )
+
+pr 15 0 "all pass" docs/x.md;           run_without_node 15
+expect "no verdict from the classifier is handed to the human" 3 no
 
 echo "-- the PR itself"
 printf '{"baseRefName":"main","headRefOid":"%s","state":"CLOSED","isDraft":false,"url":"u"}\n' "$SHA" > "$FX/view-13.json"

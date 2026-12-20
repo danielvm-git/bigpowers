@@ -58,8 +58,8 @@ classify() {
   else
     verdict="{\"tier\":\"high\",\"reasons\":[{\"file\":null,\"rule\":\"classify_error\",\"tier\":\"high\",\"detail\":\"cannot read origin/$BASE\"}]}"
   fi
-  TIER="$(jq -r '.tier // "high"' <<<"$verdict" 2>/dev/null)" || TIER=high
-  case "$TIER" in low|medium|high) ;; *) TIER=high ;; esac
+  TIER="$(jq -r '.tier // "high"' <<<"$verdict" 2>/dev/null || true)"
+  case "$TIER" in low|medium|high) ;; *) TIER=high ;; esac   # empty, garbage or unknown: high
   VERDICT="$verdict"
 }
 
