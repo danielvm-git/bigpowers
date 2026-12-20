@@ -1,3 +1,10 @@
+# [2.99.0](https://github.com/danielvm-git/bigpowers/compare/v2.98.0...v2.99.0) (2026-12-20)
+
+
+### Features
+
+* **ci:** reintroduce historical host defects as fixtures (e89s07) ([#263](https://github.com/danielvm-git/bigpowers/issues/263)) ([21130ce](https://github.com/danielvm-git/bigpowers/commit/21130ce039fbe05a350ea74e97b17833acf311c1)), closes [#121](https://github.com/danielvm-git/bigpowers/issues/121) [#123](https://github.com/danielvm-git/bigpowers/issues/123) [#208](https://github.com/danielvm-git/bigpowers/issues/208) [#173](https://github.com/danielvm-git/bigpowers/issues/173) [#213](https://github.com/danielvm-git/bigpowers/issues/213) [#213](https://github.com/danielvm-git/bigpowers/issues/213)
+
 # [2.98.0](https://github.com/danielvm-git/bigpowers/compare/v2.97.0...v2.98.0) (2026-12-20)
 
 
