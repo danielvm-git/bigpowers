@@ -5,7 +5,7 @@ wsjf: 1.6
 bcps: 34
 capsule_dir: epics/e94-merge-by-risk
 mode: capsule
-status: scoped
+status: in_progress
 sliced: '2026-12-20'
 wsjf_rationale: >-
   BV 5 + TC 3 + RR 5 / Job 8 = 1.6. Today release-branch lets the agent merge any PR once its own gates
@@ -48,7 +48,7 @@ design:
 stories:
 - id: e94s01
   title: Every PR gets a merge tier from the files it changes
-  status: todo
+  status: in_progress
   bcps: 8
   bcp_13d: none — planning estimate, recount with the e85 procedure
   risk: P1
