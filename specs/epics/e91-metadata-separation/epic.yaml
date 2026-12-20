@@ -1,7 +1,7 @@
 id: e91
 title: "Move bigpowers metadata out of the Agent Skills frontmatter contract"
 status: in_progress
-wsjf: 6.0
+wsjf: 7.0
 bcps: 8
 mode: capsule
 wsjf_rationale: >

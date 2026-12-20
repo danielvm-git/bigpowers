@@ -806,7 +806,7 @@ epics:
   e75:
     status: backlog
     title: 'Integration: Augment — Unknown Capabilities'
-    wsjf: 3.0
+    wsjf: 2.3
     total_bcps: 0
   e76:
     status: done
@@ -881,22 +881,22 @@ epics:
   e90:
     status: in_progress
     title: "Single-channel distribution driven by one target manifest"
-    wsjf: 7.5
+    wsjf: 8.0
     total_bcps: 12
   e91:
     status: in_progress
     title: "Move bigpowers metadata out of the Agent Skills frontmatter contract"
-    wsjf: 6.0
+    wsjf: 7.0
     total_bcps: 8
   e50:
     status: in_progress
     title: "bigpowers doctor — self-diagnose host integration defects"
-    wsjf: 6.0
+    wsjf: 7.0
     total_bcps: 8
   e52:
     status: in_progress
     title: "MCP integration profile — one config source projected per host"
-    wsjf: 5.0
+    wsjf: 6.0
     total_bcps: 8
 
 stories:
