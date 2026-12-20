@@ -206,7 +206,7 @@ install_hermes() {
 
   echo "Hermes Agent → context bridge $HERMES_CONFIG"
   source "$REPO_ROOT/scripts/lib/context-wire.sh"
-  wire_context_mode config-bridge "$HERMES_CONFIG" "instructions" "AGENTS.md"
+  wire_context_mode config-bridge "" "$HERMES_CONFIG" "instructions" "AGENTS.md"
 
   if [[ -d "$REPO_ROOT/scripts/hooks/hermes/gateway/session-log" ]]; then
     echo "Hermes Agent hook templates → $HERMES_HOOKS_DIR/ (copy paths into config to enable)"

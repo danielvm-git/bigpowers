@@ -56,7 +56,7 @@ while IFS= read -r row; do
   case "$mode" in
     symlink) wire_context_mode symlink "$file" ;;
     copy) wire_context_mode copy "$file" ;;
-    config-bridge) wire_context_mode config-bridge "$bridge_file" "$bridge_key" "$agents_src" ;;
+    config-bridge) wire_context_mode config-bridge "" "$bridge_file" "$bridge_key" "$agents_src" ;;
   esac
   echo "wired $id → $dest"
 done < <(yq -o=json '.targets[] | select(.context != null)' "$TARGETS_FILE" | jq -c '.')

@@ -46,7 +46,7 @@ render_skill() {
 
 wire_context() {
   source "$(dirname "${BASH_SOURCE[0]}")/../lib/context-wire.sh"
-  wire_context_mode config-bridge ".hermes/config.yaml" "instructions" "AGENTS.md"
+  wire_context_mode config-bridge "" ".hermes/config.yaml" "instructions" "AGENTS.md"
 }
 
 if [[ "${BASH_SOURCE[0]}" == "${0}" ]] && [[ ! -t 0 ]]; then
