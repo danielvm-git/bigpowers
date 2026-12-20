@@ -13,6 +13,7 @@ Today the agent merges any PR once its own gates pass. This story adds the one s
 - For `low` and `medium`, it MUST merge with `--squash` only when `gh pr checks` exits 0.
 - `--dry-run` MUST print the decision and never merge.
 - A classifier error MUST be handled as `high`.
+- The test's `gh` shim MUST also answer `gh api repos/{owner}/{repo}/pulls/N/files`, so the real classifier runs end to end instead of being stubbed.
 
 ## Decisions to confirm
 

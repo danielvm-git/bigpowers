@@ -48,7 +48,7 @@ design:
 stories:
 - id: e94s01
   title: Every PR gets a merge tier from the files it changes
-  status: in_progress
+  status: done
   bcps: 8
   bcp_13d: none — planning estimate, recount with the e85 procedure
   risk: P1

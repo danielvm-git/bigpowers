@@ -1,19 +1,20 @@
 active_flow: build_epic
 active_epic: e94
-active_story: e94s01
+active_story: e94s02
 bug_id: null
 bigpowers_version: 2.99.1
 bug_cycle: null
 handoff:
-  next_skill: develop-tdd
+  next_skill: release-branch
   context: >-
-    e94 merge-by-risk planned (5 stories, 34 BCP, status scoped): scope fr-42, capsule
-    specs/epics/e94-merge-by-risk. Not yet registered in release-plan.yaml; uncommitted on
-    danielvm-git/plan-merge-by-risk.
+    e94s01 done and audited (44 tests, replay 6/3/31). Branch danielvm-git/plan-merge-by-risk has
+    plan + s01, not pushed. The PR is high risk by its own policy (adds classify-pr-risk and
+    risk-paths.yaml): the human merges. Next story: e94s02 merge-pr.sh.
   epic: e94
 epic_cycle:
-  step: 2
+  step: 7
   story_bcps: 8
+  audit_result: pass
 decisions:
   - gate: baseline-preflight-2026-11-26
     reason: >-
