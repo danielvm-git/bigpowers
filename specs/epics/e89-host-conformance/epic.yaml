@@ -2,7 +2,7 @@ id: e89
 title: "Host conformance harness — no host-visible warning may pass CI"
 status: active
 wsjf: 9.0
-bcps: 12
+bcps: 18
 mode: capsule
 wsjf_rationale: >
   BV 8 + TC 5 + RR 7 / Job 2 ≈ 10. Four host-integration defects in six months
@@ -79,3 +79,39 @@ stories:
       - tests/fixtures/host-artifacts/
     verify: bash scripts/run-host-conformance.sh
     tags: ["story: e89s05"]
+  - id: e89s06
+    title: MCP startup conformance (shipped config, runtime deps, project-server policy)
+    status: todo
+    bcps: 3
+    description: >
+      The shipped `.mcp.json` must start `bigpowers-mcp` the way each host spawns it, from
+      a scratch HOME and an arbitrary project cwd: no VS Code-only placeholders
+      (`${workspaceFolder}`), every runtime dependency resolvable from the installed
+      package, `bigpowers-mcp started` on stderr, zero `Ignored settings` and zero
+      `blocked: project server` for the documented default config (#123, #213). Asserts
+      against the real installed tree, not bigpowers' own model of it.
+    files:
+      - scripts/check-host-mcp.sh
+      - tests/test-host-mcp.sh
+      - scripts/run-host-conformance.sh
+    verify: bash tests/test-host-mcp.sh && bash scripts/run-host-conformance.sh
+    tags: ["story: e89s06"]
+  - id: e89s07
+    title: Historical defects reintroduced as fixtures (#121, #123, #208)
+    status: todo
+    bcps: 3
+    description: >
+      #213 acceptance: the entrypoint "fails on each of the four historical defects,
+      reintroduced as fixtures". #173 (duplicate frontmatter key) is covered by e89s04.
+      Add one fixture per remaining defect and assert `run-host-conformance.sh --root`
+      fails on it for the right reason: #121 (extension re-registers every prompt-template
+      command, so each slash command appears twice), #123 (`${workspaceFolder}` cwd and
+      unhoisted MCP runtime deps), #208 (two install channels own the same host, 80 name
+      collisions). Each fixture is the minimal tree that reproduces the defect, so the
+      gate cannot pass vacuously.
+    files:
+      - tests/fixtures/host-defects/
+      - tests/test-host-defect-fixtures.sh
+      - scripts/run-host-conformance.sh
+    verify: bash tests/test-host-defect-fixtures.sh
+    tags: ["story: e89s07"]
