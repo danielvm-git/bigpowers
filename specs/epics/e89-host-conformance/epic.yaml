@@ -81,7 +81,7 @@ stories:
     tags: ["story: e89s05"]
   - id: e89s06
     title: MCP startup conformance (shipped config, runtime deps, project-server policy)
-    status: todo
+    status: done
     bcps: 3
     description: >
       The shipped `.mcp.json` must start `bigpowers-mcp` the way each host spawns it, from
