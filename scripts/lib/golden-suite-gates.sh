@@ -54,6 +54,7 @@ GOLDEN_GATES=(
   "host-conformance-selftest:bash tests/test-run-host-conformance.sh:false"
   "host-artifacts-selftest:bash tests/test-host-artifacts.sh:false"
   "host-mcp-selftest:bash tests/test-host-mcp.sh:false"
+  "host-defect-fixtures-selftest:bash tests/test-host-defect-fixtures.sh:false"
   "host-conformance:bash scripts/run-host-conformance.sh:false"
   "target-contracts:bash scripts/test-target-contracts.sh:false"
   # Registry-driven replacements for the 25 hand-written per-target scripts.

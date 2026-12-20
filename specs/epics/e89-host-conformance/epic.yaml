@@ -98,7 +98,7 @@ stories:
     tags: ["story: e89s06"]
   - id: e89s07
     title: Historical defects reintroduced as fixtures (#121, #123, #208)
-    status: todo
+    status: done
     bcps: 3
     description: >
       #213 acceptance: the entrypoint "fails on each of the four historical defects,
@@ -112,6 +112,7 @@ stories:
     files:
       - tests/fixtures/host-defects/
       - tests/test-host-defect-fixtures.sh
+      - scripts/check-host-commands.sh
       - scripts/run-host-conformance.sh
     verify: bash tests/test-host-defect-fixtures.sh
     tags: ["story: e89s07"]
