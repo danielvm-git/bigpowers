@@ -193,9 +193,13 @@ print(s)
     EXIT_CODE=1; return
   }
 
-  printf "${GREEN}PASS${NC} %s (score=%.1f, gate=%s, threshold=%.1f)\n" \
-    "$name" "$score" "$gs" \
-    "$(echo "$fm" | $PYTHON -c "import json,sys; d=json.load(sys.stdin); print(d.get('threshold',0))" 2>/dev/null)"
+  # Format numbers in Python: bash printf "%.1f" follows LC_NUMERIC/LC_ALL and rejects
+  # "0.77" under decimal-comma locales (BUG-2026-12-20-okf-printf-locale).
+  local score_txt threshold_txt
+  score_txt="$($PYTHON -c "import sys; print('%.1f' % float(sys.argv[1]))" "$score")"
+  threshold_txt="$(echo "$fm" | $PYTHON -c "import json,sys; d=json.load(sys.stdin); print('%.1f' % float(d.get('threshold',0)))" 2>/dev/null)"
+  printf "${GREEN}PASS${NC} %s (score=%s, gate=%s, threshold=%s)\n" \
+    "$name" "$score_txt" "$gs" "$threshold_txt"
 }
 
 validate_receipts() {
