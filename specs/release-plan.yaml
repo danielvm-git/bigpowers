@@ -35,15 +35,44 @@ build_order:
   - e50
   - e91
   - e52
-  - e57
-  - e85
   - e86
   - e56
-  - e59
   - e49
   - e87
   - e88
-  - e75
+build_order_notes:
+  date: '2026-12-20'
+  rule: >-
+    WSJF order, except where an epic depends on another or the A/B evidence contradicts the score
+    (TRUE-NORTH_LATEST.md: prove it or delete it). Two old BCP scales are mixed here, so dates are not
+    forecast.
+  e50_before_e91: WSJF tie at 7.0; e50 has less work left.
+  e91_split: >-
+    Build only e91s02 (the ADR) in e91's slot. e91s03 and e91s04 depend on e56, so metadata is not
+    migrated on skills that e56 deletes.
+  e86_e56_promoted: >-
+    Ahead of e57 and e85. The 2026-11-03 A/B run (120 runs, pi-docker, deepseek-v4.1-flash, k=10) had
+    bigpowers at 0.97 pass vs 0.98 vanilla, at 2.0x the cost and 1.7x the lead time
+    (benchmarks/reports/AB-2026-11-03-pi-docker-flash-k10-hard.yaml). e86 adds mechanical checks; e56
+    cuts the catalog using that data. Tasks were mostly easy, so the result is not final.
+  e86s05_cut: e56 ends the catalog freeze that e86s05 guarded (VALUE-ENGINEERING §9 decision 2).
+parked:
+  - id: e57
+    reason: Reorganises internals with no user-facing gain until evals show the core helps (TRUE-NORTH §4).
+    resume_when: e56 has cut the catalog and a rerun of the A/B suite shows a positive delta.
+  - id: e85
+    reason: >-
+      Adds sizing ceremony that has never been measured; cycle-times.yaml had 0 story entries when
+      TRUE-NORTH was written. BCP stays optional.
+    resume_when: The cycle-time ledger holds enough measured stories to calibrate against.
+  - id: e59
+    reason: Depends on e57 and fails the maturity check (VALUE-ENGINEERING §6).
+    resume_when: e57 resumes.
+  - id: e75
+    reason: >-
+      The capsule targets aaditmshah/augment, a 2019 JavaScript library, not the Augment Code agent.
+      TRUE-NORTH also stops new per-tool adapters.
+    resume_when: Someone confirms the real target (likely augmentcode/auggie) and that it needs more than AGENTS.md.
 renumbered:
   note: >-
     e50 and e52 earlier named other, retired epics (Codex reach / AGENTS.md spine and Integration
@@ -157,13 +186,13 @@ epics:
     bcps: 42
     capsule_dir: epics/e85-count-bcp-13d
     mode: capsule
-    status: scoped
+    status: deferred
     wsjf_rationale: BV 5 + TC 3 + RR 5 / Job 3 ≈ 4.3
     source: Playbook value-engineering pass 2026-10-30 — see specs/VALUE-ENGINEERING-playbook-compat.md
   - id: e86
     title: Hooks Enforce — Turn Prose Nevers into Checks
     wsjf: 4.2
-    bcps: 98
+    bcps: 83
     capsule_dir: epics/e86-hooks-enforce
     mode: capsule
     status: in_progress
@@ -274,7 +303,7 @@ epics:
     bcps: 0
     capsule_dir: epics/e75-integration-augment
     mode: capsule
-    status: scoped
+    status: deferred
     wsjf_rationale: BV 3 + TC 2 + RR 2 / Job 3 ≈ 2.3. Unknown capabilities.
     source: Research session 2026-07-23. Minimal documentation.
   - id: e74
@@ -516,7 +545,7 @@ epics:
     bcps: 0
     capsule_dir: epics/e57-adopt-okf-envelope
     mode: capsule
-    status: scoped
+    status: deferred
     wsjf_rationale: >
       BV 6 (universal envelope per constitution B8) + TC 4 + RR 5 / Job 3 ≈ 5.0. Provisional — zero
       real stories sliced yet, so bcps is 0 (epic.yaml carries a bcps_projected estimate of 8). Only
@@ -548,7 +577,7 @@ epics:
     bcps: 0
     capsule_dir: epics/e59-absorb-fresh-references
     mode: capsule
-    status: scoped
+    status: deferred
     wsjf_rationale: >
       BV 4 + TC 3 + RR 4 / Job 3 ≈ 3.7. Lowest in the sequence — an ongoing maintenance capability,
       not a one-time blocking transformation. Provisional — zero real stories sliced yet, so bcps is

@@ -1,7 +1,7 @@
 ---
 type: Index
-generated_at: 2026-12-20T18:48:23.440000+00:00
-total_concepts: 195
+generated_at: 2026-12-20T19:04:11.318000+00:00
+total_concepts: 194
 ---
 
 # Codebase Wiki — Story Traceability
@@ -182,7 +182,6 @@ Auto-generated OKF bundle from trace-stories.sh.
 | [e86s02](./e86s02.md) | Tests are locked during a fix after the RED commit | high | 11 |
 | [e86s03](./e86s03.md) | Secrets are blocked before commit | low | 1 |
 | [e86s04](./e86s04.md) | Production deploys ask before running | low | 1 |
-| [e86s05](./e86s05.md) | Catalog freeze is enforced, not advisory | medium | 3 |
 | [e87s01](./e87s01.md) | Opt-in agent review on every PR | high | 3 |
 | [e87s02](./e87s02.md) | Failed CI builds get an agent triage note | low | 1 |
 | [e87s03](./e87s03.md) | deploy gains a rehearsed rollback and risk-tier autonomy | medium | 4 |

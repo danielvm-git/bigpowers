@@ -83,4 +83,7 @@ stories:
   - docs/templates/AGENTS.md
   - docs/references/agent-config-files-and-okf.md
   tasks: e84s02-tasks.yaml
-  verify: bash scripts/run-story-verify.sh e84s02
+  verify: >-
+    grep -q -- '--claude-only' skills/seed-conventions/SKILL.md && grep -qiE 'AGENTS\.md.*by default|by default.*AGENTS\.md' skills/seed-conventions/SKILL.md && bash scripts/run-skill-verify.sh skills/seed-conventions
+    && grep -q 'CLAUDE.local.md' skills/seed-conventions/REFERENCE.md
+    && grep -q 'instructionFiles' docs/references/agent-config-files-and-okf.md && grep -q '2.1.277' docs/references/agent-config-files-and-okf.md

@@ -1,7 +1,7 @@
 # Traceability Matrix
 
-**Generated:** 2026-12-20 18:48:23 UTC
-**Total stories:** 195
+**Generated:** 2026-12-20 19:04:11 UTC
+**Total stories:** 194
 **Tagged stories:** 166
 **Dark stories:** 0
 **Orphan tags:** 144
@@ -10,8 +10,8 @@
 ## Oracle Stats
 
 - **High** (explicit tag): 957
-- **Medium** (file heuristic): 2952
-- **Low** (task reference): 119
+- **Medium** (file heuristic): 2950
+- **Low** (task reference): 118
 
 ## Story Coverage
 
@@ -189,7 +189,6 @@
 | e86s02 | Tests are locked during a fix after the RED commit | e86 | 0 | 4.2 | done | 11 |
 | e86s03 | Secrets are blocked before commit | e86 | 0 | 4.2 | backlog | 1 |
 | e86s04 | Production deploys ask before running | e86 | 0 | 4.2 | backlog | 1 |
-| e86s05 | Catalog freeze is enforced, not advisory | e86 | 0 | 4.2 | backlog | 3 |
 | e87s01 | Opt-in agent review on every PR | e87 | 0 | 2.6 | backlog | 3 |
 | e87s02 | Failed CI builds get an agent triage note | e87 | 0 | 2.6 | backlog | 1 |
 | e87s03 | deploy gains a rehearsed rollback and risk-tier autonomy | e87 | 0 | 2.6 | backlog | 4 |

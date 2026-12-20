@@ -51,7 +51,9 @@ stories:
   - skills/wire-ci/templates/
   - docs/templates/REVIEW-GUIDELINES.md
   tasks: e87s01-tasks.yaml
-  verify: bash scripts/run-story-verify.sh e87s01
+  verify: >-
+    ls skills/wire-ci/templates/*review* >/dev/null && bash scripts/run-skill-verify.sh skills/wire-ci
+    && grep -q 'Important' docs/templates/REVIEW-GUIDELINES.md && grep -qi 'nit' docs/templates/REVIEW-GUIDELINES.md
 - id: e87s02
   title: Failed CI builds get an agent triage note
   status: todo
@@ -81,7 +83,8 @@ stories:
   - skills/wire-ci/SKILL.md
   - skills/wire-ci/templates/
   tasks: e87s02-tasks.yaml
-  verify: bash scripts/run-story-verify.sh e87s02
+  verify: >-
+    ls skills/wire-ci/templates/*triage* >/dev/null && grep -q 'if: failure()' skills/wire-ci/templates/*triage*
 - id: e87s03
   title: deploy gains a rehearsed rollback and risk-tier autonomy
   status: todo
@@ -111,4 +114,6 @@ stories:
   files:
   - skills/deploy/SKILL.md
   tasks: e87s03-tasks.yaml
-  verify: bash scripts/run-story-verify.sh e87s03
+  verify: >-
+    grep -qi 'rollback' skills/deploy/SKILL.md && bash scripts/run-skill-verify.sh skills/deploy
+    && grep -q 'P0' skills/deploy/SKILL.md && grep -q 'P3' skills/deploy/SKILL.md
