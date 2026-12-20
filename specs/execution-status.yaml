@@ -454,6 +454,35 @@ development_status:
   e88s01: backlog
   e88s02: backlog
   e88s03: backlog
+  e89: done
+  e89s01: done
+  e89s02: done
+  e89s03: done
+  e89s04: done
+  e89s05: done
+  e89s06: done
+  e89s07: done
+  e90: in_progress
+  e90s01: done
+  e90s02: done
+  e90s03: backlog
+  e90s04: backlog
+  e90s05: backlog
+  e91: in_progress
+  e91s01: done
+  e91s02: backlog
+  e91s03: backlog
+  e91s04: backlog
+  e50: in_progress
+  e50s01: done
+  e50s02: done
+  e50s03: backlog
+  e50s04: backlog
+  e52: in_progress
+  e52s01: done
+  e52s02: backlog
+  e52s03: backlog
+  e52s04: backlog
   generated_at: '2026-07-07T04:00:00Z'
   heuristic_ratio: 0.8
   verdict: PASS
@@ -844,6 +873,31 @@ epics:
     title: 'Maintain Loop Starts Itself — Bands, Scans, Diagnosis'
     wsjf: 2.4
     total_bcps: 80
+  e89:
+    status: done
+    title: "Host conformance harness — no host-visible warning may pass CI"
+    wsjf: 9.0
+    total_bcps: 18
+  e90:
+    status: in_progress
+    title: "Single-channel distribution driven by one target manifest"
+    wsjf: 7.5
+    total_bcps: 12
+  e91:
+    status: in_progress
+    title: "Move bigpowers metadata out of the Agent Skills frontmatter contract"
+    wsjf: 6.0
+    total_bcps: 8
+  e50:
+    status: in_progress
+    title: "bigpowers doctor — self-diagnose host integration defects"
+    wsjf: 6.0
+    total_bcps: 8
+  e52:
+    status: in_progress
+    title: "MCP integration profile — one config source projected per host"
+    wsjf: 5.0
+    total_bcps: 8
 
 stories:
   e01s01:
@@ -3920,3 +3974,123 @@ stories:
     tasks_passing: 0
     tasks_failing: 0
     risk_max: P1
+  e89s01:
+    status: done
+    title: "pi frontmatter parser conformance (yaml uniqueKeys)"
+    bcps: 2
+    epic: e89
+  e89s02:
+    status: done
+    title: "rendered-payload asset conformance"
+    bcps: 2
+    epic: e89
+  e89s03:
+    status: done
+    title: "discovery-root and install-channel conformance"
+    bcps: 2
+    epic: e89
+  e89s04:
+    status: done
+    title: "single run-host-conformance entrypoint + sandboxed $HOME fixture"
+    bcps: 3
+    epic: e89
+  e89s05:
+    status: done
+    title: "Claude Code / Cursor / Gemini CLI / Antigravity artifact conformance"
+    bcps: 3
+    epic: e89
+  e89s06:
+    status: done
+    title: "MCP startup conformance (shipped config, runtime deps, project-server policy)"
+    bcps: 3
+    epic: e89
+  e89s07:
+    status: done
+    title: "Historical defects reintroduced as fixtures (#121,"
+    bcps: 3
+    epic: e89
+  e90s01:
+    status: done
+    title: "duplicate-channel detection + pi channel matrix doc"
+    bcps: 2
+    epic: e90
+  e90s02:
+    status: done
+    title: "Antigravity render relocated out of pi discovery"
+    bcps: 2
+    epic: e90
+  e90s03:
+    status: backlog
+    title: "distribution-targets.yaml schema + validation"
+    bcps: 2
+    epic: e90
+  e90s04:
+    status: backlog
+    title: "route sync-skills / install.sh / bin/setup.js through the manifest"
+    bcps: 3
+    epic: e90
+  e90s05:
+    status: backlog
+    title: "exclusive-per-host setup with conflict refusal"
+    bcps: 3
+    epic: e90
+  e91s01:
+    status: done
+    title: "frontmatter tags restored to YAML comments"
+    bcps: 2
+    epic: e91
+  e91s02:
+    status: backlog
+    title: "ADR — metadata: block vs sidecar"
+    bcps: 2
+    epic: e91
+  e91s03:
+    status: backlog
+    title: "migrate sources + readers to the metadata carrier"
+    bcps: 3
+    epic: e91
+  e91s04:
+    status: backlog
+    title: "enforce \"spec keys + '#' comments only\" in the validator"
+    bcps: 1
+    epic: e91
+  e50s01:
+    status: done
+    title: "install-channel check"
+    bcps: 2
+    epic: e50
+  e50s02:
+    status: done
+    title: "render-target and install-manifest checks"
+    bcps: 2
+    epic: e50
+  e50s03:
+    status: backlog
+    title: "doctor CLI skeleton + registry of checks"
+    bcps: 2
+    epic: e50
+  e50s04:
+    status: backlog
+    title: "frontmatter + MCP placement checks in doctor"
+    bcps: 2
+    epic: e50
+  e52s01:
+    status: done
+    title: "document MCP config ownership + approval path"
+    bcps: 2
+    epic: e52
+  e52s02:
+    status: backlog
+    title: "ADR — MCP config ownership"
+    bcps: 1
+    epic: e52
+  e52s03:
+    status: backlog
+    title: "profile file + per-host projection"
+    bcps: 3
+    epic: e52
+  e52s04:
+    status: backlog
+    title: "dual-install smoke test"
+    bcps: 2
+    epic: e52

@@ -1,6 +1,7 @@
-id: e93
+id: e52
+formerly: e93
 title: "MCP integration profile — one config source projected per host"
-status: active
+status: in_progress
 wsjf: 5.0
 bcps: 8
 mode: capsule
@@ -14,7 +15,7 @@ source: >
   mcp-adapter.json for pi, nothing for hosts without MCP; approval workflow and
   dual-install smoke test documented and enforced.
 stories:
-  - id: e93s01
+  - id: e52s01
     title: document MCP config ownership + approval path
     status: done
     bcps: 2
@@ -25,8 +26,8 @@ stories:
     files:
       - docs/references/bigpowers-mcp.md
     verify: grep -q 'mcp-adapter.json' docs/references/bigpowers-mcp.md
-    tags: ["story: e93s01"]
-  - id: e93s02
+    tags: ["story: e52s01"]
+  - id: e52s02
     title: ADR — MCP config ownership
     status: todo
     bcps: 1
@@ -35,8 +36,8 @@ stories:
     files:
       - specs/adr/
     verify: test -f specs/adr/ADR-0009-mcp-config-ownership.md
-    tags: ["story: e93s02"]
-  - id: e93s03
+    tags: ["story: e52s02"]
+  - id: e52s03
     title: profile file + per-host projection
     status: todo
     bcps: 3
@@ -48,8 +49,8 @@ stories:
       - .bigpowers/mcp.profile.yaml
       - scripts/generate-mcp-config.sh
     verify: bash scripts/generate-mcp-config.sh
-    tags: ["story: e93s03"]
-  - id: e93s04
+    tags: ["story: e52s03"]
+  - id: e52s04
     title: dual-install smoke test
     status: todo
     bcps: 2
@@ -60,4 +61,4 @@ stories:
       - scripts/validate-mcp-package.sh
       - scripts/mcp-smoke.ts
     verify: bash scripts/validate-mcp-package.sh
-    tags: ["story: e93s04"]
+    tags: ["story: e52s04"]
