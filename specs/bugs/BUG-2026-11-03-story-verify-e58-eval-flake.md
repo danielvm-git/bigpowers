@@ -1,6 +1,6 @@
 ---
 bug_id: BUG-2026-11-03-story-verify-e58-eval-flake
-status: open
+status: resolved
 severity: high
 scope: ci / story-verify
 title: "story-verify goes red on main for e58s01/e58s02/e58s03 on an intermittent failure inside test_ab_eval.py that does not reproduce locally"
@@ -67,3 +67,13 @@ the test, which converts this bug from "unknown flake" into a one-line fix.
 - On the next red: read `detail:` in the log, then reproduce that single test under contention.
 - If it recurs before then, add the resolved test name here and move `status: open` → `fixed` with
   the fixing commit.
+
+## Resolution (2026-12-20): obsolete
+
+The flaky suite no longer exists. PR #246 (`afb7521`, "Lean scripts, step 1") deleted
+`tests/test_ab_eval.py` with the rest of the e58 A/B harness and moved the done e58 capsule to
+`specs/epics/archive/`, so `story-verify` no longer runs any e58 command. Between the instrument
+shipping (2026-11-03) and the deletion, no failing `main` run named an e58 story: every red
+`Test Build Release` on `main` since then failed on `prod-dependency-audit` or `no-ai-coauthors`.
+Root cause stays unknown; there is nothing left to reproduce. The `detail:` line in
+`scripts/run-story-verify.sh` stays, since it helps any future flake.
