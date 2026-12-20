@@ -1,7 +1,7 @@
 ---
 type: Index
-generated_at: 2026-12-20T18:48:23.440000+00:00
-total_concepts: 195
+generated_at: 2026-12-20T19:42:46.890000+00:00
+total_concepts: 194
 ---
 
 # Codebase Wiki — Story Traceability
@@ -69,9 +69,9 @@ Auto-generated OKF bundle from trace-stories.sh.
 | [e45s41](./e45s41.md) | security-review: proven authorship SQL-safety doctrine | high | 18 |
 | [e48s01](./e48s01.md) | Generate epics-wiki and adr-wiki as OKF concept bundles from | high | 39 |
 | [e48s02](./e48s02.md) | Emit verification reports as OKF bundles from run-golden-sui | medium | 39 |
-| [e48s03](./e48s03.md) | OKF-ify bug-registry: specs/bugs/registry.yaml emits concept | high | 284 |
+| [e48s03](./e48s03.md) | OKF-ify bug-registry: specs/bugs/registry.yaml emits concept | high | 285 |
 | [e48s04](./e48s04.md) | Create viz.html — interactive force-layout graph companion f | medium | 12 |
-| [e48s05](./e48s05.md) | Wire OKF validation into CI (sync-skills.yml) and document i | medium | 261 |
+| [e48s05](./e48s05.md) | Wire OKF validation into CI (sync-skills.yml) and document i | medium | 263 |
 | [e48s06](./e48s06.md) | Add tier: field (core/extended/specialized) to OKF wiki inde | medium | 16 |
 | [e48s07](./e48s07.md) | Create publish-to-wiki kernel tool | high | 2 |
 | [e48s08](./e48s08.md) | Add GitHub Action Template for publish-wiki.yml [HARD GATE] | high | 8 |
@@ -171,7 +171,7 @@ Auto-generated OKF bundle from trace-stories.sh.
 | [e82s04](./e82s04.md) | Community attribution — CONTRIBUTORS.md + CHANGELOG credit e | high | 2 |
 | [e83s01](./e83s01.md) | Release mirror stamps last_tag and skill counts | high | 11 |
 | [e83s02](./e83s02.md) | bigpowers status counts only bigpowers-owned skills | high | 17 |
-| [e83s03](./e83s03.md) | Receipts read the cycle-time ledger and label sources honest | high | 44 |
+| [e83s03](./e83s03.md) | Receipts read the cycle-time ledger and label sources honest | high | 45 |
 | [e83s04](./e83s04.md) | VISION refreshed and catalog-freeze breaks resolved | high | 10 |
 | [e83s05](./e83s05.md) | Investigate spec-version-gap blocked with no active flow | high | 6 |
 | [e84s01](./e84s01.md) | AGENTS.md is the canonical instruction file in this repo | high | 12 |
@@ -182,7 +182,6 @@ Auto-generated OKF bundle from trace-stories.sh.
 | [e86s02](./e86s02.md) | Tests are locked during a fix after the RED commit | high | 11 |
 | [e86s03](./e86s03.md) | Secrets are blocked before commit | low | 1 |
 | [e86s04](./e86s04.md) | Production deploys ask before running | low | 1 |
-| [e86s05](./e86s05.md) | Catalog freeze is enforced, not advisory | medium | 3 |
 | [e87s01](./e87s01.md) | Opt-in agent review on every PR | high | 3 |
 | [e87s02](./e87s02.md) | Failed CI builds get an agent triage note | low | 1 |
 | [e87s03](./e87s03.md) | deploy gains a rehearsed rollback and risk-tier autonomy | medium | 4 |

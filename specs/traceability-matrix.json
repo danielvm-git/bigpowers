@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T18:48:23.409000+00:00",
+  "generated_at": "2026-12-20T19:42:46.865000+00:00",
   "matrix_version": "1.0",
   "stories": [
     {
@@ -11544,6 +11544,12 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/bugs/BUG-2026-12-20-okf-printf-locale.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/epics/archive/e26-security-review/e26s07-fix-bug-integration.md",
           "line": 0,
           "confidence": "medium",
@@ -11616,7 +11622,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 284
+      "link_count": 285
     },
     {
       "id": "e48s04",
@@ -12612,6 +12618,12 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/bugs/BUG-2026-12-20-okf-printf-locale.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/epics-wiki/e01.okf.md",
           "line": 0,
           "confidence": "medium",
@@ -13266,6 +13278,12 @@
           "method": "file_heuristic"
         },
         {
+          "file": "tests/test-okf-locale.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "website/src/content/docs/decisions/0005-hard-gate-mandate.md",
           "line": 0,
           "confidence": "medium",
@@ -13278,7 +13296,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 261
+      "link_count": 263
     },
     {
       "id": "e48s06",
@@ -17905,7 +17923,7 @@
       "links": [
         {
           "file": "specs/epics/e52-mcp-integration-profile/epic.yaml",
-          "line": 64,
+          "line": 65,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -24900,6 +24918,12 @@
           "method": "explicit_tag"
         },
         {
+          "file": "tests/test-okf-locale.sh",
+          "line": 2,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
           "file": "scripts/lib/record-cycle-time-lib.sh",
           "line": 0,
           "confidence": "medium",
@@ -25152,7 +25176,7 @@
           "method": "task_reference"
         }
       ],
-      "link_count": 44
+      "link_count": 45
     },
     {
       "id": "e83s04",
@@ -25675,36 +25699,6 @@
         }
       ],
       "link_count": 1
-    },
-    {
-      "id": "e86s05",
-      "title": "Catalog freeze is enforced, not advisory",
-      "epic_id": "e86",
-      "epic_title": "Hooks Enforce \u2014 Turn Prose Nevers into Checks",
-      "bcp": 0,
-      "wsjf": 4.2,
-      "status": "backlog",
-      "links": [
-        {
-          "file": "docs/references/catalog-freeze.md",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "specs/conventions-wiki/catalog-freeze-e54-e59-migration.md",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "specs/epics/e86-hooks-enforce/e86s05-tasks.yaml",
-          "line": 0,
-          "confidence": "low",
-          "method": "task_reference"
-        }
-      ],
-      "link_count": 3
     },
     {
       "id": "e87s01",
@@ -26419,7 +26413,7 @@
       "links": [
         {
           "file": "specs/epics/e91-metadata-separation/epic.yaml",
-          "line": 28,
+          "line": 31,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -26449,7 +26443,7 @@
       "links": [
         {
           "file": "specs/epics/e91-metadata-separation/epic.yaml",
-          "line": 39,
+          "line": 42,
           "confidence": "high",
           "method": "explicit_tag"
         }
@@ -26467,7 +26461,7 @@
       "links": [
         {
           "file": "specs/epics/e91-metadata-separation/epic.yaml",
-          "line": 54,
+          "line": 61,
           "confidence": "high",
           "method": "explicit_tag"
         }
@@ -26485,7 +26479,7 @@
       "links": [
         {
           "file": "specs/epics/e91-metadata-separation/epic.yaml",
-          "line": 67,
+          "line": 78,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -26512,7 +26506,7 @@
     }
   ],
   "summary": {
-    "total_stories": 195,
+    "total_stories": 194,
     "tagged_stories": 166,
     "dark_stories": [],
     "dark_count": 0,
@@ -26818,9 +26812,9 @@
     ],
     "stale_count": 151,
     "oracle_stats": {
-      "high": 957,
-      "medium": 2952,
-      "low": 119
+      "high": 958,
+      "medium": 2953,
+      "low": 118
     }
   }
 }

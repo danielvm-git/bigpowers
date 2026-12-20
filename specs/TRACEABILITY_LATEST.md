@@ -1,7 +1,7 @@
 # Traceability Matrix
 
-**Generated:** 2026-12-20 18:48:23 UTC
-**Total stories:** 195
+**Generated:** 2026-12-20 19:42:46 UTC
+**Total stories:** 194
 **Tagged stories:** 166
 **Dark stories:** 0
 **Orphan tags:** 144
@@ -9,9 +9,9 @@
 
 ## Oracle Stats
 
-- **High** (explicit tag): 957
-- **Medium** (file heuristic): 2952
-- **Low** (task reference): 119
+- **High** (explicit tag): 958
+- **Medium** (file heuristic): 2953
+- **Low** (task reference): 118
 
 ## Story Coverage
 
@@ -76,9 +76,9 @@
 | e45s41 | security-review: proven authorship SQL-safety doctrine | e45 | 2 | 5.0 | done | 18 |
 | e48s01 | Generate epics-wiki and adr-wiki as OKF concept bundles from | e48 | 2 | 2.5 | done | 39 |
 | e48s02 | Emit verification reports as OKF bundles from run-golden-sui | e48 | 2 | 2.5 | done | 39 |
-| e48s03 | OKF-ify bug-registry: specs/bugs/registry.yaml emits concept | e48 | 1 | 2.5 | done | 284 |
+| e48s03 | OKF-ify bug-registry: specs/bugs/registry.yaml emits concept | e48 | 1 | 2.5 | done | 285 |
 | e48s04 | Create viz.html — interactive force-layout graph companion f | e48 | 2 | 2.5 | done | 12 |
-| e48s05 | Wire OKF validation into CI (sync-skills.yml) and document i | e48 | 1 | 2.5 | done | 261 |
+| e48s05 | Wire OKF validation into CI (sync-skills.yml) and document i | e48 | 1 | 2.5 | done | 263 |
 | e48s06 | Add tier: field (core/extended/specialized) to OKF wiki inde | e48 | 2 | 2.5 | done | 16 |
 | e48s07 | Create publish-to-wiki kernel tool | e48 | 3 | 2.5 | done | 2 |
 | e48s08 | Add GitHub Action Template for publish-wiki.yml [HARD GATE] | e48 | 1 | 2.5 | done | 8 |
@@ -178,7 +178,7 @@
 | e82s04 | Community attribution — CONTRIBUTORS.md + CHANGELOG credit e | e82 | 0 | 6.0 | done | 2 |
 | e83s01 | Release mirror stamps last_tag and skill counts | e83 | 0 | 6.0 | done | 11 |
 | e83s02 | bigpowers status counts only bigpowers-owned skills | e83 | 0 | 6.0 | done | 17 |
-| e83s03 | Receipts read the cycle-time ledger and label sources honest | e83 | 0 | 6.0 | done | 44 |
+| e83s03 | Receipts read the cycle-time ledger and label sources honest | e83 | 0 | 6.0 | done | 45 |
 | e83s04 | VISION refreshed and catalog-freeze breaks resolved | e83 | 0 | 6.0 | done | 10 |
 | e83s05 | Investigate spec-version-gap blocked with no active flow | e83 | 0 | 6.0 | done | 6 |
 | e84s01 | AGENTS.md is the canonical instruction file in this repo | e84 | 0 | 10.5 | done | 12 |
@@ -189,7 +189,6 @@
 | e86s02 | Tests are locked during a fix after the RED commit | e86 | 0 | 4.2 | done | 11 |
 | e86s03 | Secrets are blocked before commit | e86 | 0 | 4.2 | backlog | 1 |
 | e86s04 | Production deploys ask before running | e86 | 0 | 4.2 | backlog | 1 |
-| e86s05 | Catalog freeze is enforced, not advisory | e86 | 0 | 4.2 | backlog | 3 |
 | e87s01 | Opt-in agent review on every PR | e87 | 0 | 2.6 | backlog | 3 |
 | e87s02 | Failed CI builds get an agent triage note | e87 | 0 | 2.6 | backlog | 1 |
 | e87s03 | deploy gains a rehearsed rollback and risk-tier autonomy | e87 | 0 | 2.6 | backlog | 4 |

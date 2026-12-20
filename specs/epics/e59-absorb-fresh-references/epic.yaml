@@ -5,7 +5,7 @@ bcps: 0
 bcps_projected: 6
 capsule_dir: epics/e59-absorb-fresh-references
 mode: capsule
-status: scoped
+status: deferred
 elaborated: 2026-07-22
 elaboration: planning-context.yaml
 depends_on: [e55, e57]

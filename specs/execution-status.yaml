@@ -348,7 +348,7 @@ development_status:
   e55s02: done
   e55s03: done
   e56: backlog
-  e57: backlog
+  e57: deferred
   e58: done
   e58s01: done
   e58s02: done
@@ -361,7 +361,7 @@ development_status:
   e58s09: done
   e58s10: done
   e58s11: done
-  e59: backlog
+  e59: deferred
   e60: done
   e60s01: done
   e61: done
@@ -404,7 +404,7 @@ development_status:
   e74: done
   e74s01: done
   e74s02: done
-  e75: backlog
+  e75: deferred
   e76: done
   e76s01: done
   e76s02: done
@@ -437,7 +437,7 @@ development_status:
   e84: backlog
   e84s01: done
   e84s02: backlog
-  e85: backlog
+  e85: deferred
   e85s01: backlog
   e85s02: backlog
   e86: in_progress
@@ -445,7 +445,6 @@ development_status:
   e86s02: done
   e86s03: backlog
   e86s04: backlog
-  e86s05: backlog
   e87: backlog
   e87s01: backlog
   e87s02: backlog
@@ -714,7 +713,7 @@ epics:
     wsjf: 3.8
     total_bcps: 0
   e57:
-    status: backlog
+    status: deferred
     title: Adopt OKF Envelope — Apply the Wayfinder Templates Across the Live Repo
     wsjf: 5.0
     total_bcps: 0
@@ -724,7 +723,7 @@ epics:
     wsjf: 5.3
     total_bcps: 98
   e59:
-    status: backlog
+    status: deferred
     title: 'Absorb Fresh References — Stay in Sync with bigspec''s Ongoing Evolution'
     wsjf: 3.7
     total_bcps: 0
@@ -804,7 +803,7 @@ epics:
     wsjf: 4.0
     total_bcps: 2
   e75:
-    status: backlog
+    status: deferred
     title: 'Integration: Augment — Unknown Capabilities'
     wsjf: 2.3
     total_bcps: 0
@@ -854,7 +853,7 @@ epics:
     wsjf: 10.5
     total_bcps: 36
   e85:
-    status: backlog
+    status: deferred
     title: Count BCP the 13D Way — A Procedure Any LLM Follows
     wsjf: 4.3
     total_bcps: 42
@@ -862,7 +861,7 @@ epics:
     status: in_progress
     title: Hooks Enforce — Turn Prose Nevers into Checks
     wsjf: 4.2
-    total_bcps: 98
+    total_bcps: 83
   e87:
     status: backlog
     title: 'Agent at the PR — Opt-in Review, Triage and Rollback'
@@ -3911,15 +3910,6 @@ stories:
     tasks_passing: 0
     tasks_failing: 0
     risk_max: P1
-  e86s05:
-    status: backlog
-    title: 'Catalog freeze is enforced, not advisory'
-    bcps: 15
-    epic: e86
-    tasks_total: 1
-    tasks_passing: 0
-    tasks_failing: 0
-    risk_max: P2
   e87s01:
     status: backlog
     title: 'Opt-in agent review on every PR'

@@ -1,6 +1,6 @@
 id: e75
 title: 'Integration: Augment — Unknown Capabilities'
-status: scoped
+status: deferred
 wsjf: 2.3
 bcps: 0
 mode: capsule
@@ -10,6 +10,9 @@ wsjf_rationale: 'BV 3 + TC 2 + RR 2 / Job 3 ≈ 2.3. Small tool (859 stars) with
   '
 github_stars: 859
 repo: aaditmshah/augment
+repo_warning: >-
+  Wrong target. aaditmshah/augment is a 2019 JavaScript library, not the Augment Code agent
+  (likely augmentcode/auggie). Parked 2026-12-20 until the target is confirmed.
 source: 'Research session 2026-07-23. Augment has minimal documentation. Hooks/extensions/skills
   capabilities unknown. Config location unknown.
 

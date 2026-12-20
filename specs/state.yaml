@@ -80,6 +80,12 @@ decisions:
       template remains in e49, e85-e88 (not done, so dormant); the guard turns it into a clear FAIL.
   - gate: preflight-green-e83
     reason: 'After the fix: compliance GATE PASS 98%, golden gates 62/62, trace-stories strict exit 0.'
+  - gate: roadmap-review-2026-12-20
+    reason: >-
+      build_order now e84, e90, e50, e91 (s02 only), e52, e86, e56, e49, e87, e88. e57, e85, e59, e75
+      parked with resume conditions in release-plan.yaml. e86s05 cut. Six checks that passed before
+      any work tightened; 22 story verifies that called run-story-verify.sh replaced by their task
+      checks; ADR verify paths fixed to the NNNN-slug.md form.
 metrics:
   story_start: null
   story_end: null

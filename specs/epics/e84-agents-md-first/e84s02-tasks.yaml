@@ -5,8 +5,9 @@ bcps: 22
 tasks:
 - id: 1
   description: Make the AGENTS.md spine the default seed output; keep a --claude-only opt-out
-  verify: grep -q 'AGENTS.md' skills/seed-conventions/SKILL.md && grep -qi 'default' skills/seed-conventions/SKILL.md
-    && bash scripts/run-skill-verify.sh skills/seed-conventions
+  # Tightened 2026-12-20: the old greps for 'AGENTS.md' and 'default' already passed before any work.
+  verify: grep -q -- '--claude-only' skills/seed-conventions/SKILL.md && grep -qiE 'AGENTS\.md.*by default|by default.*AGENTS\.md'
+    skills/seed-conventions/SKILL.md && bash scripts/run-skill-verify.sh skills/seed-conventions
   risk: P2
   status: todo
 - id: 2
