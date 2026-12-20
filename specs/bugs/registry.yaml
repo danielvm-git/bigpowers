@@ -1038,10 +1038,12 @@ bugs:
     risk_level: "low"
     commit_message: "fix(scripts): wait-for-ci reports success only for a run that succeeded"
   - id: BUG-2026-12-20-guard-argv-bypass-separators
-    status: open
+    status: fixed
     severity: high
     scope: guard-git hook
     title: "The git argv guard misses a destructive command after a glued separator, a newline, a substitution or inside bash -c"
     file: bugs/BUG-2026-12-20-guard-argv-bypass-separators.md
     approach: "Emit operators as separate tokens, expand shell -c and eval payloads, mirror in TS. Fixed in e94s04 because the merge rule needs the same tokenizer."
+    files_changed: "scripts/lib/git-argv.js, extensions/omp-hooks.ts, hooks/pre-tool-use.sh, hooks/pre/bash.sh, specs/verifications/fixtures/guard-git-normalize.yaml"
     risk_level: "medium"
+    commit_message: "fix(hooks): judge commands split at glued operators and block PR merges outside merge-pr.sh"

@@ -1,6 +1,6 @@
 story_id: e94s04
 title: An agent cannot reach a merge except through merge-pr.sh
-status: failing
+status: passing
 bcps: 8
 depends_on:
 - e94s02
@@ -11,7 +11,7 @@ tasks:
     allowed look-alikes; test-merge-guard-hook.sh for the hook envelopes and the node-missing fallback'
   verify: node scripts/test-guard-git-normalize.js 2>&1 | grep -q FAIL
   risk: P0
-  status: failing
+  status: passing
   allure:
     severity: critical
     categories:
@@ -23,7 +23,7 @@ tasks:
   verify: node scripts/lib/git-argv.js --command 'git status;git push --force' | grep -q block && node
     scripts/lib/git-argv.js --command 'gh pr merge 1' | grep -q merge-pr.sh
   risk: P0
-  status: failing
+  status: passing
   allure:
     severity: critical
     categories:
@@ -34,7 +34,7 @@ tasks:
     fixture row
   verify: node scripts/test-guard-git-normalize.js
   risk: P0
-  status: failing
+  status: passing
   allure:
     severity: critical
     categories:
@@ -45,7 +45,7 @@ tasks:
     and the no-node fallback blocks the literal gh pr merge
   verify: bash scripts/test-merge-guard-hook.sh
   risk: P0
-  status: failing
+  status: passing
   allure:
     severity: critical
     categories:
@@ -56,7 +56,7 @@ tasks:
     TTY and a typed confirmation, so an agent without a TTY stops
   verify: bash scripts/test-land-branch-risk.sh
   risk: P0
-  status: failing
+  status: passing
   allure:
     severity: critical
     categories:
@@ -66,7 +66,7 @@ tasks:
   description: Resolve BUG-2026-12-20-guard-argv-bypass-separators with a generalize sweep of other tokenizers
   verify: bash scripts/verify-generalize-sweep.sh specs/verifications/generalize-sweep-BUG-2026-12-20-guard-argv-bypass-separators.json
   risk: P1
-  status: failing
+  status: passing
   allure:
     severity: high
     categories:

@@ -100,7 +100,7 @@ stories:
   verify: bash scripts/test-merge-pr.sh --ci-lock
 - id: e94s04
   title: An agent cannot reach a merge except through merge-pr.sh
-  status: in_progress
+  status: done
   bcps: 8
   bcp_13d: none — planning estimate, recount with the e85 procedure
   risk: P0

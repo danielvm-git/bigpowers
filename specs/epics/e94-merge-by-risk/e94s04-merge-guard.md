@@ -26,7 +26,7 @@ A script is only a rule if the shortcut is closed. The hook already blocks pushe
 ## Known limits
 
 - The hook sees the command text only. A script that calls `gh pr merge` inside (as `merge-pr.sh` does), a GraphQL query read from a file (`-F query=@file`), a `gh alias` or another host without the hook are not covered. The ruleset on `main` is the boundary.
-- Hosts that use `skills/guard-git/scripts/block-dangerous-git.sh` (Cursor, Gemini, Windsurf) are not changed here.
+- The guards of Cline, CodeBuddy, Codex, Hermes, Kilocode, Qwen, Trae and Windsurf, and the shared core that Cursor and Gemini use match literal substrings, not argv, and are not changed here (9 scripts, listed in the sweep file).
 
 ## Out of scope
 
