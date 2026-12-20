@@ -118,7 +118,7 @@ stories:
   verify: bash scripts/test-merge-guard-hook.sh && node scripts/test-guard-git-normalize.js
 - id: e94s05
   title: The doctrine says who merges what, and a golden gate keeps it true
-  status: todo
+  status: in_progress
   bcps: 5
   bcp_13d: none — planning estimate, recount with the e85 procedure
   risk: P1
