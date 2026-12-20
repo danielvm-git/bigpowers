@@ -7,6 +7,16 @@ depends_on:
 spec: e94s03-ci-lock.md
 tasks:
 - id: 1
+  description: 'Fix BUG-2026-12-20-wait-for-ci-fail-open first: RED test with a gh shim (all cancelled, all timed out, success plus cancelled), then count only success, skipped and neutral as passing and require one success'
+  verify: bash scripts/test-wait-for-ci.sh
+  risk: P0
+  status: failing
+  allure:
+    severity: critical
+    categories:
+    - ci-lock
+    - merge-by-risk
+- id: 2
   description: 'RED: cases for pending then green (waits, then merges), pending at timeout (exit 2, no
     merge), zero checks (exit 4, no merge), a failed check (exit 1), a head that moved after verification
     (exit 5, no retry), and skipped checks only (refuse)'
@@ -18,7 +28,7 @@ tasks:
     categories:
     - ci-lock
     - merge-by-risk
-- id: 2
+- id: 3
   description: 'GREEN: wait with wait-for-ci.sh --commit <head sha>, require at least one passed check,
     and merge with --match-head-commit set to the verified head'
   verify: bash scripts/test-merge-pr.sh --ci-lock
@@ -29,7 +39,7 @@ tasks:
     categories:
     - ci-lock
     - merge-by-risk
-- id: 3
+- id: 4
   description: Document the exit codes (0 merged, 1 blocked by CI, 2 timeout, 3 needs a human, 4 no checks,
     5 head moved) in the script header and the reference doc
   verify: head -30 scripts/merge-pr.sh | grep -q 'head moved'

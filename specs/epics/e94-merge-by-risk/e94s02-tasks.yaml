@@ -1,6 +1,6 @@
 story_id: e94s02
 title: The agent merges a low or medium PR with green CI and hands a high one to the human
-status: failing
+status: passing
 bcps: 8
 depends_on:
 - e94s01
@@ -12,7 +12,7 @@ tasks:
     never merges; a classifier error is treated as high'
   verify: bash scripts/test-merge-pr.sh 2>&1 | grep -q FAIL
   risk: P0
-  status: failing
+  status: passing
   allure:
     severity: critical
     categories:
@@ -23,7 +23,7 @@ tasks:
     it high and the exact gh pr merge command for the human, then exits 3'
   verify: bash scripts/test-merge-pr.sh
   risk: P0
-  status: failing
+  status: passing
   allure:
     severity: critical
     categories:
@@ -34,7 +34,7 @@ tasks:
     says which check blocks it
   verify: bash scripts/test-merge-pr.sh --checks-gate
   risk: P0
-  status: failing
+  status: passing
   allure:
     severity: critical
     categories:

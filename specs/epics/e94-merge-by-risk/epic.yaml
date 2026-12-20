@@ -67,7 +67,7 @@ stories:
   verify: bash scripts/test-classify-pr-risk.sh
 - id: e94s02
   title: The agent merges a low or medium PR with green CI and hands a high one to the human
-  status: todo
+  status: done
   bcps: 8
   bcp_13d: none — planning estimate, recount with the e85 procedure
   risk: P0

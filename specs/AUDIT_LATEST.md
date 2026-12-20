@@ -1,9 +1,9 @@
-# Audit Code: e94 / e94s01 (risk classifier)
+# Audit Code: e94 / e94s02 (merge-pr.sh)
 
-audited_range: { base: 3b33d7365fbd1da1ec34cf4db685ecfaec7e3765, head: c008d6a383c5fba67449107e6ff9a17caade66c9, commits: 9 }
+audited_range: { base: 3b33d7365fbd1da1ec34cf4db685ecfaec7e3765, head: ea7890b6217800b11638f8fb50702ad691a869f1, commits: 14 }
 
 The last commit is the one that adds this file, the security review and the status update.
-Generated adapters, the replay file and the website pages are renders and are not reviewed line by line.
+Generated adapters, wiki pages and the replay file are renders and are not reviewed line by line.
 
 **VERDICT: PASS** (3 items waived, stated below)
 
@@ -13,54 +13,58 @@ This is a self-review by the coding agent. No independent reviewer ran; `request
 
 | Check | Command | Result |
 |---|---|---|
-| Story tests | `bash scripts/test-classify-pr-risk.sh` | 44 passed |
-| Drift list | `bash scripts/test-classify-pr-risk.sh --drift-list` | 12 passed |
-| Replay, 40 merged PRs | `bash scripts/classify-pr-risk.sh --replay 40 --out specs/verifications/risk-replay-2026-12-20.json` | 6 low, 3 medium, 31 high; 11 of 11 guard PRs high; 0 errors |
-| Compliance | `npm run compliance` | exit 0 |
-| Verification gates | `bash scripts/run-verification-gates.sh` | 77 of 77 after the g12 fix (76 of 77 before it) |
-| Strict traceability | `bash scripts/trace-stories.sh --strict` | exit 0 |
-| Plan consistency | `bash scripts/lib/plan-consistency-check.sh specs/epics/e94-merge-by-risk/` | pass |
+| Story tests | `bash scripts/test-merge-pr.sh` | 22 passed |
+| Checks gate | `bash scripts/test-merge-pr.sh --checks-gate` | 4 passed |
+| Mutation run | 7 mutations of `merge-pr.sh` | 6 killed (one only after a test was added); 1 hit a redundant fallback, removed instead of tested |
+| Real PR, dry run | `merge-pr.sh 270 --dry-run`, `merge-pr.sh 264 --dry-run` | #270 handed to the human (policy not on `main` yet); #264 refused as not open |
+| Plan consistency, g12, g13, strict traceability, compliance | | pass |
+| Full gates and drift on the committed state | `bash scripts/run-verification-gates.sh` | run after this commit; result in the summary |
 
-Hand-run hostile inputs: `..`, `.`, `//`, trailing `/`, an absolute path, a name with a newline, a
-name with glob characters, a name holding `$(...)`, a bad PR number, a bad range, no arguments.
-All failed closed or stayed data; the `$(...)` name created no file.
+### Mutation run
+
+Each mutation was applied in place with `perl -pi`, the tests ran, and the file was restored from git.
+Five died at once (judge by the working tree, drop the head pin, skip the checks gate, treat high as
+mergeable, merge a draft). One survived: treating an unknown tier as low. It exposed a missing test
+(a classifier that gives no verdict), which was added, and the mutation now dies. A second mutation
+touched a redundant jq fallback; the fallback was removed instead of tested, leaving one fail-closed
+point.
 
 ## Supply Chain & Security
 
-- PASS No new dependency: `js-yaml` is already a production dependency `[OK]`.
-- PASS No secret in the branch diff (the `sk-` pattern only matches the file name `risk-classifier.md`); no AI attribution footer; every subject is a Conventional Commit.
-- PASS `gh` and `git` run through `execFileSync` with argument arrays; no shell, no `eval`.
-- PASS Fail closed on an empty list, the file cap, an unclean path, a policy whose default is not high, and any error.
-- PASS Security review: `specs/security/REVIEW.md`; threat model `specs/security/epics/e94/THREAT_MODEL.md`.
+- PASS No new dependency. Uses `gh`, `git` and `jq`, which the repository already requires.
+- PASS No secret in the diff; no AI attribution footer; every subject is a Conventional Commit.
+- PASS Every external value is checked before use: the PR number is digits only, the base branch matches a
+  strict pattern and cannot start with `-`, the head commit is 40 hex characters. `gh` and `git` run with
+  argument arrays; no `eval`, no string-built commands.
+- PASS Fail closed: no readable policy, no verdict, an unknown tier or a failed fetch gives the high path.
+- PASS Security review: `specs/security/REVIEW.md`.
 
 ## Scope and style
 
-- PASS Scope: classifier, policy, test, ADR, replay. No merge, hook or doctrine change (e94s02 to s05).
-- PASS Functions are 20 lines or fewer after the refactor; the Node core is 201 lines, the test 150.
-- PASS No dead code, no commented-out code, no `any` or lint suppressions.
-- PASS Tests: the failing test was committed first (36 failures), the implementation second.
-- PASS F.I.R.S.T: fast (no network in the unit tests), independent (a temp repo per run), repeatable, self-validating, timely.
+- PASS Scope: `merge-pr.sh` and its test only; no hook, no doctrine change (e94s04, e94s05).
+- PASS Functions are 20 lines or fewer; `merge-pr.sh` is 107 lines, the test 150.
+- PASS The failing test was committed first (21 failures), the implementation second.
+- PASS F.I.R.S.T: fast (no network, a fake `gh`), independent (a temp repo and fixtures per run), repeatable, self-validating, timely.
 
-## Found while building (fixed here)
+## Found while building
 
-- **g12 gate red.** `epic.yaml` said scoped/todo while `execution-status.yaml` said in_progress. Fixed in a separate commit.
-- **Stale generated page.** `align-grid.mdx` still described the Python script after PR #248. Regenerated in a separate commit.
-- **The drift gate does not cover everything it seems to.** `sync-skills.sh` does not regenerate the Gemini extension hooks, `README.md` or `website/src/content/docs`, so a hand edit there passes CI. The policy therefore does not ignore them (ADR-0008). Worth its own bug if the owner wants the gate widened.
+- **BUG-2026-12-20-wait-for-ci-fail-open (logged, fix scheduled in e94s03).** `wait-for-ci.sh` exits 0 and
+  prints "All 0 workflow(s) passed" when every run was cancelled or timed out. Reproduced with a `gh` shim.
+  It is the gate `release-branch` step 7b uses, so it is fixed first in the story that depends on it.
+- **Bootstrap behaviour.** Until `specs/risk-paths.yaml` is on `main`, every PR reads as high, because the
+  policy is taken from the base branch. This is correct, and the doctrine story documents it.
 
 ## Waived items
 
-1. `--pr` and `--replay` call `gh`, so the unit tests do not cover them. The replay ran for real on 40 PRs with 0 errors, and e94s02's shim will serve `gh api` so the classifier runs end to end.
-2. The classifier trusts that `specs/risk-paths.yaml` names real paths; a typo in a glob is not detected. A rule that matches nothing is harmless (the path falls to the default or another rule), so no check was added.
-3. 31 of 40 recent PRs are high, so the agent would merge 22%. This is a measurement, recorded in ADR-0008; whether to loosen `medium` or the gates list is the owner's decision.
+1. Only `gh pr checks`' exit code is used, so a PR with only skipped checks counts as green. e94s03 requires one passed check.
+2. The moved-head path (`--match-head-commit` rejected by GitHub) is not unit-tested here; the pin itself is. e94s03 adds exit 5 and its test.
+3. The script does not wait for pending checks; it stops with exit 1. e94s03 adds the wait.
 
 ## CONVENTIONS.md compliance
 
-- PASS Output is under `specs/`, scripts under `scripts/`, no `gh issue create`, no direct GitHub REST call.
-- PASS Generated targets were produced by `sync-skills.sh`, never hand-edited.
-- PASS Story tags `# story: e94s01` are in the script, the Node core, the test and the policy.
+- PASS Output under `specs/`, scripts under `scripts/`, no `gh issue create`, no direct GitHub REST call in this script.
+- PASS Story tags `# story: e94s02` are in the script and its test.
 
 ## Next
 
-`request-review` for an independent read, then `release-branch` for the PR. Because this PR adds
-`scripts/classify-pr-risk.sh`, `specs/risk-paths.yaml` and the Node core, which the policy marks
-high, the human merges it.
+`request-review`, then e94s03. This branch adds `scripts/merge-pr.sh`, which the policy marks high, so the human merges the PR.

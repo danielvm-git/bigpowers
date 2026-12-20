@@ -10,6 +10,7 @@ PR #245 merged before its checks finished, and the ruleset on `main` requires no
 **Before:** the script merges a low or medium PR as soon as `gh pr checks` exits 0.
 **After:** the script waits for every check on the PR head to finish; it refuses when there are no checks, when only skipped checks exist, or when any check failed; it merges with `--match-head-commit` set to the head it verified, and does not retry if the head moved.
 
+- `scripts/wait-for-ci.sh` MUST treat `cancelled`, `timed_out`, `startup_failure` and `action_required` as failures and MUST NOT report success with zero successful runs (BUG-2026-12-20-wait-for-ci-fail-open). It is the release gate `release-branch` step 7b uses, so the fix lands first and has its own test, `scripts/test-wait-for-ci.sh`.
 - Exit codes MUST be: 0 merged, 1 blocked by CI, 2 timeout, 3 needs a human, 4 no checks, 5 head moved.
 
 ## Out of scope
