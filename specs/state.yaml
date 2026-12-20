@@ -35,8 +35,8 @@ decisions:
       yaml parser: 80/80 parse, keys name/description/model/effort/phase.
   - gate: epic-tracking
     reason: >-
-      Epics #213-#217 became capsules e89-e93 in the bug-batch PR; not yet registered in
-      release-plan.yaml / execution-status.yaml (build-epic step 1 for each epic).
+      Epics #213-#217 became capsules e89-e93 in the bug-batch PR. Registered in
+      release-plan.yaml / execution-status.yaml on 2026-12-20, with e92 renumbered to e50 and e93 to e52.
   - gate: bug-batch-complete
     reason: >-
       All 10 SCOPE issues closed via 7 PRs: #173/#207, #218, #219/#220, #209, #208, #210/#211/#212.

@@ -1,6 +1,7 @@
-id: e92
+id: e50
+formerly: e92
 title: "bigpowers doctor — self-diagnose host integration defects"
-status: active
+status: in_progress
 wsjf: 6.0
 bcps: 8
 mode: capsule
@@ -14,7 +15,7 @@ source: >
   parse failures, duplicate discovery roots, stale render targets, install-channel
   conflicts, MCP config placement, and pending package updates.
 stories:
-  - id: e92s01
+  - id: e50s01
     title: install-channel check
     status: done
     bcps: 2
@@ -25,8 +26,8 @@ stories:
       - scripts/verify-distribution.sh
       - tests/test-verify-distribution.sh
     verify: bash scripts/verify-distribution.sh --strict
-    tags: ["story: e92s01"]
-  - id: e92s02
+    tags: ["story: e50s01"]
+  - id: e50s02
     title: render-target and install-manifest checks
     status: done
     bcps: 2
@@ -38,8 +39,8 @@ stories:
       - tests/test-render-targets-not-discoverable.sh
       - tests/test-install-manifest.sh
     verify: bash tests/test-render-targets-not-discoverable.sh && bash tests/test-install-manifest.sh
-    tags: ["story: e92s02"]
-  - id: e92s03
+    tags: ["story: e50s02"]
+  - id: e50s03
     title: doctor CLI skeleton + registry of checks
     status: todo
     bcps: 2
@@ -50,8 +51,8 @@ stories:
       - scripts/doctor.sh
       - bin/bigpowers.js
     verify: bash scripts/doctor.sh --json
-    tags: ["story: e92s03"]
-  - id: e92s04
+    tags: ["story: e50s03"]
+  - id: e50s04
     title: frontmatter + MCP placement checks in doctor
     status: todo
     bcps: 2
@@ -61,4 +62,4 @@ stories:
     files:
       - scripts/doctor.sh
     verify: bash scripts/doctor.sh
-    tags: ["story: e92s04"]
+    tags: ["story: e50s04"]
