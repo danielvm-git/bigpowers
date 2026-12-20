@@ -1,3 +1,10 @@
+## [2.99.1](https://github.com/danielvm-git/bigpowers/compare/v2.99.0...v2.99.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* **hooks:** block generated files sent as absolute paths ([#264](https://github.com/danielvm-git/bigpowers/issues/264)) ([739dbde](https://github.com/danielvm-git/bigpowers/commit/739dbde54ce7e37bfeecb315d8c2c410337c343e))
+
 # [2.99.0](https://github.com/danielvm-git/bigpowers/compare/v2.98.0...v2.99.0) (2026-12-20)
 
 
