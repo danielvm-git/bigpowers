@@ -101,7 +101,7 @@ Use the same layout for user-level hooks (`~/.claude/hooks`, `~/.cursor/hooks`, 
 
 ## Claude Code
 
-Hook command does **not** need `GIT_GUARDRAILS_MODE` (defaults to `claude`).
+Hook command does **not** need `GIT_GUARDRAILS_MODE` (defaults to `claude`). The matcher must include `Edit` and `Write`: with `Bash` alone, the file-edit rules never run.
 
 **Project** (`.claude/settings.json`):
 
@@ -110,7 +110,7 @@ Hook command does **not** need `GIT_GUARDRAILS_MODE` (defaults to `claude`).
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Bash",
+        "matcher": "Bash|Edit|Write",
         "hooks": [
           {
             "type": "command",

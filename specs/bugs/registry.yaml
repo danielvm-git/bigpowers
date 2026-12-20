@@ -1017,3 +1017,13 @@ bugs:
     approach: "Found while porting to Node; the port builds the report text and writes it with the atomic writer, as the code meant to"
     risk_level: "low"
     commit_message: "fix(scripts): run-benchmark writes its report (was a NameError); port to Node"
+  - id: BUG-2026-12-20-generated-path-guard-absolute
+    status: fixed
+    severity: medium
+    scope: hooks
+    title: "The generated-path guard allows every edit sent with an absolute path"
+    file: bugs/BUG-2026-12-20-generated-path-guard-absolute.md
+    files_changed: "hooks/pre-tool-use.sh, scripts/test-generated-path-hook.sh, skills/guard-git/REFERENCE.md"
+    approach: "Resolve the path to its bigpowers checkout before matching; cover .pi and website docs; document the Edit and Write matcher"
+    risk_level: "low"
+    commit_message: "fix(hooks): block generated files sent as absolute paths"

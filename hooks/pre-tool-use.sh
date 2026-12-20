@@ -74,6 +74,29 @@ deny() {
   fi
 }
 
+# Trees written by sync-skills.sh or the website prebuild, relative to the repo root.
+GENERATED_PATHS_REGEX='^(\.cursor/rules|\.gemini/extensions|\.windsurf|\.pi/(prompts|skills)|website/src/content/docs)/'
+
+# path_in_bigpowers_checkout <path> <base-dir>: echoes the path below the nearest
+# checkout that holds the generator, or nothing. Claude Code sends absolute paths
+# and other harnesses relative ones, so matching the raw string misses one of them
+# (BUG-2026-12-20-generated-path-guard-absolute). Other projects have no generator:
+# their .cursor/rules/ is hand-written and must stay editable.
+path_in_bigpowers_checkout() {
+  local path="$1" dir root
+  [[ "$path" = /* ]] || path="$2/$path"
+  dir="$(dirname "$path")"
+  # A Write may target a folder that does not exist yet.
+  while [ ! -d "$dir" ]; do dir="$(dirname "$dir")"; done
+  path="$(cd "$dir" && pwd -P)/${path#"$dir"/}"
+  root="$(dirname "$path")"
+  while [ ! -f "$root/scripts/sync-skills.sh" ]; do
+    [ "$root" != / ] || return 0
+    root="$(dirname "$root")"
+  done
+  printf '%s' "${path#"$root"/}"
+}
+
 # Read input from stdin
 INPUT=$(cat)
 
@@ -90,8 +113,9 @@ HOOK_CWD=$(echo "$INPUT" | jq -r '.cwd // .tool_input.cwd // empty')
 # 0. Check file editing rules
 if [ -n "$FILE_PATH" ]; then
   # e86s01: Generated paths are blocked at edit time
-  if [[ "$FILE_PATH" =~ ^\.cursor/rules/ ]] || [[ "$FILE_PATH" =~ ^\.gemini/extensions/ ]] || [[ "$FILE_PATH" =~ ^\.windsurf/ ]]; then
-    deny "BLOCKED: Generated file '$FILE_PATH' cannot be edited directly. Edit the source SKILL.md instead and run bash scripts/sync-skills.sh."
+  GENERATED_REL="$(path_in_bigpowers_checkout "$FILE_PATH" "${HOOK_CWD:-$PWD}")"
+  if [[ "$GENERATED_REL" =~ $GENERATED_PATHS_REGEX ]]; then
+    deny "BLOCKED: Generated file '$FILE_PATH' cannot be edited directly. Edit its source instead (skills/*/SKILL.md, or the docs source for website/) and run bash scripts/sync-skills.sh."
   fi
 
   # e86s02: Tests are locked during fix_bug flow after RED commit
