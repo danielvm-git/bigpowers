@@ -108,7 +108,8 @@ function mdToYaml([src, tgt, heuristicMap]) {
     const parts = yamlKey.split('.');
     let cur = result;
     for (const p of parts.slice(0, -1)) {
-      if (cur[p] === null || typeof cur[p] !== 'object' || Array.isArray(cur[p])) cur[p] = {};
+      const needsObject = cur[p] === null || typeof cur[p] !== 'object' || Array.isArray(cur[p]);
+      if (needsObject) cur[p] = {};
       cur = cur[p];
     }
     cur[parts[parts.length - 1]] = value;
