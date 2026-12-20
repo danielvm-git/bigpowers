@@ -1,0 +1,103 @@
+# Merge by Risk
+
+<!-- story: e94s05 -->
+
+Who may press merge depends on which files a change touches. The agent merges low and medium changes
+once CI is green on the exact head commit, and hands high changes to you. This page is the reference;
+the decision record is `specs/adr/0008-merge-authority-follows-path-risk.md`.
+
+## The two axes
+
+| Axis | Values | Decides |
+|------|--------|---------|
+| P0 to P3 (`CONVENTIONS.md`) | critical to low | how deeply to verify |
+| Merge tier | `low`, `medium`, `high` | who may merge |
+
+A P0 story can be a docs change and a P3 story can be a script that gates releases, so the two are separate.
+
+## How a tier is decided
+
+`scripts/classify-pr-risk.sh` reads `specs/risk-paths.yaml`. The tier of a change is the highest tier of
+any file in it. For each file the first matching rule wins, and a path no rule names is `high`.
+
+| Tier | What it covers here | Who merges |
+|------|---------------------|-----------|
+| `low` | `docs/`, `specs/` (except the policy), `*.md` | the agent |
+| `medium` | `skills/`, `scripts/`, `tests/`, `website/`, generated files CI does not verify | the agent |
+| `high` | hooks, CI workflows, instruction files, `package.json`, the installer and sync scripts, the merge and gate scripts, gate skills, the policy itself, and any unknown path | you |
+
+It fails closed: an empty file list, a list at the API cap, a name that is not a clean relative path, a
+policy whose `default` is not `high`, and any error all give `high`. A rename counts under both names.
+Files that `sync-skills.sh` regenerates are ignored, because CI's drift gate catches a hand edit there.
+
+```bash
+printf 'hooks/pre-tool-use.sh\n' | bash scripts/classify-pr-risk.sh --files-from -
+bash scripts/classify-pr-risk.sh --pr 123
+bash scripts/classify-pr-risk.sh --replay 40 --out specs/verifications/risk-replay.json
+```
+
+## Merging
+
+```bash
+bash scripts/merge-pr.sh <pr> [--dry-run] [--timeout 1500] [--interval 30]
+```
+
+| Exit | Meaning | What the agent does |
+|------|---------|---------------------|
+| 0 | merged (or `--dry-run` would merge) | go on to `release-branch` step 7b |
+| 1 | blocked: failed or cancelled check, closed or draft PR, merge refused | fix the cause, do not retry blindly |
+| 2 | checks still pending at the timeout | run again; use `--timeout` |
+| 3 | needs a human | stop, report the reasons, print the command it gave |
+| 4 | no checks, or nothing passed | wait for CI to start, or fix CI |
+| 5 | the head moved after the checks | run it again |
+| 64 | bad usage | fix the call |
+
+The script waits for every check to finish, refuses a PR with no checks or only skipped ones, re-reads the
+head just before merging, and pins the merge to the head it checked. **The wait can take up to 25
+minutes: run it in the background**, not as one blocking command.
+
+The policy is read from the PR's base branch, so a PR cannot loosen the rule it is judged by.
+**Until `specs/risk-paths.yaml` is on the base branch, every PR reads as high** and a human merges it,
+including the PR that introduces the policy.
+
+## What stops the shortcuts
+
+The hook denies an agent command that merges: `gh pr merge` in any spelling, the pull request merge
+endpoint, the branch `merges` endpoint and the GraphQL merge mutations, also behind `;`, `&&`, a newline,
+`$(...)`, `bash -c` or `eval`. `GIT_BIGPOWERS_LAND=1` does not unlock it. `scripts/land-branch.sh`
+(solo-local) classifies the branch and, for a high one, needs a terminal and the typed branch name, so an
+agent without a terminal stops.
+
+## Tuning the policy
+
+Measure first, then edit `specs/risk-paths.yaml` (a high change, so you merge it):
+
+1. `bash scripts/classify-pr-risk.sh --replay 40 --out specs/verifications/risk-replay.json`
+2. Read `distribution` and the `triggers` of the high ones. The distribution is a measurement, not a target.
+3. Narrow a rule only when the files it names cannot weaken a guard or the supply chain.
+4. Keep every PR that touched `hooks/` or `.github/workflows/` high; the replay flags them with `touches_guard`.
+
+On 2026-12-20 the last 40 merged PRs gave 6 low, 3 medium and 31 high. This repository mostly changes gates,
+hooks, CI and the installer, so expect less autonomy than in an application repository.
+
+## Using it in another project
+
+The policy is per repository. Without `specs/risk-paths.yaml` on the base branch every PR reads high and a
+human merges it, which is safe. To enable the agent path, copy the file, replace the paths with yours and keep
+`default: high`.
+
+## Your part: the ruleset
+
+The agent path is a barrier, not a boundary: another host without the hook, or a shell, can still merge. The
+boundary is the branch protection of `main`. The ruleset `default-branch-gate` on this repository today blocks
+only deletion and non-fast-forward pushes. Add **Require status checks to pass** with the checks of
+`Test Build Release`; that is a repository setting only the owner can change, and the agent does not.
+
+## Known limits
+
+- The hook reads command text. It cannot see `bash -c "$VAR"`, a GraphQL query read from a file, a `gh alias`,
+  or a script that calls `gh pr merge` inside.
+- The guards of Cline, CodeBuddy, Codex, Hermes, Kilocode, Qwen, Trae and Windsurf, and the shared core that
+  Cursor and Gemini use, still match literal substrings. See `specs/verifications/generalize-sweep-BUG-2026-12-20-guard-argv-bypass-separators.json`.
+- The hook that runs on your machine is the installed copy. It gets these rules only after the release that
+  contains them is installed (`bigpowers update`).
