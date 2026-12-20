@@ -1,3 +1,80 @@
+## [2.99.1](https://github.com/danielvm-git/bigpowers/compare/v2.99.0...v2.99.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* **hooks:** block generated files sent as absolute paths ([#264](https://github.com/danielvm-git/bigpowers/issues/264)) ([739dbde](https://github.com/danielvm-git/bigpowers/commit/739dbde54ce7e37bfeecb315d8c2c410337c343e))
+
+# [2.99.0](https://github.com/danielvm-git/bigpowers/compare/v2.98.0...v2.99.0) (2026-12-20)
+
+
+### Features
+
+* **ci:** reintroduce historical host defects as fixtures (e89s07) ([#263](https://github.com/danielvm-git/bigpowers/issues/263)) ([21130ce](https://github.com/danielvm-git/bigpowers/commit/21130ce039fbe05a350ea74e97b17833acf311c1)), closes [#121](https://github.com/danielvm-git/bigpowers/issues/121) [#123](https://github.com/danielvm-git/bigpowers/issues/123) [#208](https://github.com/danielvm-git/bigpowers/issues/208) [#173](https://github.com/danielvm-git/bigpowers/issues/173) [#213](https://github.com/danielvm-git/bigpowers/issues/213) [#213](https://github.com/danielvm-git/bigpowers/issues/213)
+
+# [2.98.0](https://github.com/danielvm-git/bigpowers/compare/v2.97.0...v2.98.0) (2026-12-20)
+
+
+### Features
+
+* **ci:** add MCP startup conformance to host checks (e89s06) ([#262](https://github.com/danielvm-git/bigpowers/issues/262)) ([0e1ebb3](https://github.com/danielvm-git/bigpowers/commit/0e1ebb36bbee348a18f6505a0ab26dc1aeed3dea)), closes [#213](https://github.com/danielvm-git/bigpowers/issues/213)
+
+# [2.97.0](https://github.com/danielvm-git/bigpowers/compare/v2.96.12...v2.97.0) (2026-12-20)
+
+
+### Features
+
+* **ci:** host conformance entrypoint and artifact checks (e89s04-s05) ([#260](https://github.com/danielvm-git/bigpowers/issues/260)) ([1adc074](https://github.com/danielvm-git/bigpowers/commit/1adc074f4f1595b065f6abaf3dde773ed5df9b01)), closes [#213](https://github.com/danielvm-git/bigpowers/issues/213)
+
+## [2.96.12](https://github.com/danielvm-git/bigpowers/compare/v2.96.11...v2.96.12) (2026-12-20)
+
+
+### Bug Fixes
+
+* ship skill-linked docs in npm package, fix config-bridge arity ([#259](https://github.com/danielvm-git/bigpowers/issues/259)) ([38d23db](https://github.com/danielvm-git/bigpowers/commit/38d23dba7e6a7907cc87292b0b979d788eee575e)), closes [#258](https://github.com/danielvm-git/bigpowers/issues/258) [#258](https://github.com/danielvm-git/bigpowers/issues/258) [#257](https://github.com/danielvm-git/bigpowers/issues/257) [#257](https://github.com/danielvm-git/bigpowers/issues/257)
+
+## [2.96.11](https://github.com/danielvm-git/bigpowers/compare/v2.96.10...v2.96.11) (2026-12-09)
+
+
+### Bug Fixes
+
+* **ci:** install Node deps before the wiki OKF validation ([09066c4](https://github.com/danielvm-git/bigpowers/commit/09066c48642adc7e74322aa7e3360ef0a082c008))
+
+## [2.96.10](https://github.com/danielvm-git/bigpowers/compare/v2.96.9...v2.96.10) (2026-12-09)
+
+
+### Bug Fixes
+
+* **scripts:** run the OKF validator and YAML readers on Node ([88715a0](https://github.com/danielvm-git/bigpowers/commit/88715a009f444389fba3719c5f8b73f42116d10c))
+
+## [2.96.9](https://github.com/danielvm-git/bigpowers/compare/v2.96.8...v2.96.9) (2026-12-09)
+
+
+### Bug Fixes
+
+* **scripts:** run the guard parity harness on Node, drop git-argv.py ([f265766](https://github.com/danielvm-git/bigpowers/commit/f265766359893318e9797b153601fb6e86e7c733))
+
+## [2.96.8](https://github.com/danielvm-git/bigpowers/compare/v2.96.7...v2.96.8) (2026-12-09)
+
+
+### Bug Fixes
+
+* **scripts:** run the OKF, drift and benchmark helpers on Node ([#253](https://github.com/danielvm-git/bigpowers/issues/253)) ([edf7569](https://github.com/danielvm-git/bigpowers/commit/edf7569610eb7f2a860bc49696f30b37ae5ae404))
+
+## [2.96.7](https://github.com/danielvm-git/bigpowers/compare/v2.96.6...v2.96.7) (2026-12-09)
+
+
+### Bug Fixes
+
+* **scripts:** run the skill renderer and validators on Node ([#252](https://github.com/danielvm-git/bigpowers/issues/252)) ([cfbac49](https://github.com/danielvm-git/bigpowers/commit/cfbac49c205308e1fd1a1baae0d0fccf1adfbd3b))
+
+## [2.96.6](https://github.com/danielvm-git/bigpowers/compare/v2.96.5...v2.96.6) (2026-12-09)
+
+
+### Bug Fixes
+
+* **package:** leave Tier 2 tests out of the npm package ([#251](https://github.com/danielvm-git/bigpowers/issues/251)) ([0305c09](https://github.com/danielvm-git/bigpowers/commit/0305c09d213abcbea2bf4437458f426706fdf5d8))
+
 ## [2.96.5](https://github.com/danielvm-git/bigpowers/compare/v2.96.4...v2.96.5) (2026-12-09)
 
 

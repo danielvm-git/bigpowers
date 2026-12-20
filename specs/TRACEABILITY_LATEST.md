@@ -1,16 +1,16 @@
 # Traceability Matrix
 
-**Generated:** 2026-12-08 02:56:32 UTC
-**Total stories:** 171
-**Tagged stories:** 142
+**Generated:** 2026-12-20 18:31:56 UTC
+**Total stories:** 195
+**Tagged stories:** 166
 **Dark stories:** 0
-**Orphan tags:** 166
-**Stale tags:** 138
+**Orphan tags:** 144
+**Stale tags:** 151
 
 ## Oracle Stats
 
-- **High** (explicit tag): 919
-- **Medium** (file heuristic): 2856
+- **High** (explicit tag): 957
+- **Medium** (file heuristic): 2952
 - **Low** (task reference): 119
 
 ## Story Coverage
@@ -21,7 +21,7 @@
 | e37s02 | verify-install.sh + docs — Cline native AGENTS.md verificati | e37 | 2 | 7.0 | done | 5 |
 | e37s03 | seed-conventions — .aider.conf.yml read:AGENTS.md bridge for | e37 | 1 | 7.0 | done | 10 |
 | e37s04 | verify-install.sh — AGENTS.md spine assertions (OSS P1 + opt | e37 | 2 | 7.0 | done | 4 |
-| e37s05 | scripts/targets.yaml — declarative integration registry for  | e37 | 5 | 7.0 | done | 38 |
+| e37s05 | scripts/targets.yaml — declarative integration registry for  | e37 | 5 | 7.0 | done | 39 |
 | e37s06 | scripts/generate-context-bundle.sh — AGENTS.md single source | e37 | 3 | 7.0 | done | 11 |
 | e37s07 | sync-skills.sh — adapter dispatch from targets.yaml | e37 | 5 | 7.0 | done | 13 |
 | e37s08 | verify-install.sh — per-target contract matrix from targets. | e37 | 3 | 7.0 | done | 11 |
@@ -33,7 +33,7 @@
 | e37s14 | seed-conventions — optional Codex wiring step (AGENTS.md + . | e37 | 3 | 7.0 | done | 10 |
 | e37s15 | install.sh — global ~/.codex/ AGENTS.md starter symlink | e37 | 2 | 7.0 | done | 4 |
 | e37s16 | using-bigpowers — Codex CLI onboarding section | e37 | 2 | 7.0 | done | 12 |
-| e45s01 | run-benchmark: add train/validation-split + with/without-ski | e45 | 3 | 5.0 | done | 14 |
+| e45s01 | run-benchmark: add train/validation-split + with/without-ski | e45 | 3 | 5.0 | done | 17 |
 | e45s02 | craft-skill: CSO description discipline + completion-honesty | e45 | 2 | 5.0 | done | 18 |
 | e45s03 | CLAUDE.md token mgmt: mechanical PreToolUse hook backstop | e45 | 3 | 5.0 | done | 4 |
 | e45s04 | slice-tasks / plan-work: pre-build cross-artifact consistenc | e45 | 3 | 5.0 | done | 17 |
@@ -74,12 +74,12 @@
 | e45s39 | PR generation: literal provenance marker | e45 | 2 | 5.0 | done | 14 |
 | e45s40 | verify-work: mandatory real-browser verification | e45 | 2 | 5.0 | done | 23 |
 | e45s41 | security-review: proven authorship SQL-safety doctrine | e45 | 2 | 5.0 | done | 18 |
-| e48s01 | Generate epics-wiki and adr-wiki as OKF concept bundles from | e48 | 2 | 2.5 | done | 38 |
-| e48s02 | Emit verification reports as OKF bundles from run-golden-sui | e48 | 2 | 2.5 | done | 35 |
-| e48s03 | OKF-ify bug-registry: specs/bugs/registry.yaml emits concept | e48 | 1 | 2.5 | done | 268 |
+| e48s01 | Generate epics-wiki and adr-wiki as OKF concept bundles from | e48 | 2 | 2.5 | done | 39 |
+| e48s02 | Emit verification reports as OKF bundles from run-golden-sui | e48 | 2 | 2.5 | done | 39 |
+| e48s03 | OKF-ify bug-registry: specs/bugs/registry.yaml emits concept | e48 | 1 | 2.5 | done | 284 |
 | e48s04 | Create viz.html — interactive force-layout graph companion f | e48 | 2 | 2.5 | done | 12 |
-| e48s05 | Wire OKF validation into CI (sync-skills.yml) and document i | e48 | 1 | 2.5 | done | 250 |
-| e48s06 | Add tier: field (core/extended/specialized) to OKF wiki inde | e48 | 2 | 2.5 | done | 15 |
+| e48s05 | Wire OKF validation into CI (sync-skills.yml) and document i | e48 | 1 | 2.5 | done | 261 |
+| e48s06 | Add tier: field (core/extended/specialized) to OKF wiki inde | e48 | 2 | 2.5 | done | 16 |
 | e48s07 | Create publish-to-wiki kernel tool | e48 | 3 | 2.5 | done | 2 |
 | e48s08 | Add GitHub Action Template for publish-wiki.yml [HARD GATE] | e48 | 1 | 2.5 | done | 8 |
 | e48s09 | Create Wiki Scaffold Templates and provenance header injecti | e48 | 2 | 2.5 | done | 2 |
@@ -88,10 +88,10 @@
 | e48s12 | BCP Plus template — 13-dimension breakdown in story specs | e48 | 5 | 2.5 | done | 9 |
 | e48s13 | NFR Gate integration — security-review and wire-observabilit | e48 | 4 | 2.5 | done | 19 |
 | e48s14 | Build-epic integration — BCP Plus in story sizing workflow | e48 | 4 | 2.5 | done | 14 |
-| e48s15 | Refactor Skills Render Pipeline to Hybrid JSON Seam | e48 | 4 | 2.5 | done | 9 |
+| e48s15 | Refactor Skills Render Pipeline to Hybrid JSON Seam | e48 | 4 | 2.5 | done | 11 |
 | e49s01 | Epic board e00–e99 computed per request from specs/ and git | e49 | 0 | 2.6 | backlog | 7 |
 | e49s02 | bigpowers cockpit: runs in any project and follows its chang | e49 | 0 | 2.6 | backlog | 12 |
-| e49s03 | Status-consistency rules and an opt-in --check for CI | e49 | 0 | 2.6 | backlog | 16 |
+| e49s03 | Status-consistency rules and an opt-in --check for CI | e49 | 0 | 2.6 | backlog | 17 |
 | e49s04 | Evidence-freshness rules: tags, receipts, ledger, matrix | e49 | 0 | 2.6 | backlog | 1 |
 | e49s05 | Delivery charts by day, week, month and year | e49 | 0 | 2.6 | backlog | 2 |
 | e49s06 | Are we delivering: four goal-carrying tiles and goals.yaml | e49 | 0 | 2.6 | backlog | 1 |
@@ -99,17 +99,25 @@
 | e49s08 | Quality view and a found_in stage on every BUG | e49 | 0 | 2.6 | backlog | 13 |
 | e49s09 | Roadmap view from value_rank and coverage points | e49 | 0 | 2.6 | backlog | 4 |
 | e49s10 | dashboard/ TUI and web reuse the same cockpit model | e49 | 0 | 2.6 | backlog | 30 |
+| e50s01 | install-channel check | e50 | 0 | 6.0 | done | 3 |
+| e50s02 | render-target and install-manifest checks | e50 | 0 | 6.0 | done | 11 |
+| e50s03 | doctor CLI skeleton + registry of checks | e50 | 0 | 6.0 | backlog | 1 |
+| e50s04 | frontmatter + MCP placement checks in doctor | e50 | 0 | 6.0 | backlog | 1 |
 | e51s01 | CONVENTIONS — Always Green, Shift Left, Discovered Defects,  | e51 | 3 | 7.0 | done | 8 |
 | e51s02 | seed-conventions — Preflight default, solo-git default, embe | e51 | 3 | 7.0 | done | 41 |
 | e51s03 | kickoff-branch + verify-work — Preflight hard block and CI g | e51 | 2 | 7.0 | done | 71 |
-| e51s04 | audit-code, develop-tdd, quick-fix, fix-bug — fix-or-log rou | e51 | 2 | 7.0 | done | 329 |
+| e51s04 | audit-code, develop-tdd, quick-fix, fix-bug — fix-or-log rou | e51 | 2 | 7.0 | done | 332 |
 | e51s05 | CLAUDE.md — solo-default agent rules + bigpowers Preflight c | e51 | 2 | 7.0 | done | 9 |
-| e53s01 | Commit the untracked GOLDEN baseline | e53 | 1 | 8.0 | done | 12 |
+| e52s01 | document MCP config ownership + approval path | e52 | 0 | 5.0 | done | 1 |
+| e52s02 | ADR — MCP config ownership | e52 | 0 | 5.0 | backlog | 1 |
+| e52s03 | profile file + per-host projection | e52 | 0 | 5.0 | backlog | 4 |
+| e52s04 | dual-install smoke test | e52 | 0 | 5.0 | backlog | 14 |
+| e53s01 | Commit the untracked GOLDEN baseline | e53 | 1 | 8.0 | done | 13 |
 | e53s02 | Build the tombstone-alias mechanism | e53 | 3 | 8.0 | done | 8 |
-| e53s03 | Gate-trace the compliance-to-GOLDEN hard-gate coupling | e53 | 2 | 8.0 | done | 65 |
+| e53s03 | Gate-trace the compliance-to-GOLDEN hard-gate coupling | e53 | 2 | 8.0 | done | 66 |
 | e53s04 | Adopt docs/TARGET-ARCHITECTURE.md as the migration's north-s | e53 | 3 | 8.0 | done | 3 |
 | e54s01 | Snapshot the current skill catalog as an immutable baseline | e54 | 2 | 6.7 | done | 11 |
-| e54s02 | Add a soft drift-detection gate for the freeze window | e54 | 3 | 6.7 | done | 15 |
+| e54s02 | Add a soft drift-detection gate for the freeze window | e54 | 3 | 6.7 | done | 16 |
 | e54s03 | Document the freeze's scope, exit criteria, and exception pr | e54 | 1 | 6.7 | done | 45 |
 | e55s01 | Map every current doctrine source to a B0-B10 + Capstone blo | e55 | 0 | 6.0 | done | 5 |
 | e55s02 | Write constitution.md from the mapping, CLAUDE.md/CONVENTION | e55 | 0 | 6.0 | done | 4 |
@@ -123,7 +131,7 @@
 | e58s07 | Docker sandbox for agent runs and grading | e58 | 0 | 5.3 | done | 22 |
 | e58s08 | value stream map per run (stage classifier) | e58 | 0 | 5.3 | done | 3 |
 | e58s09 | lean waste metrics per run | e58 | 0 | 5.3 | done | 2 |
-| e58s10 | value stream and waste views in progress and reports | e58 | 0 | 5.3 | done | 127 |
+| e58s10 | value stream and waste views in progress and reports | e58 | 0 | 5.3 | done | 128 |
 | e58s11 | three tasks with changing, spread and implied requirements | e58 | 0 | 5.3 | done | 13 |
 | e60s01 | Interactive installer with ASCII banner, global/local, tool  | e60 | 0 | 9.0 | done | 9 |
 | e61s01 | Hermes adapter + hook templates (Wave A) | e61 | 0 | 5.0 | done | 10 |
@@ -158,10 +166,10 @@
 | e79s02 | Validator script + craft-skill HARD GATE | e79 | 0 | 6.0 | done | 21 |
 | e79s03 | seed-conventions applies ruleset | e79 | 0 | 6.0 | done | 20 |
 | e79s04 | stocktake-skills violation scanner | e79 | 0 | 6.0 | done | 20 |
-| e80s01 | Core verify skills → verify directives | e80 | 0 | 7.5 | done | 94 |
+| e80s01 | Core verify skills → verify directives | e80 | 0 | 7.5 | done | 96 |
 | e80s02 | smoke-test and validate-contracts real bodies | e80 | 0 | 7.5 | done | 32 |
 | e80s03 | develop-tdd RED commit isolation check | e80 | 0 | 7.5 | done | 10 |
-| e80s04 | generalize-fix phase in validate-fix | e80 | 0 | 7.5 | done | 32 |
+| e80s04 | generalize-fix phase in validate-fix | e80 | 0 | 7.5 | done | 33 |
 | e80s05 | security-review fixture table growth | e80 | 0 | 7.5 | done | 13 |
 | e81s01 | AGENTS.md template Token Economy section + reference doc | e81 | 0 | 4.5 | done | 9 |
 | e82s01 | Add project-runtime.sh — configurable specs dir + VCS kind r | e82 | 0 | 6.0 | done | 3 |
@@ -186,8 +194,24 @@
 | e87s02 | Failed CI builds get an agent triage note | e87 | 0 | 2.6 | backlog | 1 |
 | e87s03 | deploy gains a rehearsed rollback and risk-tier autonomy | e87 | 0 | 2.6 | backlog | 4 |
 | e88s01 | Control bands on the daily cron open a BUG spec | e88 | 0 | 2.4 | backlog | 20 |
-| e88s02 | Weekly deterministic security scan opens BUG specs | e88 | 0 | 2.4 | backlog | 5 |
+| e88s02 | Weekly deterministic security scan opens BUG specs | e88 | 0 | 2.4 | backlog | 7 |
 | e88s03 | Breaches and weekly scans get a read-only agent diagnosis | e88 | 0 | 2.4 | backlog | 9 |
+| e89s01 | pi frontmatter parser conformance (yaml uniqueKeys) | e89 | 0 | 9.0 | done | 1 |
+| e89s02 | rendered-payload asset conformance | e89 | 0 | 9.0 | done | 1 |
+| e89s03 | discovery-root and install-channel conformance | e89 | 0 | 9.0 | done | 3 |
+| e89s04 | single run-host-conformance entrypoint + sandboxed $HOME fix | e89 | 0 | 9.0 | done | 5 |
+| e89s05 | Claude Code / Cursor / Gemini CLI / Antigravity artifact con | e89 | 0 | 9.0 | done | 3 |
+| e89s06 | MCP startup conformance (shipped config, runtime deps, proje | e89 | 0 | 9.0 | done | 11 |
+| e89s07 | Historical defects reintroduced as fixtures (#121, | e89 | 0 | 9.0 | done | 3 |
+| e90s01 | duplicate-channel detection + pi channel matrix doc | e90 | 0 | 7.5 | done | 3 |
+| e90s02 | Antigravity render relocated out of pi discovery | e90 | 0 | 7.5 | done | 1 |
+| e90s03 | distribution-targets.yaml schema + validation | e90 | 0 | 7.5 | backlog | 1 |
+| e90s04 | route sync-skills / install.sh / bin/setup.js through the ma | e90 | 0 | 7.5 | backlog | 4 |
+| e90s05 | exclusive-per-host setup with conflict refusal | e90 | 0 | 7.5 | backlog | 1 |
+| e91s01 | frontmatter tags restored to YAML comments | e91 | 0 | 6.0 | done | 3 |
+| e91s02 | ADR — metadata: block vs sidecar | e91 | 0 | 6.0 | backlog | 1 |
+| e91s03 | migrate sources + readers to the metadata carrier | e91 | 0 | 6.0 | backlog | 1 |
+| e91s04 | enforce "spec keys + '#' comments only" in the validator | e91 | 0 | 6.0 | backlog | 4 |
 
 ## Orphan Tags (tag in code, no matching story)
 
@@ -333,28 +357,6 @@
 - `e46s01`
 - `e47s02`
 - `e47s04`
-- `e89s01`
-- `e89s02`
-- `e89s03`
-- `e89s04`
-- `e89s05`
-- `e90s01`
-- `e90s02`
-- `e90s03`
-- `e90s04`
-- `e90s05`
-- `e91s01`
-- `e91s02`
-- `e91s03`
-- `e91s04`
-- `e92s01`
-- `e92s02`
-- `e92s03`
-- `e92s04`
-- `e93s01`
-- `e93s02`
-- `e93s03`
-- `e93s04`
 - `e99s01`
 - `e99s99`
 
@@ -421,11 +423,14 @@
 - `e48s13`
 - `e48s14`
 - `e48s15`
+- `e50s01`
+- `e50s02`
 - `e51s01`
 - `e51s02`
 - `e51s03`
 - `e51s04`
 - `e51s05`
+- `e52s01`
 - `e53s01`
 - `e53s02`
 - `e53s03`
@@ -498,3 +503,13 @@
 - `e84s01`
 - `e86s01`
 - `e86s02`
+- `e89s01`
+- `e89s02`
+- `e89s03`
+- `e89s04`
+- `e89s05`
+- `e89s06`
+- `e89s07`
+- `e90s01`
+- `e90s02`
+- `e91s01`

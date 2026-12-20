@@ -50,6 +50,12 @@ GOLDEN_GATES=(
   # bigpowers' own repo against its own package.json is the natural gate.
   "g16-spec-version-gap-selftest:bash scripts/golden-g16-spec-version-gap.sh --self-test:false"
   "g16-spec-version-gap:bash scripts/golden-g16-spec-version-gap.sh:false"
+  # Issue #213 / e89s04: every host check from a scratch HOME, so dev-machine leftovers cannot mask a defect.
+  "host-conformance-selftest:bash tests/test-run-host-conformance.sh:false"
+  "host-artifacts-selftest:bash tests/test-host-artifacts.sh:false"
+  "host-mcp-selftest:bash tests/test-host-mcp.sh:false"
+  "host-defect-fixtures-selftest:bash tests/test-host-defect-fixtures.sh:false"
+  "host-conformance:bash scripts/run-host-conformance.sh:false"
   "target-contracts:bash scripts/test-target-contracts.sh:false"
   # Registry-driven replacements for the 25 hand-written per-target scripts.
   "install-hub:bash scripts/test-install-hub.sh:false"
@@ -74,7 +80,6 @@ GOLDEN_GATES=(
   # Trace links only files git would track — never other worktrees or reports.
   "trace-ignored-paths:bash scripts/test-trace-ignored-paths.sh:false"
   "trace-matrix-size:bash scripts/test-trace-matrix-size.sh:false"
-  "setup-no-pyyaml:bash scripts/test-setup-no-pyyaml.sh:false"
   "install-distribute-only:bash scripts/test-install-distribute-only.sh:false"
   "completeness-critic-scope:bash scripts/test-completeness-critic-scope.sh:false"
   "epics-wiki-zero-stories:bash scripts/test-generate-epics-wiki-zero-stories.sh:false"
@@ -83,6 +88,11 @@ GOLDEN_GATES=(
   # bp-yaml.js replaced yaml-tools.py and the inline python in consumer scripts
   # (BUG-2026-12-08-tier1-scripts-need-python): coercion, atomic writes, schema.
   "bp-yaml:node scripts/test-bp-yaml.js:false"
+  # The renderer (srp-engine.js, link-utils.js) is Node; its unit tests moved off Python.
+  "srp-engine-unit:node --test tests/srp-engine.test.js:false"
+  "okf-benchmark-unit:node --test tests/okf-benchmark.test.js:false"
+  # audit-compliance-report.sh emits pass-warn for a score of 94-96; the OKF validator must accept it.
+  "okf-gate-status:bash tests/test-okf-gate-status.sh:false"
   # Step 3 of the lean map: the package ships what Tier 1 and the CLI reach and
   # none of the Tier 2 tests. Packs with --dry-run, so it needs no build.
   "package-contents:node scripts/test-package-contents.js:false"
@@ -119,7 +129,7 @@ GOLDEN_GATES=(
   # moved to .bigpowers/rendered/antigravity/skills (#209).
   "render-targets-not-discoverable:bash tests/test-render-targets-not-discoverable.sh:false"
   # Guard-git judges git argv, not substrings; shell and TS must agree (#184).
-  "guard-git-normalize:bash scripts/test-guard-git-normalize.sh:false"
+  "guard-git-normalize:node scripts/test-guard-git-normalize.js:false"
   # Guard reads branch from session cwd, not hook process cwd.
   "guard-session-cwd:bash scripts/test-guard-session-cwd.sh:false"
   "specs-parse:bash scripts/validate-specs-yaml.sh:false"
@@ -139,7 +149,7 @@ GOLDEN_GATES=(
   # Pipefail SIGPIPE races: fix shapes hold, git output never feeds grep -q/head.
   "pipefail-pipe-race:bash scripts/test-pipefail-pipe-race.sh:false"
   # Atomic state writes: no reader ever sees a truncated YAML/JSON file (#181).
-  "atomic-writes:bash scripts/test-atomic-writes.sh:false"
+  "atomic-writes:node scripts/test-atomic-writes.js:false"
   # One pipeline, release needs: every gate, pinned runner and actions.
   "ci-pipeline-contract-selftest:bash scripts/test-ci-pipeline-contract.sh --self-test:false"
   "ci-pipeline-contract:bash scripts/test-ci-pipeline-contract.sh:false"
@@ -173,10 +183,10 @@ golden_agent_dry_run() {
     (( yaml_count += 1 ))
     story_id=$(basename "$yaml_file" .yaml)
 
-    if $PYTHON -c "import yaml; yaml.safe_load(open('$yaml_file'))" 2>/dev/null; then
+    if node scripts/lib/bp-yaml.js parse "$yaml_file" >/dev/null 2>&1; then
       local grader_type pass_k
-      grader_type=$($PYTHON -c "import yaml; d=yaml.safe_load(open('$yaml_file')); print(d.get('grader',{}).get('type',''))" 2>/dev/null)
-      pass_k=$($PYTHON -c "import yaml; d=yaml.safe_load(open('$yaml_file')); pk=d.get('pass_at_k',{}); print(f\"{pk.get('k',0)}-of-{pk.get('threshold',0)}\")" 2>/dev/null)
+      grader_type=$(node scripts/lib/bp-yaml.js get "$yaml_file" grader.type 2>/dev/null || true)
+      pass_k="$(node scripts/lib/bp-yaml.js get "$yaml_file" pass_at_k.k 2>/dev/null || echo 0)-of-$(node scripts/lib/bp-yaml.js get "$yaml_file" pass_at_k.threshold 2>/dev/null || echo 0)"
       echo -e "  ${GOLDEN_GREEN}OK${GOLDEN_NC}   $story_id — grader=$grader_type, pass@k=$pass_k"
       (( yaml_ok += 1 ))
     else

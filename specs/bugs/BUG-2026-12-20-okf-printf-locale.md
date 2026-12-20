@@ -25,18 +25,24 @@ bash `printf` follows `LC_NUMERIC` (and `LC_ALL`). Under de_DE, pt_BR or fr_FR t
 decimal separator is a comma, so `0.77` is "invalid" and bash prints `0,0`.
 
 ## Fix
-Format both numbers in Python (`'%.1f' % float(x)`), which ignores locale, and print
-them with `printf %s`. Pinning `LC_NUMERIC=C` was tried first and is not enough: a
-caller that sets `LC_ALL` overrides it.
+Found and fixed in `scripts/lib/validate-okf-kinds.sh`, by formatting the numbers in
+Python instead of bash `printf`. Pinning `LC_NUMERIC=C` was tried first and is not
+enough: a caller that sets `LC_ALL` overrides it.
+
+While this was in review, `main` replaced that bash validator with `scripts/validate-okf.js`
+(88715a00, "run the OKF validator and YAML readers on Node"). Node's number formatting
+does not follow the shell locale, so the bug is gone upstream and the bash fix was
+dropped in the merge. This change keeps the regression test and the bug record.
 
 ## Regression test
 `tests/test-okf-locale.sh`, registered as the `okf-locale` golden gate. It validates one
 report bundle under `LC_ALL=C` and under a decimal-comma locale and requires the same
-score and no `printf:` error. It skips with a message if no such locale is installed.
+score and no `printf:` error. It failed against the bash validator and passes against the Node one. It skips with a
+message if no such locale is installed.
 
 ## Separate finding (not fixed here)
-`tests/test-okf-bundles.sh` takes about 500 s because `specs/verifications/reports/`
-holds 1835 bundles and the validator starts Python for each one.
+`tests/test-okf-bundles.sh` took about 500 s on the bash validator because `specs/verifications/reports/`
+holds 1835 bundles. Re-measure on the Node validator.
 
 ## Verify
 - `bash tests/test-okf-locale.sh`

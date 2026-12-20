@@ -27,7 +27,7 @@ const EXCLUDED_DIRS = new Set([".git", "node_modules"]);
 // same act (`git checkout -- .`, `git branch --delete --force`). Tokenize the
 // command, drop the global options, then judge (subcommand, arguments).
 //
-// scripts/lib/git-argv.py is the same rule table in Python for the shell hooks;
+// scripts/lib/git-argv.js is the same rule table in Node for the shell hooks;
 // scripts/test-guard-git-normalize.sh fails if the two disagree on any fixture.
 // ---------------------------------------------------------------------------
 
@@ -83,7 +83,7 @@ function shortFlagHas(args: string[], letter: string): boolean {
   return args.some((a) => a.startsWith("-") && !a.startsWith("--") && a.slice(1).includes(letter));
 }
 
-/** Block reason for one normalized git invocation, or null. Mirror git-argv.py. */
+/** Block reason for one normalized git invocation, or null. Mirror git-argv.js. */
 export function classifyGitInvocation(sub: string, args: string[]): string | null {
   if (sub === "reset" && args.includes("--hard")) return "git reset --hard discards uncommitted work";
   if (sub === "clean" && (shortFlagHas(args, "f") || args.includes("--force"))) {

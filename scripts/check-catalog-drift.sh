@@ -8,7 +8,6 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$SCRIPT_DIR/lib/skill-common.sh"
-source "$SCRIPT_DIR/lib/python-env.sh"
 
 resolve_repo_root
 cd "$REPO_ROOT"
@@ -20,6 +19,6 @@ if [[ -z "$BASELINE" ]]; then
   exit 0
 fi
 
-"$PYTHON" "$SCRIPT_DIR/lib/check-catalog-drift.py" "$BASELINE" "$SKILLS_ROOT" </dev/null
+node "$SCRIPT_DIR/lib/check-catalog-drift.js" "$BASELINE" "$SKILLS_ROOT" </dev/null
 
 exit 0

@@ -993,3 +993,43 @@ bugs:
     scope: validators
     title: "validate-okf prints wrong scores and errors under decimal-comma locales"
     file: bugs/BUG-2026-12-20-okf-printf-locale.md
+  - id: BUG-2026-12-09-okf-references-order-nondeterministic
+    status: fixed
+    severity: low
+    scope: okf-add-references / skills-wiki
+    title: "okf-add-references wrote the references list of the OKF concept pages in a different order on every run"
+    file: bugs/BUG-2026-12-09-okf-references-order-nondeterministic.md
+    files_changed: "scripts/okf-add-references.js (replaces okf-add-references.py)"
+    approach: "Visit the skill names a description mentions in sorted order"
+    risk_level: "low"
+    commit_message: "fix(okf): write concept references in a stable order"
+  - id: BUG-2026-12-09-okf-rejects-audit-pass-warn
+    status: fixed
+    severity: medium
+    scope: okf-bundles gate / audit-compliance
+    title: "The OKF validator rejects gate_status pass-warn, so a compliance score of 94-96 turns verification-gates red"
+    file: bugs/BUG-2026-12-09-okf-rejects-audit-pass-warn.md
+    files_changed: "scripts/lib/validate-okf-kinds.sh, tests/test-okf-gate-status.sh, scripts/lib/sync-render.sh"
+    approach: "Accept pass-warn in the validator; test that every status the audit can emit validates; delete the dead bash render_okf_concept"
+    risk_level: "low"
+    commit_message: "fix(okf): accept the pass-warn gate_status the audit writes"
+  - id: BUG-2026-12-09-run-benchmark-nameerror
+    status: fixed
+    severity: medium
+    scope: run-benchmark skill
+    title: "run-benchmark.py crashed with NameError on every real run, so the run-benchmark skill produced no report"
+    file: bugs/BUG-2026-12-09-run-benchmark-nameerror.md
+    files_changed: "scripts/lib/run-benchmark.js (replaces run-benchmark.py)"
+    approach: "Found while porting to Node; the port builds the report text and writes it with the atomic writer, as the code meant to"
+    risk_level: "low"
+    commit_message: "fix(scripts): run-benchmark writes its report (was a NameError); port to Node"
+  - id: BUG-2026-12-20-generated-path-guard-absolute
+    status: fixed
+    severity: medium
+    scope: hooks
+    title: "The generated-path guard allows every edit sent with an absolute path"
+    file: bugs/BUG-2026-12-20-generated-path-guard-absolute.md
+    files_changed: "hooks/pre-tool-use.sh, scripts/test-generated-path-hook.sh, skills/guard-git/REFERENCE.md"
+    approach: "Resolve the path to its bigpowers checkout before matching; cover .pi and website docs; document the Edit and Write matcher"
+    risk_level: "low"
+    commit_message: "fix(hooks): block generated files sent as absolute paths"

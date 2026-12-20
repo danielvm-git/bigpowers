@@ -18,7 +18,7 @@ phases:
     note: "N/A — no typed code in scope"
   lint:
     passed: true
-    note: "covered by scripts/validate-doctrine.sh and scripts/check-skill-links.py within npm run compliance"
+    note: "covered by scripts/validate-doctrine.sh and scripts/check-skill-links.js within npm run compliance"
   tests:
     passed: true
     note: "task verify: commands are this story's tests (no server/app test suite applies)"

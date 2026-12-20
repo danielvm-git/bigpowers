@@ -3,12 +3,12 @@
 # Check: hardcoded absolute user paths in scripts.
 #
 # -I / --exclude-dir=__pycache__: compiled .pyc artifacts under a gitignored
-# __pycache__/ inherited the /Users/ literal from lib/link_utils.py's own
+# __pycache__/ inherited the /Users/ literal from lib/link-utils.js's own
 # source and flagged as violations depending only on whether Python had
 # recently byte-compiled that module — an environment-dependent false
 # positive, not a property of the codebase.
 #
-# lib/link_utils.py exclusion: MACHINE_PATH_RE's own literal IS the
+# lib/link-utils.js exclusion: MACHINE_PATH_RE's own literal IS the
 # machine-path detector's payload (its header comment says so), not a leaked
 # path — the same "the detector's own definition is not a violation of what
 # it detects" reasoning already applied to check-spec-version-gap.sh below.
@@ -18,7 +18,7 @@
 # machinery this check exists to catch.
 VIOLATIONS=$(grep -rn -I --exclude-dir=__pycache__ '/Users/' scripts/ 2>/dev/null \
   | grep -vE ':[0-9]+:[[:space:]]*#' \
-  | grep -v 'scripts/lib/link_utils.py:')
+  | grep -v 'scripts/lib/link-utils.js:')
 
 if [[ -z "$VIOLATIONS" ]]; then
   exit 0

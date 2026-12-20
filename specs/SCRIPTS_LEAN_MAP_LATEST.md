@@ -153,6 +153,63 @@ and the shared YAML CLI shrinks that further.
     `scripts/` directory. Needs its own decision and PR.
   - The "Decision needed" above (skills that call `run-verification-gates.sh`, `sync-skills.sh`, `install.sh` from a user project).
 
+- **Step 5, slice 1 done (branch `feat/tier2-node-port`): the renderer is Node.** `scripts/lib/srp-engine.js` (with the OKF concept page
+  and the Pi link rewrite), `scripts/lib/link-utils.js`, `scripts/validate-skill-yaml.js` and `scripts/check-skill-links.js` replace
+  `srp-engine.py`, `srp_engine_okf.py`, `srp_engine_links.py`, `link_utils.py`, `simple_yaml.py`, `validate-skill-yaml.py` and
+  `check-skill-links.py`. `sync-skills.sh` no longer sources `python-env.sh`. `py-compat.js` gained Python-exact `strip`, `splitlines`,
+  `title` and the `\s` class, because they feed the rendered bytes.
+  Checked: `--dry-run` JSON for all 80 skills with and without `--target pi` (160 runs) and both validators are byte-identical to the
+  Python; 4,000 random Markdown strings give identical link rewrites, code-span blanking, `strip()`, `splitlines()` and `title()`; a full
+  `sync-skills.sh --okf` render of 1,716 files across 17 roots matches the Python render, except the `generate-allure-report` outputs, which
+  changed on purpose (its `REFERENCE.md` still held a Python copy of a script that is Node now). The Python unit tests moved to
+  `tests/srp-engine.test.js` (golden gate `srp-engine-unit`, 35 tests). Golden gate `setup-no-pyyaml` and its script are deleted: the
+  renderer has no PyYAML to fall back from.
+  **Finding:** `okf-add-references.py` writes the `references:` list of the OKF concept pages in a different order on each run (7 to 8 of
+  80 pages differ between two runs, Node render or Python render alike). Not caused by the port. Make the order deterministic when that
+  script is ported.
+  **Python left after slice 1:** `check-catalog-drift.py`, `okf-add-references.py`, `run-benchmark.py`, `atomic_write.py`,
+  `git-argv.py` (the Node port is live; its parity harness is Python), the two Hermes hook files (Hermes runs them as Python plugins),
+  the `python-env.sh` users (about 40 shell scripts), `requirements.txt`, and the two `pip install` lines in CI.
+
+- **Step 5, slice 2 done (branch `feat/tier2-node-port-2`): the standalone Python helpers are Node.** `check-catalog-drift.js`,
+  `okf-add-references.js`, `okf-index.js` (was an inline heredoc in `okf-post-sync.sh`), `run-benchmark.js` and `sync-bugs-registry.js`
+  (was an inline heredoc in `sync-bugs-registry.sh`) replace `check-catalog-drift.py`, `okf-add-references.py`, `run-benchmark.py` and
+  `atomic_write.py`. `okf-post-sync.sh`, `check-catalog-drift.sh`, `run-benchmark.sh` and `sync-bugs-registry.sh` no longer load
+  `python-env.sh`. `py-compat.js` gained `pyRound`, a compact `json.dumps`, `repr`, and an atomic writer that fsyncs and keeps the mode.
+  `test-atomic-writes.sh` became `test-atomic-writes.js`; new unit tests in `tests/okf-benchmark.test.js` (golden gate `okf-benchmark-unit`).
+  Checked against the Python: check-catalog-drift on the real baseline plus a mutated catalog (additions, removals, field changes, a
+  freeze-exception marker, CRLF, quotes); the 80 OKF pages, the fallback references and `index.md` byte for byte; all 8 benchmark report
+  files for three skills plus `--baseline`, including two real code graders; `registry.yaml` and 127 bug bundles regenerate with no diff.
+  **Two bugs found and fixed by the port:** `run-benchmark.py` raised `NameError: name 'f' is not defined` on every real run (the
+  `run-benchmark` skill wrote nothing since the atomic-write change), and `okf-add-references.py` wrote the `references:` list in a
+  different order each run (a Python `set`). Both have bug records.
+  **Python left:** `git-argv.py` (the Node port is live; its parity harness `test-guard-git-normalize.sh` and the guard-git docs still name
+  it), the two Hermes hook files (Hermes loads them as Python plugins, so they may have to stay), about 35 shell scripts that still load
+  `python-env.sh` for inline `python3 -c`, `requirements.txt`, and the two `pip install` lines in CI.
+  **Not mine, noted:** `build-skill-graph.sh --json` needs the MCP `graph.jsonl` (`bigpowers-mcp`), so `okf-post-sync.sh` warns and uses
+  the committed `specs/skill-graph.json`. Same on a clean `main`.
+
+- **Step 5, slice 3 done (branch `feat/tier2-node-port-3`): the git guard is Node end to end.** `scripts/lib/git-argv.py` is deleted.
+  `scripts/test-guard-git-normalize.sh` became `scripts/test-guard-git-normalize.js` (same four checks a–d, golden gate
+  `guard-git-normalize` now runs it with `node`). The guard-git SKILL.md, the hook comments and `extensions/omp-hooks.ts` name the Node
+  file. Checked: the old shell harness and the new one both pass 33 of 33 rows; `git-argv.py` and `git-argv.js` print the same verdict
+  and exit code on 45 commands (every fixture row plus quoting, env prefix, sudo, pipes); a flipped fixture row turns the new harness red.
+  **Python left:** the two Hermes hook files (Hermes loads them as Python plugins, so they may have to stay), about 35 shell scripts that
+  still load `python-env.sh` for inline `python3 -c`, `requirements.txt`, and the two `pip install` lines in CI.
+
+- **Step 5, slice 4 done (branch `feat/tier2-node-port-4`): the OKF validator and four YAML readers are Node.** `scripts/validate-okf.js`
+  replaces `validate-okf.sh` (now a one-line wrapper) and `lib/validate-okf-kinds.sh` (deleted; it ran about 20 `python3 -c` calls per
+  bundle). `golden-suite-gates.sh`, `golden-suite-agent.sh`, `generate-adr-wiki.sh` and `tests/run-golden-migrate-version.sh` read YAML
+  through `bp-yaml.js` instead of inline PyYAML. Checked: 655 mutated bundles (every key of each of the five kinds deleted, nulled,
+  emptied, set to a list, string, negative, large, float, bool and object, plus nested `effort` and `fingerprint` keys and unparseable
+  files) give the same lines and exit code as the Python; the real OKF directories match; `specs/adr-wiki` regenerates with no diff; the
+  migrate-version gate passes 7 of 7. A side effect: `okf-bundles` no longer fails on a comma-decimal locale, because the score is
+  formatted in Node, not by bash `printf`.
+  **Python left:** about 20 shell scripts with an inline `python3` (`build-skill-graph`, `build-receipts`, `compile-rule-matrix`,
+  `decompose-conventions`, the four `generate-*` scripts, `golden-g12`, `golden-g14`, `verify-e83`, the tombstone scripts,
+  `validate-skill-catalog`, `test-ci-pipeline-contract`, `test-prod-dependency-audit`, `target-contracts.sh`), `lib/python-env.sh`, the two
+  Hermes hook files, `requirements.txt`, and the two `pip install` lines in CI.
+
 ## Already done in this worktree (before this map)
 
 - The global Claude git guard (`block-dangerous-git.sh` + `lib/`) is no longer installed. Install removes stale links and the

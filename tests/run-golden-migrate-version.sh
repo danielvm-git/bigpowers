@@ -8,6 +8,19 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 FIXTURES="$SCRIPT_DIR/fixtures"
 CHECK_GAP="$REPO_ROOT/scripts/check-spec-version-gap.sh"
 VALIDATE_YAML="$REPO_ROOT/scripts/validate-specs-yaml.sh"
+BP_YAML="$REPO_ROOT/scripts/lib/bp-yaml.js"
+# bigpowers_version of a state file: its value, MISSING, or ERR when it does not parse.
+state_version() {
+  node "$BP_YAML" get "$1" bigpowers_version 2>/dev/null && return 0
+  if node "$BP_YAML" parse "$1" >/dev/null 2>&1; then echo MISSING; else echo ERR; fi
+}
+# yes when epic_cycle is set to something non-empty, no when it is not, ERR on a parse error.
+state_has_capsule() {
+  local v
+  node "$BP_YAML" parse "$1" >/dev/null 2>&1 || { echo ERR; return 0; }
+  v="$(node "$BP_YAML" get "$1" epic_cycle 2>/dev/null || true)"
+  case "$v" in ""|null|false|0|"{}"|"[]") echo no ;; *) echo yes ;; esac
+}
 
 GREEN='\033[0;32m'; RED='\033[0;31m'; CYAN='\033[0;36m'; NC='\033[0m'
 PASS=0; FAIL=0
@@ -49,7 +62,7 @@ echo ""
 
 # Verify state.yaml exists but no bigpowers_version stamp
 if [ -f "$tmp2/specs/state.yaml" ]; then
-  stamped="$(python3 -c "import yaml; d=yaml.safe_load(open('$tmp2/specs/state.yaml')); print(d.get('bigpowers_version','MISSING'))" 2>/dev/null)" || stamped="ERR"
+  stamped="$(state_version "$tmp2/specs/state.yaml")"
   if [ "$stamped" = "MISSING" ]; then
     pass "v2.0.0: YAML cockpit without bigpowers_version stamp"
   else
@@ -72,8 +85,8 @@ bash "$CHECK_GAP" --skip-block --json 2>&1 || true
 echo ""
 
 if [ -f "$tmp3/specs/state.yaml" ]; then
-  has_capsule="$(python3 -c "import yaml; d=yaml.safe_load(open('$tmp3/specs/state.yaml')); print('yes' if d.get('epic_cycle') else 'no')" 2>/dev/null)" || has_capsule="ERR"
-  stamped="$(python3 -c "import yaml; d=yaml.safe_load(open('$tmp3/specs/state.yaml')); print(d.get('bigpowers_version','MISSING'))" 2>/dev/null)" || stamped="ERR"
+  has_capsule="$(state_has_capsule "$tmp3/specs/state.yaml")"
+  stamped="$(state_version "$tmp3/specs/state.yaml")"
   if [ "$has_capsule" = "yes" ] && [ "$stamped" = "MISSING" ]; then
     pass "v2.20: capsule era with epic_cycle, no stamp"
   elif [ "$has_capsule" != "yes" ]; then
@@ -97,7 +110,7 @@ git init --quiet && git config user.email "test@b.dev" && git config user.name "
 bash "$REPO_ROOT/scripts/migrate-version.sh" --project "$tmp4" --force --no-commit 2>&1 | tail -3 || true
 
 if [ -f "$tmp4/specs/state.yaml" ]; then
-  stamped="$(python3 -c "import yaml; d=yaml.safe_load(open('$tmp4/specs/state.yaml')); print(d.get('bigpowers_version','MISSING'))" 2>/dev/null)" || stamped="ERR"
+  stamped="$(state_version "$tmp4/specs/state.yaml")"
   installed="$(node -e "console.log(require('$REPO_ROOT/package.json').version)" 2>/dev/null)"
   if [ "$stamped" = "$installed" ]; then
     pass "v2.20: stamp-only migration produced bigpowers_version=$stamped"
@@ -128,7 +141,7 @@ bash "$REPO_ROOT/scripts/migrate-version.sh" --project "$tmp5" --force --no-comm
 
 if [ -f "$tmp5/specs/state.yaml" ]; then
   installed="$(node -e "console.log(require('$REPO_ROOT/package.json').version)" 2>/dev/null)"
-  stamped="$(python3 -c "import yaml; d=yaml.safe_load(open('$tmp5/specs/state.yaml')); print(d.get('bigpowers_version','MISSING'))" 2>/dev/null)" || stamped="ERR"
+  stamped="$(state_version "$tmp5/specs/state.yaml")"
   if [ "$stamped" = "$installed" ]; then
     pass "v2.0.0: stamp = $stamped after migration"
   else
@@ -138,7 +151,7 @@ else
   fail "v2.0.0: state.yaml missing after migration"
 fi
 
-if python3 -c "import yaml; yaml.safe_load(open('$tmp5/specs/state.yaml')); print('OK')" 2>/dev/null | grep -q OK; then
+if node "$BP_YAML" parse "$tmp5/specs/state.yaml" >/dev/null 2>&1; then
   pass "v2.0.0: state.yaml is valid YAML after migration"
 else
   fail "v2.0.0: state.yaml parse error after migration"

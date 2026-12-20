@@ -10,7 +10,7 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-VALIDATOR="$REPO_ROOT/scripts/validate-skill-yaml.py"
+VALIDATOR="$REPO_ROOT/scripts/validate-skill-yaml.js"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 
@@ -24,7 +24,7 @@ bad()  { printf 'FAIL %s\n' "$1"; fail=$((fail + 1)); }
 run_in() {
   local dir="$1"
   set +e
-  OUT="$(cd "$dir" && python3 "$VALIDATOR" 2>&1)"
+  OUT="$(cd "$dir" && node "$VALIDATOR" 2>&1)"
   STATUS=$?
   set -e
 }

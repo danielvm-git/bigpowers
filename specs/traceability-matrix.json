@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T02:56:32.351382+00:00",
+  "generated_at": "2026-12-20T18:31:56.657000+00:00",
   "matrix_version": "1.0",
   "stories": [
     {
@@ -96,13 +96,19 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/epics/archive/e37-reach/e37s01-tasks.yaml",
+          "line": 0,
+          "confidence": "low",
+          "method": "task_reference"
+        },
+        {
           "file": "specs/epics/archive/e37-reach/e37s02-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
         },
         {
-          "file": "specs/epics/archive/e37-reach/e37s01-tasks.yaml",
+          "file": "specs/epics/archive/e37-reach/e37s03-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
@@ -115,12 +121,6 @@
         },
         {
           "file": "specs/epics/archive/e37-reach/e37s15-tasks.yaml",
-          "line": 0,
-          "confidence": "low",
-          "method": "task_reference"
-        },
-        {
-          "file": "specs/epics/archive/e37-reach/e37s03-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
@@ -150,7 +150,7 @@
           "method": "explicit_tag"
         },
         {
-          "file": "specs/epics/archive/e37-reach/e37s16-tasks.yaml",
+          "file": "specs/epics/archive/e37-reach/e37s03-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
@@ -162,7 +162,7 @@
           "method": "task_reference"
         },
         {
-          "file": "specs/epics/archive/e37-reach/e37s03-tasks.yaml",
+          "file": "specs/epics/archive/e37-reach/e37s16-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
@@ -258,13 +258,13 @@
           "method": "explicit_tag"
         },
         {
-          "file": "specs/epics/archive/e37-reach/e37s08-tasks.yaml",
+          "file": "specs/epics/archive/e37-reach/e37s04-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
         },
         {
-          "file": "specs/epics/archive/e37-reach/e37s04-tasks.yaml",
+          "file": "specs/epics/archive/e37-reach/e37s08-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
@@ -414,6 +414,12 @@
           "method": "explicit_tag"
         },
         {
+          "file": "tests/test-context-bridge-args.sh",
+          "line": 2,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
           "file": "scripts/lib/install-targets-a.sh",
           "line": 0,
           "confidence": "medium",
@@ -444,31 +450,7 @@
           "method": "file_heuristic"
         },
         {
-          "file": "specs/epics/archive/e37-reach/e37s05-tasks.yaml",
-          "line": 0,
-          "confidence": "low",
-          "method": "task_reference"
-        },
-        {
-          "file": "specs/epics/archive/e37-reach/e37s08-tasks.yaml",
-          "line": 0,
-          "confidence": "low",
-          "method": "task_reference"
-        },
-        {
-          "file": "specs/epics/archive/e37-reach/e37s11-tasks.yaml",
-          "line": 0,
-          "confidence": "low",
-          "method": "task_reference"
-        },
-        {
-          "file": "specs/epics/archive/e37-reach/e37s07-tasks.yaml",
-          "line": 0,
-          "confidence": "low",
-          "method": "task_reference"
-        },
-        {
-          "file": "specs/epics/archive/e37-reach/e37s13-tasks.yaml",
+          "file": "specs/epics/archive/e37-reach/e37s01-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
@@ -480,13 +462,31 @@
           "method": "task_reference"
         },
         {
-          "file": "specs/epics/archive/e37-reach/e37s10-tasks.yaml",
+          "file": "specs/epics/archive/e37-reach/e37s03-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
         },
         {
-          "file": "specs/epics/archive/e37-reach/e37s01-tasks.yaml",
+          "file": "specs/epics/archive/e37-reach/e37s05-tasks.yaml",
+          "line": 0,
+          "confidence": "low",
+          "method": "task_reference"
+        },
+        {
+          "file": "specs/epics/archive/e37-reach/e37s06-tasks.yaml",
+          "line": 0,
+          "confidence": "low",
+          "method": "task_reference"
+        },
+        {
+          "file": "specs/epics/archive/e37-reach/e37s07-tasks.yaml",
+          "line": 0,
+          "confidence": "low",
+          "method": "task_reference"
+        },
+        {
+          "file": "specs/epics/archive/e37-reach/e37s08-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
@@ -498,25 +498,31 @@
           "method": "task_reference"
         },
         {
+          "file": "specs/epics/archive/e37-reach/e37s10-tasks.yaml",
+          "line": 0,
+          "confidence": "low",
+          "method": "task_reference"
+        },
+        {
+          "file": "specs/epics/archive/e37-reach/e37s11-tasks.yaml",
+          "line": 0,
+          "confidence": "low",
+          "method": "task_reference"
+        },
+        {
           "file": "specs/epics/archive/e37-reach/e37s12-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
         },
         {
-          "file": "specs/epics/archive/e37-reach/e37s03-tasks.yaml",
-          "line": 0,
-          "confidence": "low",
-          "method": "task_reference"
-        },
-        {
-          "file": "specs/epics/archive/e37-reach/e37s06-tasks.yaml",
+          "file": "specs/epics/archive/e37-reach/e37s13-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
         }
       ],
-      "link_count": 38
+      "link_count": 39
     },
     {
       "id": "e37s06",
@@ -576,13 +582,13 @@
           "method": "file_heuristic"
         },
         {
-          "file": "specs/epics/archive/e37-reach/e37s08-tasks.yaml",
+          "file": "specs/epics/archive/e37-reach/e37s07-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
         },
         {
-          "file": "specs/epics/archive/e37-reach/e37s07-tasks.yaml",
+          "file": "specs/epics/archive/e37-reach/e37s08-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
@@ -636,31 +642,19 @@
           "method": "file_heuristic"
         },
         {
-          "file": "specs/epics/archive/e37-reach/e37s08-tasks.yaml",
-          "line": 0,
-          "confidence": "low",
-          "method": "task_reference"
-        },
-        {
-          "file": "specs/epics/archive/e37-reach/e37s11-tasks.yaml",
-          "line": 0,
-          "confidence": "low",
-          "method": "task_reference"
-        },
-        {
-          "file": "specs/epics/archive/e37-reach/e37s13-tasks.yaml",
-          "line": 0,
-          "confidence": "low",
-          "method": "task_reference"
-        },
-        {
           "file": "specs/epics/archive/e37-reach/e37s02-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
         },
         {
-          "file": "specs/epics/archive/e37-reach/e37s10-tasks.yaml",
+          "file": "specs/epics/archive/e37-reach/e37s06-tasks.yaml",
+          "line": 0,
+          "confidence": "low",
+          "method": "task_reference"
+        },
+        {
+          "file": "specs/epics/archive/e37-reach/e37s08-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
@@ -672,13 +666,25 @@
           "method": "task_reference"
         },
         {
+          "file": "specs/epics/archive/e37-reach/e37s10-tasks.yaml",
+          "line": 0,
+          "confidence": "low",
+          "method": "task_reference"
+        },
+        {
+          "file": "specs/epics/archive/e37-reach/e37s11-tasks.yaml",
+          "line": 0,
+          "confidence": "low",
+          "method": "task_reference"
+        },
+        {
           "file": "specs/epics/archive/e37-reach/e37s12-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
         },
         {
-          "file": "specs/epics/archive/e37-reach/e37s06-tasks.yaml",
+          "file": "specs/epics/archive/e37-reach/e37s13-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
@@ -720,7 +726,13 @@
           "method": "explicit_tag"
         },
         {
-          "file": "specs/epics/archive/e37-reach/e37s11-tasks.yaml",
+          "file": "specs/epics/archive/e37-reach/e37s04-tasks.yaml",
+          "line": 0,
+          "confidence": "low",
+          "method": "task_reference"
+        },
+        {
+          "file": "specs/epics/archive/e37-reach/e37s06-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
@@ -732,31 +744,25 @@
           "method": "task_reference"
         },
         {
-          "file": "specs/epics/archive/e37-reach/e37s10-tasks.yaml",
-          "line": 0,
-          "confidence": "low",
-          "method": "task_reference"
-        },
-        {
-          "file": "specs/epics/archive/e37-reach/e37s04-tasks.yaml",
-          "line": 0,
-          "confidence": "low",
-          "method": "task_reference"
-        },
-        {
           "file": "specs/epics/archive/e37-reach/e37s09-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
         },
         {
-          "file": "specs/epics/archive/e37-reach/e37s12-tasks.yaml",
+          "file": "specs/epics/archive/e37-reach/e37s10-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
         },
         {
-          "file": "specs/epics/archive/e37-reach/e37s06-tasks.yaml",
+          "file": "specs/epics/archive/e37-reach/e37s11-tasks.yaml",
+          "line": 0,
+          "confidence": "low",
+          "method": "task_reference"
+        },
+        {
+          "file": "specs/epics/archive/e37-reach/e37s12-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
@@ -1032,12 +1038,6 @@
           "method": "file_heuristic"
         },
         {
-          "file": "specs/epics/archive/e37-reach/e37s14-tasks.yaml",
-          "line": 0,
-          "confidence": "low",
-          "method": "task_reference"
-        },
-        {
           "file": "specs/epics/archive/e37-reach/e37s01-tasks.yaml",
           "line": 0,
           "confidence": "low",
@@ -1045,6 +1045,12 @@
         },
         {
           "file": "specs/epics/archive/e37-reach/e37s04-tasks.yaml",
+          "line": 0,
+          "confidence": "low",
+          "method": "task_reference"
+        },
+        {
+          "file": "specs/epics/archive/e37-reach/e37s14-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
@@ -1194,7 +1200,7 @@
           "method": "explicit_tag"
         },
         {
-          "file": "scripts/lib/run-benchmark.py",
+          "file": "scripts/lib/run-benchmark.js",
           "line": 2,
           "confidence": "high",
           "method": "explicit_tag"
@@ -1207,6 +1213,12 @@
         },
         {
           "file": "skills/run-benchmark/SKILL.md",
+          "line": 3,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "tests/okf-benchmark.test.js",
           "line": 3,
           "confidence": "high",
           "method": "explicit_tag"
@@ -1231,6 +1243,18 @@
         },
         {
           "file": "scripts/run-skill-verify.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-09-run-benchmark-nameerror.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-09-run-benchmark-nameerror.okf.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -1266,7 +1290,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 14
+      "link_count": 17
     },
     {
       "id": "e45s02",
@@ -9588,6 +9612,12 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/bugs/BUG-2026-12-20-generated-path-guard-absolute.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/epics/archive/e39-knowledge-graph/e39s04-okf-skills-wiki.md",
           "line": 0,
           "confidence": "medium",
@@ -9624,7 +9654,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 38
+      "link_count": 39
     },
     {
       "id": "e48s02",
@@ -9780,6 +9810,30 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/bugs/BUG-2026-12-08-migrate-verify-never-runs.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-09-okf-rejects-audit-pass-warn.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-09-okf-rejects-audit-pass-warn.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-09-run-benchmark-nameerror.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/verifications/AUDIT-e42-golden-stories.md",
           "line": 0,
           "confidence": "medium",
@@ -9846,7 +9900,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 35
+      "link_count": 39
     },
     {
       "id": "e48s03",
@@ -9895,6 +9949,12 @@
         },
         {
           "file": ".windsurf/rules/investigate-bug.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "scripts/lib/sync-bugs-registry.js",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -11400,6 +11460,90 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/bugs/BUG-2026-12-08-blind-spots-status-parser-vacuous.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-08-blind-spots-status-parser-vacuous.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-08-migrate-verify-never-runs.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-08-migrate-verify-never-runs.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-08-tier1-scripts-need-python.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-08-tier1-scripts-need-python.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-09-okf-references-order-nondeterministic.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-09-okf-references-order-nondeterministic.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-09-okf-rejects-audit-pass-warn.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-09-okf-rejects-audit-pass-warn.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-09-run-benchmark-nameerror.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-09-run-benchmark-nameerror.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-20-generated-path-guard-absolute.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-20-generated-path-guard-absolute.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/epics/archive/e26-security-review/e26s07-fix-bug-integration.md",
           "line": 0,
           "confidence": "medium",
@@ -11436,6 +11580,12 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/verifications/generalize-sweep-BUG-2026-12-20-generated-path-guard-absolute.json",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/wayfinder/doc-templates/tickets/T11-troubleshooting-vs-bug-rca.md",
           "line": 0,
           "confidence": "medium",
@@ -11466,7 +11616,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 268
+      "link_count": 284
     },
     {
       "id": "e48s04",
@@ -11580,25 +11730,25 @@
           "method": "file_heuristic"
         },
         {
-          "file": "scripts/lib/srp_engine_okf.py",
+          "file": "scripts/lib/okf-index.js",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
         },
         {
-          "file": "scripts/lib/validate-okf-kinds.sh",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "scripts/okf-add-references.py",
+          "file": "scripts/okf-add-references.js",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
         },
         {
           "file": "scripts/okf-post-sync.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "scripts/validate-okf.js",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -12408,6 +12558,60 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/bugs/BUG-2026-12-08-blind-spots-status-parser-vacuous.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-08-migrate-verify-never-runs.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-08-tier1-scripts-need-python.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-09-okf-references-order-nondeterministic.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-09-okf-references-order-nondeterministic.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-09-okf-rejects-audit-pass-warn.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-09-okf-rejects-audit-pass-warn.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-09-run-benchmark-nameerror.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-20-generated-path-guard-absolute.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/epics-wiki/e01.okf.md",
           "line": 0,
           "confidence": "medium",
@@ -12702,7 +12906,19 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/epics-wiki/e50.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/epics-wiki/e51.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/epics-wiki/e52.okf.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -12900,18 +13116,6 @@
           "method": "file_heuristic"
         },
         {
-          "file": "specs/epics-wiki/e92.okf.md",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
-          "file": "specs/epics-wiki/e93.okf.md",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
-        },
-        {
           "file": "specs/epics/archive/e39-knowledge-graph/e39s04-okf-skills-wiki.md",
           "line": 0,
           "confidence": "medium",
@@ -13038,7 +13242,19 @@
           "method": "file_heuristic"
         },
         {
+          "file": "tests/okf-benchmark.test.js",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "tests/test-okf-bundles.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "tests/test-okf-gate-status.sh",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -13062,7 +13278,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 250
+      "link_count": 261
     },
     {
       "id": "e48s06",
@@ -13080,7 +13296,7 @@
           "method": "file_heuristic"
         },
         {
-          "file": "scripts/okf-add-references.py",
+          "file": "scripts/okf-add-references.js",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -13134,6 +13350,12 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/bugs/BUG-2026-12-08-tier1-scripts-need-python.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/epics/archive/e39-knowledge-graph/e39s04-okf-skills-wiki.md",
           "line": 0,
           "confidence": "medium",
@@ -13164,7 +13386,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 15
+      "link_count": 16
     },
     {
       "id": "e48s07",
@@ -13908,7 +14130,13 @@
           "method": "explicit_tag"
         },
         {
-          "file": "scripts/lib/srp-engine.py",
+          "file": "scripts/lib/link-utils.js",
+          "line": 1,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "scripts/lib/srp-engine.js",
           "line": 2,
           "confidence": "high",
           "method": "explicit_tag"
@@ -13916,6 +14144,12 @@
         {
           "file": "scripts/sync-skills.sh",
           "line": 2,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "tests/srp-engine.test.js",
+          "line": 1,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -13944,7 +14178,7 @@
           "method": "task_reference"
         }
       ],
-      "link_count": 9
+      "link_count": 11
     },
     {
       "id": "e49s01",
@@ -14094,6 +14328,12 @@
       "status": "backlog",
       "links": [
         {
+          "file": "scripts/check-host-commands.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "scripts/golden-g12-status-consistency.sh",
           "line": 0,
           "confidence": "medium",
@@ -14190,7 +14430,7 @@
           "method": "task_reference"
         }
       ],
-      "link_count": 16
+      "link_count": 17
     },
     {
       "id": "e49s04",
@@ -14611,6 +14851,150 @@
         }
       ],
       "link_count": 30
+    },
+    {
+      "id": "e50s01",
+      "title": "install-channel check",
+      "epic_id": "e50",
+      "epic_title": "bigpowers doctor \u2014 self-diagnose host integration defects",
+      "bcp": 0,
+      "wsjf": 6.0,
+      "status": "done",
+      "links": [
+        {
+          "file": "specs/epics/e50-bigpowers-doctor/epic.yaml",
+          "line": 29,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-11-06-install-multi-channel-collisions.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-11-06-install-multi-channel-collisions.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        }
+      ],
+      "link_count": 3
+    },
+    {
+      "id": "e50s02",
+      "title": "render-target and install-manifest checks",
+      "epic_id": "e50",
+      "epic_title": "bigpowers doctor \u2014 self-diagnose host integration defects",
+      "bcp": 0,
+      "wsjf": 6.0,
+      "status": "done",
+      "links": [
+        {
+          "file": "specs/epics/e50-bigpowers-doctor/epic.yaml",
+          "line": 42,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "scripts/lib/install-manifest.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "scripts/lib/install-targets-a.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "scripts/lib/install-targets-b.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "scripts/lib/install-targets-c.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "scripts/lib/install-targets-d.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-07-setup-renders-at-install.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-07-setup-renders-at-install.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/epics/archive/e28-sync-pipeline/e28s03-render-target-functions.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "tests/test-install-manifest.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "tests/test-render-targets-not-discoverable.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        }
+      ],
+      "link_count": 11
+    },
+    {
+      "id": "e50s03",
+      "title": "doctor CLI skeleton + registry of checks",
+      "epic_id": "e50",
+      "epic_title": "bigpowers doctor \u2014 self-diagnose host integration defects",
+      "bcp": 0,
+      "wsjf": 6.0,
+      "status": "backlog",
+      "links": [
+        {
+          "file": "specs/epics/e50-bigpowers-doctor/epic.yaml",
+          "line": 54,
+          "confidence": "high",
+          "method": "explicit_tag"
+        }
+      ],
+      "link_count": 1
+    },
+    {
+      "id": "e50s04",
+      "title": "frontmatter + MCP placement checks in doctor",
+      "epic_id": "e50",
+      "epic_title": "bigpowers doctor \u2014 self-diagnose host integration defects",
+      "bcp": 0,
+      "wsjf": 6.0,
+      "status": "backlog",
+      "links": [
+        {
+          "file": "specs/epics/e50-bigpowers-doctor/epic.yaml",
+          "line": 65,
+          "confidence": "high",
+          "method": "explicit_tag"
+        }
+      ],
+      "link_count": 1
     },
     {
       "id": "e51s01",
@@ -15745,6 +16129,18 @@
         },
         {
           "file": "specs/bugs/BUG-2026-11-07-assert-epic-gate-fail-open.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-09-okf-rejects-audit-pass-warn.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-09-okf-rejects-audit-pass-warn.okf.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -17316,6 +17712,12 @@
           "method": "file_heuristic"
         },
         {
+          "file": "tests/test-host-defect-fixtures.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "website/src/content/docs/skills/audit-code.mdx",
           "line": 0,
           "confidence": "medium",
@@ -17352,7 +17754,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 329
+      "link_count": 332
     },
     {
       "id": "e51s05",
@@ -17421,6 +17823,174 @@
       "link_count": 9
     },
     {
+      "id": "e52s01",
+      "title": "document MCP config ownership + approval path",
+      "epic_id": "e52",
+      "epic_title": "MCP integration profile \u2014 one config source projected per host",
+      "bcp": 0,
+      "wsjf": 5.0,
+      "status": "done",
+      "links": [
+        {
+          "file": "specs/epics/e52-mcp-integration-profile/epic.yaml",
+          "line": 29,
+          "confidence": "high",
+          "method": "explicit_tag"
+        }
+      ],
+      "link_count": 1
+    },
+    {
+      "id": "e52s02",
+      "title": "ADR \u2014 MCP config ownership",
+      "epic_id": "e52",
+      "epic_title": "MCP integration profile \u2014 one config source projected per host",
+      "bcp": 0,
+      "wsjf": 5.0,
+      "status": "backlog",
+      "links": [
+        {
+          "file": "specs/epics/e52-mcp-integration-profile/epic.yaml",
+          "line": 39,
+          "confidence": "high",
+          "method": "explicit_tag"
+        }
+      ],
+      "link_count": 1
+    },
+    {
+      "id": "e52s03",
+      "title": "profile file + per-host projection",
+      "epic_id": "e52",
+      "epic_title": "MCP integration profile \u2014 one config source projected per host",
+      "bcp": 0,
+      "wsjf": 5.0,
+      "status": "backlog",
+      "links": [
+        {
+          "file": "specs/epics/e52-mcp-integration-profile/epic.yaml",
+          "line": 52,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "docs/references/model-profiles.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/verifications/steps/and-files-should-remain-under-500-lines-newspaper-metaphor.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/verifications/steps/and-solo-git-profile-exists.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        }
+      ],
+      "link_count": 4
+    },
+    {
+      "id": "e52s04",
+      "title": "dual-install smoke test",
+      "epic_id": "e52",
+      "epic_title": "MCP integration profile \u2014 one config source projected per host",
+      "bcp": 0,
+      "wsjf": 5.0,
+      "status": "backlog",
+      "links": [
+        {
+          "file": "specs/epics/e52-mcp-integration-profile/epic.yaml",
+          "line": 64,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".continue/rules/smoke-test.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": ".kilocode/rules/smoke-test.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": ".windsurf/rules/smoke-test.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "dashboard/test/smoke.test.js",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "scripts/test-install-distribute-only.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "scripts/test-install-helpers.js",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "scripts/test-install-helpers.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "scripts/test-install-hub.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/epics/archive/e16-deployment-pipeline/e16s02-smoke-test.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/skills-wiki/skills/smoke-test.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "tests/test-agy-plugin-install.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "tests/test-install-manifest.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "website/src/content/docs/skills/smoke-test.mdx",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        }
+      ],
+      "link_count": 14
+    },
+    {
       "id": "e53s01",
       "title": "Commit the untracked GOLDEN baseline",
       "epic_id": "e53",
@@ -17430,13 +18000,19 @@
       "status": "done",
       "links": [
         {
+          "file": "scripts/check-skill-links.js",
+          "line": 2,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
           "file": "scripts/golden-g11-gitignore-venv.sh",
           "line": 2,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
-          "file": "scripts/lib/blind-spots.py",
+          "file": "scripts/lib/blind-spots.js",
           "line": 2,
           "confidence": "high",
           "method": "explicit_tag"
@@ -17502,7 +18078,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 12
+      "link_count": 13
     },
     {
       "id": "e53s02",
@@ -17940,6 +18516,12 @@
           "method": "file_heuristic"
         },
         {
+          "file": "tests/test-okf-gate-status.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "website/src/content/docs/decisions/0005-hard-gate-mandate.md",
           "line": 0,
           "confidence": "medium",
@@ -17964,7 +18546,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 65
+      "link_count": 66
     },
     {
       "id": "e53s04",
@@ -18090,7 +18672,13 @@
           "method": "explicit_tag"
         },
         {
-          "file": "scripts/lib/check-catalog-drift.py",
+          "file": "scripts/lib/check-catalog-drift.js",
+          "line": 2,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "tests/okf-benchmark.test.js",
           "line": 1,
           "confidence": "high",
           "method": "explicit_tag"
@@ -18174,7 +18762,7 @@
           "method": "task_reference"
         }
       ],
-      "link_count": 15
+      "link_count": 16
     },
     {
       "id": "e54s03",
@@ -19038,6 +19626,12 @@
           "method": "file_heuristic"
         },
         {
+          "file": "scripts/check-host-commands.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "scripts/hooks/hermes/gateway/session-log/handler.py",
           "line": 0,
           "confidence": "medium",
@@ -19770,7 +20364,7 @@
           "method": "task_reference"
         }
       ],
-      "link_count": 127
+      "link_count": 128
     },
     {
       "id": "e58s11",
@@ -20334,13 +20928,13 @@
           "method": "file_heuristic"
         },
         {
-          "file": "specs/epics/e64-integration-gemini/e64s02-tasks.yaml",
+          "file": "specs/epics/e64-integration-gemini/e64s01-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
         },
         {
-          "file": "specs/epics/e64-integration-gemini/e64s01-tasks.yaml",
+          "file": "specs/epics/e64-integration-gemini/e64s02-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
@@ -21792,13 +22386,13 @@
           "method": "task_reference"
         },
         {
-          "file": "specs/epics/e79-agentic-ste/e79s04-tasks.yaml",
+          "file": "specs/epics/e79-agentic-ste/e79s03-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
         },
         {
-          "file": "specs/epics/e79-agentic-ste/e79s03-tasks.yaml",
+          "file": "specs/epics/e79-agentic-ste/e79s04-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
@@ -22296,7 +22890,7 @@
           "method": "file_heuristic"
         },
         {
-          "file": "scripts/lib/extract-story-verify.py",
+          "file": "scripts/lib/extract-story-verify.js",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -22459,6 +23053,18 @@
         },
         {
           "file": "specs/bugs/BUG-2026-11-03-story-verify-e58-eval-flake.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-08-migrate-verify-never-runs.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-08-migrate-verify-never-runs.okf.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -22758,6 +23364,12 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/epics/e80-verify-arc-hardening/e80s01-tasks.yaml",
+          "line": 0,
+          "confidence": "low",
+          "method": "task_reference"
+        },
+        {
           "file": "specs/epics/e80-verify-arc-hardening/e80s02-tasks.yaml",
           "line": 0,
           "confidence": "low",
@@ -22774,15 +23386,9 @@
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
-        },
-        {
-          "file": "specs/epics/e80-verify-arc-hardening/e80s01-tasks.yaml",
-          "line": 0,
-          "confidence": "low",
-          "method": "task_reference"
         }
       ],
-      "link_count": 94
+      "link_count": 96
     },
     {
       "id": "e80s02",
@@ -23232,6 +23838,12 @@
           "method": "file_heuristic"
         },
         {
+          "file": "tests/test-host-defect-fixtures.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "website/src/content/docs/skills/fix-bug.mdx",
           "line": 0,
           "confidence": "medium",
@@ -23250,19 +23862,19 @@
           "method": "file_heuristic"
         },
         {
-          "file": "specs/epics/e80-verify-arc-hardening/e80s05-tasks.yaml",
+          "file": "specs/epics/e80-verify-arc-hardening/e80s04-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
         },
         {
-          "file": "specs/epics/e80-verify-arc-hardening/e80s04-tasks.yaml",
+          "file": "specs/epics/e80-verify-arc-hardening/e80s05-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
         }
       ],
-      "link_count": 32
+      "link_count": 33
     },
     {
       "id": "e80s05",
@@ -24558,8 +25170,8 @@
           "method": "explicit_tag"
         },
         {
-          "file": "scripts/lib/check-catalog-drift.py",
-          "line": 2,
+          "file": "scripts/lib/check-catalog-drift.js",
+          "line": 3,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -25344,13 +25956,25 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/bugs/BUG-2026-12-09-okf-references-order-nondeterministic.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-09-okf-references-order-nondeterministic.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/epics/e88-maintain-loop-starts-itself/e88s02-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
         }
       ],
-      "link_count": 5
+      "link_count": 7
     },
     {
       "id": "e88s03",
@@ -25417,11 +26041,479 @@
         }
       ],
       "link_count": 9
+    },
+    {
+      "id": "e89s01",
+      "title": "pi frontmatter parser conformance (yaml uniqueKeys)",
+      "epic_id": "e89",
+      "epic_title": "Host conformance harness \u2014 no host-visible warning may pass CI",
+      "bcp": 0,
+      "wsjf": 9.0,
+      "status": "done",
+      "links": [
+        {
+          "file": "specs/epics/e89-host-conformance/epic.yaml",
+          "line": 30,
+          "confidence": "high",
+          "method": "explicit_tag"
+        }
+      ],
+      "link_count": 1
+    },
+    {
+      "id": "e89s02",
+      "title": "rendered-payload asset conformance",
+      "epic_id": "e89",
+      "epic_title": "Host conformance harness \u2014 no host-visible warning may pass CI",
+      "bcp": 0,
+      "wsjf": 9.0,
+      "status": "done",
+      "links": [
+        {
+          "file": "specs/epics/e89-host-conformance/epic.yaml",
+          "line": 42,
+          "confidence": "high",
+          "method": "explicit_tag"
+        }
+      ],
+      "link_count": 1
+    },
+    {
+      "id": "e89s03",
+      "title": "discovery-root and install-channel conformance",
+      "epic_id": "e89",
+      "epic_title": "Host conformance harness \u2014 no host-visible warning may pass CI",
+      "bcp": 0,
+      "wsjf": 9.0,
+      "status": "done",
+      "links": [
+        {
+          "file": "specs/epics/e89-host-conformance/epic.yaml",
+          "line": 56,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-11-06-install-multi-channel-collisions.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-11-06-install-multi-channel-collisions.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        }
+      ],
+      "link_count": 3
+    },
+    {
+      "id": "e89s04",
+      "title": "single run-host-conformance entrypoint + sandboxed $HOME fixture",
+      "epic_id": "e89",
+      "epic_title": "Host conformance harness \u2014 no host-visible warning may pass CI",
+      "bcp": 0,
+      "wsjf": 9.0,
+      "status": "done",
+      "links": [
+        {
+          "file": "scripts/run-host-conformance.sh",
+          "line": 2,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "specs/epics/e89-host-conformance/epic.yaml",
+          "line": 68,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "tests/test-run-host-conformance.sh",
+          "line": 2,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "specs/verifications/steps/and-tests-should-be-fast-and-run-with-a-single-command-t9.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "tests/test-host-defect-fixtures.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        }
+      ],
+      "link_count": 5
+    },
+    {
+      "id": "e89s05",
+      "title": "Claude Code / Cursor / Gemini CLI / Antigravity artifact conformance",
+      "epic_id": "e89",
+      "epic_title": "Host conformance harness \u2014 no host-visible warning may pass CI",
+      "bcp": 0,
+      "wsjf": 9.0,
+      "status": "done",
+      "links": [
+        {
+          "file": "scripts/check-host-artifacts.sh",
+          "line": 2,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "specs/epics/e89-host-conformance/epic.yaml",
+          "line": 81,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "tests/test-host-artifacts.sh",
+          "line": 2,
+          "confidence": "high",
+          "method": "explicit_tag"
+        }
+      ],
+      "link_count": 3
+    },
+    {
+      "id": "e89s06",
+      "title": "MCP startup conformance (shipped config, runtime deps, project-server policy)",
+      "epic_id": "e89",
+      "epic_title": "Host conformance harness \u2014 no host-visible warning may pass CI",
+      "bcp": 0,
+      "wsjf": 9.0,
+      "status": "done",
+      "links": [
+        {
+          "file": "scripts/check-host-mcp.sh",
+          "line": 2,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "specs/epics/e89-host-conformance/epic.yaml",
+          "line": 98,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "tests/test-host-mcp.sh",
+          "line": 2,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "scripts/lib/project-runtime.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "scripts/mcp-server.js",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "scripts/test-project-runtime.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-09-10-pi-mcp-omp-startup.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-09-10-pi-mcp-omp-startup.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-11-06-mcp-json-project-server-blocked.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-11-06-mcp-json-project-server-blocked.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/epics/archive/e21-mcp-discovery-tools/e21s01-mcp-server.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        }
+      ],
+      "link_count": 11
+    },
+    {
+      "id": "e89s07",
+      "title": "Historical defects reintroduced as fixtures (#121,",
+      "epic_id": "e89",
+      "epic_title": "Host conformance harness \u2014 no host-visible warning may pass CI",
+      "bcp": 0,
+      "wsjf": 9.0,
+      "status": "done",
+      "links": [
+        {
+          "file": "scripts/check-host-commands.sh",
+          "line": 2,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "specs/epics/e89-host-conformance/epic.yaml",
+          "line": 118,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "tests/test-host-defect-fixtures.sh",
+          "line": 2,
+          "confidence": "high",
+          "method": "explicit_tag"
+        }
+      ],
+      "link_count": 3
+    },
+    {
+      "id": "e90s01",
+      "title": "duplicate-channel detection + pi channel matrix doc",
+      "epic_id": "e90",
+      "epic_title": "Single-channel distribution driven by one target manifest",
+      "bcp": 0,
+      "wsjf": 7.5,
+      "status": "done",
+      "links": [
+        {
+          "file": "specs/epics/e90-single-channel-distribution/epic.yaml",
+          "line": 30,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-11-06-install-multi-channel-collisions.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-11-06-install-multi-channel-collisions.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        }
+      ],
+      "link_count": 3
+    },
+    {
+      "id": "e90s02",
+      "title": "Antigravity render relocated out of pi discovery",
+      "epic_id": "e90",
+      "epic_title": "Single-channel distribution driven by one target manifest",
+      "bcp": 0,
+      "wsjf": 7.5,
+      "status": "done",
+      "links": [
+        {
+          "file": "specs/epics/e90-single-channel-distribution/epic.yaml",
+          "line": 45,
+          "confidence": "high",
+          "method": "explicit_tag"
+        }
+      ],
+      "link_count": 1
+    },
+    {
+      "id": "e90s03",
+      "title": "distribution-targets.yaml schema + validation",
+      "epic_id": "e90",
+      "epic_title": "Single-channel distribution driven by one target manifest",
+      "bcp": 0,
+      "wsjf": 7.5,
+      "status": "backlog",
+      "links": [
+        {
+          "file": "specs/epics/e90-single-channel-distribution/epic.yaml",
+          "line": 57,
+          "confidence": "high",
+          "method": "explicit_tag"
+        }
+      ],
+      "link_count": 1
+    },
+    {
+      "id": "e90s04",
+      "title": "route sync-skills / install.sh / bin/setup.js through the manifest",
+      "epic_id": "e90",
+      "epic_title": "Single-channel distribution driven by one target manifest",
+      "bcp": 0,
+      "wsjf": 7.5,
+      "status": "backlog",
+      "links": [
+        {
+          "file": "specs/epics/e90-single-channel-distribution/epic.yaml",
+          "line": 70,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "scripts/sync-skills.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/epics/archive/e12-pi-support/e12s04-sync-skills-pi-target.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/verifications/steps/then-skills-should-include-bold-hard-gate-callout-blocks.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        }
+      ],
+      "link_count": 4
+    },
+    {
+      "id": "e90s05",
+      "title": "exclusive-per-host setup with conflict refusal",
+      "epic_id": "e90",
+      "epic_title": "Single-channel distribution driven by one target manifest",
+      "bcp": 0,
+      "wsjf": 7.5,
+      "status": "backlog",
+      "links": [
+        {
+          "file": "specs/epics/e90-single-channel-distribution/epic.yaml",
+          "line": 82,
+          "confidence": "high",
+          "method": "explicit_tag"
+        }
+      ],
+      "link_count": 1
+    },
+    {
+      "id": "e91s01",
+      "title": "frontmatter tags restored to YAML comments",
+      "epic_id": "e91",
+      "epic_title": "Move bigpowers metadata out of the Agent Skills frontmatter contract",
+      "bcp": 0,
+      "wsjf": 6.0,
+      "status": "done",
+      "links": [
+        {
+          "file": "specs/epics/e91-metadata-separation/epic.yaml",
+          "line": 28,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-11-06-pi-frontmatter-html-comments.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-11-06-pi-frontmatter-html-comments.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        }
+      ],
+      "link_count": 3
+    },
+    {
+      "id": "e91s02",
+      "title": "ADR \u2014 metadata: block vs sidecar",
+      "epic_id": "e91",
+      "epic_title": "Move bigpowers metadata out of the Agent Skills frontmatter contract",
+      "bcp": 0,
+      "wsjf": 6.0,
+      "status": "backlog",
+      "links": [
+        {
+          "file": "specs/epics/e91-metadata-separation/epic.yaml",
+          "line": 39,
+          "confidence": "high",
+          "method": "explicit_tag"
+        }
+      ],
+      "link_count": 1
+    },
+    {
+      "id": "e91s03",
+      "title": "migrate sources + readers to the metadata carrier",
+      "epic_id": "e91",
+      "epic_title": "Move bigpowers metadata out of the Agent Skills frontmatter contract",
+      "bcp": 0,
+      "wsjf": 6.0,
+      "status": "backlog",
+      "links": [
+        {
+          "file": "specs/epics/e91-metadata-separation/epic.yaml",
+          "line": 54,
+          "confidence": "high",
+          "method": "explicit_tag"
+        }
+      ],
+      "link_count": 1
+    },
+    {
+      "id": "e91s04",
+      "title": "enforce \"spec keys + '#' comments only\" in the validator",
+      "epic_id": "e91",
+      "epic_title": "Move bigpowers metadata out of the Agent Skills frontmatter contract",
+      "bcp": 0,
+      "wsjf": 6.0,
+      "status": "backlog",
+      "links": [
+        {
+          "file": "specs/epics/e91-metadata-separation/epic.yaml",
+          "line": 67,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "specs/verifications/steps/and-the-plan-specifies-test-levels-and-fixture-architectures.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/verifications/steps/and-there-should-be-no-redundant-comments-that-restate-code.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/verifications/steps/then-it-produces-specs-tech-architecture-enn-test-plan-latest-md.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        }
+      ],
+      "link_count": 4
     }
   ],
   "summary": {
-    "total_stories": 171,
-    "tagged_stories": 142,
+    "total_stories": 195,
+    "tagged_stories": 166,
     "dark_stories": [],
     "dark_count": 0,
     "orphan_tags": [
@@ -25567,32 +26659,10 @@
       "e46s01",
       "e47s02",
       "e47s04",
-      "e89s01",
-      "e89s02",
-      "e89s03",
-      "e89s04",
-      "e89s05",
-      "e90s01",
-      "e90s02",
-      "e90s03",
-      "e90s04",
-      "e90s05",
-      "e91s01",
-      "e91s02",
-      "e91s03",
-      "e91s04",
-      "e92s01",
-      "e92s02",
-      "e92s03",
-      "e92s04",
-      "e93s01",
-      "e93s02",
-      "e93s03",
-      "e93s04",
       "e99s01",
       "e99s99"
     ],
-    "orphan_count": 166,
+    "orphan_count": 144,
     "stale_tags": [
       "e37s01",
       "e37s02",
@@ -25655,11 +26725,14 @@
       "e48s13",
       "e48s14",
       "e48s15",
+      "e50s01",
+      "e50s02",
       "e51s01",
       "e51s02",
       "e51s03",
       "e51s04",
       "e51s05",
+      "e52s01",
       "e53s01",
       "e53s02",
       "e53s03",
@@ -25731,12 +26804,22 @@
       "e83s05",
       "e84s01",
       "e86s01",
-      "e86s02"
+      "e86s02",
+      "e89s01",
+      "e89s02",
+      "e89s03",
+      "e89s04",
+      "e89s05",
+      "e89s06",
+      "e89s07",
+      "e90s01",
+      "e90s02",
+      "e91s01"
     ],
-    "stale_count": 138,
+    "stale_count": 151,
     "oracle_stats": {
-      "high": 919,
-      "medium": 2856,
+      "high": 957,
+      "medium": 2952,
       "low": 119
     }
   }

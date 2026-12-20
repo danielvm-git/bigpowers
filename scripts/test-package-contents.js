@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // story: BUG-2026-12-08-tier1-scripts-need-python
+// story: BUG-2026-12-19-npm-skill-docs-links-dangle
 // Gate: the npm package ships every script a consumer project needs and none of
 // the maintainer-only Tier 2 tests (specs/SCRIPTS_LEAN_MAP_LATEST.md, step 3).
 //
@@ -33,7 +34,6 @@ const FORBIDDEN = [/^tests\//, /^scripts\/test-/, /^scripts\/golden-/, /^scripts
 const OPTIONAL = new Set([
   'scripts/yaml-tools.py', // comment in lib/bp-yaml.js: the file it replaced
   'scripts/golden-g12-status-consistency.sh', // comment in sync-status-from-epics.sh
-  'scripts/test-setup-no-pyyaml.sh', // docstring in validate-skill-yaml.py
 ]);
 
 function packedFiles() {
@@ -85,6 +85,24 @@ function closure(entries) {
   return { seen, missing };
 }
 
+// A relative link in a shipped SKILL.md must land on a packed file. check-skill-links passes in
+// the repo, where docs/ exists, and still dangles in an npm install when .npmignore drops its target (#258).
+function dangling(packed) {
+  const { linkRe, isNonRelative, stripCodeSpans } = require('./lib/link-utils');
+  const out = [];
+  for (const f of packed) {
+    if (!/^(\.pi\/)?skills\/[^/]+\/SKILL\.md$/.test(f)) continue;
+    const text = stripCodeSpans(fs.readFileSync(path.join(ROOT, f), 'utf8'));
+    for (const m of text.matchAll(linkRe())) {
+      const target = m[2].split('#')[0];
+      if (!target || isNonRelative(target)) continue;
+      const dest = path.posix.normalize(path.posix.join(path.posix.dirname(f), target));
+      if (!packed.has(dest) && ![...packed].some((p) => p.startsWith(`${dest}/`))) out.push(`${f}: link not packed -> ${dest}`);
+    }
+  }
+  return out;
+}
+
 function main() {
   const packed = packedFiles();
   const entries = [...TIER1, ...walk('bin').filter((f) => f.endsWith('.js')), 'scripts/mcp-server.js', ...walk('scripts/hooks')];
@@ -94,6 +112,8 @@ function main() {
   for (const f of packed) if (FORBIDDEN.some((re) => re.test(f))) problems.push(`ships Tier 2 file: ${f}`);
   for (const f of seen) if (!packed.has(f) && !OPTIONAL.has(f)) problems.push(`needed but not packed: ${f}`);
   for (const f of missing) if (!OPTIONAL.has(f)) problems.push(`referenced but missing from the repo: ${f}`);
+
+  problems.push(...dangling(packed));
 
   if (problems.length) {
     console.error(`package-contents: ${problems.length} problem(s)`);

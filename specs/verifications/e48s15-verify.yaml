@@ -20,7 +20,7 @@ phases:
     note: "Single run — do not merge output from other attempts"
   manual:
     steps:
-      - step: "Run srp-engine.py dry-run parse on a known skill"
+      - step: "Run srp-engine.js dry-run parse on a known skill"
         expected: "Outputs valid JSON"
         actual: "Correctly parsed skills/plan-work/SKILL.md frontmatter/body into JSON"
         passed: true
@@ -28,7 +28,7 @@ phases:
         expected: "Creates .cursor/rules/test-skill.mdc"
         actual: "Correctly created test-skill.mdc with expected description and body"
         passed: true
-      - step: "Execute srp-engine.py target dispatch"
+      - step: "Execute srp-engine.js target dispatch"
         expected: "Creates rules file automatically"
         actual: "Correctly created plan-work.mdc automatically via --target flag"
         passed: true

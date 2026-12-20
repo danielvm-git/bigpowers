@@ -5,6 +5,16 @@
 if [ -n "${GOLDEN_AGENT_LOADED:-}" ]; then return 0; fi
 GOLDEN_AGENT_LOADED=1
 
+# The agent spec must declare a code grader with a command, and the k/threshold
+# the loop is about to use.
+golden_agent_spec_ok() {
+  local file="$1" k="$2" threshold="$3" by="node scripts/lib/bp-yaml.js"
+  [[ "$($by get "$file" grader.type 2>/dev/null)" == "code" ]] || return 1
+  [[ -n "$($by get "$file" grader.command 2>/dev/null)" ]] || return 1
+  [[ "$($by get "$file" pass_at_k.k 2>/dev/null)" == "$k" ]] || return 1
+  [[ "$($by get "$file" pass_at_k.threshold 2>/dev/null)" == "$threshold" ]]
+}
+
 golden_run_agent_stories() {
   local yaml_file story_id PASS_K PASS_THRESHOLD story_pass story_fail flake_note LOCK_FILE
 
@@ -36,8 +46,8 @@ golden_run_agent_stories() {
     story_id=$(basename "$yaml_file" .yaml)
     echo -n "[$story_id] "
 
-    PASS_K=$($PYTHON -c "import yaml; d=yaml.safe_load(open('$yaml_file')); print(d.get('pass_at_k',{}).get('k',3))" 2>/dev/null || echo 3)
-    PASS_THRESHOLD=$($PYTHON -c "import yaml; d=yaml.safe_load(open('$yaml_file')); print(d.get('pass_at_k',{}).get('threshold',2))" 2>/dev/null || echo 2)
+    PASS_K=$(node scripts/lib/bp-yaml.js get "$yaml_file" pass_at_k.k 2>/dev/null || echo 3)
+    PASS_THRESHOLD=$(node scripts/lib/bp-yaml.js get "$yaml_file" pass_at_k.threshold 2>/dev/null || echo 2)
 
     story_pass=0 story_fail=0
     LOCK_FILE=".github/workflows/e42-golden-deepseek.lock.yml"
@@ -47,14 +57,7 @@ golden_run_agent_stories() {
         echo -e "${GOLDEN_YELLOW}SKIP${GOLDEN_NC} (no compiled workflow for $story_id)"
         break
       fi
-      if $PYTHON -c "
-import yaml
-d = yaml.safe_load(open('$yaml_file'))
-assert d.get('grader',{}).get('type') == 'code', 'grader must be code'
-assert d['grader'].get('command'), 'grader command required'
-assert d.get('pass_at_k',{}).get('k') == $PASS_K
-assert d['pass_at_k'].get('threshold') == $PASS_THRESHOLD
-" 2>/dev/null; then
+      if golden_agent_spec_ok "$yaml_file" "$PASS_K" "$PASS_THRESHOLD"; then
         (( story_pass += 1 ))
       else
         (( story_fail += 1 ))
