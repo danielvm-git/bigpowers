@@ -34,6 +34,8 @@ check() {
 
 # pi parses every SKILL.md with its own YAML parser; cover sources and the generated payload.
 check "skill frontmatter parses (pi rules R1-R5)" bash -c "cd '$ROOT' && node '$REPO_ROOT/scripts/validate-skill-yaml.js'"
+# The shipped MCP config and the built server's imports, as hosts spawn them (e89s06).
+check "MCP config and runtime dependencies" bash "$REPO_ROOT/scripts/check-host-mcp.sh" --root "$ROOT"
 # A clean HOME must have no install channel and so no collisions.
 check "single install channel" bash "$REPO_ROOT/scripts/verify-distribution.sh" --strict
 
@@ -43,8 +45,9 @@ if [[ "$ROOT" == "$REPO_ROOT" ]]; then
   mkdir -p "$SCRATCH/cwd"
   check "fresh install matches each host's documented shape" bash -c \
     "cd '$SCRATCH/cwd' && bash '$REPO_ROOT/scripts/install.sh' >/dev/null && test -z \"\$(ls -A '$SCRATCH/cwd')\" && bash '$REPO_ROOT/scripts/check-host-artifacts.sh' '$HOME'"
+  check "MCP server starts under each host's spawn rules" node "$REPO_ROOT/scripts/mcp-smoke.ts"
   for t in test-skill-frontmatter-strict test-render-assets test-render-targets-not-discoverable \
-           test-verify-distribution test-install-manifest test-host-artifacts; do
+           test-verify-distribution test-install-manifest test-host-artifacts test-host-mcp; do
     check "$t" bash "$REPO_ROOT/tests/$t.sh"
   done
 fi
