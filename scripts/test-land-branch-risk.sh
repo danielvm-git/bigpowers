@@ -104,6 +104,33 @@ R="$(new_repo nopolicy no-policy)"; feature "$R" docs-only docs/new.md; before="
 land "$R" docs-only
 if [ "$CODE" -ne 0 ] && ! landed "$R" "$before"; then ok "a base without a policy is refused without a TTY"; else bad "a base without a policy is refused without a TTY" "exit $CODE: $OUT"; fi
 
+# An agent could pipe the confirmation: stdin is then not a terminal, so it must still be refused.
+R="$(new_repo piped)"; feature "$R" guard-change hooks/new.sh; before="$(main_sha "$R")"
+CODE=0
+OUT="$(cd "$R" && printf 'guard-change\n' | env -u GIT_BIGPOWERS_LAND bash "$LAND" guard-change "feat(x): land it" --skip-verify 2>&1)" || CODE=$?
+if [ "$CODE" -ne 0 ] && ! landed "$R" "$before"; then ok "a confirmation piped to a script without a terminal is refused"; else bad "a confirmation piped to a script without a terminal is refused" "exit $CODE: $OUT"; fi
+
+# A classifier that gives no verdict at all (node missing) must read as high, not as low.
+NONODE="$TMP/nonode"; mkdir -p "$NONODE"
+for t in bash env jq git sed cat head dirname grep tr mktemp cut awk basename sort wc ls mkdir date; do
+  p="$(command -v "$t" || true)"; [ -n "$p" ] && ln -s "$p" "$NONODE/$t"
+done
+R="$(new_repo nonode)"; feature "$R" docs-only docs/new.md; before="$(main_sha "$R")"
+CODE=0
+OUT="$(cd "$R" && env -u GIT_BIGPOWERS_LAND PATH="$NONODE" bash "$LAND" docs-only "feat(x): land it" --skip-verify < /dev/null 2>&1)" || CODE=$?
+if [ "$CODE" -ne 0 ] && ! landed "$R" "$before"; then ok "a classifier that gives no verdict is treated as high"; else bad "a classifier that gives no verdict is treated as high" "exit $CODE: $OUT"; fi
+
+echo "-- the branch cannot loosen its own policy"
+R="$(new_repo sneaky)"
+(
+  cd "$R" && git checkout -q -b loosen main
+  perl -pi -e 's/^    tier: high/    tier: low/' specs/risk-paths.yaml
+  echo "change" > hooks/new.sh && git add . && git commit -q -m "feat: loosen the policy and add a hook"
+)
+before="$(main_sha "$R")"
+land "$R" loosen   # run with the loosened branch still checked out
+if [ "$CODE" -ne 0 ] && ! landed "$R" "$before" && printf '%s' "$OUT" | grep -qi "human"; then ok "a branch that loosens the policy is still judged by the base policy"; else bad "a branch that loosens the policy is still judged by the base policy" "exit $CODE: $OUT"; fi
+
 echo "-- a human at a terminal"
 if [ "$HAVE_PTY" = yes ]; then
   R="$(new_repo ttyok)"; feature "$R" guard-change hooks/new.sh; before="$(main_sha "$R")"
