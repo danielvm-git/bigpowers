@@ -5,14 +5,15 @@
 | Lines | Section |
 |-------|---------|
 | 1 | Title |
-| 3–16 | Navigation |
-| 17–28 | Secret patterns (audit + pre-commit) |
-| 29–46 | Copy layout |
-| 47–72 | Claude Code |
-| 73–94 | Cursor and Cursor CLI |
-| 95–122 | Gemini CLI |
-| 123–137 | Google Antigravity |
-| 138–180 | Verify (local tests) |
+| 3–17 | Navigation |
+| 18–29 | Secret patterns (audit + pre-commit) |
+| 30–47 | Copy layout |
+| 48–73 | Claude Code |
+| 74–95 | Cursor and Cursor CLI |
+| 96–123 | Gemini CLI |
+| 124–138 | Google Antigravity |
+| 139–182 | Verify (local tests) |
+| 183–196 | PR merges (e94) |
 
 ## Secret patterns (audit + pre-commit)
 
@@ -178,3 +179,19 @@ test -x scripts/land-branch.sh && echo OK
 echo '{"tool_input":{"command":"git status"}}' | GIT_GUARDRAILS_MODE=gemini ./pre-tool-use.sh
 # Expected: exit 0, {"decision":"allow"}
 ```
+
+## PR merges (e94)
+
+The hook denies a PR merge that does not go through `scripts/merge-pr.sh`. Check it:
+
+```bash
+echo '{"tool_name":"Bash","tool_input":{"command":"gh pr merge 1 --squash"}}' | bash hooks/pre-tool-use.sh
+# Expected: exit 2, message names scripts/merge-pr.sh
+echo '{"tool_name":"Bash","tool_input":{"command":"bash scripts/merge-pr.sh 1 --dry-run"}}' | bash hooks/pre-tool-use.sh
+# Expected: exit 0
+bash scripts/test-merge-guard-hook.sh && node scripts/test-guard-git-normalize.js
+```
+
+The hook is installed per user: the rules apply on your machine after the release that contains them is installed.
+The guards of Cline, CodeBuddy, Codex, Hermes, Kilocode, Qwen, Trae and Windsurf still match literal substrings.
+
