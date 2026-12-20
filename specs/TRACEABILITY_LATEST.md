@@ -1,6 +1,6 @@
 # Traceability Matrix
 
-**Generated:** 2026-12-20 18:31:56 UTC
+**Generated:** 2026-12-20 18:48:23 UTC
 **Total stories:** 195
 **Tagged stories:** 166
 **Dark stories:** 0
@@ -99,19 +99,19 @@
 | e49s08 | Quality view and a found_in stage on every BUG | e49 | 0 | 2.6 | backlog | 13 |
 | e49s09 | Roadmap view from value_rank and coverage points | e49 | 0 | 2.6 | backlog | 4 |
 | e49s10 | dashboard/ TUI and web reuse the same cockpit model | e49 | 0 | 2.6 | backlog | 30 |
-| e50s01 | install-channel check | e50 | 0 | 6.0 | done | 3 |
-| e50s02 | render-target and install-manifest checks | e50 | 0 | 6.0 | done | 11 |
-| e50s03 | doctor CLI skeleton + registry of checks | e50 | 0 | 6.0 | backlog | 1 |
-| e50s04 | frontmatter + MCP placement checks in doctor | e50 | 0 | 6.0 | backlog | 1 |
+| e50s01 | install-channel check | e50 | 0 | 7.0 | done | 3 |
+| e50s02 | render-target and install-manifest checks | e50 | 0 | 7.0 | done | 11 |
+| e50s03 | doctor CLI skeleton + registry of checks | e50 | 0 | 7.0 | backlog | 1 |
+| e50s04 | frontmatter + MCP placement checks in doctor | e50 | 0 | 7.0 | backlog | 1 |
 | e51s01 | CONVENTIONS — Always Green, Shift Left, Discovered Defects,  | e51 | 3 | 7.0 | done | 8 |
 | e51s02 | seed-conventions — Preflight default, solo-git default, embe | e51 | 3 | 7.0 | done | 41 |
 | e51s03 | kickoff-branch + verify-work — Preflight hard block and CI g | e51 | 2 | 7.0 | done | 71 |
 | e51s04 | audit-code, develop-tdd, quick-fix, fix-bug — fix-or-log rou | e51 | 2 | 7.0 | done | 332 |
 | e51s05 | CLAUDE.md — solo-default agent rules + bigpowers Preflight c | e51 | 2 | 7.0 | done | 9 |
-| e52s01 | document MCP config ownership + approval path | e52 | 0 | 5.0 | done | 1 |
-| e52s02 | ADR — MCP config ownership | e52 | 0 | 5.0 | backlog | 1 |
-| e52s03 | profile file + per-host projection | e52 | 0 | 5.0 | backlog | 4 |
-| e52s04 | dual-install smoke test | e52 | 0 | 5.0 | backlog | 14 |
+| e52s01 | document MCP config ownership + approval path | e52 | 0 | 6.0 | done | 1 |
+| e52s02 | ADR — MCP config ownership | e52 | 0 | 6.0 | backlog | 1 |
+| e52s03 | profile file + per-host projection | e52 | 0 | 6.0 | backlog | 4 |
+| e52s04 | dual-install smoke test | e52 | 0 | 6.0 | backlog | 14 |
 | e53s01 | Commit the untracked GOLDEN baseline | e53 | 1 | 8.0 | done | 13 |
 | e53s02 | Build the tombstone-alias mechanism | e53 | 3 | 8.0 | done | 8 |
 | e53s03 | Gate-trace the compliance-to-GOLDEN hard-gate coupling | e53 | 2 | 8.0 | done | 66 |
@@ -203,15 +203,15 @@
 | e89s05 | Claude Code / Cursor / Gemini CLI / Antigravity artifact con | e89 | 0 | 9.0 | done | 3 |
 | e89s06 | MCP startup conformance (shipped config, runtime deps, proje | e89 | 0 | 9.0 | done | 11 |
 | e89s07 | Historical defects reintroduced as fixtures (#121, | e89 | 0 | 9.0 | done | 3 |
-| e90s01 | duplicate-channel detection + pi channel matrix doc | e90 | 0 | 7.5 | done | 3 |
-| e90s02 | Antigravity render relocated out of pi discovery | e90 | 0 | 7.5 | done | 1 |
-| e90s03 | distribution-targets.yaml schema + validation | e90 | 0 | 7.5 | backlog | 1 |
-| e90s04 | route sync-skills / install.sh / bin/setup.js through the ma | e90 | 0 | 7.5 | backlog | 4 |
-| e90s05 | exclusive-per-host setup with conflict refusal | e90 | 0 | 7.5 | backlog | 1 |
-| e91s01 | frontmatter tags restored to YAML comments | e91 | 0 | 6.0 | done | 3 |
-| e91s02 | ADR — metadata: block vs sidecar | e91 | 0 | 6.0 | backlog | 1 |
-| e91s03 | migrate sources + readers to the metadata carrier | e91 | 0 | 6.0 | backlog | 1 |
-| e91s04 | enforce "spec keys + '#' comments only" in the validator | e91 | 0 | 6.0 | backlog | 4 |
+| e90s01 | duplicate-channel detection + pi channel matrix doc | e90 | 0 | 8.0 | done | 3 |
+| e90s02 | Antigravity render relocated out of pi discovery | e90 | 0 | 8.0 | done | 1 |
+| e90s03 | distribution-targets.yaml schema + validation | e90 | 0 | 8.0 | backlog | 1 |
+| e90s04 | route sync-skills / install.sh / bin/setup.js through the ma | e90 | 0 | 8.0 | backlog | 4 |
+| e90s05 | exclusive-per-host setup with conflict refusal | e90 | 0 | 8.0 | backlog | 1 |
+| e91s01 | frontmatter tags restored to YAML comments | e91 | 0 | 7.0 | done | 3 |
+| e91s02 | ADR — metadata: block vs sidecar | e91 | 0 | 7.0 | backlog | 1 |
+| e91s03 | migrate sources + readers to the metadata carrier | e91 | 0 | 7.0 | backlog | 1 |
+| e91s04 | enforce "spec keys + '#' comments only" in the validator | e91 | 0 | 7.0 | backlog | 4 |
 
 ## Orphan Tags (tag in code, no matching story)
 

@@ -27,10 +27,23 @@ build_order:
   - e71
   - e76
   - e74
-  - e75
   - e77
   - e78
   - e79
+  - e84
+  - e90
+  - e50
+  - e91
+  - e52
+  - e57
+  - e85
+  - e86
+  - e56
+  - e59
+  - e49
+  - e87
+  - e88
+  - e75
 renumbered:
   note: >-
     e50 and e52 earlier named other, retired epics (Codex reach / AGENTS.md spine and Integration
@@ -257,7 +270,7 @@ epics:
     source: Research session 2026-07-23. Skills at ~/.zcode/skills/. Plugin-scoped hooks.
   - id: e75
     title: 'Integration: Augment — Unknown Capabilities'
-    wsjf: 3
+    wsjf: 2.3
     bcps: 0
     capsule_dir: epics/e75-integration-augment
     mode: capsule
@@ -568,7 +581,7 @@ epics:
     wsjf_rationale: "BV 8 + TC 5 + RR 7 / Job 2 ≈ 10. Four host-integration defects in six months (skills dropped, duplicate commands, MCP crash, collisions) all reached users because no gate executed the host's own rules. The harness is the only thing that stops the regression family."
   - id: e90
     title: "Single-channel distribution driven by one target manifest"
-    wsjf: 7.5
+    wsjf: 8.0
     bcps: 12
     capsule_dir: epics/e90-single-channel-distribution
     mode: capsule
@@ -577,7 +590,7 @@ epics:
     wsjf_rationale: "BV 6 + TC 5 + RR 5 / Job 2 ≈ 8. Five channels shipped the same catalog to four places pi scans (80 collisions/start). One manifest is the source of truth for which path each host owns."
   - id: e91
     title: "Move bigpowers metadata out of the Agent Skills frontmatter contract"
-    wsjf: 6.0
+    wsjf: 7.0
     bcps: 8
     capsule_dir: epics/e91-metadata-separation
     mode: capsule
@@ -586,7 +599,7 @@ epics:
     wsjf_rationale: "BV 6 + TC 4 + RR 4 / Job 2 ≈ 7. Story tags/model/effort injected into the frontmatter have broken a host parser twice (#108, #173). The spec sanctions `metadata:` for vendor extensions; bigpowers should use it."
   - id: e50
     title: "bigpowers doctor — self-diagnose host integration defects"
-    wsjf: 6.0
+    wsjf: 7.0
     bcps: 8
     capsule_dir: epics/e50-bigpowers-doctor
     mode: capsule
@@ -595,7 +608,7 @@ epics:
     wsjf_rationale: "BV 5 + TC 4 + RR 5 / Job 2 ≈ 7. Diagnosing the four startup-warning classes required reading pi's and the adapter's source by hand; users cannot. A read-only doctor makes the checks self-serve."
   - id: e52
     title: "MCP integration profile — one config source projected per host"
-    wsjf: 5.0
+    wsjf: 6.0
     bcps: 8
     capsule_dir: epics/e52-mcp-integration-profile
     mode: capsule

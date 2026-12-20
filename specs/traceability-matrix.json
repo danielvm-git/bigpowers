@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T18:31:56.657000+00:00",
+  "generated_at": "2026-12-20T18:48:23.409000+00:00",
   "matrix_version": "1.0",
   "stories": [
     {
@@ -14858,7 +14858,7 @@
       "epic_id": "e50",
       "epic_title": "bigpowers doctor \u2014 self-diagnose host integration defects",
       "bcp": 0,
-      "wsjf": 6.0,
+      "wsjf": 7.0,
       "status": "done",
       "links": [
         {
@@ -14888,7 +14888,7 @@
       "epic_id": "e50",
       "epic_title": "bigpowers doctor \u2014 self-diagnose host integration defects",
       "bcp": 0,
-      "wsjf": 6.0,
+      "wsjf": 7.0,
       "status": "done",
       "links": [
         {
@@ -14966,7 +14966,7 @@
       "epic_id": "e50",
       "epic_title": "bigpowers doctor \u2014 self-diagnose host integration defects",
       "bcp": 0,
-      "wsjf": 6.0,
+      "wsjf": 7.0,
       "status": "backlog",
       "links": [
         {
@@ -14984,7 +14984,7 @@
       "epic_id": "e50",
       "epic_title": "bigpowers doctor \u2014 self-diagnose host integration defects",
       "bcp": 0,
-      "wsjf": 6.0,
+      "wsjf": 7.0,
       "status": "backlog",
       "links": [
         {
@@ -17828,7 +17828,7 @@
       "epic_id": "e52",
       "epic_title": "MCP integration profile \u2014 one config source projected per host",
       "bcp": 0,
-      "wsjf": 5.0,
+      "wsjf": 6.0,
       "status": "done",
       "links": [
         {
@@ -17846,7 +17846,7 @@
       "epic_id": "e52",
       "epic_title": "MCP integration profile \u2014 one config source projected per host",
       "bcp": 0,
-      "wsjf": 5.0,
+      "wsjf": 6.0,
       "status": "backlog",
       "links": [
         {
@@ -17864,7 +17864,7 @@
       "epic_id": "e52",
       "epic_title": "MCP integration profile \u2014 one config source projected per host",
       "bcp": 0,
-      "wsjf": 5.0,
+      "wsjf": 6.0,
       "status": "backlog",
       "links": [
         {
@@ -17900,7 +17900,7 @@
       "epic_id": "e52",
       "epic_title": "MCP integration profile \u2014 one config source projected per host",
       "bcp": 0,
-      "wsjf": 5.0,
+      "wsjf": 6.0,
       "status": "backlog",
       "links": [
         {
@@ -26294,7 +26294,7 @@
       "epic_id": "e90",
       "epic_title": "Single-channel distribution driven by one target manifest",
       "bcp": 0,
-      "wsjf": 7.5,
+      "wsjf": 8.0,
       "status": "done",
       "links": [
         {
@@ -26324,7 +26324,7 @@
       "epic_id": "e90",
       "epic_title": "Single-channel distribution driven by one target manifest",
       "bcp": 0,
-      "wsjf": 7.5,
+      "wsjf": 8.0,
       "status": "done",
       "links": [
         {
@@ -26342,7 +26342,7 @@
       "epic_id": "e90",
       "epic_title": "Single-channel distribution driven by one target manifest",
       "bcp": 0,
-      "wsjf": 7.5,
+      "wsjf": 8.0,
       "status": "backlog",
       "links": [
         {
@@ -26360,7 +26360,7 @@
       "epic_id": "e90",
       "epic_title": "Single-channel distribution driven by one target manifest",
       "bcp": 0,
-      "wsjf": 7.5,
+      "wsjf": 8.0,
       "status": "backlog",
       "links": [
         {
@@ -26396,7 +26396,7 @@
       "epic_id": "e90",
       "epic_title": "Single-channel distribution driven by one target manifest",
       "bcp": 0,
-      "wsjf": 7.5,
+      "wsjf": 8.0,
       "status": "backlog",
       "links": [
         {
@@ -26414,7 +26414,7 @@
       "epic_id": "e91",
       "epic_title": "Move bigpowers metadata out of the Agent Skills frontmatter contract",
       "bcp": 0,
-      "wsjf": 6.0,
+      "wsjf": 7.0,
       "status": "done",
       "links": [
         {
@@ -26444,7 +26444,7 @@
       "epic_id": "e91",
       "epic_title": "Move bigpowers metadata out of the Agent Skills frontmatter contract",
       "bcp": 0,
-      "wsjf": 6.0,
+      "wsjf": 7.0,
       "status": "backlog",
       "links": [
         {
@@ -26462,7 +26462,7 @@
       "epic_id": "e91",
       "epic_title": "Move bigpowers metadata out of the Agent Skills frontmatter contract",
       "bcp": 0,
-      "wsjf": 6.0,
+      "wsjf": 7.0,
       "status": "backlog",
       "links": [
         {
@@ -26480,7 +26480,7 @@
       "epic_id": "e91",
       "epic_title": "Move bigpowers metadata out of the Agent Skills frontmatter contract",
       "bcp": 0,
-      "wsjf": 6.0,
+      "wsjf": 7.0,
       "status": "backlog",
       "links": [
         {

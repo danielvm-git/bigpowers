@@ -1,7 +1,7 @@
 id: e75
 title: 'Integration: Augment — Unknown Capabilities'
 status: scoped
-wsjf: 3.0
+wsjf: 2.3
 bcps: 0
 mode: capsule
 wsjf_rationale: 'BV 3 + TC 2 + RR 2 / Job 3 ≈ 2.3. Small tool (859 stars) with unknown

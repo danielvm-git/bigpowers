@@ -2,7 +2,7 @@ id: e52
 formerly: e93
 title: "MCP integration profile — one config source projected per host"
 status: in_progress
-wsjf: 5.0
+wsjf: 6.0
 bcps: 8
 mode: capsule
 wsjf_rationale: >
