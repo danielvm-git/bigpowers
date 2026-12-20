@@ -1037,3 +1037,11 @@ bugs:
     files_changed: "scripts/wait-for-ci.sh, scripts/test-wait-for-ci.sh"
     risk_level: "low"
     commit_message: "fix(scripts): wait-for-ci reports success only for a run that succeeded"
+  - id: BUG-2026-12-20-guard-argv-bypass-separators
+    status: open
+    severity: high
+    scope: guard-git hook
+    title: "The git argv guard misses a destructive command after a glued separator, a newline, a substitution or inside bash -c"
+    file: bugs/BUG-2026-12-20-guard-argv-bypass-separators.md
+    approach: "Emit operators as separate tokens, expand shell -c and eval payloads, mirror in TS. Fixed in e94s04 because the merge rule needs the same tokenizer."
+    risk_level: "medium"

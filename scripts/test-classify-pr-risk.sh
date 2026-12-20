@@ -139,6 +139,13 @@ if [ "$(printf '%s' "$OUT" | jq -r .tier 2>/dev/null)" = "low" ]; then ok "the l
 run_in_repo --config "$REPO/specs/risk-paths.yaml" --policy-ref HEAD
 if [ "$(printf '%s' "$OUT" | jq -r .tier 2>/dev/null)" = "high" ]; then ok "--policy-ref keeps the committed policy in charge"; else bad "--policy-ref keeps the committed policy in charge" "$OUT"; fi
 
+# land-branch reads the policy from a base ref while its working tree may be on another branch
+# (BUG-class: a missing working file must not turn every verdict into classify_error).
+( cd "$REPO" && git checkout -q -- specs/risk-paths.yaml && git rm -q -f specs/risk-paths.yaml )
+CODE=0
+OUT="$(cd "$REPO" && printf 'docs/y.md\n' | bash "$CLASSIFY" --files-from - --config "$REPO/specs/risk-paths.yaml" --policy-ref HEAD 2>&1)" || CODE=$?
+if [ "$CODE" -eq 0 ] && [ "$(printf '%s' "$OUT" | jq -r .tier 2>/dev/null)" = "low" ]; then ok "--policy-ref reads the base policy when the working tree has no policy file"; else bad "--policy-ref reads the base policy when the working tree has no policy file" "exit $CODE: $OUT"; fi
+
 echo "-- output shape"
 run_files $'docs/x.md\n'
 if printf '%s' "$OUT" | jq -e 'has("tier") and has("reasons") and has("ignored") and has("truncated")' >/dev/null 2>&1; then ok "JSON has tier, reasons, ignored and truncated"; else bad "JSON shape" "$OUT"; fi

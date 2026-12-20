@@ -1,0 +1,94 @@
+#!/usr/bin/env bash
+# story: e94s04
+# land-branch.sh (solo-local integrate) must respect the merge tier: a high-risk branch needs a human
+# at a terminal who types the branch name. An agent has no TTY, so it stops.
+set -uo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+LAND="$REPO_ROOT/scripts/land-branch.sh"
+
+pass_count=0
+fail_count=0
+ok() { echo "  PASS $1"; pass_count=$((pass_count + 1)); }
+bad() { echo "  FAIL $1 ($2)"; fail_count=$((fail_count + 1)); }
+
+TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
+HAVE_PTY=no; command -v script >/dev/null 2>&1 && HAVE_PTY=yes
+
+# new_repo <name> [no-policy]: a primary checkout whose origin/main holds the real policy
+new_repo() {
+  local name="$1" origin="$TMP/$1.git" repo="$TMP/$1"
+  git init -q --bare -b main "$origin"
+  git clone -q "$origin" "$repo" 2>/dev/null
+  (
+    cd "$repo" && git config user.email t@t && git config user.name t
+    mkdir -p specs docs hooks
+    [ "${2:-}" = no-policy ] || cp "$REPO_ROOT/specs/risk-paths.yaml" specs/
+    echo base > docs/readme.md && git add . && git commit -q -m "chore: base" && git push -q origin HEAD:main
+  )
+  echo "$repo"
+}
+
+# feature <repo> <branch> <file>: a feature branch that adds one file
+feature() {
+  (
+    cd "$1" && git checkout -q -b "$2" main
+    mkdir -p "$(dirname "$3")"; echo "change" > "$3"
+    git add . && git commit -q -m "feat: change $3" && git checkout -q main
+  )
+}
+
+main_sha() { git -C "$1" rev-parse main; }
+
+# land <repo> <branch>: no TTY (stdin is /dev/null), like an agent
+land() {
+  CODE=0
+  OUT="$(cd "$1" && env -u GIT_BIGPOWERS_LAND bash "$LAND" "$2" "feat(x): land $2" --skip-verify < /dev/null 2>&1)" || CODE=$?
+}
+
+# land_tty <repo> <branch> <typed>: a pseudo-terminal that types <typed> and Enter
+land_tty() {
+  CODE=0
+  OUT="$(cd "$1" && printf '%s\n' "$3" | env -u GIT_BIGPOWERS_LAND script -q /dev/null bash "$LAND" "$2" "feat(x): land $2" --skip-verify 2>&1)" || CODE=$?
+}
+
+landed() { [ "$(main_sha "$1")" != "$2" ]; }
+
+echo "=== land-branch respects the merge tier (e94s04) ==="
+
+echo "-- no TTY, like an agent"
+R="$(new_repo low)"; feature "$R" docs-only docs/new.md; before="$(main_sha "$R")"
+land "$R" docs-only
+if [ "$CODE" -eq 0 ] && landed "$R" "$before"; then ok "a low-risk branch lands without a prompt"; else bad "a low-risk branch lands without a prompt" "exit $CODE: $OUT"; fi
+
+R="$(new_repo high)"; feature "$R" guard-change hooks/new.sh; before="$(main_sha "$R")"
+land "$R" guard-change
+if [ "$CODE" -ne 0 ] && ! landed "$R" "$before" && printf '%s' "$OUT" | grep -qi "human"; then ok "a high-risk branch is refused without a TTY and says a human is needed"; else bad "a high-risk branch is refused without a TTY" "exit $CODE, landed=$(landed "$R" "$before" && echo yes || echo no): $OUT"; fi
+if git -C "$R" show-ref --verify --quiet refs/heads/guard-change; then ok "the refused branch is left in place"; else bad "the refused branch is left in place" "gone"; fi
+if printf '%s' "$OUT" | grep -q "hooks/new.sh"; then ok "the refusal names the file that made it high"; else bad "the refusal names the file that made it high" "$OUT"; fi
+
+R="$(new_repo unknown)"; feature "$R" odd brand/new/file.txt; before="$(main_sha "$R")"
+land "$R" odd
+if [ "$CODE" -ne 0 ] && ! landed "$R" "$before"; then ok "an unknown path is refused without a TTY"; else bad "an unknown path is refused without a TTY" "exit $CODE: $OUT"; fi
+
+R="$(new_repo nopolicy no-policy)"; feature "$R" docs-only docs/new.md; before="$(main_sha "$R")"
+land "$R" docs-only
+if [ "$CODE" -ne 0 ] && ! landed "$R" "$before"; then ok "a base without a policy is refused without a TTY"; else bad "a base without a policy is refused without a TTY" "exit $CODE: $OUT"; fi
+
+echo "-- a human at a terminal"
+if [ "$HAVE_PTY" = yes ]; then
+  R="$(new_repo ttyok)"; feature "$R" guard-change hooks/new.sh; before="$(main_sha "$R")"
+  land_tty "$R" guard-change guard-change
+  if landed "$R" "$before"; then ok "typing the branch name lets a high-risk branch land"; else bad "typing the branch name lets a high-risk branch land" "exit $CODE: $OUT"; fi
+  R="$(new_repo ttybad)"; feature "$R" guard-change hooks/new.sh; before="$(main_sha "$R")"
+  land_tty "$R" guard-change yes
+  if ! landed "$R" "$before"; then ok "typing anything else does not land it"; else bad "typing anything else does not land it" "exit $CODE: $OUT"; fi
+else
+  echo "  SKIP the TTY cases: no script(1) on this machine"
+fi
+
+echo ""
+echo "=== Summary: $pass_count passed, $fail_count failed ==="
+[ "$fail_count" -eq 0 ]

@@ -125,3 +125,183 @@ cases:
   - command: git push origin main && echo done
     verdict: block
     why: main IS the push target — the segment cut must not also cut the real target away
+
+  # --- e94s04: the separator bypass (BUG-2026-12-20-guard-argv-bypass-separators) and gh merges ---
+  - command: git status; git push --force
+    verdict: block
+    why: a separator glued to the previous word hid the next command
+  - command: git status;git push --force
+    verdict: block
+    why: no space at all around the separator
+  - command: echo ok;git reset --hard
+    verdict: block
+    why: the git command follows a non-git command
+  - command: 'git status
+  
+      git push --force'
+    verdict: block
+    why: a newline is a command separator
+  - command: x=$(git reset --hard)
+    verdict: block
+    why: a command substitution
+  - command: echo `git reset --hard`
+    verdict: block
+    why: a backtick substitution
+  - command: (git reset --hard)
+    verdict: block
+    why: a subshell
+  - command: bash -c "git reset --hard"
+    verdict: block
+    why: a shell -c payload
+  - command: sh -c 'git push --force'
+    verdict: block
+    why: a shell -c payload with single quotes
+  - command: eval "git clean -fd"
+    verdict: block
+    why: an eval payload
+  - command: git status | cat; git branch -D old
+    verdict: block
+    why: a separator after a pipe
+  - command: 'git commit -m "fix(guard): explain git push --force in the docs"'
+    verdict: allow
+    why: quoted prose that names a destructive command
+  - command: echo "git reset --hard"
+    verdict: allow
+    why: quoted prose
+  - command: git status;git log --oneline
+    verdict: allow
+    why: a glued separator between two safe commands
+  - command: git log --format=%H;echo done
+    verdict: allow
+    why: a safe command followed by another
+  - command: gh pr merge 1
+    verdict: block
+    why: 'gh merge: the baseline'
+  - command: gh pr merge 1 --squash
+    verdict: block
+    why: 'gh merge: a strategy flag'
+  - command: gh pr merge --auto
+    verdict: block
+    why: 'gh merge: auto-merge'
+  - command: gh pr merge 1 --admin
+    verdict: block
+    why: 'gh merge: admin override'
+  - command: gh pr merge 1 --squash --match-head-commit abc123
+    verdict: block
+    why: 'gh merge: pinned like merge-pr.sh does'
+  - command: GH_TOKEN=x gh pr merge 1
+    verdict: block
+    why: 'gh merge: an environment prefix'
+  - command: /opt/homebrew/bin/gh pr merge 1
+    verdict: block
+    why: 'gh merge: a path to gh'
+  - command: gh -R o/r pr merge 1
+    verdict: block
+    why: 'gh merge: a repo flag before the group'
+  - command: gh pr -R o/r merge 1
+    verdict: block
+    why: 'gh merge: a repo flag between group and action'
+  - command: echo ok;gh pr merge 1
+    verdict: block
+    why: 'gh merge: glued separator'
+  - command: true && gh pr merge 1
+    verdict: block
+    why: 'gh merge: after &&'
+  - command: x=$(gh pr merge 1)
+    verdict: block
+    why: 'gh merge: a command substitution'
+  - command: bash -c "gh pr merge 1"
+    verdict: block
+    why: 'gh merge: a shell -c payload'
+  - command: sh -c 'gh pr merge 1 --squash'
+    verdict: block
+    why: 'gh merge: a shell -c payload with single quotes'
+  - command: eval "gh pr merge 1"
+    verdict: block
+    why: 'gh merge: an eval payload'
+  - command: 'git status
+  
+      gh pr merge 1'
+    verdict: block
+    why: 'gh merge: a newline separator'
+  - command: nohup gh pr merge 1 &
+    verdict: block
+    why: 'gh merge: background'
+  - command: gh api -X PUT repos/o/r/pulls/1/merge
+    verdict: block
+    why: 'gh merge: the merge endpoint'
+  - command: gh api repos/o/r/pulls/1/merge -X PUT -f merge_method=squash
+    verdict: block
+    why: 'gh merge: the endpoint before the flags'
+  - command: gh api --method PUT /repos/o/r/pulls/12/merge
+    verdict: block
+    why: 'gh merge: a leading slash'
+  - command: gh api -X POST repos/o/r/merges -f base=main -f head=x
+    verdict: block
+    why: 'gh merge: the branch merges endpoint'
+  - command: 'gh api graphql -f query=''mutation { mergePullRequest(input: {pullRequestId: "x"}) { clientMutationId } }'''
+    verdict: block
+    why: 'gh merge: GraphQL merge'
+  - command: 'gh api graphql -f query=''mutation { enablePullRequestAutoMerge(input: {pullRequestId: "x"}) { clientMutationId } }'''
+    verdict: block
+    why: 'gh merge: GraphQL auto-merge'
+  - command: 'gh api graphql -f query=''mutation { enqueuePullRequest(input: {pullRequestId: "x"}) { clientMutationId } }'''
+    verdict: block
+    why: 'gh merge: GraphQL merge queue'
+  - command: bash scripts/merge-pr.sh 1
+    verdict: allow
+    why: 'gh merge: the sanctioned path'
+  - command: bash scripts/merge-pr.sh 1 --dry-run
+    verdict: allow
+    why: 'gh merge: the sanctioned path, dry run'
+  - command: bash scripts/merge-pr.sh 1 --timeout 600 --interval 10
+    verdict: allow
+    why: 'gh merge: the sanctioned path with a wait'
+  - command: gh pr view 1 --json state,mergedAt
+    verdict: allow
+    why: 'gh merge: reading a PR'
+  - command: gh pr checks 1
+    verdict: allow
+    why: 'gh merge: reading checks'
+  - command: gh pr list --state open
+    verdict: allow
+    why: 'gh merge: listing PRs'
+  - command: 'gh pr create --title "fix: x" --body "merge later"'
+    verdict: allow
+    why: 'gh merge: creating a PR; the word merge is prose'
+  - command: gh pr merge --help
+    verdict: allow
+    why: 'gh merge: help is not a merge'
+  - command: gh pr merge 1 --help
+    verdict: allow
+    why: 'gh merge: help after the number'
+  - command: gh pr merge --disable-auto 1
+    verdict: allow
+    why: 'gh merge: turning auto-merge off is not a merge'
+  - command: gh api repos/o/r/pulls/1/files
+    verdict: allow
+    why: 'gh merge: reading the files of a PR'
+  - command: gh api repos/o/r/pulls/1
+    verdict: allow
+    why: 'gh merge: reading a PR'
+  - command: gh api graphql -f query='query { viewer { login } }'
+    verdict: allow
+    why: 'gh merge: a GraphQL read'
+  - command: gh run list --limit 3
+    verdict: allow
+    why: 'gh merge: reading runs'
+  - command: echo "gh pr merge 1"
+    verdict: allow
+    why: 'gh merge: quoted prose'
+  - command: 'git commit -m "docs: explain why gh pr merge is blocked"'
+    verdict: allow
+    why: 'gh merge: quoted prose in a commit message'
+  - command: grep -rn "gh pr merge" docs
+    verdict: allow
+    why: 'gh merge: searching for the words'
+  - command: ghost pr merge 1
+    verdict: allow
+    why: 'gh merge: a different program whose name starts with gh'
+  - command: git merge feature/x
+    verdict: allow
+    why: 'gh merge: a local git merge is a different rule'
