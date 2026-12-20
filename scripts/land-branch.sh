@@ -2,6 +2,8 @@
 # land-branch.sh — Solo-local integrate: squash-merge feature branch onto main and push.
 # Requires GIT_BIGPOWERS_LAND=1 for hook exceptions on commit/push to protected branches.
 # Usage: bash scripts/land-branch.sh <feature-branch> "<conventional commit message>"
+# A high-risk branch (specs/risk-paths.yaml) is landed only by a human at a terminal who types the
+# branch name; an agent has no terminal, so it stops. Low and medium land as before.
 # Run from the primary repository root (not a linked worktree).
 set -euo pipefail
 
@@ -99,6 +101,36 @@ for protected in main master; do
     land_branch_deny "Cannot land protected branch '$FEATURE_BRANCH'"
   fi
 done
+
+# Merge tier (e94s04). Judged from the policy on the base branch, so a branch cannot loosen the rule
+# it is judged by. A high tier, an unknown tier or a failure to classify all need a human at a terminal.
+LAND_SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+classify_branch_risk() {
+  local base_ref="$DEFAULT_BRANCH"
+  git show-ref --verify --quiet "refs/remotes/origin/$DEFAULT_BRANCH" && base_ref="origin/$DEFAULT_BRANCH"
+  RISK_JSON="$(bash "$LAND_SCRIPT_DIR/classify-pr-risk.sh" --range "$DEFAULT_BRANCH...$FEATURE_BRANCH" \
+    --config "$REPO_ROOT/specs/risk-paths.yaml" --policy-ref "$base_ref" 2>/dev/null)" || true
+  RISK_TIER="$(jq -r '.tier // "high"' <<<"$RISK_JSON" 2>/dev/null || true)"
+  case "$RISK_TIER" in low|medium|high) ;; *) RISK_TIER=high ;; esac
+}
+
+require_human_for_high_risk() {
+  [ "$RISK_TIER" = high ] || return 0
+  echo "==> $FEATURE_BRANCH is high risk, so a human must land it:" >&2
+  jq -r '.reasons[]? | select(.tier=="high") | "    - \(.file // "(no file)")  [\(.rule)]"' <<<"$RISK_JSON" 2>/dev/null | head -20 >&2 || true
+  if [ ! -t 0 ] || [ ! -t 2 ]; then
+    land_branch_deny "High-risk branch: a human at a terminal must land it. Review it, then run this script yourself."
+  fi
+  local answer=""
+  printf 'Type the branch name to land it: ' >&2
+  read -r answer || answer=""
+  [ "$answer" = "$FEATURE_BRANCH" ] || land_branch_deny "The confirmation did not match; nothing was landed."
+}
+
+classify_branch_risk
+require_human_for_high_risk
+echo "==> Merge tier: $RISK_TIER"
 
 run_verify_suite() {
   echo "==> Running pre-land verification..."

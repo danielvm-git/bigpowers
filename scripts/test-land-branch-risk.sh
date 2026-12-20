@@ -15,7 +15,7 @@ bad() { echo "  FAIL $1 ($2)"; fail_count=$((fail_count + 1)); }
 
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
-HAVE_PTY=no; command -v script >/dev/null 2>&1 && HAVE_PTY=yes
+HAVE_PTY=no; command -v python3 >/dev/null 2>&1 && HAVE_PTY=yes
 
 # new_repo <name> [no-policy]: a primary checkout whose origin/main holds the real policy
 new_repo() {
@@ -48,10 +48,37 @@ land() {
   OUT="$(cd "$1" && env -u GIT_BIGPOWERS_LAND bash "$LAND" "$2" "feat(x): land $2" --skip-verify < /dev/null 2>&1)" || CODE=$?
 }
 
-# land_tty <repo> <branch> <typed>: a pseudo-terminal that types <typed> and Enter
+# pty_run <typed> <command...>: run on a pseudo-terminal and type <typed> + Enter when the prompt appears,
+# as a person would. (script(1) with piped input injects control characters on macOS.)
+pty_run() {
+  perl -e 'alarm 90; exec @ARGV' python3 -c '
+import os, pty, sys
+typed, argv = sys.argv[1], sys.argv[2:]
+pid, fd = pty.fork()
+if pid == 0:
+    os.execvp(argv[0], argv)
+out, sent = b"", False
+while True:
+    try:
+        chunk = os.read(fd, 4096)
+    except OSError:
+        break
+    if not chunk:
+        break
+    out += chunk
+    if not sent and b"Type the branch name" in out:
+        os.write(fd, (typed + "\n").encode())
+        sent = True
+_, st = os.waitpid(pid, 0)
+sys.stdout.write(out.decode(errors="replace"))
+sys.exit(os.WEXITSTATUS(st) if os.WIFEXITED(st) else 1)
+' "$@"
+}
+
+# land_tty <repo> <branch> <typed>: a human at a terminal who types <typed>
 land_tty() {
   CODE=0
-  OUT="$(cd "$1" && printf '%s\n' "$3" | env -u GIT_BIGPOWERS_LAND script -q /dev/null bash "$LAND" "$2" "feat(x): land $2" --skip-verify 2>&1)" || CODE=$?
+  OUT="$(cd "$1" && unset GIT_BIGPOWERS_LAND && pty_run "$3" bash "$LAND" "$2" "feat(x): land $2" --skip-verify 2>&1)" || CODE=$?
 }
 
 landed() { [ "$(main_sha "$1")" != "$2" ]; }
@@ -84,9 +111,9 @@ if [ "$HAVE_PTY" = yes ]; then
   if landed "$R" "$before"; then ok "typing the branch name lets a high-risk branch land"; else bad "typing the branch name lets a high-risk branch land" "exit $CODE: $OUT"; fi
   R="$(new_repo ttybad)"; feature "$R" guard-change hooks/new.sh; before="$(main_sha "$R")"
   land_tty "$R" guard-change yes
-  if ! landed "$R" "$before"; then ok "typing anything else does not land it"; else bad "typing anything else does not land it" "exit $CODE: $OUT"; fi
+  if [ "$CODE" -ne 0 ] && ! landed "$R" "$before" && printf '%s' "$OUT" | grep -q "did not match"; then ok "typing anything else is refused as a mismatch and does not land it"; else bad "typing anything else is refused as a mismatch" "exit $CODE: $OUT"; fi
 else
-  echo "  SKIP the TTY cases: no script(1) on this machine"
+  echo "  SKIP the TTY cases: no python3 on this machine"
 fi
 
 echo ""

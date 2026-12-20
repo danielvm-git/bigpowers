@@ -109,10 +109,23 @@ function readStdin(nul) {
   return parts;
 }
 
+/** realpath of the nearest existing ancestor, with the missing tail appended. */
+function realpathLoose(p) {
+  const tail = [];
+  let current = path.resolve(p);
+  while (!fs.existsSync(current)) {
+    tail.unshift(path.basename(current));
+    current = path.dirname(current);
+  }
+  return path.join(fs.realpathSync(current), ...tail);
+}
+
 function loadPolicyText(opts) {
   if (opts.policyRef) {
-    const top = run('git', ['rev-parse', '--show-toplevel']).trim();
-    const rel = path.relative(fs.realpathSync(top), fs.realpathSync(opts.config)).split(path.sep).join('/');
+    const top = fs.realpathSync(run('git', ['rev-parse', '--show-toplevel']).trim());
+    // The policy file, or its whole directory, may be absent from the working tree: it is read
+    // from a ref, so resolve the nearest ancestor that exists.
+    const rel = path.relative(top, realpathLoose(opts.config)).split(path.sep).join('/');
     return run('git', ['show', `${opts.policyRef}:${rel}`]);
   }
   try { return fs.readFileSync(opts.config, 'utf8'); } catch (e) {
