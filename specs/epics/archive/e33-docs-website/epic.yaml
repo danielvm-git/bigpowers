@@ -17,7 +17,7 @@ stories:
   - id: e33s01
     title: "Scaffold Astro Starlight site in website/ with local dev"
     bcps: 3
-    status: todo
+    status: done
     ac: >
       GIVEN a fresh clone with Node installed
       WHEN the developer runs `npm run site:dev`
@@ -28,7 +28,7 @@ stories:
   - id: e33s02
     title: "Source-mapping prebuild — pages generated from repo sources"
     bcps: 5
-    status: todo
+    status: done
     ac: >
       GIVEN the existing repo sources
       WHEN the site prebuild runs
@@ -42,7 +42,7 @@ stories:
   - id: e33s03
     title: "SEO + AI discoverability layer"
     bcps: 2
-    status: todo
+    status: done
     ac: >
       GIVEN a production build
       WHEN the output is inspected
@@ -52,7 +52,7 @@ stories:
   - id: e33s04
     title: "GitHub Pages deploy workflow"
     bcps: 2
-    status: todo
+    status: done
     ac: >
       GIVEN a push to main touching content paths (*/*.md, docs/, specs/adr/,
       website/)
@@ -65,7 +65,7 @@ stories:
   - id: e33s05
     title: "Doctrine wiring — site content is generated, never edited"
     bcps: 1
-    status: todo
+    status: done
     ac: >
       GIVEN CLAUDE.md and CONVENTIONS.md
       WHEN an agent reads them
