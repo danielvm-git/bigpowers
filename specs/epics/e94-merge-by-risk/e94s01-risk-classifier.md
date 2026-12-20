@@ -11,7 +11,9 @@ Merge authority needs a decision that does not depend on the agent's mood. This 
 - `specs/risk-paths.yaml` MUST hold the rules in order (first match wins), `default: high`, and an `ignore` list of generated paths. It is the only place a tier is defined.
 - `scripts/classify-pr-risk.sh` MUST print JSON with `tier`, `reasons` (file, rule, tier), `ignored` and `truncated`, from `--files-from -`, `--range A..B` or `--pr N`.
 - A renamed file MUST count under both its old and new path.
-- A file list of 100 or more entries, an unknown path, or any read error MUST give `high` (fail closed). A failure MUST say `classify_error` in `reasons`.
+- An empty file list, a list that reaches the cap (`--max-files`, default 3000, the API limit), an unknown path, a name that is not a clean relative path, or any read error MUST give `high` (fail closed). A failure MUST say `classify_error` in `reasons` and exit 1; a normal verdict exits 0.
+- `default` MUST be `high`; a policy with any other default is an error.
+- `--policy-ref REF` MUST read the policy from that git ref, so a PR cannot loosen the policy it is judged by. `specs/risk-paths.yaml` and the classifier are themselves `high`.
 - Generated paths MUST be ignored, and the ignore list MUST equal the paths in the CI generated-artifacts drift diff.
 - `--replay N` MUST classify the last N merged PRs and write the distribution to `specs/verifications/`; it MUST flag PRs that touched `hooks/` or `.github/workflows/`.
 - ADR-0008 MUST record why merge authority is a second axis beside P0-P3.

@@ -1,17 +1,19 @@
-active_flow: null
-active_epic: null
-active_story: null
+active_flow: build_epic
+active_epic: e94
+active_story: e94s01
 bug_id: null
 bigpowers_version: 2.99.1
 bug_cycle: null
 handoff:
-  next_skill: build-epic
+  next_skill: develop-tdd
   context: >-
     e94 merge-by-risk planned (5 stories, 34 BCP, status scoped): scope fr-42, capsule
     specs/epics/e94-merge-by-risk. Not yet registered in release-plan.yaml; uncommitted on
     danielvm-git/plan-merge-by-risk.
   epic: e94
-epic_cycle: null
+epic_cycle:
+  step: 2
+  story_bcps: 8
 decisions:
   - gate: baseline-preflight-2026-11-26
     reason: >-
