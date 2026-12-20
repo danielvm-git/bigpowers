@@ -120,44 +120,51 @@ function loadPolicyText(opts) {
   }
 }
 
+function replayEntry(pr, policy, maxFiles) {
+  const base = { number: pr.number, title: pr.title, mergedAt: pr.mergedAt };
+  try {
+    const files = filesFromPr(pr.number);
+    const v = classifyFiles(files, policy, maxFiles);
+    const triggers = [...new Set(v.reasons.filter((r) => r.tier === v.tier).map((r) => r.rule))];
+    return { ...base, tier: v.tier, file_count: files.length, touches_guard: files.some((f) => GUARD_PATHS.test(f)), triggers };
+  } catch (e) {
+    return { ...base, tier: 'high', file_count: 0, touches_guard: false, triggers: ['classify_error'], error: e.message };
+  }
+}
+
 function replay(opts, policy) {
   const listed = JSON.parse(run('gh', ['pr', 'list', '--state', 'merged', '--limit', String(opts.replay),
     '--json', 'number,title,mergedAt']));
-  const prs = listed.map((pr) => {
-    try {
-      const files = filesFromPr(pr.number);
-      const v = classifyFiles(files, policy, opts.maxFiles);
-      return { number: pr.number, title: pr.title, mergedAt: pr.mergedAt, tier: v.tier, file_count: files.length,
-        touches_guard: files.some((f) => GUARD_PATHS.test(f)),
-        triggers: [...new Set(v.reasons.filter((r) => r.tier === v.tier).map((r) => r.rule))] };
-    } catch (e) {
-      return { number: pr.number, title: pr.title, mergedAt: pr.mergedAt, tier: 'high', file_count: 0,
-        touches_guard: false, triggers: ['classify_error'], error: e.message };
-    }
-  });
+  const prs = listed.map((pr) => replayEntry(pr, policy, opts.maxFiles));
   const distribution = { low: 0, medium: 0, high: 0 };
   prs.forEach((p) => { distribution[p.tier] += 1; });
   return { generated_at: new Date().toISOString(), count: prs.length, distribution, prs };
 }
 
+const FLAGS = {
+  '--repo-root': (o, v) => { o.repoRoot = v; },
+  '--config': (o, v) => { o.config = v; },
+  '--policy-ref': (o, v) => { o.policyRef = v; },
+  '--max-files': (o, v) => { o.maxFiles = Number(v); },
+  '--files-from': (o, v) => { if (v !== '-') usage('--files-from reads stdin: use -'); o.mode = 'stdin'; },
+  '--range': (o, v) => { o.mode = 'range'; o.range = v; },
+  '--pr': (o, v) => { o.mode = 'pr'; o.pr = v; },
+  '--replay': (o, v) => { o.mode = 'replay'; o.replay = Number(v); },
+  '--out': (o, v) => { o.out = v; },
+};
+
 function parseArgs(argv) {
   const o = { maxFiles: DEFAULT_MAX_FILES, nul: false };
-  const need = (i) => { if (i + 1 >= argv.length) usage(`${argv[i]} needs a value`); return argv[i + 1]; };
   for (let i = 0; i < argv.length; i++) {
-    switch (argv[i]) {
-      case '--repo-root': o.repoRoot = need(i); i++; break;
-      case '--config': o.config = need(i); i++; break;
-      case '--policy-ref': o.policyRef = need(i); i++; break;
-      case '--max-files': o.maxFiles = Number(need(i)); i++; break;
-      case '--files-from': if (need(i) !== '-') usage('--files-from reads stdin: use -'); o.mode = 'stdin'; i++; break;
-      case '--null': o.nul = true; break;
-      case '--range': o.mode = 'range'; o.range = need(i); i++; break;
-      case '--pr': o.mode = 'pr'; o.pr = need(i); i++; break;
-      case '--replay': o.mode = 'replay'; o.replay = Number(need(i)); i++; break;
-      case '--out': o.out = need(i); i++; break;
-      default: usage(`unknown argument ${argv[i]}`);
-    }
+    if (argv[i] === '--null') { o.nul = true; continue; }
+    if (!FLAGS[argv[i]]) usage(`unknown argument ${argv[i]}`);
+    if (i + 1 >= argv.length) usage(`${argv[i]} needs a value`);
+    FLAGS[argv[i]](o, argv[++i]);
   }
+  return finishOptions(o);
+}
+
+function finishOptions(o) {
   if (!o.mode) usage('choose --files-from -, --range, --pr or --replay');
   if (!Number.isInteger(o.maxFiles) || o.maxFiles < 1) usage('--max-files must be a positive integer');
   o.config = o.config || path.join(o.repoRoot || path.resolve(__dirname, '../..'), 'specs/risk-paths.yaml');
