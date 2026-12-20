@@ -31,6 +31,7 @@ design:
     guard or the supply chain is high) gave 7 low, 7 medium, 26 high. This repository mostly changes
     gates, hooks and CI, so the agent would merge about a third of its PRs. Expect less autonomy here
     than in an application repository; e94s01 records the real distribution and does not set a quota.
+    Measured by e94s01 with the accepted policy: 6 low, 3 medium, 31 high (the agent merges 9 of 40).
   zoom_out:
     hooks/pre-tool-use.sh: >-
       purpose: block dangerous agent tool calls. callers: Claude Code PreToolUse, Cursor and Gemini

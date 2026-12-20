@@ -1,6 +1,6 @@
 story_id: e94s01
 title: Every PR gets a merge tier from the files it changes
-status: failing
+status: passing
 bcps: 8
 depends_on: []
 spec: e94s01-risk-classifier.md
@@ -11,7 +11,7 @@ tasks:
     skills plus tests is medium, 100 or more files (truncated list) is high, a read error is high'
   verify: bash scripts/test-classify-pr-risk.sh 2>&1 | grep -q FAIL
   risk: P1
-  status: failing
+  status: passing
   allure:
     severity: high
     categories:
@@ -22,7 +22,7 @@ tasks:
     list of generated paths'
   verify: node -e "const y=require('js-yaml').load(require('fs').readFileSync('specs/risk-paths.yaml','utf8'));if(y.default!=='high'||!y.rules.length||!y.ignore.length)process.exit(1)"
   risk: P1
-  status: failing
+  status: passing
   allure:
     severity: high
     categories:
@@ -34,7 +34,7 @@ tasks:
   verify: bash scripts/test-classify-pr-risk.sh && printf 'docs/a.md\n' | bash scripts/classify-pr-risk.sh
     --files-from - | jq -e '.tier=="low"'
   risk: P1
-  status: failing
+  status: passing
   allure:
     severity: high
     categories:
@@ -45,7 +45,7 @@ tasks:
     cannot drift apart
   verify: bash scripts/test-classify-pr-risk.sh --drift-list
   risk: P1
-  status: failing
+  status: passing
   allure:
     severity: high
     categories:
@@ -57,7 +57,7 @@ tasks:
   verify: bash scripts/classify-pr-risk.sh --replay 40 --out specs/verifications/risk-replay-2026-12-20.json
     && jq -e '[.prs[]|select(.touches_guard)|.tier]|length>0 and all(.=="high")' specs/verifications/risk-replay-2026-12-20.json
   risk: P1
-  status: failing
+  status: passing
   allure:
     severity: high
     categories:
@@ -68,7 +68,7 @@ tasks:
     with the replay numbers as evidence'
   verify: grep -q 'fail closed' specs/adr/0008-merge-authority-follows-path-risk.md && grep -q 'P0' specs/adr/0008-merge-authority-follows-path-risk.md
   risk: P2
-  status: failing
+  status: passing
   allure:
     severity: normal
     categories:

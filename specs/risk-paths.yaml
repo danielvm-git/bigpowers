@@ -1,0 +1,108 @@
+# story: e94s01
+# Merge tiers by changed path. Read by scripts/classify-pr-risk.sh.
+# A PR's tier is the highest tier of any file it changes. Per file, the first matching rule wins.
+# A path that no rule names is high (fail closed); `default` must stay high.
+# This file is itself high: a PR cannot lower the policy it is judged by (use --policy-ref).
+#
+# `ignore` holds only files that scripts/sync-skills.sh regenerates, so CI's drift gate rejects a
+# hand edit. Probed on 2026-12-20: it does NOT regenerate .gemini/extensions/bigpowers/hooks,
+# README.md or website/src/content/docs, so those are not ignored.
+version: 1
+default: high
+
+ignore:
+  - .cursor/rules/**
+  - .gemini/extensions/bigpowers/skills/**
+  - .gemini/extensions/bigpowers/commands/**
+  - .gemini/extensions/bigpowers/gemini-extension.json
+  - .gemini/extensions/bigpowers/plugin.json
+  - .pi/**
+  - skills-lock.json
+  - SKILL-INDEX.md
+  - specs/SKILL-SEARCH-INDEX_LATEST.md
+
+rules:
+  # high: code that enforces a guard, ships to users' machines, or changes what the agent obeys
+  - name: hooks
+    tier: high
+    paths: [hooks/**, scripts/hooks/**, extensions/**, .gemini/extensions/bigpowers/hooks/**]
+  - name: ci
+    tier: high
+    paths: [.github/**]
+  - name: agent-instructions
+    tier: high
+    paths: [CLAUDE.md, AGENTS.md, GEMINI.md, CONVENTIONS.md, constitution.md, .claude/**]
+  - name: supply-chain
+    tier: high
+    paths: [package.json, package-lock.json, .npmignore, bin/**]
+  - name: risk-policy
+    tier: high
+    paths:
+      - specs/risk-paths.yaml
+      - scripts/classify-pr-risk.sh
+      - scripts/lib/classify-pr-risk.js
+      - scripts/merge-pr.sh
+  - name: merge-and-gates
+    tier: high
+    paths:
+      - scripts/land-branch.sh
+      - scripts/wait-for-ci.sh
+      - scripts/run-verification-gates.sh
+      - scripts/run-golden-suite.sh
+      - scripts/lib/golden-suite-*.sh
+      - scripts/lib/assert-*.sh
+      - scripts/lib/land-*.sh
+  - name: installer-and-sync
+    tier: high
+    paths:
+      - scripts/install.sh
+      - scripts/verify-install.sh
+      - scripts/sync-skills.sh
+      - scripts/compile-rule-matrix.sh
+      - scripts/validate-*.sh
+      - scripts/lib/install-*
+      - scripts/lib/sync-*.sh
+  - name: gate-skills
+    tier: high
+    paths:
+      - skills/guard-git/**
+      - skills/release-branch/**
+      - skills/verify-work/**
+      - skills/audit-code/**
+      - skills/gate-trace/**
+      - skills/security-review/**
+      - skills/validate-fix/**
+      - skills/develop-tdd/**
+      - skills/build-epic/**
+      - skills/request-review/**
+      - skills/wire-ci/**
+      - skills/hook-commits/**
+  # medium: ordinary skills, scripts, tests and the site; generated files CI does not verify
+  - name: skills
+    tier: medium
+    paths: [skills/**]
+  - name: scripts-and-tests
+    tier: medium
+    paths: [scripts/**, tests/**]
+  - name: website
+    tier: medium
+    paths: [website/**]
+  - name: repo-config
+    tier: medium
+    paths: [.gitignore]
+  - name: generated-unverified
+    tier: medium
+    paths:
+      - .windsurf/**
+      - .kilocode/**
+      - .codex/**
+      - .cline/**
+      - .qwen/**
+      - .trae/**
+      - .copilot/**
+      - .opencode/**
+      - .codebuddy/**
+  # low: documentation and planning
+  - name: docs-and-specs
+    tier: low
+    paths: [docs/**, specs/**, "**/*.md"]

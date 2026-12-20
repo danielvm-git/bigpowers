@@ -1,0 +1,480 @@
+{
+  "generated_at": "2026-12-20T18:36:16.615Z",
+  "count": 40,
+  "distribution": {
+    "low": 6,
+    "medium": 3,
+    "high": 31
+  },
+  "prs": [
+    {
+      "number": 264,
+      "title": "fix(hooks): block generated files sent as absolute paths",
+      "mergedAt": "2026-12-20T17:47:18Z",
+      "tier": "high",
+      "file_count": 24,
+      "touches_guard": true,
+      "triggers": [
+        "hooks",
+        "gate-skills"
+      ]
+    },
+    {
+      "number": 263,
+      "title": "feat(ci): reintroduce historical host defects as fixtures (e89s07)",
+      "mergedAt": "2026-12-20T15:57:07Z",
+      "tier": "high",
+      "file_count": 18,
+      "touches_guard": false,
+      "triggers": [
+        "supply-chain",
+        "merge-and-gates"
+      ]
+    },
+    {
+      "number": 262,
+      "title": "feat(ci): add MCP startup conformance to host checks (e89s06)",
+      "mergedAt": "2026-12-20T12:51:46Z",
+      "tier": "high",
+      "file_count": 6,
+      "touches_guard": false,
+      "triggers": [
+        "supply-chain",
+        "merge-and-gates"
+      ]
+    },
+    {
+      "number": 261,
+      "title": "docs(e89): add MCP and historical-fixture stories (e89s06-s07)",
+      "mergedAt": "2026-12-20T11:54:50Z",
+      "tier": "low",
+      "file_count": 2,
+      "touches_guard": false,
+      "triggers": [
+        "docs-and-specs"
+      ]
+    },
+    {
+      "number": 260,
+      "title": "feat(ci): host conformance entrypoint and artifact checks (e89s04-s05)",
+      "mergedAt": "2026-12-20T01:52:04Z",
+      "tier": "high",
+      "file_count": 7,
+      "touches_guard": false,
+      "triggers": [
+        "supply-chain",
+        "merge-and-gates"
+      ]
+    },
+    {
+      "number": 259,
+      "title": "fix: ship skill-linked docs in npm package, fix config-bridge arity",
+      "mergedAt": "2026-12-20T00:03:15Z",
+      "tier": "high",
+      "file_count": 9,
+      "touches_guard": false,
+      "triggers": [
+        "supply-chain",
+        "installer-and-sync"
+      ]
+    },
+    {
+      "number": 256,
+      "title": "fix(ci): install Node deps before the wiki OKF validation",
+      "mergedAt": "2026-12-09T22:17:12Z",
+      "tier": "high",
+      "file_count": 1,
+      "touches_guard": true,
+      "triggers": [
+        "ci"
+      ]
+    },
+    {
+      "number": 255,
+      "title": "fix(scripts): run the OKF validator and YAML readers on Node",
+      "mergedAt": "2026-12-09T21:34:33Z",
+      "tier": "high",
+      "file_count": 8,
+      "touches_guard": false,
+      "triggers": [
+        "merge-and-gates",
+        "installer-and-sync"
+      ]
+    },
+    {
+      "number": 254,
+      "title": "fix(scripts): run the guard parity harness on Node, drop git-argv.py",
+      "mergedAt": "2026-12-09T19:51:51Z",
+      "tier": "high",
+      "file_count": 27,
+      "touches_guard": true,
+      "triggers": [
+        "hooks",
+        "merge-and-gates",
+        "gate-skills"
+      ]
+    },
+    {
+      "number": 253,
+      "title": "fix(scripts): run the OKF, drift and benchmark helpers on Node",
+      "mergedAt": "2026-12-09T16:51:41Z",
+      "tier": "high",
+      "file_count": 24,
+      "touches_guard": false,
+      "triggers": [
+        "merge-and-gates"
+      ]
+    },
+    {
+      "number": 252,
+      "title": "fix(scripts): run the skill renderer and validators on Node",
+      "mergedAt": "2026-12-09T16:06:39Z",
+      "tier": "high",
+      "file_count": 55,
+      "touches_guard": false,
+      "triggers": [
+        "supply-chain",
+        "merge-and-gates",
+        "installer-and-sync"
+      ]
+    },
+    {
+      "number": 251,
+      "title": "fix(package): leave Tier 2 tests out of the npm package",
+      "mergedAt": "2026-12-09T15:00:10Z",
+      "tier": "high",
+      "file_count": 4,
+      "touches_guard": false,
+      "triggers": [
+        "supply-chain",
+        "merge-and-gates"
+      ]
+    },
+    {
+      "number": 249,
+      "title": "fix(ci): skip Deploy for scheduled pipeline runs",
+      "mergedAt": "2026-12-08T15:14:01Z",
+      "tier": "high",
+      "file_count": 1,
+      "touches_guard": true,
+      "triggers": [
+        "ci"
+      ]
+    },
+    {
+      "number": 248,
+      "title": "fix(skills): port ste_lint and grid_tokens to Node",
+      "mergedAt": "2026-12-08T12:39:42Z",
+      "tier": "medium",
+      "file_count": 42,
+      "touches_guard": false,
+      "triggers": [
+        "generated-unverified",
+        "skills"
+      ]
+    },
+    {
+      "number": 247,
+      "title": "fix(scripts): run Tier-1 scripts on Node (bp-yaml, trace, blind spots)",
+      "mergedAt": "2026-12-08T03:56:55Z",
+      "tier": "high",
+      "file_count": 60,
+      "touches_guard": true,
+      "triggers": [
+        "ci",
+        "merge-and-gates",
+        "installer-and-sync"
+      ]
+    },
+    {
+      "number": 246,
+      "title": "Lean scripts, step 1: no Python on install, drop global git guard, delete dead code",
+      "mergedAt": "2026-12-08T03:06:59Z",
+      "tier": "high",
+      "file_count": 330,
+      "touches_guard": true,
+      "triggers": [
+        "hooks",
+        "supply-chain",
+        "installer-and-sync"
+      ]
+    },
+    {
+      "number": 245,
+      "title": "fix(deps): bump cross-spawn to 7.1.2 to clear critical advisory",
+      "mergedAt": "2026-12-08T02:42:32Z",
+      "tier": "high",
+      "file_count": 1,
+      "touches_guard": false,
+      "triggers": [
+        "supply-chain"
+      ]
+    },
+    {
+      "number": 242,
+      "title": "fix(gates): fail the release audit gate when the audit covers a different diff",
+      "mergedAt": "2026-11-26T14:52:09Z",
+      "tier": "high",
+      "file_count": 12,
+      "touches_guard": false,
+      "triggers": [
+        "merge-and-gates"
+      ]
+    },
+    {
+      "number": 241,
+      "title": "fix(install): install Antigravity as global plugin in config/plugins",
+      "mergedAt": "2026-11-26T14:09:30Z",
+      "tier": "high",
+      "file_count": 30,
+      "touches_guard": false,
+      "triggers": [
+        "supply-chain",
+        "installer-and-sync"
+      ]
+    },
+    {
+      "number": 240,
+      "title": "chore(docs): remove pre-lifecycle working notes from repo root",
+      "mergedAt": "2026-11-26T14:44:49Z",
+      "tier": "low",
+      "file_count": 3,
+      "touches_guard": false,
+      "triggers": [
+        "docs-and-specs"
+      ]
+    },
+    {
+      "number": 239,
+      "title": "fix(ci): resolve the eight Grimoire findings (7 fixed, 3 partially)",
+      "mergedAt": "2026-11-09T17:13:07Z",
+      "tier": "high",
+      "file_count": 16,
+      "touches_guard": true,
+      "triggers": [
+        "ci",
+        "supply-chain",
+        "merge-and-gates"
+      ]
+    },
+    {
+      "number": 238,
+      "title": "feat(dashboard): CPS manager cockpit with live spec watching (supersedes #204)",
+      "mergedAt": "2026-11-08T20:11:56Z",
+      "tier": "high",
+      "file_count": 2,
+      "touches_guard": false,
+      "triggers": [
+        "default"
+      ]
+    },
+    {
+      "number": 237,
+      "title": "fix(hooks): read the protected-branch check from the session cwd",
+      "mergedAt": "2026-11-08T19:26:17Z",
+      "tier": "high",
+      "file_count": 3,
+      "touches_guard": true,
+      "triggers": [
+        "hooks",
+        "merge-and-gates"
+      ]
+    },
+    {
+      "number": 236,
+      "title": "ci: split the Pages deploy into a v3 deploy.yml gated by workflow_run",
+      "mergedAt": "2026-11-08T11:46:51Z",
+      "tier": "high",
+      "file_count": 3,
+      "touches_guard": true,
+      "triggers": [
+        "ci"
+      ]
+    },
+    {
+      "number": 235,
+      "title": "fix(ci): scope the agent-locks token and smoke-test the Pages deploy",
+      "mergedAt": "2026-11-08T11:32:24Z",
+      "tier": "high",
+      "file_count": 2,
+      "touches_guard": true,
+      "triggers": [
+        "ci"
+      ]
+    },
+    {
+      "number": 234,
+      "title": "chore(specs): archive the e83 capsule and record the release",
+      "mergedAt": "2026-11-07T22:40:17Z",
+      "tier": "medium",
+      "file_count": 28,
+      "touches_guard": false,
+      "triggers": [
+        "scripts-and-tests"
+      ]
+    },
+    {
+      "number": 233,
+      "title": "feat(e83): truth in the cockpit — fix the drift the red team found",
+      "mergedAt": "2026-11-07T22:16:48Z",
+      "tier": "high",
+      "file_count": 70,
+      "touches_guard": false,
+      "triggers": [
+        "supply-chain",
+        "merge-and-gates",
+        "installer-and-sync"
+      ]
+    },
+    {
+      "number": 232,
+      "title": "fix(install): self-heal stale sibling installs; fix skill-count drift",
+      "mergedAt": "2026-11-06T23:16:48Z",
+      "tier": "high",
+      "file_count": 8,
+      "touches_guard": false,
+      "triggers": [
+        "supply-chain",
+        "installer-and-sync"
+      ]
+    },
+    {
+      "number": 231,
+      "title": "chore(bugs): reconcile registry — mark 14 shipped fixes closed",
+      "mergedAt": "2026-11-06T22:44:41Z",
+      "tier": "low",
+      "file_count": 29,
+      "touches_guard": false,
+      "triggers": [
+        "docs-and-specs"
+      ]
+    },
+    {
+      "number": 230,
+      "title": "chore(bugs): mark two guard-git defects fixed",
+      "mergedAt": "2026-11-06T22:39:39Z",
+      "tier": "low",
+      "file_count": 5,
+      "touches_guard": false,
+      "triggers": [
+        "docs-and-specs"
+      ]
+    },
+    {
+      "number": 229,
+      "title": "fix(guard-git): segment push targets; scan all -m for attribution",
+      "mergedAt": "2026-11-06T22:35:22Z",
+      "tier": "high",
+      "file_count": 4,
+      "touches_guard": true,
+      "triggers": [
+        "hooks"
+      ]
+    },
+    {
+      "number": 228,
+      "title": "docs(epics): capsules for #213-#217 with delivered-work record",
+      "mergedAt": "2026-11-06T20:55:07Z",
+      "tier": "low",
+      "file_count": 12,
+      "touches_guard": false,
+      "triggers": [
+        "docs-and-specs"
+      ]
+    },
+    {
+      "number": 227,
+      "title": "docs(mcp,setup): pi MCP adapter keys, project-server approval, update path",
+      "mergedAt": "2026-11-06T20:19:04Z",
+      "tier": "high",
+      "file_count": 4,
+      "touches_guard": false,
+      "triggers": [
+        "supply-chain"
+      ]
+    },
+    {
+      "number": 226,
+      "title": "feat(dist): verify-distribution reports duplicate install channels",
+      "mergedAt": "2026-11-06T20:07:09Z",
+      "tier": "high",
+      "file_count": 5,
+      "touches_guard": false,
+      "triggers": [
+        "installer-and-sync",
+        "merge-and-gates"
+      ]
+    },
+    {
+      "number": 225,
+      "title": "fix(dist): relocate Antigravity render out of pi discovery",
+      "mergedAt": "2026-11-06T19:54:06Z",
+      "tier": "high",
+      "file_count": 10,
+      "touches_guard": false,
+      "triggers": [
+        "merge-and-gates",
+        "installer-and-sync"
+      ]
+    },
+    {
+      "number": 224,
+      "title": "fix(install): manifest + resolved-path uninstall; pi project path .pi/skills",
+      "mergedAt": "2026-11-06T19:37:56Z",
+      "tier": "high",
+      "file_count": 7,
+      "touches_guard": false,
+      "triggers": [
+        "supply-chain",
+        "installer-and-sync",
+        "merge-and-gates"
+      ]
+    },
+    {
+      "number": 223,
+      "title": "fix(dist): ship bundled skill assets in rendered payloads",
+      "mergedAt": "2026-11-06T19:07:45Z",
+      "tier": "high",
+      "file_count": 99,
+      "touches_guard": false,
+      "triggers": [
+        "merge-and-gates",
+        "installer-and-sync"
+      ]
+    },
+    {
+      "number": 222,
+      "title": "fix(trace): read story status from stories: and derive the strict floor",
+      "mergedAt": "2026-11-06T18:52:45Z",
+      "tier": "medium",
+      "file_count": 3,
+      "touches_guard": false,
+      "triggers": [
+        "scripts-and-tests"
+      ]
+    },
+    {
+      "number": 221,
+      "title": "fix(skills): YAML comments for frontmatter story tags, and a gate that rejects what pi rejects",
+      "mergedAt": "2026-11-06T17:47:57Z",
+      "tier": "high",
+      "file_count": 49,
+      "touches_guard": false,
+      "triggers": [
+        "merge-and-gates",
+        "gate-skills"
+      ]
+    },
+    {
+      "number": 206,
+      "title": "chore(state): record PR #202 merge and v2.93.3 release",
+      "mergedAt": "2026-11-04T02:05:18Z",
+      "tier": "low",
+      "file_count": 1,
+      "touches_guard": false,
+      "triggers": [
+        "docs-and-specs"
+      ]
+    }
+  ]
+}

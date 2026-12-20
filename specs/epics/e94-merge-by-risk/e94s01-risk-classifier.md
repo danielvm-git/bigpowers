@@ -14,13 +14,13 @@ Merge authority needs a decision that does not depend on the agent's mood. This 
 - An empty file list, a list that reaches the cap (`--max-files`, default 3000, the API limit), an unknown path, a name that is not a clean relative path, or any read error MUST give `high` (fail closed). A failure MUST say `classify_error` in `reasons` and exit 1; a normal verdict exits 0.
 - `default` MUST be `high`; a policy with any other default is an error.
 - `--policy-ref REF` MUST read the policy from that git ref, so a PR cannot loosen the policy it is judged by. `specs/risk-paths.yaml` and the classifier are themselves `high`.
-- Generated paths MUST be ignored, and the ignore list MUST equal the paths in the CI generated-artifacts drift diff.
+- Only files that `sync-skills.sh` regenerates MUST be ignored, so every ignore glob sits under a path the CI drift diff checks. Files it does not regenerate (the Gemini extension hooks, `README.md`, `website/src/content/docs`) are classified like any other path.
 - `--replay N` MUST classify the last N merged PRs and write the distribution to `specs/verifications/`; it MUST flag PRs that touched `hooks/` or `.github/workflows/`.
 - ADR-0008 MUST record why merge authority is a second axis beside P0-P3.
 
 ## Decisions to confirm
 
-- Tiers: `low` = docs and specs only; `medium` = skills, tests and ordinary scripts; `high` = code that enforces a guard, ships CI or the installer, or changes the supply chain. The replay shows about 26 of the last 40 PRs would be `high`.
+- Tiers: `low` = docs and specs only; `medium` = skills, tests and ordinary scripts; `high` = code that enforces a guard, ships CI or the installer, or changes the supply chain. The replay measured 6 low, 3 medium and 31 high of the last 40 PRs (the agent would merge 9, or 22%).
 - `medium` is merged by the agent, as in the source flow. A stricter choice is to treat `medium` as `high` until the replay shows a quarter of PRs as `medium` with no regressions.
 
 ## Out of scope
