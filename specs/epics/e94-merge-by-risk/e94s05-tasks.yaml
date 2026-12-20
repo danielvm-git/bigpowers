@@ -1,6 +1,6 @@
 story_id: e94s05
 title: The doctrine says who merges what, and a golden gate keeps it true
-status: failing
+status: passing
 bcps: 5
 depends_on:
 - e94s01
@@ -15,7 +15,7 @@ tasks:
   verify: grep -q 'merge-pr.sh' CONVENTIONS.md && bash scripts/compile-rule-matrix.sh && grep -q merge-by-risk
     specs/rule-matrix.json
   risk: P1
-  status: failing
+  status: passing
   allure:
     severity: high
     categories:
@@ -27,7 +27,7 @@ tasks:
   verify: grep -q 'merge-pr.sh' skills/release-branch/SKILL.md && ! grep -q 'gh pr merge --squash --delete-branch'
     skills/release-branch/SKILL.md && bash scripts/run-skill-verify.sh skills/release-branch
   risk: P1
-  status: failing
+  status: passing
   allure:
     severity: high
     categories:
@@ -38,7 +38,7 @@ tasks:
     a replay, and the recommendation to require status checks in the main ruleset (owner action)'
   verify: grep -q 'ruleset' docs/references/merge-by-risk.md && grep -q 'risk-paths.yaml' docs/references/merge-by-risk.md
   risk: P2
-  status: failing
+  status: passing
   allure:
     severity: normal
     categories:
@@ -48,7 +48,7 @@ tasks:
   description: Golden gate merge-by-risk runs the classifier, merge-pr, wait-for-ci and hook suites
   verify: grep -q 'merge-by-risk' scripts/lib/golden-suite-gates.sh
   risk: P1
-  status: failing
+  status: passing
   allure:
     severity: high
     categories:
@@ -58,7 +58,7 @@ tasks:
   description: Story tags are in the implementing files and the generated targets are in sync
   verify: bash scripts/sync-skills.sh >/dev/null && bash scripts/trace-stories.sh --strict
   risk: P1
-  status: failing
+  status: passing
   allure:
     severity: high
     categories:

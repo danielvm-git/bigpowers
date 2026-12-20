@@ -454,12 +454,12 @@ development_status:
   e88s01: backlog
   e88s02: backlog
   e88s03: backlog
-  e94: in_progress
+  e94: done
   e94s01: done
   e94s02: done
   e94s03: done
   e94s04: done
-  e94s05: in_progress
+  e94s05: done
   generated_at: '2026-07-07T04:00:00Z'
   heuristic_ratio: 0.8
   verdict: PASS

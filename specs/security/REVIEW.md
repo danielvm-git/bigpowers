@@ -1,30 +1,29 @@
-# Security Review: epic e94, story e94s04 (merge guard)
+# Security Review: epic e94, story e94s05 (doctrine and golden gates)
 
-Branch `danielvm-git/plan-merge-by-risk` vs `main`. Reviewed `3b33d736..1550d295`,
+Branch `danielvm-git/plan-merge-by-risk` vs `main`. Reviewed `3b33d736..2deee86a`,
 excluding generated adapter copies, wiki pages and the replay file.
 
 **Verdict: no HIGH findings. No new dependency, network service, credential or deserialization surface.**
 
-Threat model: `specs/security/epics/e94/THREAT_MODEL.md`.
+Threat model: `specs/security/epics/e94/THREAT_MODEL.md`. Earlier stories: `specs/verifications/AUDIT-e94-e94s01.md` to `AUDIT-e94-e94s04.md`.
 
 ## Checks performed
 
 | Check | Result |
 |---|---|
 | Secrets in the branch diff | only false positives (the `sk-` pattern matches `risk-classifier.md`) |
-| Guard bypass by command shape | a glued `;`, `&&`, `||`, `|`, `&`, a newline, `$(...)`, a backtick, a subshell, `bash -c`, `sh -c`, `eval`, an env prefix, a path to `gh`: all denied for git and gh rules (91 rows, shell and TS agree) |
-| Over-blocking | quoted prose, `merge-pr.sh`, `gh pr view`, `gh pr checks`, `gh pr merge --help`, `--disable-auto`, API reads of a PR and a local `git merge` stay allowed |
-| Land mode | `GIT_BIGPOWERS_LAND=1`, set in the environment or inline, does not unlock a PR merge (tested) |
-| land-branch | a high, unknown or unclassifiable branch needs a terminal and the typed branch name; a confirmation piped to a script is refused; a branch that loosens its own policy is judged by the base policy (tested) |
-| No node | the hooks block the literal `gh pr merge`; the classifier-less land case reads as high |
-| Mutation run | 18 mutations, all killed |
+| Doctrine weakens a control | no: it removes the raw `gh pr merge` from `release-branch` and CONVENTIONS and says the hook denies it |
+| Agent instructions | exit 3 tells the agent to stop and report; the doctrine forbids looking for another way |
+| Gate list | three gates added; none removed or relaxed; the existing parity gate is kept |
+| Packaging | the new reference page is on the `.npmignore` allow list, so a shipped skill never links to a file the package omits (`package-contents` passes) |
+| Owner-only setting | the ruleset change is named as the owner's step; nothing here changes it |
 
 ## Residual risk
 
 | Item | Severity | Status |
 |---|---|---|
-| A guard that reads command text cannot see `bash -c "$VAR"`, a GraphQL file, `gh alias` or a script that calls gh inside | Medium | documented; the ruleset on `main` is the boundary |
-| 9 guards of other hosts (Cline, CodeBuddy, Codex, Hermes, Kilocode, Qwen, Trae and Windsurf, and the shared core that Cursor and Gemini use) still match substrings | Medium | tracked in the sweep file; a follow-up |
-| The installed hook is the previous release until the next one is installed | Low | the doctrine story tells the owner to update |
+| The agent path is a barrier; another host or a shell can still merge | Medium | the ruleset on `main` is the boundary, the owner's setting |
+| 9 guards of other hosts still match substrings | Medium | tracked in the sweep file; a follow-up |
+| The installed hook is the previous release until the next one is installed | Low | the reference page and the handoff say to run `bigpowers update` |
 
-BUG-2026-12-20-guard-argv-bypass-separators (High) is resolved in this story. No unresolved HIGH finding with confidence >= 8.
+No unresolved HIGH finding with confidence >= 8 in the epic.

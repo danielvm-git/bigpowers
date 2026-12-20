@@ -1,68 +1,74 @@
-# Audit Code: e94 / e94s04 (merge guard)
+# Audit Code: e94 / e94s05 (doctrine and golden gates), and the epic
 
-audited_range: { base: 3b33d7365fbd1da1ec34cf4db685ecfaec7e3765, head: 1550d2950044e1e085fb5672a6815d5f54818620, commits: 25 }
+audited_range: { base: 3b33d7365fbd1da1ec34cf4db685ecfaec7e3765, head: 2deee86a9f3c66dcf9dbe81b7b30c42b2596a77b, commits: 33 }
 
-The last commit is the one that adds this file, the security review, the bug resolution and the status update.
+The last commit is the one that adds this file, the security review and the status update.
 Generated adapters, wiki pages and the replay file are renders and are not reviewed line by line.
 
-**VERDICT: PASS** (4 items waived, stated below)
+**VERDICT: PASS** (3 items waived, stated below)
 
 This is a self-review by the coding agent. No independent reviewer ran; `request-review` is the next step.
 
-## What was executed
+## e94s05: what was executed
 
-| Check | Command | Result |
-|---|---|---|
-| Shell and TS parity | `node scripts/test-guard-git-normalize.js` | 91 rows agree; 58 new rows failed before the change (68 failures) |
-| Hook envelopes | `bash scripts/test-merge-guard-hook.sh` | 12 passed (8 failed before) |
-| land-branch risk | `bash scripts/test-land-branch-risk.sh` | 11 passed (4 failed before) |
-| Classifier | `bash scripts/test-classify-pr-risk.sh` | 45 passed |
-| Mutation run | 18 mutations of the classifier, the TS mirror, both hooks and land-branch | 18 killed, 0 survived, after two tests were strengthened |
-| Compliance, gates, drift, strict traceability | | run after this commit; result in the summary |
-
-### Mutation run
-
-The first run killed 16 of 18. The two survivors (no TTY check, an unknown tier read as low) were real test gaps: a
-confirmation piped to the script, and a classifier that gives no verdict. Adding the tests exposed two flaws in the tests
-themselves: the TTY cases used `script(1)`, which injects control characters on macOS (replaced by a controlled
-pseudo-terminal that types when the prompt appears), and the no-verdict case used a directory name that collided with
-the tool directory, so its repository never existed and the case passed by accident. Both are fixed and the case now
-asserts the refusal message; the mutation dies.
+| Check | Result |
+|---|---|
+| The four content checks of the story, before the edits | all four failed |
+| The same checks after | all four pass |
+| `npm run compliance` | exit 0; it first failed on a real rule: `release-branch/SKILL.md` was 151 lines against a cap of 150, fixed by merging one sentence, now 149 |
+| `bash scripts/run-skill-verify.sh` for release-branch and guard-git | pass |
+| `bash scripts/generate-reference-nav.sh` | both REFERENCE navigation tables rebuilt by the script, not by hand |
+| Strict traceability, plan consistency, g12 | pass |
+| First full run of the gates | **failed 78 of 80**: package-contents, story-verify and the website drift (see below); all three fixed |
+| Full gates, including the three new `merge-by-risk` gates, drift and the release gate | run after this commit; result in the summary |
 
 ## Supply Chain & Security
 
-- PASS No new dependency.
+- PASS No new dependency; documentation, a gate list and generated adapters only.
 - PASS No secret in the diff (the `sk-` pattern only matches the file name `risk-classifier.md`); no AI attribution footer; every subject is a Conventional Commit of 72 characters or fewer.
-- PASS Nothing from a command string reaches a shell: the classifier tokenizes text and decides; payload expansion is bounded to three levels.
-- PASS Fail closed: no node, no verdict, an unknown tier, no policy on the base and no terminal all stop `land-branch`; the hooks fall back to the literal `gh pr merge` when node is missing.
+- PASS The doctrine tells agents never to look for another way after exit 3, and names the owner-only ruleset step instead of changing the setting.
 - PASS Security review: `specs/security/REVIEW.md`.
 
 ## Scope and style
 
-- PASS Scope: the argv classifier, its TS mirror, the two shell hooks, `land-branch.sh`, the classifier's policy path, tests and fixtures. No doctrine change (e94s05).
-- PASS New functions are 20 lines or fewer; `git-argv.js` has two older 21-line functions that were not touched.
-- PASS The failing tests were committed first (68 parity failures, 8 hook failures, 4 land failures, 1 classifier failure).
-- PASS F.I.R.S.T: independent (temporary repositories), repeatable, self-validating, timely.
+- PASS Scope: CONVENTIONS, two skills, one reference page, the gate list and the adapters `sync-skills.sh` regenerated. No new skill (catalog freeze); no script behaviour change.
+- PASS Generated files came from `sync-skills.sh` and `generate-reference-nav.sh`, never by hand; the commits keep sources, gates and generated copies apart.
+- PASS The new gates run three groups of tests that already pass; the guard parity table was already a gate and is not duplicated.
 
-## Found while building
+## The epic as a whole (e94, five stories)
 
-- **BUG-2026-12-20-guard-argv-bypass-separators: fixed here.** `git status;git push --force`, `$(...)`, backticks, newlines and `bash -c` bypassed the guard. It was a pre-existing hole, and the merge rule would have been one `;` from useless without it.
-- **pi/OMP fallback never ran the normalizer.** It looked in `hooks/scripts/lib` instead of `scripts/lib`. Fixed in the same commit.
-- **The installed hook false-blocks its own text.** The global hook (2.99.1) matches the words `git commit` inside any command, including a quoted example, and blocked two commands of mine. The new classifier judges argv and does not; the legacy text checks in the hook remain and are not changed here.
-- **A pre-existing invalid JSON reason** in the pi fallback (`%q` printed backslashes). Fixed with `%s`.
+| Story | What | Tests |
+|---|---|---|
+| e94s01 | classifier, `specs/risk-paths.yaml`, ADR-0008, replay | 45 |
+| e94s02 | `merge-pr.sh` decides by tier | 45 with s03 |
+| e94s03 | CI lock; `wait-for-ci.sh` fixed | 14 |
+| e94s04 | hook and TS rule, argv bypass fixed, `land-branch.sh` | 91 parity rows, 12 hook, 11 land |
+| e94s05 | doctrine and golden gates | content checks and compliance |
+
+Defects found while building and fixed: BUG-2026-12-20-wait-for-ci-fail-open, BUG-2026-12-20-guard-argv-bypass-separators,
+the pi/OMP fallback that never ran the normalizer, a stale `align-grid` page, a red g12 status gate. Mutation runs killed 33 of 33 once
+test gaps were closed (9 on the CI lock, 6 on merge-pr, 18 on the guard); the runs found four tests that passed for the wrong reason.
+Replay of the last 40 merged PRs: 6 low, 3 medium, 31 high, so the agent would have merged 9.
+
+## Found while verifying (fixed here)
+
+The first full run failed, and all three causes were mine:
+
+- **A shipped skill linked to a page the npm package did not carry.** The packed release-branch skill embeds its REFERENCE, which links `docs/references/merge-by-risk.md`; `.npmignore` allows only four reference pages, so an npm install would have had a dangling link. The page is now on the allow list (`package-contents` passes).
+- **The story's own `verify:` called `run-story-verify.sh`,** which refuses a recursive verify. It is now a concrete command.
+- **Two generated website pages were stale** after the skill edits, which the CI drift gate would have rejected. They were regenerated by `sync-skills.sh` and committed apart.
 
 ## Waived items
 
-1. The guards of Cline, CodeBuddy, Codex, Hermes, Kilocode, Qwen, Trae and Windsurf, and the shared core that Cursor and Gemini use match literal substrings and are not changed; they are named in the spec under "Known limits" and in the sweep file (9 scripts).
-2. `bash -c "$VAR"`, a GraphQL query read from a file, `gh alias` and a script that calls `gh pr merge` inside are invisible to a command-text guard. The ruleset on `main` is the boundary.
-3. `git-argv.js` still has two 21-line functions from before this work.
-4. The guard is installed per user; the new rules reach this machine only after the next release.
+1. The three new gates add roughly two minutes to the golden suite, because the merge-pr and land-branch tests wait on a one-second interval.
+2. `docs/references/merge-by-risk.md` states the ruleset as it was on 2026-12-20; it is the owner's setting and can change without this repository noticing.
+3. The guards of nine other hosts still match substrings (named in the reference page and the sweep file).
 
 ## CONVENTIONS.md compliance
 
-- PASS Output under `specs/`, scripts under `scripts/`, no `gh issue create`, no direct GitHub REST call in the new code.
-- PASS Story tags `# story: e94s04` are in the new scripts and tests; the fixture keeps its older tag.
+- PASS Output under `specs/` and `docs/`, scripts under `scripts/`, no `gh issue create`, no direct GitHub REST call.
+- PASS Story tags `# story: e94s05` are in the reference page.
 
 ## Next
 
-`request-review`, then e94s05 (doctrine and the golden gate). This PR changes the hooks, so the human merges it.
+`request-review`, then open the PR with `release-branch`. The PR changes hooks, gates, merge scripts and the policy, which the policy marks high, so the human merges it. After the release, `bigpowers update` installs the new hook rules on this machine.
