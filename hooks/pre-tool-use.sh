@@ -18,6 +18,7 @@ LEGACY_DANGEROUS=(
   "git branch -D"
   "push --force"
   "push -f"
+  "gh pr merge"
 )
 CONVENTIONAL_COMMITS_REGEX='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\(.+\))?!?:[[:space:]].+'
 LAND_MODE="${GIT_BIGPOWERS_LAND:-}"
@@ -42,14 +43,14 @@ GUARD_ROOT="$(cd "$(dirname "$SELF_PATH")/.." 2>/dev/null && pwd -P || true)"
 GIT_ARGV="$GUARD_ROOT/scripts/lib/git-argv.js"
 
 # classify_git_argv <command>: echoes "block: <reason>" or nothing.
-# Fast path: a command with no "git" token cannot contain a git invocation, so
+# Fast path: a command with no "git" or "gh" token cannot contain a git or gh invocation, so
 # the helper (a node start) is skipped. Returns 1 when the helper cannot run
 # (node missing, or hook symlinked outside the package): the caller must then
 # fall back to the legacy literal patterns instead of allowing everything.
 classify_git_argv() {
   local cmd="$1" out=""
   case "$cmd" in
-    *git*) ;;
+    *git*|*gh*) ;;
     *) return 0 ;;
   esac
   command -v node >/dev/null 2>&1 && [ -f "$GIT_ARGV" ] || return 1

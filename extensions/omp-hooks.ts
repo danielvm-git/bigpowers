@@ -31,37 +31,85 @@ const EXCLUDED_DIRS = new Set([".git", "node_modules"]);
 // scripts/test-guard-git-normalize.sh fails if the two disagree on any fixture.
 // ---------------------------------------------------------------------------
 
-/** Quote-aware split; a quoting error degrades to whitespace splitting, never to eval. */
-export function tokenizeArgs(command: string): string[] {
-  const tokens: string[] = [];
-  let current = "";
-  let quote: '"' | "'" | null = null;
-  let hasToken = false;
-  for (let i = 0; i < command.length; i++) {
-    const ch = command[i];
-    if (quote) {
-      if (ch === quote) quote = null;
-      else current += ch;
-      continue;
-    }
-    if (ch === '"' || ch === "'") {
-      quote = ch as '"' | "'";
-      hasToken = true;
-      continue;
-    }
-    if (/\s/.test(ch)) {
-      if (hasToken) {
-        tokens.push(current);
-        current = "";
-        hasToken = false;
-      }
-      continue;
-    }
-    current += ch;
-    hasToken = true;
+const SEPARATORS = new Set([";", "&&", "||", "|", "&", "(", ")", "\n", "`"]);
+const OPERATOR_CHARS = new Set([";", "&", "|", "(", ")", "`"]);
+const SHELLS = new Set(["bash", "sh", "zsh", "dash", "ksh", "ash"]);
+const MAX_PAYLOAD_DEPTH = 3;
+
+interface SplitState {
+  tokens: string[];
+  word: string | null; // null: no word in progress
+  quote: '"' | "'" | null;
+}
+
+function flushWord(st: SplitState): void {
+  if (st.word !== null) st.tokens.push(st.word);
+  st.word = null;
+}
+
+/** The operator starting at `i`: `&&` and `||` are two characters, everything else one. */
+function readOperator(command: string, i: number): string {
+  const pair = command.slice(i, i + 2);
+  return pair === "&&" || pair === "||" ? pair : command[i];
+}
+
+/** Consume the character at `i`; returns the index of the last character consumed. */
+function consumeChar(st: SplitState, command: string, i: number): number {
+  const ch = command[i];
+  if (st.quote) {
+    if (ch === st.quote) st.quote = null;
+    else st.word = (st.word ?? "") + ch;
+    return i;
   }
-  if (hasToken) tokens.push(current);
-  return tokens;
+  if (ch === '"' || ch === "'") {
+    st.quote = ch;
+    st.word = st.word ?? "";
+    return i;
+  }
+  if (ch === "\n" || OPERATOR_CHARS.has(ch)) {
+    flushWord(st);
+    const op = readOperator(command, i);
+    st.tokens.push(op);
+    return i + op.length - 1;
+  }
+  if (/\s/.test(ch)) flushWord(st);
+  else st.word = (st.word ?? "") + ch;
+  return i;
+}
+
+/**
+ * Quote-aware split. Unquoted operators and newlines are tokens of their own even when glued to a
+ * word, so `git status;git push -f` is two commands (BUG-2026-12-20-guard-argv-bypass-separators).
+ * A quoting error degrades to whitespace splitting, never to eval.
+ */
+export function tokenizeArgs(command: string): string[] {
+  const st: SplitState = { tokens: [], word: null, quote: null };
+  for (let i = 0; i < command.length; i++) i = consumeChar(st, command, i);
+  flushWord(st);
+  return st.tokens;
+}
+
+const baseName = (token: string): string => token.split("/").pop() ?? "";
+
+/** Tokens of the payloads of `bash -c "..."` and `eval "..."`, appended as further commands. */
+export function expandPayloads(tokens: string[], depth = MAX_PAYLOAD_DEPTH): string[] {
+  if (depth === 0) return tokens;
+  const out = tokens.slice();
+  for (let i = 0; i < tokens.length; i++) {
+    const name = baseName(tokens[i]);
+    let payload: string | undefined;
+    if (name === "eval") payload = tokens[i + 1];
+    else if (SHELLS.has(name)) {
+      for (let j = i + 1; j < tokens.length && !SEPARATORS.has(tokens[j]); j++) {
+        if (/^-[A-Za-z]*c[A-Za-z]*$/.test(tokens[j])) {
+          payload = tokens[j + 1];
+          break;
+        }
+      }
+    }
+    if (payload && !SEPARATORS.has(payload)) out.push("\n", ...expandPayloads(tokenizeArgs(payload), depth - 1));
+  }
+  return out;
 }
 
 // Global options that consume the next token as their value.
@@ -76,8 +124,6 @@ const GIT_BARE_FLAGS = new Set([
   "--literal-pathspecs", "--glob-pathspecs", "--icase-pathspecs",
   "--no-optional-locks", "--version", "--help",
 ]);
-
-const SEPARATORS = new Set([";", "&&", "||", "|", "&", "(", ")", "\n"]);
 
 function shortFlagHas(args: string[], letter: string): boolean {
   return args.some((a) => a.startsWith("-") && !a.startsWith("--") && a.slice(1).includes(letter));
@@ -119,7 +165,7 @@ export function gitInvocations(tokens: string[]): Array<{ sub: string; args: str
   let i = 0;
   while (i < tokens.length) {
     const token = tokens[i];
-    if (token.split("/").pop() !== "git") {
+    if (baseName(token) !== "git") {
       i += 1;
       continue;
     }
@@ -155,15 +201,75 @@ export function gitInvocations(tokens: string[]): Array<{ sub: string; args: str
   return found;
 }
 
-/** The normalized verdict for a whole shell command: a reason to block, or null. */
+const GH_VALUE_FLAGS = new Set(["-R", "--repo", "--hostname"]);
+const MERGE_ENDPOINT = /(^|\/)(pulls\/[^/\s]+\/merge|repos\/[^/\s]+\/[^/\s]+\/merges)\/?(\?.*)?$/;
+const GRAPHQL_MERGE = /\b(mergePullRequest|enablePullRequestAutoMerge|enqueuePullRequest)\b/;
+const MERGE_HINT = "run: bash scripts/merge-pr.sh <pr-number>";
+
+/** The argument list of every `gh` invocation. */
+export function ghInvocations(tokens: string[]): string[][] {
+  const found: string[][] = [];
+  let i = 0;
+  while (i < tokens.length) {
+    if (baseName(tokens[i]) !== "gh") {
+      i += 1;
+      continue;
+    }
+    const args: string[] = [];
+    let k = i + 1;
+    while (k < tokens.length && !SEPARATORS.has(tokens[k])) args.push(tokens[k++]);
+    found.push(args);
+    i = k;
+  }
+  return found;
+}
+
+/** The first two positional arguments of a gh command line, skipping flags and their values. */
+function ghPositionals(args: string[]): string[] {
+  const positional: string[] = [];
+  for (let j = 0; j < args.length && positional.length < 2; j++) {
+    const a = args[j];
+    if (!a.startsWith("-")) positional.push(a);
+    else if (GH_VALUE_FLAGS.has(a)) j += 1;
+  }
+  return positional;
+}
+
+/** Block reason for one gh invocation, or null. Mirror git-argv.js. */
+export function classifyGhInvocation(args: string[]): string | null {
+  const [group, action] = ghPositionals(args);
+  if (group === "pr" && action === "merge") {
+    if (args.includes("--help") || args.includes("--disable-auto")) return null;
+    return `gh pr merge skips the risk tier and the CI lock; ${MERGE_HINT}`;
+  }
+  if (group === "api" && args.some((a) => MERGE_ENDPOINT.test(a) || GRAPHQL_MERGE.test(a))) {
+    return `merging through the GitHub API skips the risk tier and the CI lock; ${MERGE_HINT}`;
+  }
+  return null;
+}
+
+/** The normalized git verdict for a whole shell command: a reason to block, or null. */
 export function dangerousGitCommand(command: string): string | null {
-  for (const { sub, args } of gitInvocations(tokenizeArgs(command))) {
+  for (const { sub, args } of gitInvocations(expandPayloads(tokenizeArgs(command)))) {
     const reason = classifyGitInvocation(sub, args);
     if (reason) return reason;
   }
   return null;
 }
 
+/** The gh verdict for a whole shell command: a PR merge outside scripts/merge-pr.sh, or null. */
+export function dangerousGhCommand(command: string): string | null {
+  for (const args of ghInvocations(expandPayloads(tokenizeArgs(command)))) {
+    const reason = classifyGhInvocation(args);
+    if (reason) return reason;
+  }
+  return null;
+}
+
+/** Git first, then gh: the same order as git-argv.js classify(). */
+export function dangerousCommand(command: string): string | null {
+  return dangerousGitCommand(command) ?? dangerousGhCommand(command);
+}
 
 // Conventional Commits specifies `type(scope)!:`, but many repositories write
 // `type!(scope):`. Accept both; the leading type is what matters.
@@ -370,7 +476,7 @@ export function evaluateBashCall(
     branchFor: (upTo: number) => string | undefined;
   },
 ): string | null {
-  const gitReason = dangerousGitCommand(command);
+  const gitReason = dangerousCommand(command);
   if (gitReason) return `BLOCKED: ${gitReason}. Use a safer approach or ask the user.`;
 
   if (!opts.hasRepo) return null;

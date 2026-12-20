@@ -18,6 +18,7 @@ LEGACY_DANGEROUS=(
   "git branch -D"
   "push --force"
   "push -f"
+  "gh pr merge"
 )
 PROTECTED_BRANCHES=("main" "master")
 COMMIT_MSG_RE='-m[[:space:]]+"([^"]+)"'
@@ -35,18 +36,20 @@ SELF_PATH="${BASH_SOURCE[0]}"
 if [ -L "$SELF_PATH" ] && command -v node >/dev/null 2>&1; then
   SELF_PATH="$(node -e 'process.stdout.write(require("fs").realpathSync(process.argv[1]))' "$SELF_PATH" 2>/dev/null || echo "$SELF_PATH")"
 fi
-GUARD_ROOT="$(cd "$(dirname "$SELF_PATH")/.." 2>/dev/null && pwd -P || true)"
+# This hook lives in hooks/pre/, so the package root is two levels up (it was one, so the
+# normalizer was never found and every command fell back to the literal patterns).
+GUARD_ROOT="$(cd "$(dirname "$SELF_PATH")/../.." 2>/dev/null && pwd -P || true)"
 GIT_ARGV="$GUARD_ROOT/scripts/lib/git-argv.js"
 
 # classify_git_argv <command>: echoes "block: <reason>" or nothing.
-# Fast path: a command with no "git" token cannot contain a git invocation, so
+# Fast path: a command with no "git" or "gh" token cannot contain a git or gh invocation, so
 # the helper (a node start) is skipped. Returns 1 when the helper cannot run
 # (node missing, or hook symlinked outside the package): the caller must then
 # fall back to the legacy literal patterns instead of allowing everything.
 classify_git_argv() {
   local cmd="$1" out=""
   case "$cmd" in
-    *git*) ;;
+    *git*|*gh*) ;;
     *) return 0 ;;
   esac
   command -v node >/dev/null 2>&1 && [ -f "$GIT_ARGV" ] || return 1
@@ -67,7 +70,7 @@ if GIT_VERDICT="$(classify_git_argv "$COMMAND")"; then
 else
   for p in "${LEGACY_DANGEROUS[@]}"; do
     if echo "$COMMAND" | grep -qE "$p"; then
-      printf '{"decision":"block","reason":"BLOCKED: dangerous pattern %q"}\n' "$p"
+      printf '{"decision":"block","reason":"BLOCKED: dangerous pattern %s"}\n' "$p"
       exit 0
     fi
   done
