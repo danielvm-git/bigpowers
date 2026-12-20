@@ -3728,7 +3728,7 @@ stories:
     tasks_failing: 0
   e82s03:
     status: done
-    title: 'OMP plugin extension — bigpowers as native oh-my-posh/OMP entry point'
+    title: 'OMP plugin extension — bigpowers as native oh-my-pi (OMP) entry point'
     epic: e82
     tasks_total: 0
     tasks_passing: 0

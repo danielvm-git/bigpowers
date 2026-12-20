@@ -166,7 +166,7 @@
 | e81s01 | AGENTS.md template Token Economy section + reference doc | e81 | 0 | 4.5 | done | 9 |
 | e82s01 | Add project-runtime.sh — configurable specs dir + VCS kind r | e82 | 0 | 6.0 | done | 3 |
 | e82s02 | Jujutsu-aware lifecycle skills (commit-message, kickoff-bran | e82 | 0 | 6.0 | done | 89 |
-| e82s03 | OMP plugin extension — bigpowers as native oh-my-posh/OMP en | e82 | 0 | 6.0 | done | 7 |
+| e82s03 | OMP plugin extension — bigpowers as native oh-my-pi (OMP) en | e82 | 0 | 6.0 | done | 7 |
 | e82s04 | Community attribution — CONTRIBUTORS.md + CHANGELOG credit e | e82 | 0 | 6.0 | done | 2 |
 | e83s01 | Release mirror stamps last_tag and skill counts | e83 | 0 | 6.0 | done | 11 |
 | e83s02 | bigpowers status counts only bigpowers-owned skills | e83 | 0 | 6.0 | done | 17 |

@@ -159,7 +159,7 @@ Auto-generated OKF bundle from trace-stories.sh.
 | [e81s01](./e81s01.md) | AGENTS.md template Token Economy section + reference doc | high | 9 |
 | [e82s01](./e82s01.md) | Add project-runtime.sh — configurable specs dir + VCS kind r | high | 3 |
 | [e82s02](./e82s02.md) | Jujutsu-aware lifecycle skills (commit-message, kickoff-bran | high | 89 |
-| [e82s03](./e82s03.md) | OMP plugin extension — bigpowers as native oh-my-posh/OMP en | high | 7 |
+| [e82s03](./e82s03.md) | OMP plugin extension — bigpowers as native oh-my-pi (OMP) en | high | 7 |
 | [e82s04](./e82s04.md) | Community attribution — CONTRIBUTORS.md + CHANGELOG credit e | high | 2 |
 | [e83s01](./e83s01.md) | Release mirror stamps last_tag and skill counts | high | 11 |
 | [e83s02](./e83s02.md) | bigpowers status counts only bigpowers-owned skills | high | 17 |
