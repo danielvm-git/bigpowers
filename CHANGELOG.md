@@ -1,3 +1,10 @@
+## [2.99.3](https://github.com/danielvm-git/bigpowers/compare/v2.99.2...v2.99.3) (2026-12-20)
+
+
+### Bug Fixes
+
+* **installer:** stop Gemini CLI and Antigravity sharing one install path ([#272](https://github.com/danielvm-git/bigpowers/issues/272)) ([fd7b504](https://github.com/danielvm-git/bigpowers/commit/fd7b504fd0573bee3c870613484e21c4718bb94a))
+
 ## [2.99.2](https://github.com/danielvm-git/bigpowers/compare/v2.99.1...v2.99.2) (2026-12-20)
 
 
