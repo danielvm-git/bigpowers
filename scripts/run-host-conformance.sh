@@ -38,8 +38,13 @@ check "skill frontmatter parses (pi rules R1-R5)" bash -c "cd '$ROOT' && node '$
 check "single install channel" bash "$REPO_ROOT/scripts/verify-distribution.sh" --strict
 
 if [[ "$ROOT" == "$REPO_ROOT" ]]; then
+  # A real install into the scratch HOME, then the shape each host documents (e89s05).
+  # Installs from a scratch cwd too, so a stray file written to cwd cannot hide in the repo (#257).
+  mkdir -p "$SCRATCH/cwd"
+  check "fresh install matches each host's documented shape" bash -c \
+    "cd '$SCRATCH/cwd' && bash '$REPO_ROOT/scripts/install.sh' >/dev/null && test -z \"\$(ls -A '$SCRATCH/cwd')\" && bash '$REPO_ROOT/scripts/check-host-artifacts.sh' '$HOME'"
   for t in test-skill-frontmatter-strict test-render-assets test-render-targets-not-discoverable \
-           test-verify-distribution test-install-manifest; do
+           test-verify-distribution test-install-manifest test-host-artifacts; do
     check "$t" bash "$REPO_ROOT/tests/$t.sh"
   done
 fi
