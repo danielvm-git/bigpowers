@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T19:42:46.865000+00:00",
+  "generated_at": "2026-12-20T23:47:17.881000+00:00",
   "matrix_version": "1.0",
   "stories": [
     {
@@ -3336,6 +3336,12 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/bugs/BUG-2026-12-20-done-stories-missing-verify-evidence.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/epics/archive/e26-security-review/e26s05-verify-work-integration.md",
           "line": 0,
           "confidence": "medium",
@@ -3384,7 +3390,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 28
+      "link_count": 29
     },
     {
       "id": "e45s14",
@@ -11532,6 +11538,18 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/bugs/BUG-2026-12-20-done-stories-missing-verify-evidence.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-20-gemini-agy-install-path-clash.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/bugs/BUG-2026-12-20-generated-path-guard-absolute.md",
           "line": 0,
           "confidence": "medium",
@@ -11545,6 +11563,18 @@
         },
         {
           "file": "specs/bugs/BUG-2026-12-20-okf-printf-locale.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-20-website-docs-drift-unchecked.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-20-website-docs-drift-unchecked.okf.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -11622,7 +11652,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 285
+      "link_count": 289
     },
     {
       "id": "e48s04",
@@ -12624,6 +12654,12 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/bugs/BUG-2026-12-20-website-docs-drift-unchecked.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/epics-wiki/e01.okf.md",
           "line": 0,
           "confidence": "medium",
@@ -13296,7 +13332,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 263
+      "link_count": 264
     },
     {
       "id": "e48s06",
@@ -14358,6 +14394,12 @@
           "method": "file_heuristic"
         },
         {
+          "file": "scripts/lib/g12_status_check.py",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "scripts/lib/plan-consistency-check.sh",
           "line": 0,
           "confidence": "medium",
@@ -14448,7 +14490,7 @@
           "method": "task_reference"
         }
       ],
-      "link_count": 17
+      "link_count": 18
     },
     {
       "id": "e49s04",
@@ -20737,13 +20779,13 @@
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 375,
+          "line": 378,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 716,
+          "line": 724,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -21091,7 +21133,7 @@
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 670,
+          "line": 678,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -21199,13 +21241,13 @@
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 302,
+          "line": 305,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 683,
+          "line": 691,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -21313,13 +21355,13 @@
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 322,
+          "line": 325,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 694,
+          "line": 702,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -21433,13 +21475,13 @@
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 282,
+          "line": 285,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 675,
+          "line": 683,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -21679,13 +21721,13 @@
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 339,
+          "line": 342,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 700,
+          "line": 708,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -21787,13 +21829,13 @@
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 384,
+          "line": 387,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 720,
+          "line": 728,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -21901,13 +21943,13 @@
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 299,
+          "line": 302,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 680,
+          "line": 688,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -22015,13 +22057,13 @@
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 366,
+          "line": 369,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 711,
+          "line": 719,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -23088,6 +23130,12 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/bugs/BUG-2026-12-20-done-stories-missing-verify-evidence.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/epics/archive/e20-build-epic-ergonomics/e20s04-verify-validation.md",
           "line": 0,
           "confidence": "medium",
@@ -23406,7 +23454,7 @@
           "method": "task_reference"
         }
       ],
-      "link_count": 96
+      "link_count": 97
     },
     {
       "id": "e80s02",
@@ -24666,6 +24714,210 @@
           "method": "explicit_tag"
         },
         {
+          "file": ".continue/rules/compose-workflow.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": ".kilocode/rules/compose-workflow.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": ".windsurf/rules/compose-workflow.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "docs/archive/clean-code-exhibits/ComparisonCompactor.java",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "scripts/adapters/omp.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "scripts/audit-compliance.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "scripts/compile-rule-matrix.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "scripts/decompose-conventions.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "scripts/golden-g15-compliance-runner-selftest.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "scripts/lib/audit-compliance-judge.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "scripts/lib/audit-compliance-report.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "scripts/lib/audit-compliance-runner.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "scripts/lib/completeness-critic.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "scripts/lib/py-compat.js",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "scripts/omp-guard-probe.ts",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "scripts/test-completeness-critic-scope.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "skills/extract-design/scripts/detect-components.js",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/VALUE-ENGINEERING-playbook-compat.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/agent-guide/build-compile-80-90-savings.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/agent-guide/sqz-context-compression-read-first.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-07-07-compliance-boolean-chains-g28.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-07-07-compliance-boolean-chains-g28.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-07-07-compliance-cross-module-sourcing.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-07-07-compliance-cross-module-sourcing.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-07-07-compliance-duplicate-symbols.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-07-07-compliance-duplicate-symbols.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-07-07-compliance-error-messages.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-07-07-compliance-error-messages.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-07-07-compliance-record-cycle-time-oversized.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-07-07-compliance-record-cycle-time-oversized.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-07-07-compliance-skill-catalog-n7.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-07-07-compliance-skill-catalog-n7.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-07-23-completeness-critic-code-tags-schema-drift.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-07-23-completeness-critic-code-tags-schema-drift.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/bugs/BUG-2026-09-05-pi-omp-extension-load-crash.md",
           "line": 0,
           "confidence": "medium",
@@ -24676,9 +24928,129 @@
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-09-10-pi-mcp-omp-startup.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-09-10-pi-mcp-omp-startup.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-10-30-compliance-akita-masked.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-10-30-compliance-akita-masked.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-11-03-omp-hooks-stderr-leak.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-11-03-omp-hooks-stderr-leak.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/epics/archive/e12-pi-support/e12s02-pi-prompts.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/epics/archive/e21-mcp-discovery-tools/e21s04-compose-workflow.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/epics/archive/e31-quality-guarantee/e31s02-compliance-ci.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/epics/archive/e53-establish-migration-baseline/e53s03-gate-trace-compliance-golden.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/skills-wiki/skills/compose-workflow.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/tech-architecture/GOLDEN-COMPLIANCE-DEPENDENCY.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/verifications/compliance-margin-and-orphans-verify.yaml",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/verifications/steps/and-complex-boolean-logic-should-be-encapsulated-in-named-functions-g28.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/verifications/steps/and-complex-logic-should-include-provenance-links-adrs-jira-or-commits.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/verifications/steps/and-i-should-compact-session-state-for-cold-starts.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/verifications/steps/and-i-should-push-back-on-unnecessary-complexity.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/verifications/steps/and-it-must-mandate-provenance-links-for-complex-logic.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/verifications/steps/then-modules-should-be-deep-simple-interface-complex-functionality.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "website/src/content/docs/skills/compose-workflow.mdx",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
         }
       ],
-      "link_count": 7
+      "link_count": 61
     },
     {
       "id": "e82s04",
@@ -26813,7 +27185,7 @@
     "stale_count": 151,
     "oracle_stats": {
       "high": 958,
-      "medium": 2953,
+      "medium": 3015,
       "low": 118
     }
   }

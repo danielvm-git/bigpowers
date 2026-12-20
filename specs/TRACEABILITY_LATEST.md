@@ -1,6 +1,6 @@
 # Traceability Matrix
 
-**Generated:** 2026-12-20 19:42:46 UTC
+**Generated:** 2026-12-20 23:47:17 UTC
 **Total stories:** 194
 **Tagged stories:** 166
 **Dark stories:** 0
@@ -10,7 +10,7 @@
 ## Oracle Stats
 
 - **High** (explicit tag): 958
-- **Medium** (file heuristic): 2953
+- **Medium** (file heuristic): 3015
 - **Low** (task reference): 118
 
 ## Story Coverage
@@ -45,7 +45,7 @@
 | e45s10 | docs/references: auto-regenerate from source-of-truth docs v | e45 | 2 | 5.0 | done | 8 |
 | e45s11 | orchestration / dispatch-agents: typed message protocol + 3- | e45 | 2 | 5.0 | done | 17 |
 | e45s12 | stocktake-skills / craft-skill: code-enforced validator + au | e45 | 2 | 5.0 | done | 45 |
-| e45s13 | verify-work: one-test-minimum terminal-verdict rule | e45 | 2 | 5.0 | done | 28 |
+| e45s13 | verify-work: one-test-minimum terminal-verdict rule | e45 | 2 | 5.0 | done | 29 |
 | e45s14 | deepen-architecture: declared import-boundary allowlist enfo | e45 | 2 | 5.0 | done | 8 |
 | e45s15 | release-branch / deploy: three-independent-facts verificatio | e45 | 2 | 5.0 | done | 21 |
 | e45s16 | CLAUDE.md rtk mandate: wire rtk-ai/rtk PreToolUse hook | e45 | 2 | 5.0 | done | 4 |
@@ -76,9 +76,9 @@
 | e45s41 | security-review: proven authorship SQL-safety doctrine | e45 | 2 | 5.0 | done | 18 |
 | e48s01 | Generate epics-wiki and adr-wiki as OKF concept bundles from | e48 | 2 | 2.5 | done | 39 |
 | e48s02 | Emit verification reports as OKF bundles from run-golden-sui | e48 | 2 | 2.5 | done | 39 |
-| e48s03 | OKF-ify bug-registry: specs/bugs/registry.yaml emits concept | e48 | 1 | 2.5 | done | 285 |
+| e48s03 | OKF-ify bug-registry: specs/bugs/registry.yaml emits concept | e48 | 1 | 2.5 | done | 289 |
 | e48s04 | Create viz.html — interactive force-layout graph companion f | e48 | 2 | 2.5 | done | 12 |
-| e48s05 | Wire OKF validation into CI (sync-skills.yml) and document i | e48 | 1 | 2.5 | done | 263 |
+| e48s05 | Wire OKF validation into CI (sync-skills.yml) and document i | e48 | 1 | 2.5 | done | 264 |
 | e48s06 | Add tier: field (core/extended/specialized) to OKF wiki inde | e48 | 2 | 2.5 | done | 16 |
 | e48s07 | Create publish-to-wiki kernel tool | e48 | 3 | 2.5 | done | 2 |
 | e48s08 | Add GitHub Action Template for publish-wiki.yml [HARD GATE] | e48 | 1 | 2.5 | done | 8 |
@@ -91,7 +91,7 @@
 | e48s15 | Refactor Skills Render Pipeline to Hybrid JSON Seam | e48 | 4 | 2.5 | done | 11 |
 | e49s01 | Epic board e00–e99 computed per request from specs/ and git | e49 | 0 | 2.6 | backlog | 7 |
 | e49s02 | bigpowers cockpit: runs in any project and follows its chang | e49 | 0 | 2.6 | backlog | 12 |
-| e49s03 | Status-consistency rules and an opt-in --check for CI | e49 | 0 | 2.6 | backlog | 17 |
+| e49s03 | Status-consistency rules and an opt-in --check for CI | e49 | 0 | 2.6 | backlog | 18 |
 | e49s04 | Evidence-freshness rules: tags, receipts, ledger, matrix | e49 | 0 | 2.6 | backlog | 1 |
 | e49s05 | Delivery charts by day, week, month and year | e49 | 0 | 2.6 | backlog | 2 |
 | e49s06 | Are we delivering: four goal-carrying tiles and goals.yaml | e49 | 0 | 2.6 | backlog | 1 |
@@ -166,7 +166,7 @@
 | e79s02 | Validator script + craft-skill HARD GATE | e79 | 0 | 6.0 | done | 21 |
 | e79s03 | seed-conventions applies ruleset | e79 | 0 | 6.0 | done | 20 |
 | e79s04 | stocktake-skills violation scanner | e79 | 0 | 6.0 | done | 20 |
-| e80s01 | Core verify skills → verify directives | e80 | 0 | 7.5 | done | 96 |
+| e80s01 | Core verify skills → verify directives | e80 | 0 | 7.5 | done | 97 |
 | e80s02 | smoke-test and validate-contracts real bodies | e80 | 0 | 7.5 | done | 32 |
 | e80s03 | develop-tdd RED commit isolation check | e80 | 0 | 7.5 | done | 10 |
 | e80s04 | generalize-fix phase in validate-fix | e80 | 0 | 7.5 | done | 33 |
@@ -174,7 +174,7 @@
 | e81s01 | AGENTS.md template Token Economy section + reference doc | e81 | 0 | 4.5 | done | 9 |
 | e82s01 | Add project-runtime.sh — configurable specs dir + VCS kind r | e82 | 0 | 6.0 | done | 3 |
 | e82s02 | Jujutsu-aware lifecycle skills (commit-message, kickoff-bran | e82 | 0 | 6.0 | done | 89 |
-| e82s03 | OMP plugin extension — bigpowers as native oh-my-pi (OMP) en | e82 | 0 | 6.0 | done | 7 |
+| e82s03 | OMP plugin extension — bigpowers as native oh-my-pi (OMP) en | e82 | 0 | 6.0 | done | 61 |
 | e82s04 | Community attribution — CONTRIBUTORS.md + CHANGELOG credit e | e82 | 0 | 6.0 | done | 2 |
 | e83s01 | Release mirror stamps last_tag and skill counts | e83 | 0 | 6.0 | done | 11 |
 | e83s02 | bigpowers status counts only bigpowers-owned skills | e83 | 0 | 6.0 | done | 17 |

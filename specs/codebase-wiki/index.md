@@ -1,6 +1,6 @@
 ---
 type: Index
-generated_at: 2026-12-20T19:42:46.890000+00:00
+generated_at: 2026-12-20T23:47:17.909000+00:00
 total_concepts: 194
 ---
 
@@ -38,7 +38,7 @@ Auto-generated OKF bundle from trace-stories.sh.
 | [e45s10](./e45s10.md) | docs/references: auto-regenerate from source-of-truth docs v | high | 8 |
 | [e45s11](./e45s11.md) | orchestration / dispatch-agents: typed message protocol + 3- | high | 17 |
 | [e45s12](./e45s12.md) | stocktake-skills / craft-skill: code-enforced validator + au | high | 45 |
-| [e45s13](./e45s13.md) | verify-work: one-test-minimum terminal-verdict rule | high | 28 |
+| [e45s13](./e45s13.md) | verify-work: one-test-minimum terminal-verdict rule | high | 29 |
 | [e45s14](./e45s14.md) | deepen-architecture: declared import-boundary allowlist enfo | high | 8 |
 | [e45s15](./e45s15.md) | release-branch / deploy: three-independent-facts verificatio | high | 21 |
 | [e45s16](./e45s16.md) | CLAUDE.md rtk mandate: wire rtk-ai/rtk PreToolUse hook | high | 4 |
@@ -69,9 +69,9 @@ Auto-generated OKF bundle from trace-stories.sh.
 | [e45s41](./e45s41.md) | security-review: proven authorship SQL-safety doctrine | high | 18 |
 | [e48s01](./e48s01.md) | Generate epics-wiki and adr-wiki as OKF concept bundles from | high | 39 |
 | [e48s02](./e48s02.md) | Emit verification reports as OKF bundles from run-golden-sui | medium | 39 |
-| [e48s03](./e48s03.md) | OKF-ify bug-registry: specs/bugs/registry.yaml emits concept | high | 285 |
+| [e48s03](./e48s03.md) | OKF-ify bug-registry: specs/bugs/registry.yaml emits concept | high | 289 |
 | [e48s04](./e48s04.md) | Create viz.html — interactive force-layout graph companion f | medium | 12 |
-| [e48s05](./e48s05.md) | Wire OKF validation into CI (sync-skills.yml) and document i | medium | 263 |
+| [e48s05](./e48s05.md) | Wire OKF validation into CI (sync-skills.yml) and document i | medium | 264 |
 | [e48s06](./e48s06.md) | Add tier: field (core/extended/specialized) to OKF wiki inde | medium | 16 |
 | [e48s07](./e48s07.md) | Create publish-to-wiki kernel tool | high | 2 |
 | [e48s08](./e48s08.md) | Add GitHub Action Template for publish-wiki.yml [HARD GATE] | high | 8 |
@@ -84,7 +84,7 @@ Auto-generated OKF bundle from trace-stories.sh.
 | [e48s15](./e48s15.md) | Refactor Skills Render Pipeline to Hybrid JSON Seam | high | 11 |
 | [e49s01](./e49s01.md) | Epic board e00–e99 computed per request from specs/ and git | high | 7 |
 | [e49s02](./e49s02.md) | bigpowers cockpit: runs in any project and follows its chang | medium | 12 |
-| [e49s03](./e49s03.md) | Status-consistency rules and an opt-in --check for CI | medium | 17 |
+| [e49s03](./e49s03.md) | Status-consistency rules and an opt-in --check for CI | medium | 18 |
 | [e49s04](./e49s04.md) | Evidence-freshness rules: tags, receipts, ledger, matrix | low | 1 |
 | [e49s05](./e49s05.md) | Delivery charts by day, week, month and year | medium | 2 |
 | [e49s06](./e49s06.md) | Are we delivering: four goal-carrying tiles and goals.yaml | low | 1 |
@@ -159,7 +159,7 @@ Auto-generated OKF bundle from trace-stories.sh.
 | [e79s02](./e79s02.md) | Validator script + craft-skill HARD GATE | high | 21 |
 | [e79s03](./e79s03.md) | seed-conventions applies ruleset | high | 20 |
 | [e79s04](./e79s04.md) | stocktake-skills violation scanner | high | 20 |
-| [e80s01](./e80s01.md) | Core verify skills → verify directives | high | 96 |
+| [e80s01](./e80s01.md) | Core verify skills → verify directives | high | 97 |
 | [e80s02](./e80s02.md) | smoke-test and validate-contracts real bodies | high | 32 |
 | [e80s03](./e80s03.md) | develop-tdd RED commit isolation check | high | 10 |
 | [e80s04](./e80s04.md) | generalize-fix phase in validate-fix | high | 33 |
@@ -167,7 +167,7 @@ Auto-generated OKF bundle from trace-stories.sh.
 | [e81s01](./e81s01.md) | AGENTS.md template Token Economy section + reference doc | high | 9 |
 | [e82s01](./e82s01.md) | Add project-runtime.sh — configurable specs dir + VCS kind r | high | 3 |
 | [e82s02](./e82s02.md) | Jujutsu-aware lifecycle skills (commit-message, kickoff-bran | high | 89 |
-| [e82s03](./e82s03.md) | OMP plugin extension — bigpowers as native oh-my-pi (OMP) en | high | 7 |
+| [e82s03](./e82s03.md) | OMP plugin extension — bigpowers as native oh-my-pi (OMP) en | high | 61 |
 | [e82s04](./e82s04.md) | Community attribution — CONTRIBUTORS.md + CHANGELOG credit e | high | 2 |
 | [e83s01](./e83s01.md) | Release mirror stamps last_tag and skill counts | high | 11 |
 | [e83s02](./e83s02.md) | bigpowers status counts only bigpowers-owned skills | high | 17 |

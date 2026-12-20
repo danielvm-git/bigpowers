@@ -783,7 +783,7 @@ bugs:
     risk_level: "low"
     commit_message: "fix(ci): remove live docker daemon requirement from e58s07 story verify"
   - id: BUG-2026-11-03-story-verify-e58-eval-flake
-    status: open
+    status: resolved
     severity: high
     scope: ci / story-verify
     title: "story-verify goes red on main for e58s01/e58s02/e58s03 on an intermittent failure inside test_ab_eval.py that does not reproduce locally"
@@ -958,7 +958,7 @@ bugs:
     risk_level: "medium"
     commit_message: "fix(setup): render skills at publish time, not on every install"
   - id: BUG-2026-12-08-blind-spots-status-parser-vacuous
-    status: open
+    status: fixed
     severity: medium
     scope: check-blind-spots
     title: "check-blind-spots never reads story status, so 4 of its 7 checks (verify-gap, test-gap, epic-orphan, bootstrap-testless) can never fire"
@@ -1053,3 +1053,13 @@ bugs:
     approach: "Install Gemini CLI to ~/.gemini/extensions/bigpowers (where it loads extensions); keep Antigravity at config/plugins; migrate only Gemini's own old link"
     risk_level: "medium"
     commit_message: "fix(installer): stop Gemini CLI and Antigravity sharing one install path"
+  - id: BUG-2026-12-20-done-stories-missing-verify-evidence
+    status: open
+    severity: medium
+    scope: verify-work / evidence
+    title: "331 done stories have no specs/verifications/<id>-verify.yaml, which verify-work's HARD GATE requires; gate-trace now blocks on them"
+    file: bugs/BUG-2026-12-20-done-stories-missing-verify-evidence.md
+    files_changed: "(none yet)"
+    approach: "Backfill evidence for the 54 live-capsule stories by re-running their verify commands; baseline the 277 archived stories in one dated file that blind-spots reads, so only new gaps fire"
+    risk_level: "low"
+    commit_message: "fix(verify): backfill or baseline verify evidence for done stories"
