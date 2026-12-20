@@ -107,7 +107,7 @@ stories:
         verify: bash scripts/sync-skills.sh && bash scripts/run-verification-gates.sh
 
   - id: e82s03
-    title: OMP plugin extension — bigpowers as native oh-my-posh/OMP entry point
+    title: OMP plugin extension — bigpowers as native oh-my-pi (OMP) entry point
     status: done
     verify: bash scripts/validate-omp-extension.sh
     wsjf: 5.5
