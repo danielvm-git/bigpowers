@@ -987,6 +987,12 @@ bugs:
     approach: "One Node CLI (scripts/lib/bp-yaml.js, on js-yaml) for the YAML/JSON reads and writes; port each consumer script's inline python to it; port extract-story-verify.py to Node"
     risk_level: "medium"
     commit_message: "fix(scripts): run consumer-tier scripts on Node, not python3"
+  - id: BUG-2026-12-20-okf-printf-locale
+    status: resolved
+    severity: medium
+    scope: validators
+    title: "validate-okf prints wrong scores and errors under decimal-comma locales"
+    file: bugs/BUG-2026-12-20-okf-printf-locale.md
   - id: BUG-2026-12-09-okf-references-order-nondeterministic
     status: fixed
     severity: low

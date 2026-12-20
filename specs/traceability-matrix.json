@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T19:04:11.296000+00:00",
+  "generated_at": "2026-12-20T19:42:46.865000+00:00",
   "matrix_version": "1.0",
   "stories": [
     {
@@ -11544,6 +11544,12 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/bugs/BUG-2026-12-20-okf-printf-locale.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/epics/archive/e26-security-review/e26s07-fix-bug-integration.md",
           "line": 0,
           "confidence": "medium",
@@ -11616,7 +11622,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 284
+      "link_count": 285
     },
     {
       "id": "e48s04",
@@ -12612,6 +12618,12 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/bugs/BUG-2026-12-20-okf-printf-locale.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/epics-wiki/e01.okf.md",
           "line": 0,
           "confidence": "medium",
@@ -13266,6 +13278,12 @@
           "method": "file_heuristic"
         },
         {
+          "file": "tests/test-okf-locale.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "website/src/content/docs/decisions/0005-hard-gate-mandate.md",
           "line": 0,
           "confidence": "medium",
@@ -13278,7 +13296,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 261
+      "link_count": 263
     },
     {
       "id": "e48s06",
@@ -24900,6 +24918,12 @@
           "method": "explicit_tag"
         },
         {
+          "file": "tests/test-okf-locale.sh",
+          "line": 2,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
           "file": "scripts/lib/record-cycle-time-lib.sh",
           "line": 0,
           "confidence": "medium",
@@ -25152,7 +25176,7 @@
           "method": "task_reference"
         }
       ],
-      "link_count": 44
+      "link_count": 45
     },
     {
       "id": "e83s04",
@@ -26788,8 +26812,8 @@
     ],
     "stale_count": 151,
     "oracle_stats": {
-      "high": 957,
-      "medium": 2950,
+      "high": 958,
+      "medium": 2953,
       "low": 118
     }
   }
