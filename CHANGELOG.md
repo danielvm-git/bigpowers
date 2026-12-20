@@ -1,3 +1,10 @@
+# [2.97.0](https://github.com/danielvm-git/bigpowers/compare/v2.96.12...v2.97.0) (2026-12-20)
+
+
+### Features
+
+* **ci:** host conformance entrypoint and artifact checks (e89s04-s05) ([#260](https://github.com/danielvm-git/bigpowers/issues/260)) ([1adc074](https://github.com/danielvm-git/bigpowers/commit/1adc074f4f1595b065f6abaf3dde773ed5df9b01)), closes [#213](https://github.com/danielvm-git/bigpowers/issues/213)
+
 ## [2.96.12](https://github.com/danielvm-git/bigpowers/compare/v2.96.11...v2.96.12) (2026-12-20)
 
 
