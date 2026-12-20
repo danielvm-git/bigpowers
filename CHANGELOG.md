@@ -1,3 +1,10 @@
+## [2.96.12](https://github.com/danielvm-git/bigpowers/compare/v2.96.11...v2.96.12) (2026-12-20)
+
+
+### Bug Fixes
+
+* ship skill-linked docs in npm package, fix config-bridge arity ([#259](https://github.com/danielvm-git/bigpowers/issues/259)) ([38d23db](https://github.com/danielvm-git/bigpowers/commit/38d23dba7e6a7907cc87292b0b979d788eee575e)), closes [#258](https://github.com/danielvm-git/bigpowers/issues/258) [#258](https://github.com/danielvm-git/bigpowers/issues/258) [#257](https://github.com/danielvm-git/bigpowers/issues/257) [#257](https://github.com/danielvm-git/bigpowers/issues/257)
+
 ## [2.96.11](https://github.com/danielvm-git/bigpowers/compare/v2.96.10...v2.96.11) (2026-12-09)
 
 
