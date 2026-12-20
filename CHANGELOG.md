@@ -1,3 +1,10 @@
+## [2.99.2](https://github.com/danielvm-git/bigpowers/compare/v2.99.1...v2.99.2) (2026-12-20)
+
+
+### Bug Fixes
+
+* **scripts:** clear main's red verification gates ([#271](https://github.com/danielvm-git/bigpowers/issues/271)) ([8fc9877](https://github.com/danielvm-git/bigpowers/commit/8fc987777e7b6dda0bc1abc0dbd7d10c646da2e3))
+
 ## [2.99.1](https://github.com/danielvm-git/bigpowers/compare/v2.99.0...v2.99.1) (2026-12-20)
 
 
