@@ -115,10 +115,10 @@ NONODE="$TMP/nonode"; mkdir -p "$NONODE"
 for t in bash env jq git sed cat head dirname grep tr mktemp cut awk basename sort wc ls mkdir date; do
   p="$(command -v "$t" || true)"; [ -n "$p" ] && ln -s "$p" "$NONODE/$t"
 done
-R="$(new_repo nonode)"; feature "$R" docs-only docs/new.md; before="$(main_sha "$R")"
+R="$(new_repo novelict)"; feature "$R" docs-only docs/new.md; before="$(main_sha "$R")"
 CODE=0
 OUT="$(cd "$R" && env -u GIT_BIGPOWERS_LAND PATH="$NONODE" bash "$LAND" docs-only "feat(x): land it" --skip-verify < /dev/null 2>&1)" || CODE=$?
-if [ "$CODE" -ne 0 ] && ! landed "$R" "$before"; then ok "a classifier that gives no verdict is treated as high"; else bad "a classifier that gives no verdict is treated as high" "exit $CODE: $OUT"; fi
+if [ "$CODE" -ne 0 ] && ! landed "$R" "$before" && printf '%s' "$OUT" | grep -qi "human"; then ok "a classifier that gives no verdict is treated as high"; else bad "a classifier that gives no verdict is treated as high" "exit $CODE: $OUT"; fi
 
 echo "-- the branch cannot loosen its own policy"
 R="$(new_repo sneaky)"
