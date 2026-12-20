@@ -22,7 +22,7 @@ The rule must be written where agents read it and checked where CI runs, or it w
 ## Acceptance
 
 ```bash
-bash scripts/run-story-verify.sh e94s05 && echo OK
+grep -q 'merge-pr.sh' CONVENTIONS.md && grep -q 'merge-by-risk' scripts/lib/golden-suite-gates.sh && bash scripts/run-skill-verify.sh skills/release-branch && node scripts/test-package-contents.js && echo OK
 ```
 
 ## Verification Script

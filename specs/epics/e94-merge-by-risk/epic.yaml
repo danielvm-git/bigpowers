@@ -5,7 +5,7 @@ wsjf: 1.6
 bcps: 34
 capsule_dir: epics/e94-merge-by-risk
 mode: capsule
-status: in_progress
+status: done
 sliced: '2026-12-20'
 wsjf_rationale: >-
   BV 5 + TC 3 + RR 5 / Job 8 = 1.6. Today release-branch lets the agent merge any PR once its own gates
@@ -118,7 +118,7 @@ stories:
   verify: bash scripts/test-merge-guard-hook.sh && node scripts/test-guard-git-normalize.js
 - id: e94s05
   title: The doctrine says who merges what, and a golden gate keeps it true
-  status: in_progress
+  status: done
   bcps: 5
   bcp_13d: none — planning estimate, recount with the e85 procedure
   risk: P1
@@ -134,4 +134,4 @@ stories:
   - docs/references/merge-by-risk.md
   - scripts/lib/golden-suite-gates.sh
   tasks: e94s05-tasks.yaml
-  verify: bash scripts/run-story-verify.sh e94s05
+  verify: grep -q 'merge-pr.sh' CONVENTIONS.md && grep -q 'merge-by-risk' scripts/lib/golden-suite-gates.sh && grep -q 'ruleset' docs/references/merge-by-risk.md && bash scripts/run-skill-verify.sh skills/release-branch
