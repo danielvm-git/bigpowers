@@ -1,15 +1,15 @@
 active_flow: build_epic
 active_epic: e94
-active_story: e94s03
+active_story: e94s04
 bug_id: null
 bigpowers_version: 2.99.1
 bug_cycle: null
 handoff:
   next_skill: release-branch
   context: >-
-    e94s01 and e94s02 done and audited. Branch danielvm-git/plan-merge-by-risk (plan + s01 + s02)
-    not pushed. Discovered BUG-2026-12-20-wait-for-ci-fail-open, fixed first in e94s03. Next: e94s03
-    CI lock. Until risk-paths.yaml is on main every PR classifies high (policy missing on base).
+    e94s01-s03 done and audited. Branch danielvm-git/plan-merge-by-risk not pushed.
+    BUG-2026-12-20-wait-for-ci-fail-open fixed. Next: e94s04 hook rule + land-branch TTY. The human
+    merges the PR (high by its own policy).
   epic: e94
 epic_cycle:
   step: 7

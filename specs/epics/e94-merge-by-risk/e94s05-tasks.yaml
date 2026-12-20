@@ -45,7 +45,7 @@ tasks:
     - doctrine
     - merge-by-risk
 - id: 4
-  description: Golden gate merge-by-risk runs the classifier, merge-pr and hook suites
+  description: Golden gate merge-by-risk runs the classifier, merge-pr, wait-for-ci and hook suites
   verify: grep -q 'merge-by-risk' scripts/lib/golden-suite-gates.sh
   risk: P1
   status: failing

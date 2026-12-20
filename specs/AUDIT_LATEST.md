@@ -1,11 +1,11 @@
-# Audit Code: e94 / e94s02 (merge-pr.sh)
+# Audit Code: e94 / e94s03 (CI lock)
 
-audited_range: { base: 3b33d7365fbd1da1ec34cf4db685ecfaec7e3765, head: ea7890b6217800b11638f8fb50702ad691a869f1, commits: 14 }
+audited_range: { base: 3b33d7365fbd1da1ec34cf4db685ecfaec7e3765, head: 349ac907f4bc2cc53ca4dbeb98e575dfe4bd136b, commits: 19 }
 
-The last commit is the one that adds this file, the security review and the status update.
+The last commit is the one that adds this file, the security review, the bug resolution and the status update.
 Generated adapters, wiki pages and the replay file are renders and are not reviewed line by line.
 
-**VERDICT: PASS** (3 items waived, stated below)
+**VERDICT: PASS** (4 items waived, stated below)
 
 This is a self-review by the coding agent. No independent reviewer ran; `request-review` is the next step.
 
@@ -13,58 +13,51 @@ This is a self-review by the coding agent. No independent reviewer ran; `request
 
 | Check | Command | Result |
 |---|---|---|
-| Story tests | `bash scripts/test-merge-pr.sh` | 22 passed |
-| Checks gate | `bash scripts/test-merge-pr.sh --checks-gate` | 4 passed |
-| Mutation run | 7 mutations of `merge-pr.sh` | 6 killed (one only after a test was added); 1 hit a redundant fallback, removed instead of tested |
-| Real PR, dry run | `merge-pr.sh 270 --dry-run`, `merge-pr.sh 264 --dry-run` | #270 handed to the human (policy not on `main` yet); #264 refused as not open |
+| wait-for-ci tests | `bash scripts/test-wait-for-ci.sh` | 14 passed (7 failed before the fix) |
+| merge-pr tests | `bash scripts/test-merge-pr.sh` | 45 passed (24 failed before the implementation) |
+| CI-lock section only | `bash scripts/test-merge-pr.sh --ci-lock` | passed |
+| Mutation run | 9 mutations of the new `merge-pr.sh` code | 9 killed, 0 survived (2 only by hanging; the run has a 45 s limit) |
+| Real `gh` behaviour | `gh pr checks` on open PRs | no checks: exit 1 with empty stdout; green with skipped checks: exit 0 |
 | Plan consistency, g12, g13, strict traceability, compliance | | pass |
 | Full gates and drift on the committed state | `bash scripts/run-verification-gates.sh` | run after this commit; result in the summary |
 
-### Mutation run
-
-Each mutation was applied in place with `perl -pi`, the tests ran, and the file was restored from git.
-Five died at once (judge by the working tree, drop the head pin, skip the checks gate, treat high as
-mergeable, merge a draft). One survived: treating an unknown tier as low. It exposed a missing test
-(a classifier that gives no verdict), which was added, and the mutation now dies. A second mutation
-touched a redundant jq fallback; the fallback was removed instead of tested, leaving one fail-closed
-point.
+Mutations: an unknown bucket counted as fine; skipped-only counted as green; no waiting while pending; no checks
+accepted after the grace period; the head never re-read; a refused merge not told apart; the timeout never firing;
+a failed check not fatal; `--dry-run` waiting like a real run.
 
 ## Supply Chain & Security
 
-- PASS No new dependency. Uses `gh`, `git` and `jq`, which the repository already requires.
-- PASS No secret in the diff; no AI attribution footer; every subject is a Conventional Commit.
-- PASS Every external value is checked before use: the PR number is digits only, the base branch matches a
-  strict pattern and cannot start with `-`, the head commit is 40 hex characters. `gh` and `git` run with
-  argument arrays; no `eval`, no string-built commands.
-- PASS Fail closed: no readable policy, no verdict, an unknown tier or a failed fetch gives the high path.
+- PASS No new dependency.
+- PASS No secret in the diff (the `sk-` pattern only matches the file name `risk-classifier.md`); no AI attribution footer; every subject is a Conventional Commit.
+- PASS `--timeout` and `--interval` are whole numbers; `gh` and `git` run with argument arrays; no `eval`.
+- PASS Fail closed: an unknown check bucket, no checks, only skipped checks, a moved head and a failed or unreadable PR all stop the merge.
 - PASS Security review: `specs/security/REVIEW.md`.
 
 ## Scope and style
 
-- PASS Scope: `merge-pr.sh` and its test only; no hook, no doctrine change (e94s04, e94s05).
-- PASS Functions are 20 lines or fewer; `merge-pr.sh` is 107 lines, the test 150.
-- PASS The failing test was committed first (21 failures), the implementation second.
-- PASS F.I.R.S.T: fast (no network, a fake `gh`), independent (a temp repo and fixtures per run), repeatable, self-validating, timely.
+- PASS Scope: `merge-pr.sh`, `wait-for-ci.sh` and their tests; no hook or doctrine change.
+- PASS Functions are 20 lines or fewer; `merge-pr.sh` is 143 lines and the largest test file 218, both under the 300-line cap.
+- PASS The failing tests were committed first for both the bug (7 failures) and the lock (24 failures).
+- PASS F.I.R.S.T: fast (the merge test takes 32 s, because the waiting cases use a 1 s interval), independent, repeatable, self-validating, timely.
 
 ## Found while building
 
-- **BUG-2026-12-20-wait-for-ci-fail-open (logged, fix scheduled in e94s03).** `wait-for-ci.sh` exits 0 and
-  prints "All 0 workflow(s) passed" when every run was cancelled or timed out. Reproduced with a `gh` shim.
-  It is the gate `release-branch` step 7b uses, so it is fixed first in the story that depends on it.
-- **Bootstrap behaviour.** Until `specs/risk-paths.yaml` is on `main`, every PR reads as high, because the
-  policy is taken from the base branch. This is correct, and the doctrine story documents it.
+- **BUG-2026-12-20-wait-for-ci-fail-open: fixed here** with the sweep artifact and the registry entry.
+- **A mutation can hang the test.** Two mutations made the tests wait forever; the run needs a time limit. Recorded in the build notes, not in the product.
+- **Plan deviation.** The plan said merge-pr would use `wait-for-ci.sh`. It polls `gh pr checks --json` instead, because that also sees external status checks and works for fork PRs. The spec says so under "Decisions made while building".
 
 ## Waived items
 
-1. Only `gh pr checks`' exit code is used, so a PR with only skipped checks counts as green. e94s03 requires one passed check.
-2. The moved-head path (`--match-head-commit` rejected by GitHub) is not unit-tested here; the pin itself is. e94s03 adds exit 5 and its test.
-3. The script does not wait for pending checks; it stops with exit 1. e94s03 adds the wait.
+1. The wait is long (up to 25 minutes by default) inside one command. The doctrine story tells agents to run it in the background.
+2. `wait-for-ci.sh` still reads workflow runs of a branch, not of a PR, and has no `--pr` mode. `release-branch` step 7b is unchanged apart from being fail-closed.
+3. A check `neutral` in GitHub's own bucketing is whatever `gh` calls `pass` or `skipping`; this script trusts `gh`'s bucket.
+4. The grace period for "no checks yet" is fixed at 60 seconds (or the timeout if shorter).
 
 ## CONVENTIONS.md compliance
 
-- PASS Output under `specs/`, scripts under `scripts/`, no `gh issue create`, no direct GitHub REST call in this script.
-- PASS Story tags `# story: e94s02` are in the script and its test.
+- PASS Output under `specs/`, scripts under `scripts/`, no `gh issue create`, no direct GitHub REST call in the new code.
+- PASS Story tags `# story: e94s03` are in the scripts and tests.
 
 ## Next
 
-`request-review`, then e94s03. This branch adds `scripts/merge-pr.sh`, which the policy marks high, so the human merges the PR.
+`request-review`, then e94s04 (the hook rule). The PR adds and changes scripts the policy marks high, so the human merges it.

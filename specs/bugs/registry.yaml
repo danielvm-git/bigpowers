@@ -1028,10 +1028,12 @@ bugs:
     risk_level: "low"
     commit_message: "fix(hooks): block generated files sent as absolute paths"
   - id: BUG-2026-12-20-wait-for-ci-fail-open
-    status: open
+    status: fixed
     severity: high
     scope: release gate
     title: "wait-for-ci.sh reports success when every run was cancelled or timed out"
     file: bugs/BUG-2026-12-20-wait-for-ci-fail-open.md
     approach: "Count only success, skipped and neutral as passing; any other completed conclusion fails; require one success. Fixed in e94s03."
+    files_changed: "scripts/wait-for-ci.sh, scripts/test-wait-for-ci.sh"
     risk_level: "low"
+    commit_message: "fix(scripts): wait-for-ci reports success only for a run that succeeded"

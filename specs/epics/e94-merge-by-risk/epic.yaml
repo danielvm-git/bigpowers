@@ -83,15 +83,16 @@ stories:
   verify: bash scripts/test-merge-pr.sh
 - id: e94s03
   title: A merge waits for checks that finished, green, on the exact head commit
-  status: in_progress
+  status: done
   bcps: 5
   bcp_13d: none — planning estimate, recount with the e85 procedure
   risk: P0
   delta: MODIFIED
   depends_on: [e94s02]
   description: >-
-    merge-pr.sh waits for every check on the PR head to complete, refuses a PR with no checks, a failed
-    check or a moved head, and pins the merge to the head it verified with --match-head-commit.
+    merge-pr.sh waits for every check to finish, refuses a PR with no checks, only skipped checks, a failed
+    check or a moved head, and pins the merge to the head it verified with --match-head-commit. wait-for-ci.sh
+    no longer reports success for cancelled or timed-out runs.
   files:
   - scripts/merge-pr.sh
   - scripts/test-merge-pr.sh

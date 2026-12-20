@@ -1,6 +1,6 @@
 story_id: e94s03
 title: A merge waits for checks that finished, green, on the exact head commit
-status: failing
+status: passing
 bcps: 5
 depends_on:
 - e94s02
@@ -10,7 +10,7 @@ tasks:
   description: 'Fix BUG-2026-12-20-wait-for-ci-fail-open first: RED test with a gh shim (all cancelled, all timed out, success plus cancelled), then count only success, skipped and neutral as passing and require one success'
   verify: bash scripts/test-wait-for-ci.sh
   risk: P0
-  status: failing
+  status: passing
   allure:
     severity: critical
     categories:
@@ -22,7 +22,7 @@ tasks:
     (exit 5, no retry), and skipped checks only (refuse)'
   verify: bash scripts/test-merge-pr.sh --ci-lock 2>&1 | grep -q FAIL
   risk: P0
-  status: failing
+  status: passing
   allure:
     severity: critical
     categories:
@@ -33,7 +33,7 @@ tasks:
     and merge with --match-head-commit set to the verified head'
   verify: bash scripts/test-merge-pr.sh --ci-lock
   risk: P0
-  status: failing
+  status: passing
   allure:
     severity: critical
     categories:
@@ -44,7 +44,7 @@ tasks:
     5 head moved) in the script header and the reference doc
   verify: head -30 scripts/merge-pr.sh | grep -q 'head moved'
   risk: P2
-  status: failing
+  status: passing
   allure:
     severity: normal
     categories:

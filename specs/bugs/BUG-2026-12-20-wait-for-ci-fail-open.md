@@ -1,6 +1,6 @@
 ---
 bug_id: BUG-2026-12-20-wait-for-ci-fail-open
-status: open
+status: resolved
 severity: high
 scope: release gate
 title: wait-for-ci.sh reports success when every run was cancelled or timed out
@@ -37,10 +37,16 @@ Fixed in story e94s03, which already depends on this script.
 
 ## Acceptance Criteria
 
-- [ ] A cancelled or timed-out run is reported as a failure
-- [ ] Zero successful runs is never green
-- [ ] Existing release-branch behaviour for green and failed runs is unchanged
+- [x] A cancelled or timed-out run is reported as a failure
+- [x] Zero successful runs is never green
+- [x] Existing release-branch behaviour for green and failed runs is unchanged
 
 ## Resolution
 
-<!-- filled in by validate-fix -->
+**Fixed:** 2026-12-20
+**Root cause confirmed:** the script named `failure` as the only bad conclusion and treated "nothing pending, no failure" as success, even with zero successful runs.
+**Fix applied:** only `success`, `skipped` and `neutral` are acceptable; every other completed conclusion is a failure (and is printed with its conclusion), and a commit with no successful run exits 1.
+**Hardening added:** `scripts/test-wait-for-ci.sh`, 14 cases with a fake `gh`: all cancelled, all timed out, success plus cancelled, startup failure, action required, only skipped, a run of another commit, pending and no-run timeouts. Seven of them failed before the fix.
+**Generalize sweep:** no other script, hook or skill names only `failure` as a bad conclusion (`specs/verifications/generalize-sweep-BUG-2026-12-20-wait-for-ci-fail-open.json`). `merge-pr.sh` reads `gh pr checks` buckets and treats an unknown bucket as a failure.
+**Evidence:** `bash scripts/test-wait-for-ci.sh` (14 passed); full gates 77 of 77.
+**Commit:** `fix(scripts): wait-for-ci reports success only for a run that succeeded`
