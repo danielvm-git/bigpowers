@@ -118,6 +118,11 @@ expect() {
   if [ "$CODE" -eq "$want_code" ] && [ "$did" = "$want_merge" ]; then ok "$label"; else bad "$label" "exit $CODE (want $want_code), merged=$did (want $want_merge): $OUT"; fi
 }
 
+# expect_attempt <label> <code>: the merge call was made once and refused, so only the exit code is judged
+expect_attempt() {
+  if [ "$CODE" -eq "$2" ] && [ "$(grep -c '^pr merge' "$GHLOG")" -eq 1 ]; then ok "$1"; else bad "$1" "exit $CODE (want $2), merge calls $(grep -c '^pr merge' "$GHLOG"): $OUT"; fi
+}
+
 expect_out() {
   if printf '%s' "$OUT" | grep -q -- "$2"; then ok "$1"; else bad "$1" "no '$2' in: $OUT"; fi
 }
@@ -153,10 +158,9 @@ ci_lock_tests() {
   expect_out "the message names the moved head" "moved"
   pr 41 pass docs/x.md; : > "$FX/merge-41.fail"
   printf '{"baseRefName":"main","headRefOid":"%s","state":"OPEN","isDraft":false,"url":"u"}\n' "$MOVED" > "$FX/view-41.2.json"
-  run 41 $FAST;                             expect "a merge rejected for a moved head is exit 5" 5 no
-  if [ "$(grep -c '^pr merge' "$GHLOG")" -eq 1 ]; then ok "a rejected merge is not retried"; else bad "a rejected merge is not retried" "$(cat "$GHLOG")"; fi
+  run 41 $FAST;                             expect_attempt "a merge rejected for a moved head is exit 5, tried once, not retried" 5
   pr 42 pass docs/x.md; : > "$FX/merge-42.fail"
-  run 42 $FAST;                             expect "a merge that fails for another reason is exit 1" 1 no
+  run 42 $FAST;                             expect_attempt "a merge that fails for another reason is exit 1" 1
   pr 43 pending hooks/pre-tool-use.sh;      run 43 $FAST; expect "a high PR is handed over before any check is polled" 3 no
   if [ "$(polls)" -eq 0 ]; then ok "no checks are polled for a high PR"; else bad "no checks are polled for a high PR" "polls $(polls)"; fi
   pr 44 pending docs/x.md;                  run 44 --dry-run; expect "--dry-run does not wait for pending checks" 0 no
