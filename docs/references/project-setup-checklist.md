@@ -188,7 +188,7 @@ A. Baseline truth (before any spec work)
 B. Existing assets preserved
  6. Existing CLAUDE.md/AGENTS.md/CONVENTIONS.md/README rules were merged, not replaced
     (git log shows additive changes only; no deleted rules).
- 7. Foreign planning artifacts (GSD, spec-kit, BMAD, RELEASE-PLAN.md, SCOPE.md) are either
+ 7. Foreign planning artifacts (GSD, spec-kit, BMAD, or any legacy Markdown plan) are either
     migrated (migrate-spec) or explicitly archived; none are left as a competing source of truth.
  8. Existing hooks, CI workflows, and linters still run after bigpowers wiring.
 
