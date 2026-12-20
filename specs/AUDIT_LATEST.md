@@ -1,113 +1,36 @@
-# Audit Code — danielvm-git/epic-build-end-to-end-0a32fb (epic e83)
+# Audit Code: BUG-2026-12-20-generated-path-guard-absolute
 
-Target: `git diff origin/main...HEAD` (18 commits — the 13 e83 story commits plus the
-two `sync-post.sh` drift fixes landed while releasing).
-Generated adapters (`.cursor/`, `.gemini/`, `.pi/`, `specs/codebase-wiki/`,
-`specs/traceability-matrix.json`) are renders and are not reviewed line by line.
+audited_range: { base: e1467bd5c8f9c36e7121913e85d06bd13acbefbc, head: ce8c4fe627ba5d7c2594d609f34ad2b440fab5b0, commits: 3 }
 
-**VERDICT: PASS** (3 items waived, all stated below)
+The third commit is the one that adds this file, the security review and the state update.
+Generated adapters are renders of `skills/guard-git/` and are not reviewed line by line.
 
-## What was executed
+**VERDICT: PASS** (2 items waived, stated below)
 
-| Gate | Command | Result |
-|---|---|---|
-| Compliance | `npm run compliance` | exit 0 — `validate-doctrine: ALL checks passed`, `check-skill-links: OK` |
-| Verification gates | `bash scripts/run-verification-gates.sh` | **63/63 deterministic**, combined verdict PASS |
-| Traceability | `bash scripts/trace-stories.sh --strict` | exit 0 |
-| Story verifies | `bash scripts/verify-e83.sh e83s01..e83s05` | 5/5 exit 0 |
-| Generated-artifact drift | CI's exact step (`sync-skills.sh` + `git diff --exit-code .pi .gemini …`) | exit 0 |
-| New regression test | `bash tests/test-manifest-skill-count-once.sh` | PASS (was FAIL before the fix) |
+This is a self-review by the coding agent. No independent reviewer ran.
 
-## Supply Chain & Security
+## Correctness
 
-- ✓ No new dependencies. `package.json` diff is the description string only.
-- ✓ No secrets in the diff (`sk-`, `ghp_`, `AKIA`, PEM blocks — all absent).
-- ✓ No `eval`, `exec(`, `os.system`, `subprocess`, `shell=True`, `pickle` or unsafe
-  `yaml.load` in any new or changed script (`check-catalog-drift.py`, `stamp-skill-counts.sh`,
-  `verify-e83.sh`).
-- ✓ `stamp-skill-counts.sh` interpolates `$n` into a `perl -0pi -e` expression; `$n` is
-  `find … | wc -l` output, strictly numeric — no injection path.
-- ✓ `bin/bigpowers.js` now `realpathSync`s each link inside `try/catch` and counts a
-  resolution failure as *foreign* rather than owned — fails closed, which is the safe direction.
-- ✓ Fresh `specs/security/REVIEW.md` for this branch. No unresolved HIGH findings.
-- ✓ No network, auth, PII or deserialization surface added.
+Run against the hook, beyond the 18 cases in `scripts/test-generated-path-hook.sh`:
 
-## Correctness of the five stories (spot-verified by execution, not by reading)
+| Path | Result |
+|---|---|
+| `skills/../.cursor/rules/x.mdc` | denied |
+| `../.cursor/rules/x.mdc` from `skills/` | denied |
+| name with spaces and glob characters | denied |
+| checkout reached through a symlink | denied |
+| session cwd missing or relative, ordinary file | allowed, no hang |
+| `.pi/package.json` (hand-written) | allowed |
 
-- e83s01 — `specs/state.yaml release.last_tag: v2.94.2` now matches the live tag and
-  `package.json`; `sync-version-mirrors.sh` writes it going forward. Was `v2.93.3` on main.
-- e83s02 — `countSkillLinks()` separates owned from foreign links and reports the foreign
-  count instead of folding it into the total.
-- e83s03 — `specs/receipts.json` reports `source: mixed` with
-  `{measured: 1, estimated: 52, backfilled: 12}` and `stale: true`; the estimate is no
-  longer labelled as measured.
-- e83s04 — `VISION_LATEST.yaml` no longer claims "61 skills"; `check-catalog-drift.sh` is silent.
-- e83s05 — the false `ACTIVE_WORK` block is gone; the gate now emits the trigger
-  (`{"trigger":"feature_branch"}`), so an unearned block is diagnosable instead of opaque.
+## Checklist
 
-## Found while releasing (fixed here)
+- PASS Supply chain: no new dependency, no secret in the diff.
+- PASS Scope: hook, its test, the documented matcher, bug records.
+- PASS Tests: the regression test was red (9 of 18 failing) before the fix, and is in its own commit.
+- PASS Conventions: Conventional Commits, no AI attribution, generated files written by `sync-skills.sh`.
+- PASS Style: the new function has one job, 15 lines; the hook is 235 lines.
 
-- **Local/CI gate parity gap.** `npm run compliance` and
-  `scripts/run-verification-gates.sh` never ran `validate-okf.sh` over `specs/`, so both went
-  green while CI's `sync` job was red: e83s03 labels a blended reading `source: "mixed"` and
-  `verify-e83.sh` asserts that label, but `validate-okf-kinds.sh` allowlisted only
-  measured/estimated/backfilled/absent. Fixed by accepting `mixed` **and** requiring
-  `value.source_breakdown` whose parts sum to `value.story_count`, plus a new `okf-bundles`
-  golden gate over the same six directories CI validates. Negative path proven: a breakdown
-  that does not sum fails.
+## Waived
 
-## Waived items
-
-1. **`scripts/stamp-skill-counts.sh` is mode 644, not 755.** Safe as written — every caller
-   uses `bash "$REPO_ROOT/scripts/stamp-skill-counts.sh"`. Waived rather than changed so the
-   release diff stays scoped to the drift fix.
-2. **`stamp-skill-counts.sh` mutates `package.json` and `mcp-server.js` in place via `perl -0pi`.**
-   Non-atomic. Tolerable: both are git-tracked, regenerated by `sync-skills.sh`, and any
-   partial write is caught by the CI drift gate. The atomic-write concern is
-   `BUG-2026-11-03-atomic-yaml-writes`' class, not new here.
-3. **`specs/lib/check-catalog-drift.py` is a new 59-line script with no unit test.** Covered
-   indirectly by `verify-e83.sh e83s04` (it asserts the script emits no `WARNING`) and by the
-   golden `skill-catalog` gate.
-
-## CONVENTIONS.md Compliance
-
-- ✓ Conventional Commits on all 18 commits.
-- ✓ No `Co-authored-by` / AI attribution footer in any commit body (P1).
-- ✓ Story tags present as `#` comments in file headers (`sync-post.sh`, `verify-e83.sh`,
-  `check-spec-version-gap.sh`, `bin/bigpowers.js`, `run-story-verify.sh`), not as
-  non-spec frontmatter keys.
-- ✓ Generated targets regenerated via `sync-skills.sh`, never hand-edited.
-- ✓ No generated file was edited directly in this audit or the fix.
-
-## Types and Safety
-
-- Shell scripts are `set -euo pipefail`. `check_active_work()` returns `""` rather than the
-  dual-purpose `"false"` string — the previous boolean-as-string comparison was the actual
-  defect in e83s05, and the replacement cannot be confused with a trigger name.
-- `run-story-verify.sh` refuses re-entry via `BP_STORY_VERIFY_ACTIVE` plus a command-shape
-  guard; a self-referential verify now fails loudly instead of hanging the gate.
-
-## Test Coverage
-
-- ✓ New behaviour has a failing-first test: `tests/test-manifest-skill-count-once.sh` was red
-  on the unpatched tree (both manifests said "80 … 80") and green after `sync-post.sh`.
-  Committed separately as `test(sync):` before `fix(sync):`.
-- ✓ `tests/test-spec-version-gap-trigger.sh` and `tests/test-story-verify-recursion.sh` cover
-  e83s05 and the story-verify recursion.
-- ⚠️ No test asserts `release.last_tag` mirrors the version (e83s01). Covered by
-  `verify-e83.sh` grep only. Waived — the fix is a two-line YAML write, and a full mirror
-  assertion would duplicate `sync-version-mirrors.sh`.
-
-## Red Flags (self-check)
-
-- ✗ Did I review generated files? No — excluded deliberately, CI's drift gate owns them.
-- ✗ Did I run the suite on a clean checkout? No — the worktree carries no uncommitted changes
-  and `git status` was clean before the gates ran, but it is not a scratch `$HOME`. That gap is
-  the subject of e89s04.
-- ✓ Did I treat a red gate as pre-existing? No — the CI drift gate was red, I proved the cause,
-  wrote a test, and fixed it before declaring ready.
-
-## Next
-
-`release-branch` step 5: land via `scripts/land-branch.sh`. Then step 7a — all five e83 stories
-are `done`, so the capsule moves to `specs/epics/archive/`.
+1. A path with `..` after a folder that does not exist is not normalized. The edit tools send resolved paths.
+2. The OMP extension has no file-edit rule. Recorded in the bug file; not part of this fix.
