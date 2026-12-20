@@ -1,3 +1,10 @@
+# [2.98.0](https://github.com/danielvm-git/bigpowers/compare/v2.97.0...v2.98.0) (2026-12-20)
+
+
+### Features
+
+* **ci:** add MCP startup conformance to host checks (e89s06) ([#262](https://github.com/danielvm-git/bigpowers/issues/262)) ([0e1ebb3](https://github.com/danielvm-git/bigpowers/commit/0e1ebb36bbee348a18f6505a0ab26dc1aeed3dea)), closes [#213](https://github.com/danielvm-git/bigpowers/issues/213)
+
 # [2.97.0](https://github.com/danielvm-git/bigpowers/compare/v2.96.12...v2.97.0) (2026-12-20)
 
 
