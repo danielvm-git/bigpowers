@@ -1,0 +1,42 @@
+story_id: e94s02
+title: The agent merges a low or medium PR with green CI and hands a high one to the human
+status: failing
+bcps: 8
+depends_on:
+- e94s01
+spec: e94s02-merge-pr.md
+tasks:
+- id: 1
+  description: 'RED: test-merge-pr.sh with a gh shim on PATH that records calls: high exits 3 and never
+    calls gh pr merge; low with passing checks calls it with --squash; --dry-run prints the decision and
+    never merges; a classifier error is treated as high'
+  verify: bash scripts/test-merge-pr.sh 2>&1 | grep -q FAIL
+  risk: P0
+  status: failing
+  allure:
+    severity: critical
+    categories:
+    - merge
+    - merge-by-risk
+- id: 2
+  description: 'GREEN: scripts/merge-pr.sh <pr> [--dry-run]; high prints the files and rules that made
+    it high and the exact gh pr merge command for the human, then exits 3'
+  verify: bash scripts/test-merge-pr.sh
+  risk: P0
+  status: failing
+  allure:
+    severity: critical
+    categories:
+    - merge
+    - merge-by-risk
+- id: 3
+  description: A low or medium PR merges only if gh pr checks exits 0; otherwise the script stops and
+    says which check blocks it
+  verify: bash scripts/test-merge-pr.sh --checks-gate
+  risk: P0
+  status: failing
+  allure:
+    severity: critical
+    categories:
+    - merge
+    - merge-by-risk

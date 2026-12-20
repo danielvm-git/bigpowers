@@ -1,0 +1,42 @@
+story_id: e94s03
+title: A merge waits for checks that finished, green, on the exact head commit
+status: failing
+bcps: 5
+depends_on:
+- e94s02
+spec: e94s03-ci-lock.md
+tasks:
+- id: 1
+  description: 'RED: cases for pending then green (waits, then merges), pending at timeout (exit 2, no
+    merge), zero checks (exit 4, no merge), a failed check (exit 1), a head that moved after verification
+    (exit 5, no retry), and skipped checks only (refuse)'
+  verify: bash scripts/test-merge-pr.sh --ci-lock 2>&1 | grep -q FAIL
+  risk: P0
+  status: failing
+  allure:
+    severity: critical
+    categories:
+    - ci-lock
+    - merge-by-risk
+- id: 2
+  description: 'GREEN: wait with wait-for-ci.sh --commit <head sha>, require at least one passed check,
+    and merge with --match-head-commit set to the verified head'
+  verify: bash scripts/test-merge-pr.sh --ci-lock
+  risk: P0
+  status: failing
+  allure:
+    severity: critical
+    categories:
+    - ci-lock
+    - merge-by-risk
+- id: 3
+  description: Document the exit codes (0 merged, 1 blocked by CI, 2 timeout, 3 needs a human, 4 no checks,
+    5 head moved) in the script header and the reference doc
+  verify: head -30 scripts/merge-pr.sh | grep -q 'head moved'
+  risk: P2
+  status: failing
+  allure:
+    severity: normal
+    categories:
+    - ci-lock
+    - merge-by-risk

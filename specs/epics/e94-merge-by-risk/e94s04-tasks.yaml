@@ -1,0 +1,51 @@
+story_id: e94s04
+title: An agent cannot reach a merge except through merge-pr.sh
+status: failing
+bcps: 8
+depends_on:
+- e94s02
+spec: e94s04-merge-guard.md
+tasks:
+- id: 1
+  description: 'RED: test-merge-guard-hook.sh deny rows: gh pr merge in all spellings (--squash, --auto,
+    --admin, env prefix, wrapped in bash -c), and gh api calls to a pull request merge endpoint; allow
+    rows: bash scripts/merge-pr.sh, gh pr view, gh pr merge --help, and the words in prose'
+  verify: bash scripts/test-merge-guard-hook.sh 2>&1 | grep -q FAIL
+  risk: P0
+  status: failing
+  allure:
+    severity: critical
+    categories:
+    - hook
+    - merge-by-risk
+- id: 2
+  description: 'GREEN in hooks/pre-tool-use.sh: judge argv, deny with a message that names scripts/merge-pr.sh'
+  verify: bash scripts/test-merge-guard-hook.sh
+  risk: P0
+  status: failing
+  allure:
+    severity: critical
+    categories:
+    - hook
+    - merge-by-risk
+- id: 3
+  description: Same rule in extensions/omp-hooks.ts, with the new rows in the shell and TS parity test
+  verify: node scripts/test-guard-git-normalize.js
+  risk: P0
+  status: failing
+  allure:
+    severity: critical
+    categories:
+    - hook
+    - merge-by-risk
+- id: 4
+  description: land-branch.sh classifies the branch; a high one needs a TTY and a typed confirmation,
+    so an agent without a TTY stops
+  verify: bash scripts/test-land-branch-risk.sh
+  risk: P0
+  status: failing
+  allure:
+    severity: critical
+    categories:
+    - hook
+    - merge-by-risk

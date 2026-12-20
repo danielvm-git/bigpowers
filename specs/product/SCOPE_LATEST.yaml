@@ -135,6 +135,9 @@ in_scope:
   - id: fr-37
     title: OKF completion, GitHub Wiki rendering, BCP Plus 13D sizing (e48)
     epic: e48
+  - id: fr-42
+    title: Merge authority follows file-path risk — the agent merges low and medium PRs after CI is green at the head commit; high-risk PRs are handed to the human (e94)
+    epic: e94
 
 out_of_scope:
   - Per-skill symlinks for instruction-file-only tools (Codex, Cline, Aider) — these tools use AGENTS.md, not a skill catalog
@@ -147,6 +150,11 @@ out_of_scope:
   - Relocating tool-read root files CLAUDE.md, GEMINI.md, opencode.json, index.js (breaks consumers)
   - Paperclip — orchestration layer, not a seed target; different problem space
   - Wave B+ targets (roo, kiro-cli, tabnine, devin, windsurf, copilot) — deferred until registry is stable
+  - "Requiring status checks in the GitHub ruleset for main — a repository setting the owner changes; e94 documents the recommendation and enforces the same rule in the agent path"
+  - Changing what P0-P3 mean — they set verification depth; merge authority is a separate axis (low, medium, high) decided by file paths
+  - Auto-merge, merge queues and approving or reviewing PRs on the user's behalf — the repository does not allow auto-merge and the agent only comments
+  - Merge paths outside GitHub (Gerrit, GitLab merge requests, Jujutsu landing) — the classifier reads `gh` and fails closed elsewhere
+  - A per-ticket retro, the error-becomes-a-check loop, the 3-failure stop in build-epic, wiring request-review into build-epic, and a per-project app-verification guide — each is its own initiative; the comparison page lists them
 
 constraints:
   - Max 300 lines per file
@@ -162,6 +170,8 @@ success_criteria:
   - Skill count and all consumer artifacts unchanged after the skills/ move (fr-10)
   - Golden story suite baseline established (fr-11, e31)
   - Tautological verify commands eliminated from all skills (fr-12, e30)
+  - Replaying the classifier on the last 40 merged PRs gives a recorded tier distribution, and every PR that touched hooks/ or .github/workflows/ is high (fr-42, e94)
+  - A high-risk, unknown-path or unclassifiable PR is never merged by the agent; a PR whose checks are pending, failing or absent is never merged by the agent (fr-42, e94)
 
 references:
   plans: specs/tech-architecture/TECH_STACK_LATEST.md

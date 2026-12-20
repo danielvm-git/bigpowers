@@ -5,11 +5,12 @@ bug_id: null
 bigpowers_version: 2.99.1
 bug_cycle: null
 handoff:
-  next_skill: survey-context
+  next_skill: build-epic
   context: >-
-    BUG-2026-12-20-generated-path-guard-absolute: hook resolves absolute paths before matching
-    generated trees; suite 18/18.
-  epic: null
+    e94 merge-by-risk planned (5 stories, 34 BCP, status scoped): scope fr-42, capsule
+    specs/epics/e94-merge-by-risk. Not yet registered in release-plan.yaml; uncommitted on
+    danielvm-git/plan-merge-by-risk.
+  epic: e94
 epic_cycle: null
 decisions:
   - gate: baseline-preflight-2026-11-26

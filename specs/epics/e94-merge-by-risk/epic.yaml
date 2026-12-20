@@ -1,0 +1,135 @@
+# story: e94s01 e94s02 e94s03 e94s04 e94s05
+id: e94
+title: Merge by risk — the agent merges what is safe and hands over what is not
+wsjf: 1.6
+bcps: 34
+capsule_dir: epics/e94-merge-by-risk
+mode: capsule
+status: scoped
+sliced: '2026-12-20'
+wsjf_rationale: >-
+  BV 5 + TC 3 + RR 5 / Job 8 = 1.6. Today release-branch lets the agent merge any PR once its own gates
+  pass, and the last 40 merges include one (#245) that landed before its checks finished. The ruleset on
+  main requires nothing, so the agent path is the only place the rule can live.
+source: >-
+  Comparison of the bigpowers cycle with a public autonomous-ticket flow (2026-12-20). The public skills
+  never merge by risk; the idea comes from that flow's author. This epic adapts it: three merge tiers
+  decided from changed paths, fail closed, one sanctioned merge script, a hook that routes agents to it,
+  and doctrine that says who merges what.
+playbook_plays:
+- P10 PR review
+- P12 CI/CD
+design:
+  decision: >-
+    Merge authority is a second axis, separate from P0-P3. P0-P3 say how deeply to verify; low, medium
+    and high say who may press merge. The tier comes from the paths a PR changes, read from one config
+    file, ordered, first match wins, default high. Generated paths are ignored, as the CI drift gate
+    already treats them as renders.
+  replay_evidence: >-
+    The last 40 merged PRs (2026-11-06 to 2026-12-20), replayed with two draft rules. A coarse rule
+    (all of scripts/ is high) gave 7 low, 3 medium, 30 high. A narrow rule (only code that can weaken a
+    guard or the supply chain is high) gave 7 low, 7 medium, 26 high. This repository mostly changes
+    gates, hooks and CI, so the agent would merge about a third of its PRs. Expect less autonomy here
+    than in an application repository; e94s01 records the real distribution and does not set a quota.
+  zoom_out:
+    hooks/pre-tool-use.sh: >-
+      purpose: block dangerous agent tool calls. callers: Claude Code PreToolUse, Cursor and Gemini
+      adapters, and extensions/omp-hooks.ts, which must give the same verdicts (shell and TS parity
+      test). contracts: exit 2 or a JSON deny, judge argv and not substrings, no network on the hot path
+      except where a rule needs it.
+    scripts/land-branch.sh: >-
+      purpose: solo-local integrate. callers: release-branch in solo-git mode. contracts: conventional
+      subject of 72 characters or less, no AI attribution footer, primary checkout only.
+    skills/release-branch: >-
+      purpose: the decision and the merge. callers: build-epic step 8 and fix-bug step 5. contracts:
+      three independent facts (commit landed, workflow green, registry visible).
+  freeze: no new skill; edits are to release-branch, scripts, hooks, CONVENTIONS and docs
+stories:
+- id: e94s01
+  title: Every PR gets a merge tier from the files it changes
+  status: todo
+  bcps: 8
+  bcp_13d: none — planning estimate, recount with the e85 procedure
+  risk: P1
+  delta: ADDED
+  depends_on: []
+  description: >-
+    scripts/classify-pr-risk.sh reads specs/risk-paths.yaml and prints a tier with the files and rules
+    behind it. Unknown paths, renames, truncated file lists and any error give high. A replay over the
+    last 40 merged PRs records the distribution. ADR-0008 records why merge authority is a separate axis.
+  files:
+  - scripts/classify-pr-risk.sh
+  - specs/risk-paths.yaml
+  - specs/adr/0008-merge-authority-follows-path-risk.md
+  - scripts/test-classify-pr-risk.sh
+  tasks: e94s01-tasks.yaml
+  verify: bash scripts/test-classify-pr-risk.sh
+- id: e94s02
+  title: The agent merges a low or medium PR with green CI and hands a high one to the human
+  status: todo
+  bcps: 8
+  bcp_13d: none — planning estimate, recount with the e85 procedure
+  risk: P0
+  delta: ADDED
+  depends_on: [e94s01]
+  description: >-
+    scripts/merge-pr.sh classifies the PR. High exits 3 and prints why and the exact command for the
+    human. Low and medium merge with squash only if gh pr checks passes. --dry-run prints the decision.
+  files:
+  - scripts/merge-pr.sh
+  - scripts/test-merge-pr.sh
+  tasks: e94s02-tasks.yaml
+  verify: bash scripts/test-merge-pr.sh
+- id: e94s03
+  title: A merge waits for checks that finished, green, on the exact head commit
+  status: todo
+  bcps: 5
+  bcp_13d: none — planning estimate, recount with the e85 procedure
+  risk: P0
+  delta: MODIFIED
+  depends_on: [e94s02]
+  description: >-
+    merge-pr.sh waits for every check on the PR head to complete, refuses a PR with no checks, a failed
+    check or a moved head, and pins the merge to the head it verified with --match-head-commit.
+  files:
+  - scripts/merge-pr.sh
+  - scripts/test-merge-pr.sh
+  tasks: e94s03-tasks.yaml
+  verify: bash scripts/test-merge-pr.sh --ci-lock
+- id: e94s04
+  title: An agent cannot reach a merge except through merge-pr.sh
+  status: todo
+  bcps: 8
+  bcp_13d: none — planning estimate, recount with the e85 procedure
+  risk: P0
+  delta: MODIFIED
+  depends_on: [e94s02]
+  description: >-
+    The hook, and its OMP twin, deny agent commands that merge a PR or call the merge API and name
+    merge-pr.sh. land-branch.sh classifies and asks a human at a TTY for a high-risk branch.
+  files:
+  - hooks/pre-tool-use.sh
+  - extensions/omp-hooks.ts
+  - scripts/land-branch.sh
+  - scripts/test-merge-guard-hook.sh
+  tasks: e94s04-tasks.yaml
+  verify: bash scripts/test-merge-guard-hook.sh && node scripts/test-guard-git-normalize.js
+- id: e94s05
+  title: The doctrine says who merges what, and a golden gate keeps it true
+  status: todo
+  bcps: 5
+  bcp_13d: none — planning estimate, recount with the e85 procedure
+  risk: P1
+  delta: MODIFIED
+  depends_on: [e94s01, e94s02, e94s03, e94s04]
+  description: >-
+    CONVENTIONS, release-branch and the guard-git reference replace the raw gh pr merge with
+    merge-pr.sh and add the merge-by-risk rule. A golden gate runs the three test suites.
+  files:
+  - CONVENTIONS.md
+  - skills/release-branch/SKILL.md
+  - skills/guard-git/REFERENCE.md
+  - docs/references/merge-by-risk.md
+  - scripts/lib/golden-suite-gates.sh
+  tasks: e94s05-tasks.yaml
+  verify: bash scripts/run-story-verify.sh e94s05
