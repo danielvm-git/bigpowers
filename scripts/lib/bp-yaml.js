@@ -63,10 +63,12 @@ function writeFileAtomic(file, data) {
   fs.renameSync(tmp, file);
 }
 
+const isTraversable = (cur, part) => cur !== null && typeof cur === 'object' && part in cur;
+
 function getPath(data, key) {
   let cur = data;
   for (const part of key.split('.')) {
-    if (cur === null || typeof cur !== 'object' || !(part in cur)) return MISSING;
+    if (!isTraversable(cur, part)) return MISSING;
     cur = cur[part];
   }
   return cur;

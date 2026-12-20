@@ -78,7 +78,8 @@ const sources = [];
 const seen = new Set();
 const addSource = (file) => {
   const ed = tryLoad(file);
-  if (isObj(ed) && ed.id && !seen.has(ed.id)) { sources.push([String(ed.id), file]); seen.add(ed.id); }
+  const fresh = isObj(ed) && ed.id && !seen.has(ed.id);
+  if (fresh) { sources.push([String(ed.id), file]); seen.add(ed.id); }
 };
 const roots = isDir(epicsDir) ? [epicsDir, ...listMatching(epicsDir, /^/, true)] : [];
 for (const root of roots) {
@@ -119,7 +120,8 @@ for (const [eid, epicPath] of sources) {
 
   const capsuleDir = path.dirname(epicPath);
   for (const story of Array.isArray(ed.stories) ? ed.stories : []) {
-    if (!isObj(story) || !story.id || !/^e\d+s\d+$/.test(String(story.id))) continue;
+    const validId = isObj(story) && story.id && /^e\d+s\d+$/.test(String(story.id));
+    if (!validId) continue;
     const sid = String(story.id);
     const st = emptyStory(setDefault(sid, 'backlog'), story.title ?? '', pyOr(story.bcp, story.bcps), eid);
     storiesOut[sid] = st;
