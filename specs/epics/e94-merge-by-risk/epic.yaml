@@ -83,7 +83,7 @@ stories:
   verify: bash scripts/test-merge-pr.sh
 - id: e94s03
   title: A merge waits for checks that finished, green, on the exact head commit
-  status: todo
+  status: in_progress
   bcps: 5
   bcp_13d: none — planning estimate, recount with the e85 procedure
   risk: P0
