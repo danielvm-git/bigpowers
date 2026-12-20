@@ -17,12 +17,12 @@
 #
 # Supported tools:
 #   Claude Code  → ~/.claude/skills/<name>/ (one symlink per skill)
-#   Gemini CLI   → ~/.gemini/config/plugins/bigpowers/ (one dir symlink)
+#   Gemini CLI   → ~/.gemini/extensions/bigpowers/ (one dir symlink)
 #   pi           → ~/.pi/agent/skills/<name>/ (one symlink per skill)
 #   Hermes Agent → ~/.hermes/skills/<name>/ (symlink rendered .hermes/skills/)
 #   ZCode        → ~/.zcode/skills/<name>/ (symlink rendered .zcode/skills/)
 #   MiMo Code    → ~/.mimocode/skills/<name>/ (symlink rendered .mimocode/skills/)
-#   Antigravity  → ~/.gemini/config/plugins/bigpowers (native plugin; NOT .gemini/extensions/ — e64 Gemini)
+#   Antigravity  → ~/.gemini/config/plugins/bigpowers (native plugin; Gemini CLI uses ~/.gemini/extensions/)
 #   Cursor       → ~/.cursor/rules/ (one dir symlink; per-project note printed)
 #
 # Usage:

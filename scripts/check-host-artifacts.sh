@@ -2,7 +2,8 @@
 # story: e89s05
 # check-host-artifacts.sh <HOME> — assert the artifact shape each host documents, in an
 # installed HOME: Claude Code (~/.claude/skills/<name>/SKILL.md), pi (~/.pi/agent/skills/...),
-# Cursor (~/.cursor/rules/<name>.mdc), Gemini CLI / Antigravity (~/.gemini/config/plugins/bigpowers).
+# Cursor (~/.cursor/rules/<name>.mdc), Gemini CLI (~/.gemini/extensions/bigpowers) and
+# Antigravity (~/.gemini/config/plugins/bigpowers) — two hosts, two paths.
 # Every source skill must be present and its frontmatter name must equal its directory, since
 # hosts key on it. Read-only. Issue #213.
 set -euo pipefail
@@ -37,19 +38,30 @@ for s in "${skills[@]}"; do
   fi
 done
 
-plug="$H/.gemini/config/plugins/bigpowers"
 pkgver=$(node -p "require('$REPO_ROOT/package.json').version")
-if [[ ! -f "$plug/plugin.json" ]]; then bad "gemini/antigravity: plugin.json missing"
-else
-  got=$(node -e "const j=JSON.parse(require('fs').readFileSync('$plug/plugin.json','utf8'));console.log((j.name||'')+' '+(j.version||''))" 2>/dev/null) \
-    || { bad "gemini/antigravity: plugin.json is not valid JSON"; got=""; }
-  [[ -z "$got" || "$got" == "bigpowers $pkgver" ]] || bad "gemini/antigravity: plugin.json is '$got', expected 'bigpowers $pkgver' (version drift)"
-fi
-skill_tree "gemini/antigravity" "$plug/skills"
+
+# manifest_check <label> <manifest file> — name is bigpowers and version equals package.json.
+manifest_check() {
+  local label="$1" file="$2" got
+  if [[ ! -f "$file" ]]; then bad "$label: $(basename "$file") missing"; return; fi
+  got=$(node -e "const j=JSON.parse(require('fs').readFileSync('$file','utf8'));console.log((j.name||'')+' '+(j.version||''))" 2>/dev/null) \
+    || { bad "$label: $(basename "$file") is not valid JSON"; return; }
+  [[ "$got" == "bigpowers $pkgver" ]] || bad "$label: $(basename "$file") is '$got', expected 'bigpowers $pkgver' (version drift)"
+}
+
+# Gemini CLI loads ~/.gemini/extensions/<name>/gemini-extension.json.
+gem="$H/.gemini/extensions/bigpowers"
+manifest_check "gemini" "$gem/gemini-extension.json"
+skill_tree "gemini" "$gem/skills"
+
+# Antigravity loads ~/.gemini/config/plugins/<name>/plugin.json.
+plug="$H/.gemini/config/plugins/bigpowers"
+manifest_check "antigravity" "$plug/plugin.json"
+skill_tree "antigravity" "$plug/skills"
 
 if [[ ${#problems[@]} -gt 0 ]]; then
   echo "check-host-artifacts: ${#problems[@]} problem(s)" >&2
   printf '  %s\n' "${problems[@]}" | head -20 >&2
   exit 1
 fi
-echo "check-host-artifacts: OK (${#skills[@]} skills x 4 host shapes)"
+echo "check-host-artifacts: OK (${#skills[@]} skills x 5 host shapes)"

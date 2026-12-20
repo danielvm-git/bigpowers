@@ -196,7 +196,10 @@ function installGlobal(tool, repoRoot) {
     }
     case 'gemini': {
       const extSrc = path.join(repoRoot, '.gemini', 'extensions', 'bigpowers');
-      const extDst = path.join(homeDir, '.gemini', 'config', 'plugins', 'bigpowers');
+      // Gemini CLI loads extensions from ~/.gemini/extensions. Antigravity owns
+      // ~/.gemini/config/plugins/bigpowers, where Gemini used to install.
+      const extDst = path.join(homeDir, '.gemini', 'extensions', 'bigpowers');
+      removeLinkIfPointsTo(path.join(homeDir, '.gemini', 'config', 'plugins', 'bigpowers'), extSrc);
       fs.mkdirSync(path.dirname(extDst), { recursive: true });
       linkDir(extSrc, extDst);
       const hooksSrc = path.join(extSrc, 'hooks');
@@ -549,7 +552,12 @@ function uninstallTool(toolId, repoRoot) {
       break;
     }
     case 'gemini':
-      removeSymlink(path.join(homeDir, '.gemini', 'config', 'plugins', 'bigpowers'));
+      removeSymlink(path.join(homeDir, '.gemini', 'extensions', 'bigpowers'));
+      // Legacy location, shared with Antigravity: remove only Gemini's own old link.
+      removeLinkIfPointsTo(
+        path.join(homeDir, '.gemini', 'config', 'plugins', 'bigpowers'),
+        path.join(repoRoot, '.gemini', 'extensions', 'bigpowers')
+      );
       for (const hookFile of [
         'session-start',
         'run-hook.cmd',
@@ -719,6 +727,19 @@ function uninstallTool(toolId, repoRoot) {
       removeManagedFile(path.join(homeDir, '.copilot', 'AGENTS.md'));
       break; // story: e71s02
   }
+}
+
+// Remove p only when it is a symlink that points exactly at target. Used to migrate a
+// link an older installer left at a path another host now owns, without touching that
+// host's own link or a user-owned entry (BUG-2026-12-20-gemini-agy-install-path-clash).
+function removeLinkIfPointsTo(p, target) {
+  try {
+    if (fs.lstatSync(p).isSymbolicLink() && fs.readlinkSync(p) === target) {
+      fs.unlinkSync(p);
+      return true;
+    }
+  } catch (_) { /* absent: nothing to migrate */ }
+  return false;
 }
 
 function removeSymlink(p) {

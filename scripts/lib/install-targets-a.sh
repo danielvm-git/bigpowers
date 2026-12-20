@@ -69,10 +69,22 @@ uninstall_claude() {
 
 GEMINI_CONFIG_DIR="$HOME/.gemini"
 GEMINI_EXT_SRC="$REPO_ROOT/.gemini/extensions/bigpowers"
-GEMINI_EXT_DST="$GEMINI_CONFIG_DIR/config/plugins/bigpowers"
+# Gemini CLI loads extensions from ~/.gemini/extensions. Antigravity owns
+# ~/.gemini/config/plugins/bigpowers, where Gemini used to install
+# (BUG-2026-12-20-gemini-agy-install-path-clash).
+GEMINI_EXT_DST="$GEMINI_CONFIG_DIR/extensions/bigpowers"
+GEMINI_LEGACY_DST="$GEMINI_CONFIG_DIR/config/plugins/bigpowers"
 GEMINI_HOOKS_SRC="$GEMINI_EXT_SRC/hooks"
 GEMINI_HOOKS_DIR="$GEMINI_CONFIG_DIR/hooks"
 GEMINI_SETTINGS="$GEMINI_CONFIG_DIR/settings.json"
+
+# Remove the old Gemini link at the Antigravity path, only when it points at Gemini's source.
+remove_gemini_legacy_link() {
+  if [[ -L "$GEMINI_LEGACY_DST" && "$(readlink "$GEMINI_LEGACY_DST")" == "$GEMINI_EXT_SRC" ]]; then
+    echo "  Migrating: removing old Gemini link $GEMINI_LEGACY_DST"
+    run rm "$GEMINI_LEGACY_DST"
+  fi
+}
 
 install_gemini() {
   echo ""
@@ -81,6 +93,7 @@ install_gemini() {
     echo "  WARNING: $GEMINI_EXT_SRC not found — run sync-skills.sh first"
     return
   fi
+  remove_gemini_legacy_link
   link "$GEMINI_EXT_SRC" "$GEMINI_EXT_DST"
 
   echo "Gemini CLI Hooks → $GEMINI_HOOKS_DIR/"
@@ -117,6 +130,7 @@ uninstall_gemini() {
   echo ""
   echo "Gemini CLI → removing management from $GEMINI_CONFIG_DIR/"
   unlink_if_managed "$GEMINI_EXT_DST" "$REPO_ROOT/"
+  remove_gemini_legacy_link
   if [[ -d "$GEMINI_HOOKS_DIR" ]]; then
     unlink_if_managed "$GEMINI_HOOKS_DIR/session-start" "$REPO_ROOT/"
     unlink_if_managed "$GEMINI_HOOKS_DIR/run-hook.cmd" "$REPO_ROOT/"
