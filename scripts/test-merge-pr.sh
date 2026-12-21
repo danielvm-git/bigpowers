@@ -17,7 +17,8 @@ OUT=""
 CODE=0
 
 ok() { echo "  PASS $1"; pass_count=$((pass_count + 1)); }
-bad() { echo "  FAIL $1 ($2)"; fail_count=$((fail_count + 1)); }
+FAILED=""
+bad() { echo "  FAIL $1 ($2)"; fail_count=$((fail_count + 1)); FAILED="$FAILED"$'\n'"  - $1: $(printf '%s' "$2" | tr '\n' ' ' | cut -c1-240)"; }
 
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
@@ -170,7 +171,10 @@ ci_lock_tests() {
 }
 
 section_header() { echo "=== $1 ==="; }
-finish() { echo ""; echo "=== Summary: $pass_count passed, $fail_count failed ==="; [ "$fail_count" -eq 0 ]; exit $?; }
+# The failed cases are listed again right before the summary: a CI log that keeps only the last
+# lines of this test still names them.
+summary() { [ -z "$FAILED" ] || { echo ""; echo "Failed cases:$FAILED"; }; echo ""; echo "=== Summary: $pass_count passed, $fail_count failed ==="; }
+finish() { summary; [ "$fail_count" -eq 0 ]; exit $?; }
 
 case "$ONLY" in
   --checks-gate) section_header "merge-pr checks gate (e94s02)"; checks_gate_tests; finish ;;
