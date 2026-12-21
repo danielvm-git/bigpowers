@@ -427,3 +427,187 @@ cases:
   - command: bash scripts/merge-pr.sh 5 --dry-run | cat
     verdict: allow
     why: 'round 1: the sanctioned script piped'
+  # --- review round 2 (PR 275) ----------------------------------------------
+  - command: "$'\\x67h' pr merge 1"
+    verdict: block
+    why: "round 2: ANSI-C hex escape spells gh (hooks fast path)"
+  - command: "$'\\147\\150' pr merge 1"
+    verdict: block
+    why: "round 2: ANSI-C octal escape spells gh"
+  - command: "g$'\\x68' pr merge 1"
+    verdict: block
+    why: "round 2: half the word in an ANSI-C escape"
+  - command: "$'\\x67it' push -f origin feat"
+    verdict: block
+    why: "round 2: ANSI-C escape spells git"
+  - command: "gi$'\\x74' reset --hard"
+    verdict: block
+    why: "round 2: ANSI-C escape ends the word git"
+  - command: "g\\\nh pr merge 1"
+    verdict: block
+    why: "round 2: a line continuation inside gh"
+  - command: "gi\\\nt push -f origin feat"
+    verdict: block
+    why: "round 2: a line continuation inside git"
+  - command: "gh pr $\"merge\" 1"
+    verdict: block
+    why: "round 2: a $\"...\" locale string is a double-quoted string"
+  - command: "bash -c 'gh pr $\"merge\" 1'"
+    verdict: block
+    why: "round 2: a $\"...\" string in a -c payload"
+  - command: "git reset $\"--hard\""
+    verdict: block
+    why: "round 2: a $\"...\" string holds the flag"
+  - command: "bash <<<'gh pr merge 1'"
+    verdict: block
+    why: "round 2: a here-string glued to its text"
+  - command: "bash <<<\"gh pr merge 1\""
+    verdict: block
+    why: "round 2: a double-quoted here-string glued to its text"
+  - command: "bash<<<'gh pr merge 1'"
+    verdict: block
+    why: "round 2: shell, here-string and text glued"
+  - command: ". /dev/stdin <<< 'gh pr merge 1'"
+    verdict: block
+    why: "round 2: source reading a here-string"
+  - command: "source /dev/stdin <<<'git reset --hard'"
+    verdict: block
+    why: "round 2: source reading a glued here-string"
+  - command: "git --no-advice reset --hard"
+    verdict: block
+    why: "round 2: a global option missing from the known list"
+  - command: "git --attr-source=HEAD push -f origin x"
+    verdict: block
+    why: "round 2: an unknown global option with a value"
+  - command: "git --no-lazy-fetch push --force origin x"
+    verdict: block
+    why: "round 2: another unknown global option"
+  - command: "git -c alias.nuke='reset --hard' nuke"
+    verdict: block
+    why: "round 2: an alias set with -c runs reset --hard"
+  - command: "git -c alias.p='push --force' p origin x"
+    verdict: block
+    why: "round 2: an alias set with -c force-pushes"
+  - command: "git -c alias.m='!gh pr merge 1' m"
+    verdict: block
+    why: "round 2: a shell alias set with -c merges"
+  - command: "git -c Alias.x=status x"
+    verdict: block
+    why: "round 2: config keys ignore case"
+  - command: "git config alias.m '!gh pr merge 1'"
+    verdict: block
+    why: "round 2: writing an alias"
+  - command: "git config --get alias.co"
+    verdict: allow
+    why: "round 2: reading an alias"
+  - command: "git -c core.pager=cat log -1"
+    verdict: allow
+    why: "round 2: a harmless -c option"
+  - command: "gh api graphql -f query='mutation{mergeBranch(input:{repositoryId:\"R\",base:\"main\",head:\"x\"}){clientMutationId}}'"
+    verdict: block
+    why: "round 2: the GraphQL branch merge"
+  - command: "gh api -X PUT repos/o/r/pulls/1/merge#x"
+    verdict: block
+    why: "round 2: a URL fragment after the merge endpoint"
+  - command: "gh api --method=PUT repos/o/r/pulls/1/merge#"
+    verdict: block
+    why: "round 2: an empty URL fragment"
+  - command: "gh api -X PUT repos/o/r/pulls/1//merge"
+    verdict: block
+    why: "round 2: a doubled slash"
+  - command: "gh api -X PUT repos/o/r/pulls/1/%6Derge"
+    verdict: block
+    why: "round 2: a percent-encoded letter"
+  - command: "gh api -X PUT repos/o/r/pulls/1/./merge"
+    verdict: block
+    why: "round 2: a dot segment"
+  - command: "gh api -X PUT REPOS/o/r/PULLS/1/MERGE"
+    verdict: block
+    why: "round 2: upper case"
+  - command: "gh api repos/o/r/pulls/1/files"
+    verdict: allow
+    why: "round 2: a read of the PR files"
+  - command: "gh pr merge 1 -sb --help"
+    verdict: block
+    why: "round 2: -sb takes --help as the body"
+  - command: "gh pr merge 1 -sb --disable-auto"
+    verdict: block
+    why: "round 2: -sb takes --disable-auto as the body"
+  - command: "gh pr merge 1 -st --help"
+    verdict: block
+    why: "round 2: -st takes --help as the subject"
+  - command: "gh pr merge 1 -dF --help"
+    verdict: block
+    why: "round 2: -dF takes --help as the body file"
+  - command: "gh pr merge 1 -sA --help"
+    verdict: block
+    why: "round 2: -sA takes --help as the author email"
+  - command: "gh pr merge 1 -s --help"
+    verdict: allow
+    why: "round 2: --help in flag position after a bare cluster"
+  - command: "{gh,pr,merge,1}"
+    verdict: block
+    why: "round 2: brace expansion"
+  - command: "env -S 'gh pr merge 1'"
+    verdict: block
+    why: "round 2: env -S splits its string into a command"
+  - command: "env -S'git reset --hard'"
+    verdict: block
+    why: "round 2: env -S glued to its string"
+  - command: "fish -c 'gh pr merge 1'"
+    verdict: block
+    why: "round 2: fish -c"
+  - command: "script -qc 'gh pr merge 1' /dev/null"
+    verdict: block
+    why: "round 2: script -c"
+  - command: "bash -c 'bash -c \"bash -c \\\"bash -c \\\\\\\"gh pr merge 1\\\\\\\"\\\"\"'"
+    verdict: block
+    why: "round 2: payloads nested past the depth limit"
+  - command: "bash -c 'bash -c \"echo hi\"'"
+    verdict: allow
+    why: "round 2: harmless nested payloads"
+  - command: "git checkout -- ./"
+    verdict: block
+    why: "round 2: ./ is the whole tree"
+  - command: "git checkout -- :/"
+    verdict: block
+    why: "round 2: :/ is the whole tree"
+  - command: "git checkout HEAD -- '*'"
+    verdict: block
+    why: "round 2: * is the whole tree"
+  - command: "git restore :/"
+    verdict: block
+    why: "round 2: restore of the whole tree from the top"
+  - command: "git restore ./"
+    verdict: block
+    why: "round 2: restore of ./"
+  - command: "git switch -f main"
+    verdict: block
+    why: "round 2: switch -f discards local changes"
+  - command: "git switch --discard-changes main"
+    verdict: block
+    why: "round 2: switch --discard-changes"
+  - command: "git push --mirror origin"
+    verdict: block
+    why: "round 2: --mirror force-updates and deletes remote refs"
+  - command: "git checkout -- ./src"
+    verdict: allow
+    why: "round 2: one folder, not the whole tree"
+  - command: "git switch -c feat/x"
+    verdict: allow
+    why: "round 2: a new branch"
+  - command: "true; git push origin main"
+    verdict: block
+    why: "round 2: a push to main after another command"
+  - command: "cd . && git push origin HEAD:main"
+    verdict: block
+    why: "round 2: HEAD:main after cd"
+  - command: "git push origin HEAD:refs/heads/main"
+    verdict: block
+    why: "round 2: a full ref name of main"
+  - command: "git push origin --delete main"
+    verdict: block
+    why: "round 2: deleting main"
+  - command: "git push origin feat/main-fix"
+    verdict: allow
+    why: "round 2: a branch name that contains main"
