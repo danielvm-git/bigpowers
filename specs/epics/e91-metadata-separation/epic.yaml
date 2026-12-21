@@ -31,14 +31,14 @@ stories:
     tags: ["story: e91s01"]
   - id: e91s02
     title: "ADR — metadata: block vs sidecar"
-    status: todo
+    status: done
     bcps: 2
     description: >
       Decide the canonical metadata carrier (Agent Skills `metadata:` field vs a
       sidecar skill.meta.yaml) and record it in specs/adr/.
     files:
       - specs/adr/
-    verify: test -f specs/adr/0008-skill-metadata.md
+    verify: test -f specs/adr/0009-skill-metadata.md
     tags: ["story: e91s02"]
   - id: e91s03
     title: migrate sources + readers to the metadata carrier

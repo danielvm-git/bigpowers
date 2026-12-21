@@ -1,7 +1,7 @@
 id: e52
 formerly: e93
 title: "MCP integration profile — one config source projected per host"
-status: in_progress
+status: done
 wsjf: 6.0
 bcps: 8
 mode: capsule
@@ -29,17 +29,17 @@ stories:
     tags: ["story: e52s01"]
   - id: e52s02
     title: ADR — MCP config ownership
-    status: todo
+    status: done
     bcps: 1
     description: >
       Record the MCP file ownership decision in specs/adr/ so it is not re-litigated.
     files:
       - specs/adr/
-    verify: test -f specs/adr/0009-mcp-config-ownership.md
+    verify: test -f specs/adr/0010-mcp-config-ownership.md
     tags: ["story: e52s02"]
   - id: e52s03
     title: profile file + per-host projection
-    status: todo
+    status: done
     bcps: 3
     description: >
       One .bigpowers/mcp.profile.yaml projected to .mcp.json (OMP/Claude) and
@@ -52,7 +52,7 @@ stories:
     tags: ["story: e52s03"]
   - id: e52s04
     title: dual-install smoke test
-    status: todo
+    status: done
     bcps: 2
     description: >
       Prove bigpowers-mcp starts from both an installed package and an OMP plugin;

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // story: e38s08
 // story: e83s02
+// story: e50s03
 // bigpowers CLI — detects install state, runs setup on demand.
 // No npm lifecycle scripts needed → bypasses npm v10+ allow-scripts gate.
 
@@ -142,6 +143,14 @@ if (cmd === 'status') {
   process.exit(0);
 }
 
+if (cmd === 'doctor') {
+  // Self-diagnose host integration defects; exit code is the doctor's (e50s03).
+  const { status } = require('child_process').spawnSync(
+    process.execPath, [path.join(ROOT, 'scripts', 'lib', 'doctor.js'), ROOT, ...process.argv.slice(3)],
+    { stdio: 'inherit' });
+  process.exit(status ?? 1);
+}
+
 if (cmd === '--help' || cmd === '-h' || cmd === 'help') {
   console.log(`
 bigpowers — agent skills for spec-driven, test-first development
@@ -151,6 +160,7 @@ Commands:
   bigpowers init     Provision the CURRENT project: scripts/ link + specs/ scaffolding (run per project)
   bigpowers update   Fetch the latest release (global installs) + re-sync and refresh symlinks
   bigpowers status   Show installed version and skill count (warns if a newer release exists)
+  bigpowers doctor   Diagnose install channels, skill links, frontmatter and MCP config (--json)
   bigpowers help     This message
 
 Non-interactive (no TTY: agents, CI, a pipe on stdin):
@@ -166,7 +176,7 @@ command to run. bigpowers update never prompts at all.
 // Default: check state and guide
 if (isInstalled()) {
   console.log(`bigpowers v${readPackageVersion(ROOT)} — already installed.`);
-  console.log('Commands: bigpowers {setup|update|status|help}');
+  console.log('Commands: bigpowers {setup|update|status|doctor|help}');
 } else {
   console.log(`🚀 bigpowers v${readPackageVersion(ROOT)} — skills not yet installed.`);
   console.log('   Run: bigpowers setup');

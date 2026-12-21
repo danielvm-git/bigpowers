@@ -26,7 +26,7 @@ stories:
     title: "Create scripts/trace-stories.sh — deterministic coverage matrix builder"
     spec: e38s01-trace-matrix-builder.md
     tasks: e38s01-tasks.yaml
-    status: todo
+    status: done
     description: |
       Parse specs/release-plan.yaml + specs/execution-status.yaml → grep for story: tags in
       codebase → cross-reference → produce coverage matrix.
@@ -40,7 +40,7 @@ stories:
     title: "Integrate trace-stories.sh into build-epic Step 8 (verify phase)"
     spec: e38s02-build-epic-integration.md
     tasks: e38s02-tasks.yaml
-    status: todo
+    status: done
     description: |
       Add trace-stories.sh invocation to build-epic SKILL.md Step 8 so every epic
       completion automatically generates the trace matrix. Run before verify-work.
@@ -49,7 +49,7 @@ stories:
     title: "Add trace-stories.sh --strict to CI gate (sync-skills.yml)"
     spec: e38s03-ci-gate.md
     tasks: e38s03-tasks.yaml
-    status: todo
+    status: done
     description: |
       Add a CI step that runs scripts/trace-stories.sh --strict --json on push.
       Fails CI if P0 stories have no code tags. Uploads traceability-matrix.json as
@@ -59,7 +59,7 @@ stories:
     title: "Create scripts/check-blind-spots.sh — heuristic quality detector"
     spec: e38s04-blind-spots-detector.md
     tasks: e38s04-tasks.yaml
-    status: todo
+    status: done
     description: |
       Structural quality checks beyond percentage coverage (TEA-inspired):
       - verify-gap: story done but no verify command executed
@@ -75,7 +75,7 @@ stories:
     title: "Integrate check-blind-spots.sh into verify-work Phase 3"
     spec: e38s05-verify-work-integration.md
     tasks: e38s05-tasks.yaml
-    status: todo
+    status: done
     description: |
       Run blind-spot checks during verification. Surface findings in verify-work report.
       HIGH severity findings block the verify-work PASS gate.
@@ -84,7 +84,7 @@ stories:
     title: "Create gate-trace skill — deterministic quality gate before release"
     spec: e38s06-gate-trace-skill.md
     tasks: e38s06-tasks.yaml
-    status: todo
+    status: done
     description: |
       New skill directory: skills/gate-trace/SKILL.md.
       Reads specs/traceability-matrix.json + specs/blind-spots.json.
@@ -103,7 +103,7 @@ stories:
     title: "Wire gate-trace into release-branch pre-PR gate"
     spec: e38s07-release-branch-gate.md
     tasks: e38s07-tasks.yaml
-    status: todo
+    status: done
     description: |
       Add gate-trace invocation to release-branch SKILL.md before PR creation.
       FAIL blocks merge. CONCERNS requires explicit human override in state.yaml.
@@ -112,7 +112,7 @@ stories:
     title: "Update CLAUDE.md and CONVENTIONS.md with traceability mandate"
     spec: e38s08-traceability-mandate.md
     tasks: e38s08-tasks.yaml
-    status: todo
+    status: done
     description: |
       Add traceability mandate to CONVENTIONS.md under Agent Workflow Mandates:
       "Traceability Mandate: Every story MUST have at least one // story: eNNsNN tag
@@ -123,7 +123,7 @@ stories:
     title: "Write docs/references/traceability-gate.md — architecture & operator guide"
     spec: e38s09-traceability-guide.md
     tasks: e38s09-tasks.yaml
-    status: todo
+    status: done
     description: |
       Reference doc explaining the three-tier architecture (matrix → blind-spots → gate),
       the oracle resolution tiers, heuristic blind-spot catalog, gate decision rules,

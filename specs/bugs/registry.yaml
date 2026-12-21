@@ -783,7 +783,7 @@ bugs:
     risk_level: "low"
     commit_message: "fix(ci): remove live docker daemon requirement from e58s07 story verify"
   - id: BUG-2026-11-03-story-verify-e58-eval-flake
-    status: open
+    status: resolved
     severity: high
     scope: ci / story-verify
     title: "story-verify goes red on main for e58s01/e58s02/e58s03 on an intermittent failure inside test_ab_eval.py that does not reproduce locally"
@@ -958,7 +958,7 @@ bugs:
     risk_level: "medium"
     commit_message: "fix(setup): render skills at publish time, not on every install"
   - id: BUG-2026-12-08-blind-spots-status-parser-vacuous
-    status: open
+    status: fixed
     severity: medium
     scope: check-blind-spots
     title: "check-blind-spots never reads story status, so 4 of its 7 checks (verify-gap, test-gap, epic-orphan, bootstrap-testless) can never fire"
@@ -1017,6 +1017,16 @@ bugs:
     approach: "Found while porting to Node; the port builds the report text and writes it with the atomic writer, as the code meant to"
     risk_level: "low"
     commit_message: "fix(scripts): run-benchmark writes its report (was a NameError); port to Node"
+  - id: BUG-2026-12-20-done-stories-missing-verify-evidence
+    status: open
+    severity: medium
+    scope: verify-work / evidence
+    title: "331 done stories have no specs/verifications/<id>-verify.yaml, which verify-work's HARD GATE requires; gate-trace now blocks on them"
+    file: bugs/BUG-2026-12-20-done-stories-missing-verify-evidence.md
+    files_changed: "(none yet)"
+    approach: "Backfill evidence for the 54 live-capsule stories by re-running their verify commands; baseline the 277 archived stories in one dated file that blind-spots reads, so only new gaps fire"
+    risk_level: "low"
+    commit_message: "fix(verify): backfill or baseline verify evidence for done stories"
   - id: BUG-2026-12-20-gemini-agy-install-path-clash
     status: resolved
     severity: medium
@@ -1177,3 +1187,13 @@ bugs:
     approach: "Publish without committing back: drop @semantic-release/git and @semantic-release/changelog; the version is stamped in the CI workspace for the npm package; a gate fails if a plugin that writes to the branch returns"
     risk_level: "high"
     commit_message: "fix(release): publish without committing back to main"
+  - id: BUG-2026-12-21-skill-effort-not-host-values
+    status: open
+    severity: low
+    scope: skills / frontmatter
+    title: "All 80 skills set effort: standard or light, which are not Claude Code effort values (low, medium, high, xhigh, max), so the field Claude Code acts on carries bigpowers' own tiers"
+    file: bugs/BUG-2026-12-21-skill-effort-not-host-values.md
+    files_changed: "(none yet)"
+    approach: "Per ADR-0009: move the tier to metadata.bigpowers-effort and project host values in rendered copies (e91s03)"
+    risk_level: "low"
+    commit_message: "fix(skills): project host effort values instead of bigpowers tiers"

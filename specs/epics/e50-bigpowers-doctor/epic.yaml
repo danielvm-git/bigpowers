@@ -1,7 +1,7 @@
 id: e50
 formerly: e92
 title: "bigpowers doctor — self-diagnose host integration defects"
-status: in_progress
+status: done
 wsjf: 7.0
 bcps: 8
 mode: capsule
@@ -42,7 +42,7 @@ stories:
     tags: ["story: e50s02"]
   - id: e50s03
     title: doctor CLI skeleton + registry of checks
-    status: todo
+    status: done
     bcps: 2
     description: >
       A single bigpowers doctor command that runs every check, prints a short
@@ -54,7 +54,7 @@ stories:
     tags: ["story: e50s03"]
   - id: e50s04
     title: frontmatter + MCP placement checks in doctor
-    status: todo
+    status: done
     bcps: 2
     description: >
       Fold the frontmatter strictness and the mcp-adapter.json vs mcp.json key

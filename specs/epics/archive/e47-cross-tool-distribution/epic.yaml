@@ -37,6 +37,7 @@ source: |
 
 stories:
   - id: e47s01
+    status: done
     bcp: 3
     title: "install.sh — global pi coverage (install_pi/uninstall_pi) + remove broken OpenCode step"
     verify: bash scripts/install.sh --dry-run | grep -q 'pi →' && ! bash scripts/install.sh --dry-run | grep -qi 'opencode.json' && echo OK
@@ -66,6 +67,7 @@ stories:
           symlinks, leaving any user-authored pi skills untouched.
 
   - id: e47s02
+    status: done
     bcp: 3
     title: "seed-conventions — optional per-project local wiring for Cursor + OpenCode"
     verify: grep -qi 'local tool wiring' skills/seed-conventions/SKILL.md && grep -qi 'opencode.json' skills/seed-conventions/REFERENCE.md && echo OK
@@ -87,6 +89,7 @@ stories:
       AND opting out leaves the standard seed output unchanged.
 
   - id: e47s03
+    status: done
     bcp: 1
     title: "docs — skill-catalog vs instruction-only distinction in agent-config reference"
     verify: grep -qi 'skill-catalog' docs/references/agent-config-files-and-okf.md && echo OK
@@ -106,6 +109,7 @@ stories:
           latter get no per-skill distribution mechanism.
 
   - id: e47s04
+    status: done
     bcp: 2
     title: "verify-install.sh — manual verification harness for install + seed wiring"
     verify: test -f scripts/verify-install.sh && bash scripts/verify-install.sh && echo OK

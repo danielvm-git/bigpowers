@@ -1,4 +1,5 @@
 // story: e32s06
+// story: e52s04
 // Spawns bigpowers-mcp from the shipped .mcp.json the way each host expands it
 // (#123, #168). Verifies Node resolves @modelcontextprotocol/sdk from the root
 // package graph and the server reaches its startup log line without
@@ -9,7 +10,8 @@ import { spawn } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const repoRoot = dirname(dirname(fileURLToPath(import.meta.url)));
+// MCP_SMOKE_ROOT points the smoke at a staged copy of the npm package (e52s04).
+const repoRoot = process.env.MCP_SMOKE_ROOT || dirname(dirname(fileURLToPath(import.meta.url)));
 const manifest = JSON.parse(readFileSync(join(repoRoot, ".mcp.json"), "utf8")) as {
   mcpServers?: Record<string, { args?: string[]; cwd?: string }>;
 };

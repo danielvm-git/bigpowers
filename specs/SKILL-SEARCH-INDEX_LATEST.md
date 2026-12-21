@@ -64,7 +64,7 @@ Regenerate: `bash scripts/build-skill-index.sh`
 | scope-work | sonnet | "PLANNING SPINE STEP 1 of 3 — Scope the work: define what is in and out of scope and save as specs/product/SCOPE_LATEST.yaml. Use before slice-tasks or plan-release on any new initiative. Not a subs |
 | search-skills | haiku | Find the right bigpowers skill from natural-language intent using a local lexical index over SKILL.md frontmatter. Use when unsure which skill to invoke, or at start of research-first. |
 | security-review | sonnet | > |
-| seed-conventions | sonnet | Generate CLAUDE.md and CONVENTIONS.md for a brand-new project through a brief interview, and create the specs/ directory with evolved bigpowers structure (product/, tech-architecture/, verifications/, |
+| seed-conventions | sonnet | Generate AGENTS.md (with CLAUDE.md and GEMINI.md symlinks) and CONVENTIONS.md for a brand-new project through a brief interview, and create the specs/ directory with evolved bigpowers structure (produ |
 | session-state | haiku | Track implementation decisions and progress in specs/state.yaml to prevent context rot. Use at the start of a session to load context, and whenever a significant decision is made or a milestone is rea |
 | setup-environment | haiku | Pre-install dependencies and configure tools before development work begins. Use at session start on a fresh clone, before kickoff-branch, or when user says setup environment or install deps. |
 | simple-english | sonnet | Write or rewrite technical text with the rules of ASD-STE100 Simplified Technical English so the result is clear, unambiguous, and free of AI slop. Use for documentation, READMEs, runbooks, procedures |

@@ -434,9 +434,9 @@ development_status:
   e83s03: done
   e83s04: done
   e83s05: done
-  e84: backlog
+  e84: done
   e84s01: done
-  e84s02: backlog
+  e84s02: done
   e85: deferred
   e85s01: backlog
   e85s02: backlog
@@ -464,24 +464,24 @@ development_status:
   e90: in_progress
   e90s01: done
   e90s02: done
-  e90s03: backlog
+  e90s03: done
   e90s04: backlog
   e90s05: backlog
   e91: in_progress
   e91s01: done
-  e91s02: backlog
+  e91s02: done
   e91s03: backlog
   e91s04: backlog
-  e50: in_progress
+  e50: done
   e50s01: done
   e50s02: done
-  e50s03: backlog
-  e50s04: backlog
-  e52: in_progress
+  e50s03: done
+  e50s04: done
+  e52: done
   e52s01: done
-  e52s02: backlog
-  e52s03: backlog
-  e52s04: backlog
+  e52s02: done
+  e52s03: done
+  e52s04: done
   e94: done
   e94s01: done
   e94s02: done
@@ -854,7 +854,7 @@ epics:
     wsjf: 6.0
     total_bcps: 47
   e84:
-    status: backlog
+    status: done
     title: 'AGENTS.md First — One Harness-Neutral Instruction File'
     wsjf: 10.5
     total_bcps: 36
@@ -894,12 +894,12 @@ epics:
     wsjf: 7.0
     total_bcps: 8
   e50:
-    status: in_progress
+    status: done
     title: "bigpowers doctor — self-diagnose host integration defects"
     wsjf: 7.0
     total_bcps: 8
   e52:
-    status: in_progress
+    status: done
     title: "MCP integration profile — one config source projected per host"
     wsjf: 6.0
     total_bcps: 8
@@ -3854,12 +3854,12 @@ stories:
     tasks_failing: 0
     risk_max: P2
   e84s02:
-    status: backlog
+    status: done
     title: 'seed-conventions writes AGENTS.md-first by default'
     bcps: 22
     epic: e84
     tasks_total: 3
-    tasks_passing: 0
+    tasks_passing: 3
     tasks_failing: 0
     risk_max: P2
   e85s01:
@@ -4016,7 +4016,7 @@ stories:
     bcps: 2
     epic: e90
   e90s03:
-    status: backlog
+    status: done
     title: "distribution-targets.yaml schema + validation"
     bcps: 2
     epic: e90
@@ -4036,7 +4036,7 @@ stories:
     bcps: 2
     epic: e91
   e91s02:
-    status: backlog
+    status: done
     title: "ADR — metadata: block vs sidecar"
     bcps: 2
     epic: e91
@@ -4061,12 +4061,12 @@ stories:
     bcps: 2
     epic: e50
   e50s03:
-    status: backlog
+    status: done
     title: "doctor CLI skeleton + registry of checks"
     bcps: 2
     epic: e50
   e50s04:
-    status: backlog
+    status: done
     title: "frontmatter + MCP placement checks in doctor"
     bcps: 2
     epic: e50
@@ -4076,17 +4076,17 @@ stories:
     bcps: 2
     epic: e52
   e52s02:
-    status: backlog
+    status: done
     title: "ADR — MCP config ownership"
     bcps: 1
     epic: e52
   e52s03:
-    status: backlog
+    status: done
     title: "profile file + per-host projection"
     bcps: 3
     epic: e52
   e52s04:
-    status: backlog
+    status: done
     title: "dual-install smoke test"
     bcps: 2
     epic: e52

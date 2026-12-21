@@ -1,6 +1,6 @@
 story_id: e84s02
 title: seed-conventions writes AGENTS.md-first by default
-status: todo
+status: done
 bcps: 22
 tasks:
 - id: 1
@@ -9,15 +9,15 @@ tasks:
   verify: grep -q -- '--claude-only' skills/seed-conventions/SKILL.md && grep -qiE 'AGENTS\.md.*by default|by default.*AGENTS\.md'
     skills/seed-conventions/SKILL.md && bash scripts/run-skill-verify.sh skills/seed-conventions
   risk: P2
-  status: todo
+  status: done
 - id: 2
   description: Add the CLAUDE.local.md warning and the migrate-existing-CLAUDE.md step
   verify: grep -q 'CLAUDE.local.md' skills/seed-conventions/REFERENCE.md
   risk: P2
-  status: todo
+  status: done
 - id: 3
   description: 'Update the Claude Code row: agents-md mod, instructionFiles modes, 2.1.277'
   verify: grep -q 'instructionFiles' docs/references/agent-config-files-and-okf.md && grep -q '2.1.277'
     docs/references/agent-config-files-and-okf.md
   risk: P2
-  status: todo
+  status: done

@@ -147,6 +147,16 @@ GOLDEN_GATES=(
   # is merged with `gh pr merge`, so the rule was enforced only on the solo-local
   # path. This gate covers the commits a change introduces.
   "no-ai-coauthors:bash tests/test-no-ai-coauthors.sh:false"
+  # Story done-ness must agree between epic.yaml and execution-status.yaml; 79 stories
+  # in 16 done epics had drifted (BUG-001 class, story level).
+  "story-status-drift:bash tests/test-story-status-drift.sh:false"
+  # One owner and one path per host in distribution-targets.yaml, matching what installGlobal()
+  # writes (e90s03, GH #214).
+  "distribution-targets:bash tests/test-validate-distribution-targets.sh:false"
+  # bigpowers doctor: failing checks exit 1 with a fix line; MCP misplacement warns (e50s03/s04).
+  "doctor:bash tests/test-doctor.sh:false"
+  # .mcp.json is generated from .bigpowers/mcp.profile.yaml and must not drift (e52s03, ADR-0010).
+  "mcp-profile:bash tests/test-generate-mcp-config.sh:false"
   # The runner itself: failing output is shown, skips are named and reasoned.
   "golden-gate-runner:bash scripts/test-golden-gate-runner.sh:false"
   # Pipefail SIGPIPE races: fix shapes hold, git output never feeds grep -q/head.

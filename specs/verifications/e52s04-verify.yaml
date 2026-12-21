@@ -1,0 +1,27 @@
+story_id: e52s04
+epic_id: e52
+verified_at: '2026-12-21T01:17:46Z'
+risk: P2
+mode: capsule
+terminal_verdict:
+  command: bash scripts/validate-mcp-package.sh
+  exit_code: 0
+  stdout: |
+    --- [MCP] shipped .mcp.json OMP compatibility ---
+    ok  : .mcp.json does not reference workspaceFolder
+    ok  : .mcp.json references OMP_PLUGIN_ROOT for plugin installs
+    ok  : .mcp.json OMP_PLUGIN_ROOT references carry a :- default
+    --- [MCP] root runtime dependencies ---
+    ok  : root dependencies include @modelcontextprotocol/sdk
+    ok  : root dependencies include unified
+    ok  : root dependencies include remark-parse
+    ok  : root dependencies include zod
+    --- [MCP] built server entry ---
+    ok  : bigpowers-mcp/build/index.js exists
+    --- [MCP] runtime load smoke (scripts/mcp-smoke.ts) ---
+    ok  : MCP server loads from simulated OMP plugin root
+    --- [MCP] installed package smoke (e52s04) ---
+    ok  : MCP server starts from the installed package file set (omp + claude-code)
+    ---
+    MCP package validation passed
+notes: 'Mutation check: adding bigpowers-mcp/build/ to .npmignore turns the installed package smoke red.'

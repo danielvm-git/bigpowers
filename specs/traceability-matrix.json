@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T02:18:50.035000+00:00",
+  "generated_at": "2026-12-21T19:00:14.203000+00:00",
   "matrix_version": "1.0",
   "stories": [
     {
@@ -2052,6 +2052,36 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/verifications/REVIEW-e94-round1.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/verifications/REVIEW-e94-round2.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/verifications/REVIEW-e94-round3.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/verifications/REVIEW-e94-round4.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/verifications/REVIEW-e94-round5.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/verifications/steps/and-i-should-enforce-a-two-stage-review-gate.sh",
           "line": 0,
           "confidence": "medium",
@@ -2112,7 +2142,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 39
+      "link_count": 44
     },
     {
       "id": "e45s08",
@@ -3336,6 +3366,18 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/bugs/BUG-2026-12-20-done-stories-missing-verify-evidence.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-20-done-stories-missing-verify-evidence.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/epics/archive/e26-security-review/e26s05-verify-work-integration.md",
           "line": 0,
           "confidence": "medium",
@@ -3384,7 +3426,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 28
+      "link_count": 30
     },
     {
       "id": "e45s14",
@@ -3774,6 +3816,36 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/verifications/REVIEW-e94-round1.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/verifications/REVIEW-e94-round2.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/verifications/REVIEW-e94-round3.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/verifications/REVIEW-e94-round4.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/verifications/REVIEW-e94-round5.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/verifications/steps/and-i-should-enforce-a-two-stage-review-gate.sh",
           "line": 0,
           "confidence": "medium",
@@ -3816,7 +3888,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 31
+      "link_count": 36
     },
     {
       "id": "e45s18",
@@ -5581,7 +5653,7 @@
         },
         {
           "file": ".cline/skills/seed-conventions/SKILL.md",
-          "line": 124,
+          "line": 134,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -5593,7 +5665,7 @@
         },
         {
           "file": ".codebuddy/skills/seed-conventions/SKILL.md",
-          "line": 124,
+          "line": 134,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -5605,7 +5677,7 @@
         },
         {
           "file": ".codex/skills/seed-conventions/SKILL.md",
-          "line": 124,
+          "line": 134,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -5617,7 +5689,7 @@
         },
         {
           "file": ".copilot/skills/seed-conventions/SKILL.md",
-          "line": 124,
+          "line": 134,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -5629,7 +5701,7 @@
         },
         {
           "file": ".gemini/extensions/bigpowers/commands/prompts/seed-conventions.md",
-          "line": 123,
+          "line": 133,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -5641,7 +5713,7 @@
         },
         {
           "file": ".gemini/extensions/bigpowers/skills/seed-conventions/SKILL.md",
-          "line": 125,
+          "line": 135,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -5653,7 +5725,7 @@
         },
         {
           "file": ".kilocode/rules/seed-conventions.md",
-          "line": 124,
+          "line": 134,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -5665,7 +5737,7 @@
         },
         {
           "file": ".opencode/skills/seed-conventions/SKILL.md",
-          "line": 124,
+          "line": 134,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -5677,7 +5749,7 @@
         },
         {
           "file": ".pi/prompts/seed-conventions.md",
-          "line": 123,
+          "line": 133,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -5695,7 +5767,7 @@
         },
         {
           "file": ".pi/skills/seed-conventions/SKILL.md",
-          "line": 124,
+          "line": 134,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -5707,7 +5779,7 @@
         },
         {
           "file": ".qwen/skills/seed-conventions/SKILL.md",
-          "line": 124,
+          "line": 134,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -5719,7 +5791,7 @@
         },
         {
           "file": ".trae/skills/seed-conventions/SKILL.md",
-          "line": 124,
+          "line": 134,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -5731,13 +5803,13 @@
         },
         {
           "file": ".windsurf/rules/seed-conventions.md",
-          "line": 124,
+          "line": 134,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": "docs/templates/AGENTS.md",
-          "line": 2,
+          "line": 3,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -9618,6 +9690,42 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/bugs/BUG-2026-12-21-guard-branch-switch-in-command.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-config-command-values.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-git-runner-commands.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-redirect-ampersand-splits.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-redirect-word-hides-subcommand.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-omp-guard-handler-throws.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/epics/archive/e39-knowledge-graph/e39s04-okf-skills-wiki.md",
           "line": 0,
           "confidence": "medium",
@@ -9654,7 +9762,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 39
+      "link_count": 45
     },
     {
       "id": "e48s02",
@@ -9834,6 +9942,48 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/bugs/BUG-2026-12-21-guard-branch-switch-in-command.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-config-command-values.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-git-runner-commands.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-git-runner-commands.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-redirect-ampersand-splits.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-redirect-word-hides-subcommand.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-omp-guard-handler-throws.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/verifications/AUDIT-e42-golden-stories.md",
           "line": 0,
           "confidence": "medium",
@@ -9900,7 +10050,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 39
+      "link_count": 46
     },
     {
       "id": "e48s03",
@@ -11532,7 +11682,25 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/bugs/BUG-2026-12-20-done-stories-missing-verify-evidence.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-20-done-stories-missing-verify-evidence.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/bugs/BUG-2026-12-20-gemini-agy-install-path-clash.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-20-gemini-agy-install-path-clash.okf.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -11556,13 +11724,31 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/bugs/BUG-2026-12-20-guard-argv-bypass-separators.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/bugs/BUG-2026-12-20-okf-printf-locale.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
         },
         {
+          "file": "specs/bugs/BUG-2026-12-20-okf-printf-locale.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/bugs/BUG-2026-12-20-wait-for-ci-fail-open.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-20-wait-for-ci-fail-open.okf.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -11575,6 +11761,162 @@
         },
         {
           "file": "specs/bugs/BUG-2026-12-20-website-docs-drift-unchecked.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-branch-switch-in-command.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-branch-switch-in-command.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-config-command-values.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-config-command-values.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-directory-change-forms.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-directory-change-forms.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-git-runner-commands.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-git-runner-commands.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-graphql-json-escape.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-graphql-json-escape.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-heredoc-body-false-positive.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-heredoc-body-false-positive.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-parameter-expansion-quotes.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-parameter-expansion-quotes.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-redirect-ampersand-splits.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-redirect-ampersand-splits.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-redirect-word-hides-subcommand.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-redirect-word-hides-subcommand.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-substitution-quote-drift.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-substitution-quote-drift.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-omp-guard-handler-throws.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-omp-guard-handler-throws.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-release-commit-blocked-by-required-checks.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-release-commit-blocked-by-required-checks.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-skill-effort-not-host-values.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-skill-effort-not-host-values.okf.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -11664,7 +12006,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 292
+      "link_count": 324
     },
     {
       "id": "e48s04",
@@ -11857,6 +12199,18 @@
         },
         {
           "file": "specs/adr-wiki/0008-merge-authority-follows-path-risk.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/adr-wiki/0009-skill-metadata.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/adr-wiki/0010-mcp-config-ownership.okf.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -12660,7 +13014,25 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/bugs/BUG-2026-12-20-done-stories-missing-verify-evidence.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-20-gemini-agy-install-path-clash.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/bugs/BUG-2026-12-20-generated-path-guard-absolute.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-20-guard-argv-bypass-separators.okf.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -12672,7 +13044,97 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/bugs/BUG-2026-12-20-okf-printf-locale.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-20-wait-for-ci-fail-open.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/bugs/BUG-2026-12-20-website-docs-drift-unchecked.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-branch-switch-in-command.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-config-command-values.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-directory-change-forms.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-git-runner-commands.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-graphql-json-escape.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-heredoc-body-false-positive.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-parameter-expansion-quotes.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-redirect-ampersand-splits.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-redirect-word-hides-subcommand.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-substitution-quote-drift.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-omp-guard-handler-throws.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-release-commit-blocked-by-required-checks.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-skill-effort-not-host-values.okf.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -13356,7 +13818,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 266
+      "link_count": 286
     },
     {
       "id": "e48s06",
@@ -13434,6 +13896,24 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/bugs/BUG-2026-12-20-wait-for-ci-fail-open.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-directory-change-forms.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-skill-effort-not-host-values.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/epics/archive/e39-knowledge-graph/e39s04-okf-skills-wiki.md",
           "line": 0,
           "confidence": "medium",
@@ -13464,7 +13944,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 16
+      "link_count": 19
     },
     {
       "id": "e48s07",
@@ -14286,6 +14766,30 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/bugs/BUG-2026-12-21-guard-git-runner-commands.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-git-runner-commands.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-redirect-ampersand-splits.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-redirect-ampersand-splits.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/conventions-wiki/github-git-operations.md",
           "line": 0,
           "confidence": "medium",
@@ -14316,7 +14820,7 @@
           "method": "task_reference"
         }
       ],
-      "link_count": 7
+      "link_count": 11
     },
     {
       "id": "e49s02",
@@ -14335,6 +14839,18 @@
         },
         {
           "file": "specs/MISSING-REFERENCES-AND-DELIVERY-PLAN.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-redirect-ampersand-splits.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-redirect-ampersand-splits.okf.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -14400,7 +14916,7 @@
           "method": "task_reference"
         }
       ],
-      "link_count": 12
+      "link_count": 14
     },
     {
       "id": "e49s03",
@@ -14670,6 +15186,78 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/bugs/BUG-2026-12-21-guard-branch-switch-in-command.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-branch-switch-in-command.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-config-command-values.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-config-command-values.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-git-runner-commands.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-git-runner-commands.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-redirect-ampersand-splits.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-redirect-ampersand-splits.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-redirect-word-hides-subcommand.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-redirect-word-hides-subcommand.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-omp-guard-handler-throws.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-omp-guard-handler-throws.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/verifications/generalize-sweep-BUG-2026-11-03-story-verify-ab-sandbox-daemon-required.json",
           "line": 0,
           "confidence": "medium",
@@ -14712,7 +15300,7 @@
           "method": "task_reference"
         }
       ],
-      "link_count": 13
+      "link_count": 25
     },
     {
       "id": "e49s09",
@@ -15057,16 +15645,40 @@
       "epic_title": "bigpowers doctor \u2014 self-diagnose host integration defects",
       "bcp": 0,
       "wsjf": 7.0,
-      "status": "backlog",
+      "status": "done",
       "links": [
+        {
+          "file": "bin/bigpowers.js",
+          "line": 4,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "scripts/doctor.sh",
+          "line": 2,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "scripts/lib/doctor.js",
+          "line": 2,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
         {
           "file": "specs/epics/e50-bigpowers-doctor/epic.yaml",
           "line": 54,
           "confidence": "high",
           "method": "explicit_tag"
+        },
+        {
+          "file": "tests/test-doctor.sh",
+          "line": 2,
+          "confidence": "high",
+          "method": "explicit_tag"
         }
       ],
-      "link_count": 1
+      "link_count": 5
     },
     {
       "id": "e50s04",
@@ -15075,16 +15687,28 @@
       "epic_title": "bigpowers doctor \u2014 self-diagnose host integration defects",
       "bcp": 0,
       "wsjf": 7.0,
-      "status": "backlog",
+      "status": "done",
       "links": [
+        {
+          "file": "scripts/lib/doctor.js",
+          "line": 3,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
         {
           "file": "specs/epics/e50-bigpowers-doctor/epic.yaml",
           "line": 65,
           "confidence": "high",
           "method": "explicit_tag"
+        },
+        {
+          "file": "tests/test-doctor.sh",
+          "line": 3,
+          "confidence": "high",
+          "method": "explicit_tag"
         }
       ],
-      "link_count": 1
+      "link_count": 3
     },
     {
       "id": "e51s01",
@@ -15163,7 +15787,7 @@
         },
         {
           "file": ".cline/skills/seed-conventions/SKILL.md",
-          "line": 123,
+          "line": 133,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -15175,7 +15799,7 @@
         },
         {
           "file": ".codebuddy/skills/seed-conventions/SKILL.md",
-          "line": 123,
+          "line": 133,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -15187,7 +15811,7 @@
         },
         {
           "file": ".codex/skills/seed-conventions/SKILL.md",
-          "line": 123,
+          "line": 133,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -15199,7 +15823,7 @@
         },
         {
           "file": ".copilot/skills/seed-conventions/SKILL.md",
-          "line": 123,
+          "line": 133,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -15211,7 +15835,7 @@
         },
         {
           "file": ".gemini/extensions/bigpowers/commands/prompts/seed-conventions.md",
-          "line": 122,
+          "line": 132,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -15223,7 +15847,7 @@
         },
         {
           "file": ".gemini/extensions/bigpowers/skills/seed-conventions/SKILL.md",
-          "line": 124,
+          "line": 134,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -15235,7 +15859,7 @@
         },
         {
           "file": ".kilocode/rules/seed-conventions.md",
-          "line": 123,
+          "line": 133,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -15247,7 +15871,7 @@
         },
         {
           "file": ".opencode/skills/seed-conventions/SKILL.md",
-          "line": 123,
+          "line": 133,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -15259,7 +15883,7 @@
         },
         {
           "file": ".pi/prompts/seed-conventions.md",
-          "line": 122,
+          "line": 132,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -15277,7 +15901,7 @@
         },
         {
           "file": ".pi/skills/seed-conventions/SKILL.md",
-          "line": 123,
+          "line": 133,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -15289,7 +15913,7 @@
         },
         {
           "file": ".qwen/skills/seed-conventions/SKILL.md",
-          "line": 123,
+          "line": 133,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -15301,7 +15925,7 @@
         },
         {
           "file": ".trae/skills/seed-conventions/SKILL.md",
-          "line": 123,
+          "line": 133,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -15313,7 +15937,7 @@
         },
         {
           "file": ".windsurf/rules/seed-conventions.md",
-          "line": 123,
+          "line": 133,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -15702,6 +16326,18 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/bugs/BUG-2026-12-21-guard-branch-switch-in-command.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-branch-switch-in-command.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/conventions-wiki/agent-workflow-mandates.md",
           "line": 0,
           "confidence": "medium",
@@ -15846,7 +16482,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 72
+      "link_count": 74
     },
     {
       "id": "e51s04",
@@ -17932,9 +18568,39 @@
           "line": 29,
           "confidence": "high",
           "method": "explicit_tag"
+        },
+        {
+          "file": "scripts/generate-mcp-config.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "scripts/lib/generate-mcp-config.js",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/adr-wiki/0010-mcp-config-ownership.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/adr/0010-mcp-config-ownership.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "tests/test-generate-mcp-config.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
         }
       ],
-      "link_count": 1
+      "link_count": 6
     },
     {
       "id": "e52s02",
@@ -17943,16 +18609,46 @@
       "epic_title": "MCP integration profile \u2014 one config source projected per host",
       "bcp": 0,
       "wsjf": 6.0,
-      "status": "backlog",
+      "status": "done",
       "links": [
+        {
+          "file": "specs/adr/0010-mcp-config-ownership.md",
+          "line": 3,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
         {
           "file": "specs/epics/e52-mcp-integration-profile/epic.yaml",
           "line": 39,
           "confidence": "high",
           "method": "explicit_tag"
+        },
+        {
+          "file": "scripts/generate-mcp-config.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "scripts/lib/generate-mcp-config.js",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/adr-wiki/0010-mcp-config-ownership.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "tests/test-generate-mcp-config.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
         }
       ],
-      "link_count": 1
+      "link_count": 6
     },
     {
       "id": "e52s03",
@@ -17961,11 +18657,35 @@
       "epic_title": "MCP integration profile \u2014 one config source projected per host",
       "bcp": 0,
       "wsjf": 6.0,
-      "status": "backlog",
+      "status": "done",
       "links": [
+        {
+          "file": ".bigpowers/mcp.profile.yaml",
+          "line": 1,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "scripts/generate-mcp-config.sh",
+          "line": 2,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "scripts/lib/generate-mcp-config.js",
+          "line": 2,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
         {
           "file": "specs/epics/e52-mcp-integration-profile/epic.yaml",
           "line": 52,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "tests/test-generate-mcp-config.sh",
+          "line": 2,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -17988,7 +18708,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 4
+      "link_count": 8
     },
     {
       "id": "e52s04",
@@ -17997,8 +18717,20 @@
       "epic_title": "MCP integration profile \u2014 one config source projected per host",
       "bcp": 0,
       "wsjf": 6.0,
-      "status": "backlog",
+      "status": "done",
       "links": [
+        {
+          "file": "scripts/mcp-smoke.ts",
+          "line": 2,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "scripts/validate-mcp-package.sh",
+          "line": 3,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
         {
           "file": "specs/epics/e52-mcp-integration-profile/epic.yaml",
           "line": 65,
@@ -18084,7 +18816,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 14
+      "link_count": 16
     },
     {
       "id": "e53s01",
@@ -19746,6 +20478,12 @@
           "method": "file_heuristic"
         },
         {
+          "file": "scripts/lib/land-risk-engine.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "scripts/test-land-branch-risk.sh",
           "line": 0,
           "confidence": "medium",
@@ -19831,6 +20569,78 @@
         },
         {
           "file": "specs/bugs/BUG-2026-11-03-story-verify-ab-sandbox-daemon-required.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-branch-switch-in-command.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-branch-switch-in-command.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-config-command-values.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-config-command-values.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-git-runner-commands.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-git-runner-commands.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-redirect-ampersand-splits.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-redirect-ampersand-splits.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-redirect-word-hides-subcommand.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-redirect-word-hides-subcommand.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-omp-guard-handler-throws.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-omp-guard-handler-throws.okf.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -20466,7 +21276,7 @@
           "method": "task_reference"
         }
       ],
-      "link_count": 129
+      "link_count": 142
     },
     {
       "id": "e58s11",
@@ -23172,6 +23982,18 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/bugs/BUG-2026-12-20-done-stories-missing-verify-evidence.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-20-done-stories-missing-verify-evidence.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/epics/archive/e20-build-epic-ergonomics/e20s04-verify-validation.md",
           "line": 0,
           "confidence": "medium",
@@ -23334,6 +24156,36 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/verifications/e50s03-verify.yaml",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/verifications/e50s04-verify.yaml",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/verifications/e52s02-verify.yaml",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/verifications/e52s03-verify.yaml",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/verifications/e52s04-verify.yaml",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/verifications/e53s01-verify.yaml",
           "line": 0,
           "confidence": "medium",
@@ -23430,6 +24282,24 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/verifications/e84s02-verify.yaml",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/verifications/e90s03-verify.yaml",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/verifications/e91s02-verify.yaml",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/verifications/generalize-sweep-BUG-2026-11-03-story-verify-ab-sandbox-daemon-required.json",
           "line": 0,
           "confidence": "medium",
@@ -23490,7 +24360,7 @@
           "method": "task_reference"
         }
       ],
-      "link_count": 96
+      "link_count": 106
     },
     {
       "id": "e80s02",
@@ -23682,6 +24552,12 @@
           "method": "file_heuristic"
         },
         {
+          "file": "tests/test-validate-distribution-targets.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "website/src/content/docs/skills/smoke-test.mdx",
           "line": 0,
           "confidence": "medium",
@@ -23700,7 +24576,7 @@
           "method": "task_reference"
         }
       ],
-      "link_count": 33
+      "link_count": 34
     },
     {
       "id": "e80s03",
@@ -23754,6 +24630,18 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/bugs/BUG-2026-12-21-release-commit-blocked-by-required-checks.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-release-commit-blocked-by-required-checks.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/skills-wiki/skills/develop-tdd.md",
           "line": 0,
           "confidence": "medium",
@@ -23772,7 +24660,7 @@
           "method": "task_reference"
         }
       ],
-      "link_count": 10
+      "link_count": 12
     },
     {
       "id": "e80s04",
@@ -24091,7 +24979,7 @@
         },
         {
           "file": "docs/templates/AGENTS.md",
-          "line": 3,
+          "line": 4,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -24618,6 +25506,30 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/bugs/BUG-2026-12-21-guard-branch-switch-in-command.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-guard-branch-switch-in-command.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-release-commit-blocked-by-required-checks.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-release-commit-blocked-by-required-checks.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/conventions-wiki/commit-message-format.md",
           "line": 0,
           "confidence": "medium",
@@ -24720,7 +25632,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 90
+      "link_count": 94
     },
     {
       "id": "e82s03",
@@ -25014,6 +25926,18 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/bugs/BUG-2026-12-21-omp-guard-handler-throws.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-omp-guard-handler-throws.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/epics/archive/e12-pi-support/e12s02-pi-prompts.md",
           "line": 0,
           "confidence": "medium",
@@ -25098,7 +26022,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 61
+      "link_count": 63
     },
     {
       "id": "e82s04",
@@ -25809,22 +26733,190 @@
       "epic_title": "AGENTS.md First \u2014 One Harness-Neutral Instruction File",
       "bcp": 0,
       "wsjf": 10.5,
-      "status": "backlog",
+      "status": "done",
       "links": [
         {
-          "file": ".continue/rules/seed-conventions.md",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
+          "file": ".cline/skills/seed-conventions/SKILL.md",
+          "line": 13,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".cline/skills/seed-conventions/SKILL.md",
+          "line": 135,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".codebuddy/skills/seed-conventions/SKILL.md",
+          "line": 13,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".codebuddy/skills/seed-conventions/SKILL.md",
+          "line": 135,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".codex/skills/seed-conventions/SKILL.md",
+          "line": 13,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".codex/skills/seed-conventions/SKILL.md",
+          "line": 135,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".copilot/skills/seed-conventions/SKILL.md",
+          "line": 13,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".copilot/skills/seed-conventions/SKILL.md",
+          "line": 135,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".gemini/extensions/bigpowers/commands/prompts/seed-conventions.md",
+          "line": 12,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".gemini/extensions/bigpowers/commands/prompts/seed-conventions.md",
+          "line": 134,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".gemini/extensions/bigpowers/skills/seed-conventions/SKILL.md",
+          "line": 14,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".gemini/extensions/bigpowers/skills/seed-conventions/SKILL.md",
+          "line": 136,
+          "confidence": "high",
+          "method": "explicit_tag"
         },
         {
           "file": ".kilocode/rules/seed-conventions.md",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
+          "line": 13,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".kilocode/rules/seed-conventions.md",
+          "line": 135,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".opencode/skills/seed-conventions/SKILL.md",
+          "line": 13,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".opencode/skills/seed-conventions/SKILL.md",
+          "line": 135,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".pi/prompts/seed-conventions.md",
+          "line": 12,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".pi/prompts/seed-conventions.md",
+          "line": 134,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".pi/skills/seed-conventions/REFERENCE.md",
+          "line": 3,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".pi/skills/seed-conventions/SKILL.md",
+          "line": 13,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".pi/skills/seed-conventions/SKILL.md",
+          "line": 135,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".qwen/skills/seed-conventions/SKILL.md",
+          "line": 13,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".qwen/skills/seed-conventions/SKILL.md",
+          "line": 135,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".trae/skills/seed-conventions/SKILL.md",
+          "line": 13,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".trae/skills/seed-conventions/SKILL.md",
+          "line": 135,
+          "confidence": "high",
+          "method": "explicit_tag"
         },
         {
           "file": ".windsurf/rules/seed-conventions.md",
+          "line": 13,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".windsurf/rules/seed-conventions.md",
+          "line": 135,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "docs/templates/AGENTS.md",
+          "line": 2,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "skills/seed-conventions/REFERENCE.md",
+          "line": 3,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "skills/seed-conventions/SKILL.md",
+          "line": 14,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".continue/rules/seed-conventions.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -25860,7 +26952,7 @@
           "method": "task_reference"
         }
       ],
-      "link_count": 8
+      "link_count": 36
     },
     {
       "id": "e85s01",
@@ -26028,6 +27120,18 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/bugs/BUG-2026-12-21-release-commit-blocked-by-required-checks.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-release-commit-blocked-by-required-checks.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/verifications/steps/and-it-must-mandate-the-f-i-r-s-t-rubric-for-tests.sh",
           "line": 0,
           "confidence": "medium",
@@ -26082,7 +27186,7 @@
           "method": "task_reference"
         }
       ],
-      "link_count": 11
+      "link_count": 13
     },
     {
       "id": "e86s03",
@@ -26094,13 +27198,25 @@
       "status": "backlog",
       "links": [
         {
+          "file": "specs/bugs/BUG-2026-12-21-release-commit-blocked-by-required-checks.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-release-commit-blocked-by-required-checks.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/epics/e86-hooks-enforce/e86s03-tasks.yaml",
           "line": 0,
           "confidence": "low",
           "method": "task_reference"
         }
       ],
-      "link_count": 1
+      "link_count": 3
     },
     {
       "id": "e86s04",
@@ -26178,6 +27294,12 @@
       "status": "backlog",
       "links": [
         {
+          "file": "scripts/lib/land-risk-engine.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "scripts/test-land-branch-risk.sh",
           "line": 0,
           "confidence": "medium",
@@ -26208,7 +27330,7 @@
           "method": "task_reference"
         }
       ],
-      "link_count": 5
+      "link_count": 6
     },
     {
       "id": "e88s01",
@@ -26328,6 +27450,12 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/bugs/BUG-2026-12-20-wait-for-ci-fail-open.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/verifications/generalize-sweep-BUG-2026-12-20-wait-for-ci-fail-open.json",
           "line": 0,
           "confidence": "medium",
@@ -26352,7 +27480,7 @@
           "method": "task_reference"
         }
       ],
-      "link_count": 22
+      "link_count": 23
     },
     {
       "id": "e88s02",
@@ -26640,6 +27768,18 @@
           "method": "explicit_tag"
         },
         {
+          "file": "scripts/generate-mcp-config.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "scripts/lib/generate-mcp-config.js",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "scripts/lib/project-runtime.sh",
           "line": 0,
           "confidence": "medium",
@@ -26653,6 +27793,18 @@
         },
         {
           "file": "scripts/test-project-runtime.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/adr-wiki/0010-mcp-config-ownership.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/adr/0010-mcp-config-ownership.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -26686,9 +27838,15 @@
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
+        },
+        {
+          "file": "tests/test-generate-mcp-config.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
         }
       ],
-      "link_count": 11
+      "link_count": 16
     },
     {
       "id": "e89s07",
@@ -26775,16 +27933,40 @@
       "epic_title": "Single-channel distribution driven by one target manifest",
       "bcp": 0,
       "wsjf": 8.0,
-      "status": "backlog",
+      "status": "done",
       "links": [
+        {
+          "file": "distribution-targets.yaml",
+          "line": 1,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "scripts/lib/distribution-targets.js",
+          "line": 2,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "scripts/validate-distribution-targets.sh",
+          "line": 2,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
         {
           "file": "specs/epics/e90-single-channel-distribution/epic.yaml",
           "line": 57,
           "confidence": "high",
           "method": "explicit_tag"
+        },
+        {
+          "file": "tests/test-validate-distribution-targets.sh",
+          "line": 2,
+          "confidence": "high",
+          "method": "explicit_tag"
         }
       ],
-      "link_count": 1
+      "link_count": 5
     },
     {
       "id": "e90s04",
@@ -26877,8 +28059,14 @@
       "epic_title": "Move bigpowers metadata out of the Agent Skills frontmatter contract",
       "bcp": 0,
       "wsjf": 7.0,
-      "status": "backlog",
+      "status": "done",
       "links": [
+        {
+          "file": "specs/adr/0009-skill-metadata.md",
+          "line": 3,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
         {
           "file": "specs/epics/e91-metadata-separation/epic.yaml",
           "line": 42,
@@ -26886,7 +28074,7 @@
           "method": "explicit_tag"
         }
       ],
-      "link_count": 1
+      "link_count": 2
     },
     {
       "id": "e91s03",
@@ -26945,7 +28133,7 @@
   ],
   "summary": {
     "total_stories": 194,
-    "tagged_stories": 166,
+    "tagged_stories": 167,
     "dark_stories": [],
     "dark_count": 0,
     "orphan_tags": [
@@ -27164,12 +28352,17 @@
       "e48s15",
       "e50s01",
       "e50s02",
+      "e50s03",
+      "e50s04",
       "e51s01",
       "e51s02",
       "e51s03",
       "e51s04",
       "e51s05",
       "e52s01",
+      "e52s02",
+      "e52s03",
+      "e52s04",
       "e53s01",
       "e53s02",
       "e53s03",
@@ -27240,6 +28433,7 @@
       "e83s04",
       "e83s05",
       "e84s01",
+      "e84s02",
       "e86s01",
       "e86s02",
       "e89s01",
@@ -27251,12 +28445,14 @@
       "e89s07",
       "e90s01",
       "e90s02",
-      "e91s01"
+      "e90s03",
+      "e91s01",
+      "e91s02"
     ],
-    "stale_count": 151,
+    "stale_count": 159,
     "oracle_stats": {
-      "high": 958,
-      "medium": 3026,
+      "high": 1006,
+      "medium": 3176,
       "low": 118
     }
   }

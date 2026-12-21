@@ -1,0 +1,18 @@
+story_id: e52s03
+epic_id: e52
+verified_at: '2026-12-21T01:07:30Z'
+risk: P2
+mode: capsule
+terminal_verdict:
+  command: bash scripts/generate-mcp-config.sh --check
+  exit_code: 0
+  stdout: |
+    unchanged: .mcp.json
+commands:
+  - cmd: bash tests/test-generate-mcp-config.sh
+    result: PASS
+  - cmd: bash scripts/validate-mcp-package.sh
+    result: PASS
+notes: >-
+  Project-server opt-in is the trust prompt in pi-mcp-adapter (ADR-0010 decision 4); the generator never writes
+  settings.projectServers.

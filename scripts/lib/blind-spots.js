@@ -2,6 +2,7 @@
 // story: e53s01
 // story: e38s04
 // story: BUG-2026-12-08-tier1-scripts-need-python
+// story: BUG-2026-12-08-blind-spots-status-parser-vacuous
 'use strict';
 /*
  * TEA-inspired heuristic blind-spot detector (Node port of blind-spots.py).
@@ -16,7 +17,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { pyDumps, pySuffix, pyStem, isoNow, pySlice, writeTextAtomic } = require('./py-compat');
+const { loadYaml, pyDumps, pySuffix, pyStem, isoNow, pySlice, writeTextAtomic } = require('./py-compat');
 
 const [ROOT, BLIND_SPOTS_JSON, EXEC_STATUS, MATRIX_JSON, VERIFICATIONS_DIR, EPICS_DIR] = process.argv.slice(2);
 const findings = [];
@@ -24,23 +25,18 @@ const isDir = (p) => { try { return fs.statSync(p).isDirectory(); } catch { retu
 const byName = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 
 /**
- * development_status → { id: status }. Kept line-for-line with the Python original,
- * whose regex demands leading whitespace on an already-stripped line, so it never
- * matches and this returns {} — checks A, B, C and F never fire
- * (BUG-2026-12-08-blind-spots-status-parser-vacuous).
+ * stories.<id>.status → { id: status }. Story status lives under `stories:`;
+ * `development_status:` only holds phase metadata (same read as trace-stories.js).
+ * The Python original matched `development_status:` with a regex that never fired,
+ * so checks A, B, C and F were vacuous (BUG-2026-12-08-blind-spots-status-parser-vacuous).
  */
 function parseExecStatus(file) {
+  if (!fs.existsSync(file)) return {};
+  const stories = loadYaml(file)?.stories;
+  if (!stories || typeof stories !== 'object') return {};
   const status = {};
-  if (!fs.existsSync(file)) return status;
-  let inDevStatus = false;
-  for (const line of fs.readFileSync(file, 'utf8').split(/\r?\n/)) {
-    const stripped = line.trim();
-    if (stripped.startsWith('development_status:')) { inDevStatus = true; continue; }
-    if (!inDevStatus) continue;
-    if (stripped.includes(':') && !stripped.startsWith('#')) {
-      const m = /^\s+(\S+):\s*"([^"]*)"/.exec(stripped);
-      if (m) status[m[1]] = m[2];
-    }
+  for (const [sid, entry] of Object.entries(stories)) {
+    if (entry && typeof entry.status === 'string') status[sid] = entry.status;
   }
   return status;
 }
