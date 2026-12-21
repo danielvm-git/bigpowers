@@ -49,14 +49,18 @@ GIT_ARGV="$GUARD_ROOT/scripts/lib/git-argv.js"
 # fall back to the legacy literal patterns instead of allowing everything.
 classify_git_argv() {
   local cmd="$1" out=""
-  # A backslash or a $ can spell any word ($'\x67h', g\<newline>h, $"gh"), so such a command
-  # always goes to the helper; otherwise a command without "git" or "gh" cannot run either.
+  # Skip the helper only for plain words with no "git" or "gh" in any case. Quotes, escapes, $, globs,
+  # braces, operators and newlines can spell any word (g''h, $'\x67h', g[h], {gh,}), so such a
+  # command always goes to the helper.
   case "$cmd" in
-    *'$'*|*\\*|*git*|*gh*) ;;
+    *[!A-Za-z0-9\ _./:=,@%+-]*|*[Gg][Ii][Tt]*|*[Gg][Hh]*) ;;
     *) return 0 ;;
   esac
   command -v node >/dev/null 2>&1 && [ -f "$GIT_ARGV" ] || return 1
-  out="$(node "$GIT_ARGV" --command "$cmd" 2>/dev/null || true)"
+  # The protected-branch rules judge the session's branch.
+  local branch
+  branch="$(git -C "${HOOK_CWD:-$PWD}" rev-parse --abbrev-ref HEAD 2>/dev/null || true)"
+  out="$(GIT_GUARD_BRANCH="$branch" node "$GIT_ARGV" --command "$cmd" 2>/dev/null || true)"
   case "$out" in
     block:*) printf '%s' "$out" ;;
     allow) ;;

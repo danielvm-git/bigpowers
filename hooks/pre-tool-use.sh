@@ -50,14 +50,18 @@ GIT_ARGV="$GUARD_ROOT/scripts/lib/git-argv.js"
 # fall back to the legacy literal patterns instead of allowing everything.
 classify_git_argv() {
   local cmd="$1" out=""
-  # A backslash or a $ can spell any word ($'\x67h', g\<newline>h, $"gh"), so such a command
-  # always goes to the helper; otherwise a command without "git" or "gh" cannot run either.
+  # Skip the helper only for plain words with no "git" or "gh" in any case. Quotes, escapes, $, globs,
+  # braces, operators and newlines can spell any word (g''h, $'\x67h', g[h], {gh,}), so such a
+  # command always goes to the helper.
   case "$cmd" in
-    *'$'*|*\\*|*git*|*gh*) ;;
+    *[!A-Za-z0-9\ _./:=,@%+-]*|*[Gg][Ii][Tt]*|*[Gg][Hh]*) ;;
     *) return 0 ;;
   esac
   command -v node >/dev/null 2>&1 && [ -f "$GIT_ARGV" ] || return 1
-  out="$(node "$GIT_ARGV" --command "$cmd" 2>/dev/null || true)"
+  # The protected-branch rules judge the session's branch.
+  local branch
+  branch="$(git -C "${HOOK_CWD:-$PWD}" rev-parse --abbrev-ref HEAD 2>/dev/null || true)"
+  out="$(GIT_GUARD_BRANCH="$branch" node "$GIT_ARGV" --command "$cmd" 2>/dev/null || true)"
   case "$out" in
     block:*) printf '%s' "$out" ;;
     allow) ;;
@@ -140,8 +144,11 @@ if [ -z "$COMMAND" ]; then
   exit 0
 fi
 
-# 1. Normalized git argv (git push is NOT blanket-blocked)
+# 1. Normalized git argv (git push is NOT blanket-blocked). The helper also judges pushes to and
+# commits on protected branches from the argv of every git command; ENGINE_OK records that it ran.
+ENGINE_OK=false
 if GIT_VERDICT="$(classify_git_argv "$COMMAND")"; then
+  ENGINE_OK=true
   if [ -n "$GIT_VERDICT" ]; then
     deny "BLOCKED: ${GIT_VERDICT#block: }. Use a safer approach or ask the user."
   fi
@@ -161,11 +168,10 @@ if [[ "$COMMAND" =~ git[[:space:]]+commit ]] || [[ "$COMMAND" =~ git[[:space:]]+
     CURRENT_BRANCH=$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo "unknown")
   fi
 
-  # Push to protected branches. Judge only the push segment (up to the next
-  # command separator): a protected name in trailing prose or a later command
-  # must not block an unrelated feature push
-  # (BUG-2026-11-03-guard-push-target-matches-text).
-  if [[ "$COMMAND" =~ git[[:space:]]+push ]]; then
+  # Push to protected branches, from the text, only when the helper could not run (it reads the
+  # target from the argv instead, so `git log main; git push origin feat` is not a push to main).
+  # Judge only the push segment (BUG-2026-11-03-guard-push-target-matches-text).
+  if [ "$ENGINE_OK" != true ] && [[ "$COMMAND" =~ git[[:space:]]+push ]]; then
     PUSH_SEG="${COMMAND%%[;&|]*}"
     PUSH_TARGETS_PROTECTED=false
     for b in "${PROTECTED_BRANCHES[@]}"; do

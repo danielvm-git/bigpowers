@@ -70,11 +70,14 @@ including the PR that introduces the policy.
 The hook denies an agent command that merges: `gh pr merge`, the pull request merge endpoint (also
 percent-encoded, in other case or with a query or fragment), the branch `merges` endpoint and the GraphQL
 mutations `mergePullRequest`, `mergeBranch`, `enablePullRequestAutoMerge` and `enqueuePullRequest`. It
-reads the command as the shell does: quotes, backslashes, `$'...'` and `$"..."`, line continuations and
-brace words; and it looks behind `;`, `&&`, a newline, `$(...)`, `bash -c` (and the other shells,
-`script -c`), `eval`, `env -S`, a here-string and a pipe into a shell, up to three levels deep. A deeper
-payload is blocked. A git alias set with `-c alias.*` or `git config alias.*` is blocked, because it can run
-any command. `GIT_BIGPOWERS_LAND=1` does not unlock a merge. `scripts/land-branch.sh`
+reads the command as the shell does: quotes, backslashes, `$'...'` (also `\u`) and `$"..."`, line
+continuations, brace words, comments, heredoc bodies, program names in any case and option prefixes
+(`--har`); and it looks behind `;`, `&&`, a newline, `$(...)`, `bash -c` (and the other shells,
+`script -c`), `eval`, `env -S`, `watch`, `ssh`, `su`, `flock`, `tmux`, `pwsh`, a here-string, a redirect and a
+pipe into a shell (also after `sudo`, `env` or `timeout`), up to three levels deep. A deeper
+payload is blocked. A git alias set with `-c alias.*`, `git config alias.*` or a `GIT_CONFIG_*` variable is
+blocked, because it can run any command. Outside land mode a push to `main` or `master` is blocked however it
+is spelled (`HEAD:heads/main`, `HEAD` from `main`, `--all`, a glob, `-c remote.*.push`). `GIT_BIGPOWERS_LAND=1` does not unlock a merge. `scripts/land-branch.sh`
 (solo-local) classifies the branch and, for a high one, needs a terminal and the typed branch name, so an
 agent without a terminal stops.
 
@@ -105,7 +108,8 @@ only deletion and non-fast-forward pushes. Add **Require status checks to pass**
 ## Known limits
 
 - The hook reads command text. It cannot see a word built at run time (`bash -c "$VAR"`, `g${x}h`,
-  `$(printf ...)`, `base64 -d | bash`), a GraphQL query read from a file, a `gh alias`, a script file piped
+  `$(printf ...)`, `base64 -d | bash`, arguments that `xargs` reads from a pipe, a glob that matches only
+  through the file system), a GraphQL query read from a file, a `gh alias`, a script file piped
   into a shell, a script that calls `gh pr merge` inside, or another interpreter (`python -c`, `node -e`,
   `perl -e`). It also does not cover another
   CLI (`hub pr merge`) or a direct ref update through `gh api repos/.../git/refs/...`.

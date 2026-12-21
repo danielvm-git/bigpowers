@@ -21,7 +21,7 @@ ignore:
   - .gemini/extensions/bigpowers/plugin.json
   - .pi/package.json
   - .pi/prompts/*.md
-  - .pi/skills/**
+  - .pi/skills/*/**
   - skills-lock.json
   - SKILL-INDEX.md
   - specs/SKILL-SEARCH-INDEX_LATEST.md
@@ -39,7 +39,8 @@ rules:
     # Agents also load nested instruction files, and every file left in an agent rule tree after the
     # ignore list is hand-made (review round 2, PR 275).
     paths: [CLAUDE.md, AGENTS.md, GEMINI.md, CONVENTIONS.md, constitution.md, .claude/**,
-      "**/CLAUDE.md", "**/AGENTS.md", "**/GEMINI.md", .cursor/**, .gemini/**]
+      "**/CLAUDE.md", "**/CLAUDE.local.md", "**/AGENTS.md", "**/GEMINI.md", .cursor/**, .gemini/**, .pi/**,
+      .agents/**]
   - name: supply-chain
     tier: high
     # CI builds the site with npm ci and deploys it, so its package files are supply chain too.
@@ -96,6 +97,8 @@ rules:
       - specs/verifications/features/**
       - specs/verifications/steps/**
       - specs/verifications/fixtures/**
+      # A waiver takes a compliance step out of the score (scripts/lib/audit-compliance-runner.sh).
+      - specs/verifications/waivers.yaml
   # medium: ordinary skills and the site; generated files CI does not verify
   - name: skills
     tier: medium

@@ -11,6 +11,7 @@
 RISK_ENGINE_FILES=(
   scripts/merge-pr.sh
   scripts/land-branch.sh
+  scripts/lib/land-branch-push.sh
   scripts/classify-pr-risk.sh
   scripts/lib/classify-pr-risk.js
   scripts/lib/skill-common.sh
