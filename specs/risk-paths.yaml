@@ -87,8 +87,9 @@ rules:
       - skills/request-review/**
       - skills/wire-ci/**
       - skills/hook-commits/**
-  # Everything CI or `npm run compliance` runs, and everything those checks read, is high: an agent
-  # that could weaken a gate and merge on the gate's own green run would defeat the tier.
+  # Everything CI or `npm run compliance` runs is high, with its fixtures and the inputs that switch a
+  # check off (waivers, allowlists): an agent that could weaken a gate and merge on the gate's own green
+  # run would defeat the tier. Other specs/ files the checks read are data they verify, not settings.
   - name: gate-code-and-inputs
     tier: high
     paths:
@@ -99,6 +100,9 @@ rules:
       - specs/verifications/fixtures/**
       # A waiver takes a compliance step out of the score (scripts/lib/audit-compliance-runner.sh).
       - specs/verifications/waivers.yaml
+      # The allowlist of scripts/check-import-boundaries.sh and the list scripts/validate-tombstones.sh trusts.
+      - specs/import-boundaries.json
+      - specs/tombstones.yaml
   # medium: ordinary skills and the site; generated files CI does not verify
   - name: skills
     tier: medium

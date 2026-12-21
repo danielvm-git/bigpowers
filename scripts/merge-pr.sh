@@ -11,7 +11,7 @@
 #                   check has finished and at least one passed. It waits for pending checks.
 # --dry-run takes every decision and merges nothing; it does not wait.
 #
-# Exit: 0 merged (or --dry-run would merge), 1 blocked (failed check, closed or draft PR, merge
+# Exit: 0 merged (or --dry-run would merge or wait), 1 blocked (failed check, closed or draft PR, merge
 #       refused), 2 checks still pending at the timeout, 3 needs a human, 4 no checks, or nothing
 #       passed, 5 head moved after the checks, 64 bad usage.
 # Fails closed: if the tier cannot be read, the PR is handed to the human.

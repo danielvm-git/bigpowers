@@ -97,7 +97,8 @@ while [[ $ELAPSED -lt $TIMEOUT ]]; do
   INCOMPLETE=$(echo "$MATCHING_RUNS" | jq '[.[] | select(.status != "completed")] | length' 2>/dev/null || echo "0")
   # Only success, skipped and neutral are acceptable; cancelled, timed_out, startup_failure,
   # action_required and anything unknown count as failures (BUG-2026-12-20-wait-for-ci-fail-open).
-  FAILURES=$(echo "$MATCHING_RUNS" | jq '[.[] | select(.status == "completed" and ((.conclusion // "") | IN("success","skipped","neutral") | not))]' 2>/dev/null || echo "[]")
+  # Plain comparisons work on every jq (IN needs 1.6); a jq error counts as a failure, never as none.
+  FAILURES=$(echo "$MATCHING_RUNS" | jq '[.[] | select(.status == "completed" and ((.conclusion // "") as $c | $c != "success" and $c != "skipped" and $c != "neutral"))]' 2>/dev/null || echo '[{"conclusion":"jq-error"}]')
   FAILURE_COUNT=$(echo "$FAILURES" | jq 'length' 2>/dev/null || echo "0")
   SUCCESSES=$(echo "$MATCHING_RUNS" | jq '[.[] | select(.status == "completed" and .conclusion == "success")]' 2>/dev/null || echo "[]")
   SUCCESS_COUNT=$(echo "$SUCCESSES" | jq 'length' 2>/dev/null || echo "0")

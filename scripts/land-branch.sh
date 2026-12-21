@@ -90,11 +90,15 @@ echo "    Repo root: $REPO_ROOT"
 if ! git show-ref --verify --quiet "refs/heads/$FEATURE_BRANCH"; then
   land_branch_deny "Feature branch '$FEATURE_BRANCH' does not exist"
 fi
+# Pin the branch to one commit: the checks, the tier and the squash merge all read this commit, so
+# moving the branch while the gates run cannot land commits that were never judged (review round 4).
+FEATURE_SHA="$(git rev-parse --verify --quiet "refs/heads/$FEATURE_BRANCH^{commit}")" \
+  || land_branch_deny "Feature branch '$FEATURE_BRANCH' does not point to a commit"
 
 # Scan all commits in feature branch for Co-authored-by: footers.
 # Capture first: `git log | grep -q` under pipefail fails at random when grep
 # exits before git finishes writing (SIGPIPE) — BUG-2026-11-02-pipefail-pipe-race.
-FEATURE_BODIES="$(git log "$DEFAULT_BRANCH..$FEATURE_BRANCH" --format="%B" 2>/dev/null || true)"
+FEATURE_BODIES="$(git log "$DEFAULT_BRANCH..$FEATURE_SHA" --format="%B" 2>/dev/null || true)"
 if grep -qiE '^co[- ]authored[- ]by:' <<<"$FEATURE_BODIES"; then
   land_branch_deny "Feature branch '$FEATURE_BRANCH' contains Co-authored-by: footer(s). Amend commits to remove all AI agent attribution before landing."
 fi
@@ -116,7 +120,7 @@ classify_branch_risk() {
   # decides the tier. A failed fetch (offline) keeps the last known ref.
   git fetch -q origin "$DEFAULT_BRANCH" 2>/dev/null || true
   git show-ref --verify --quiet "refs/remotes/origin/$DEFAULT_BRANCH" && base_ref="origin/$DEFAULT_BRANCH"
-  RISK_JSON="$(bash "$LAND_SCRIPT_DIR/classify-pr-risk.sh" --range "$base_ref...$FEATURE_BRANCH" \
+  RISK_JSON="$(bash "$LAND_SCRIPT_DIR/classify-pr-risk.sh" --range "$base_ref...$FEATURE_SHA" \
     --config "$REPO_ROOT/specs/risk-paths.yaml" --policy-ref "$base_ref" 2>/dev/null)" || true
   # Scripts run from the branch being landed judge it only if they are the base's (review round 2).
   if risk_engine_differs "$LAND_SCRIPT_DIR/.." "$(git rev-parse --show-toplevel 2>/dev/null)" "$base_ref"; then
@@ -187,14 +191,14 @@ if git remote get-url origin >/dev/null 2>&1; then
   git pull --ff-only origin "$DEFAULT_BRANCH" || land_branch_deny "git pull --ff-only failed; resolve before landing"
 fi
 
-if ! git merge-base --is-ancestor "$DEFAULT_BRANCH" "$FEATURE_BRANCH" 2>/dev/null; then
+if ! git merge-base --is-ancestor "$DEFAULT_BRANCH" "$FEATURE_SHA" 2>/dev/null; then
   land_branch_deny "Feature branch '$FEATURE_BRANCH' is not based on current $DEFAULT_BRANCH (rebase or recreate branch)"
 fi
 
 export GIT_BIGPOWERS_LAND=1
 
-echo "==> Squash merge $FEATURE_BRANCH"
-git merge --squash "$FEATURE_BRANCH"
+echo "==> Squash merge $FEATURE_BRANCH ($FEATURE_SHA)"
+git merge --squash "$FEATURE_SHA"
 if git diff-index --quiet HEAD -- 2>/dev/null; then
   land_branch_deny "Squash merge produced no changes (already merged?)"
 fi
