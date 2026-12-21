@@ -1,12 +1,105 @@
 {
-  "generated_at": "2026-12-20T18:36:16.615Z",
+  "generated_at": "2026-12-21T02:21:15.792Z",
   "count": 40,
   "distribution": {
-    "low": 6,
+    "low": 8,
     "medium": 3,
-    "high": 31
+    "high": 29
   },
   "prs": [
+    {
+      "number": 273,
+      "title": "docs(references): add project setup checklist",
+      "mergedAt": "2026-12-20T23:03:27Z",
+      "tier": "low",
+      "file_count": 1,
+      "touches_guard": false,
+      "triggers": [
+        "docs-and-specs"
+      ]
+    },
+    {
+      "number": 272,
+      "title": "fix(installer): stop Gemini CLI and Antigravity sharing one install path",
+      "mergedAt": "2026-12-20T23:03:03Z",
+      "tier": "high",
+      "file_count": 10,
+      "touches_guard": false,
+      "triggers": [
+        "supply-chain",
+        "gate-code-and-inputs",
+        "installer-and-sync",
+        "merge-and-gates"
+      ]
+    },
+    {
+      "number": 271,
+      "title": "fix(scripts): clear main's red verification gates",
+      "mergedAt": "2026-12-20T20:09:45Z",
+      "tier": "high",
+      "file_count": 11,
+      "touches_guard": false,
+      "triggers": [
+        "gate-code-and-inputs",
+        "installer-and-sync"
+      ]
+    },
+    {
+      "number": 270,
+      "title": "docs(e82): post-release audit fixes (OMP title, stale align-grid page)",
+      "mergedAt": "2026-12-20T19:42:22Z",
+      "tier": "medium",
+      "file_count": 11,
+      "touches_guard": false,
+      "triggers": [
+        "website"
+      ]
+    },
+    {
+      "number": 269,
+      "title": "docs(specs): re-sequence the roadmap on the A/B evidence and tighten checks that already passed",
+      "mergedAt": "2026-12-20T19:56:15Z",
+      "tier": "low",
+      "file_count": 31,
+      "touches_guard": false,
+      "triggers": [
+        "docs-and-specs"
+      ]
+    },
+    {
+      "number": 268,
+      "title": "docs(specs): add every open epic to build_order by WSJF",
+      "mergedAt": "2026-12-20T18:59:07Z",
+      "tier": "low",
+      "file_count": 31,
+      "touches_guard": false,
+      "triggers": [
+        "docs-and-specs"
+      ]
+    },
+    {
+      "number": 267,
+      "title": "test(validators): guard OKF validator output against locale",
+      "mergedAt": "2026-12-20T18:58:25Z",
+      "tier": "high",
+      "file_count": 4,
+      "touches_guard": false,
+      "triggers": [
+        "merge-and-gates",
+        "gate-code-and-inputs"
+      ]
+    },
+    {
+      "number": 265,
+      "title": "refactor(specs): renumber e92→e50 and e93→e52, register e89–e93",
+      "mergedAt": "2026-12-20T18:44:24Z",
+      "tier": "medium",
+      "file_count": 74,
+      "touches_guard": false,
+      "triggers": [
+        "website"
+      ]
+    },
     {
       "number": 264,
       "title": "fix(hooks): block generated files sent as absolute paths",
@@ -16,6 +109,7 @@
       "touches_guard": true,
       "triggers": [
         "hooks",
+        "gate-code-and-inputs",
         "gate-skills"
       ]
     },
@@ -28,6 +122,7 @@
       "touches_guard": false,
       "triggers": [
         "supply-chain",
+        "gate-code-and-inputs",
         "merge-and-gates"
       ]
     },
@@ -40,6 +135,7 @@
       "touches_guard": false,
       "triggers": [
         "supply-chain",
+        "gate-code-and-inputs",
         "merge-and-gates"
       ]
     },
@@ -63,6 +159,7 @@
       "touches_guard": false,
       "triggers": [
         "supply-chain",
+        "gate-code-and-inputs",
         "merge-and-gates"
       ]
     },
@@ -75,6 +172,7 @@
       "touches_guard": false,
       "triggers": [
         "supply-chain",
+        "gate-code-and-inputs",
         "installer-and-sync"
       ]
     },
@@ -97,6 +195,7 @@
       "file_count": 8,
       "touches_guard": false,
       "triggers": [
+        "gate-code-and-inputs",
         "merge-and-gates",
         "installer-and-sync"
       ]
@@ -110,6 +209,7 @@
       "touches_guard": true,
       "triggers": [
         "hooks",
+        "gate-code-and-inputs",
         "merge-and-gates",
         "gate-skills"
       ]
@@ -122,6 +222,7 @@
       "file_count": 24,
       "touches_guard": false,
       "triggers": [
+        "gate-code-and-inputs",
         "merge-and-gates"
       ]
     },
@@ -134,6 +235,7 @@
       "touches_guard": false,
       "triggers": [
         "supply-chain",
+        "gate-code-and-inputs",
         "merge-and-gates",
         "installer-and-sync"
       ]
@@ -147,7 +249,8 @@
       "touches_guard": false,
       "triggers": [
         "supply-chain",
-        "merge-and-gates"
+        "merge-and-gates",
+        "gate-code-and-inputs"
       ]
     },
     {
@@ -182,6 +285,7 @@
       "touches_guard": true,
       "triggers": [
         "ci",
+        "gate-code-and-inputs",
         "merge-and-gates",
         "installer-and-sync"
       ]
@@ -196,6 +300,7 @@
       "triggers": [
         "hooks",
         "supply-chain",
+        "gate-code-and-inputs",
         "installer-and-sync"
       ]
     },
@@ -218,7 +323,8 @@
       "file_count": 12,
       "touches_guard": false,
       "triggers": [
-        "merge-and-gates"
+        "merge-and-gates",
+        "gate-code-and-inputs"
       ]
     },
     {
@@ -230,6 +336,7 @@
       "touches_guard": false,
       "triggers": [
         "supply-chain",
+        "gate-code-and-inputs",
         "installer-and-sync"
       ]
     },
@@ -254,7 +361,8 @@
       "triggers": [
         "ci",
         "supply-chain",
-        "merge-and-gates"
+        "merge-and-gates",
+        "gate-code-and-inputs"
       ]
     },
     {
@@ -277,7 +385,8 @@
       "touches_guard": true,
       "triggers": [
         "hooks",
-        "merge-and-gates"
+        "merge-and-gates",
+        "gate-code-and-inputs"
       ]
     },
     {
@@ -288,7 +397,8 @@
       "file_count": 3,
       "touches_guard": true,
       "triggers": [
-        "ci"
+        "ci",
+        "gate-code-and-inputs"
       ]
     },
     {
@@ -306,11 +416,11 @@
       "number": 234,
       "title": "chore(specs): archive the e83 capsule and record the release",
       "mergedAt": "2026-11-07T22:40:17Z",
-      "tier": "medium",
+      "tier": "high",
       "file_count": 28,
       "touches_guard": false,
       "triggers": [
-        "scripts-and-tests"
+        "gate-code-and-inputs"
       ]
     },
     {
@@ -322,6 +432,7 @@
       "touches_guard": false,
       "triggers": [
         "supply-chain",
+        "gate-code-and-inputs",
         "merge-and-gates",
         "installer-and-sync"
       ]
@@ -335,7 +446,8 @@
       "touches_guard": false,
       "triggers": [
         "supply-chain",
-        "installer-and-sync"
+        "installer-and-sync",
+        "gate-code-and-inputs"
       ]
     },
     {
@@ -368,7 +480,8 @@
       "file_count": 4,
       "touches_guard": true,
       "triggers": [
-        "hooks"
+        "hooks",
+        "gate-code-and-inputs"
       ]
     },
     {
@@ -377,100 +490,6 @@
       "mergedAt": "2026-11-06T20:55:07Z",
       "tier": "low",
       "file_count": 12,
-      "touches_guard": false,
-      "triggers": [
-        "docs-and-specs"
-      ]
-    },
-    {
-      "number": 227,
-      "title": "docs(mcp,setup): pi MCP adapter keys, project-server approval, update path",
-      "mergedAt": "2026-11-06T20:19:04Z",
-      "tier": "high",
-      "file_count": 4,
-      "touches_guard": false,
-      "triggers": [
-        "supply-chain"
-      ]
-    },
-    {
-      "number": 226,
-      "title": "feat(dist): verify-distribution reports duplicate install channels",
-      "mergedAt": "2026-11-06T20:07:09Z",
-      "tier": "high",
-      "file_count": 5,
-      "touches_guard": false,
-      "triggers": [
-        "installer-and-sync",
-        "merge-and-gates"
-      ]
-    },
-    {
-      "number": 225,
-      "title": "fix(dist): relocate Antigravity render out of pi discovery",
-      "mergedAt": "2026-11-06T19:54:06Z",
-      "tier": "high",
-      "file_count": 10,
-      "touches_guard": false,
-      "triggers": [
-        "merge-and-gates",
-        "installer-and-sync"
-      ]
-    },
-    {
-      "number": 224,
-      "title": "fix(install): manifest + resolved-path uninstall; pi project path .pi/skills",
-      "mergedAt": "2026-11-06T19:37:56Z",
-      "tier": "high",
-      "file_count": 7,
-      "touches_guard": false,
-      "triggers": [
-        "supply-chain",
-        "installer-and-sync",
-        "merge-and-gates"
-      ]
-    },
-    {
-      "number": 223,
-      "title": "fix(dist): ship bundled skill assets in rendered payloads",
-      "mergedAt": "2026-11-06T19:07:45Z",
-      "tier": "high",
-      "file_count": 99,
-      "touches_guard": false,
-      "triggers": [
-        "merge-and-gates",
-        "installer-and-sync"
-      ]
-    },
-    {
-      "number": 222,
-      "title": "fix(trace): read story status from stories: and derive the strict floor",
-      "mergedAt": "2026-11-06T18:52:45Z",
-      "tier": "medium",
-      "file_count": 3,
-      "touches_guard": false,
-      "triggers": [
-        "scripts-and-tests"
-      ]
-    },
-    {
-      "number": 221,
-      "title": "fix(skills): YAML comments for frontmatter story tags, and a gate that rejects what pi rejects",
-      "mergedAt": "2026-11-06T17:47:57Z",
-      "tier": "high",
-      "file_count": 49,
-      "touches_guard": false,
-      "triggers": [
-        "merge-and-gates",
-        "gate-skills"
-      ]
-    },
-    {
-      "number": 206,
-      "title": "chore(state): record PR #202 merge and v2.93.3 release",
-      "mergedAt": "2026-11-04T02:05:18Z",
-      "tier": "low",
-      "file_count": 1,
       "touches_guard": false,
       "triggers": [
         "docs-and-specs"

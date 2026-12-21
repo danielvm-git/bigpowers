@@ -23,7 +23,7 @@ Merge authority is a second axis, `low | medium | high`, separate from P0-P3.
   path, an empty file list, a list at the API cap, a policy that does not parse, and any error all
   give `high`.
 - Renames count under the old and new path.
-- Only files that `sync-skills.sh` regenerates are ignored, because only those are covered by the CI
+- Only files that `sync-skills.sh` regenerates are ignored, in exact shapes (`.cursor/rules/*.mdc`, `.pi/prompts/*.md`, `.pi/skills/**`), because only those are covered by the CI
   drift gate. Probed on 2026-12-20: it does not regenerate the Gemini extension hooks, `README.md`
   or `website/src/content/docs`, so those are classified like any other path.
 - The policy file and the classifier are `high`. In PR mode the policy is read from the base ref
@@ -38,18 +38,21 @@ accepted here:
 
 | Tier | PRs |
 |------|-----|
-| low | 6 |
+| low | 8 |
 | medium | 3 |
-| high | 31 |
+| high | 29 |
 
-All 11 PRs that touched `hooks/` or `.github/workflows/` are high. The agent would have merged 9 of
-40 (22%). Most of the work in this period was on gates, hooks, CI and the installer, which are the
+All 11 PRs that touched `hooks/` or `.github/workflows/` are high. The agent would have merged 11 of
+40 (28%). Most of the work in this period was on gates, hooks, CI and the installer, which are the
 files this policy protects. Expect less autonomy than in an application repository. The number is
 a measurement, not a target.
 
-What drives `high`: `golden-suite-gates.sh` (18 PRs), the installer and sync scripts (12),
-`package.json` and `.npmignore` (9), CI workflows (6), hooks (5). Only 2 PRs are high solely because
-of `golden-suite-gates.sh`, so loosening that rule alone would change little.
+What drives `high` (a PR can have several causes): any script, test or input of a check (24 PRs), the merge and
+gate scripts (15), `package.json` and `.npmignore` (13), the installer and sync scripts (10), CI workflows
+(6), hooks (5). Review round 1 of PR 275 moved all of `scripts/`, `tests/` and the inputs of the checks
+(`specs/verifications/features`, `steps`, `fixtures`) to `high`: CI and `npm run compliance` run them, so an
+agent that could edit one and merge on its own green run would defeat the tier. The measured autonomy
+barely moved (9 of 40 became 11 of 40 on a newer window), because the sensitive PRs were already high.
 
 ## Alternatives considered
 

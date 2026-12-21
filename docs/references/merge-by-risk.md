@@ -23,12 +23,12 @@ any file in it. For each file the first matching rule wins, and a path no rule n
 | Tier | What it covers here | Who merges |
 |------|---------------------|-----------|
 | `low` | `docs/`, `specs/` (except the policy), `*.md` | the agent |
-| `medium` | `skills/`, `scripts/`, `tests/`, `website/`, generated files CI does not verify | the agent |
-| `high` | hooks, CI workflows, instruction files, `package.json`, the installer and sync scripts, the merge and gate scripts, gate skills, the policy itself, and any unknown path | you |
+| `medium` | `skills/` (except the gate skills), `website/`, `.gitignore`, generated files CI does not verify | the agent |
+| `high` | hooks, CI workflows, instruction files, `package.json`, **all of `scripts/` and `tests/`**, the inputs of the checks (`specs/verifications/features`, `steps`, `fixtures`), gate skills, the policy itself, and any unknown path | you |
 
 It fails closed: an empty file list, a list at the API cap, a name that is not a clean relative path, a
 policy whose `default` is not `high`, and any error all give `high`. A rename counts under both names.
-Files that `sync-skills.sh` regenerates are ignored, because CI's drift gate catches a hand edit there.
+Files that `sync-skills.sh` regenerates are ignored, because CI's drift gate catches a hand edit there. The ignore list names exact shapes, and `scripts/test-generated-trees-owned.sh` checks that every ignored file belongs to a real skill, because sync never deletes a stray file.
 
 ```bash
 printf 'hooks/pre-tool-use.sh\n' | bash scripts/classify-pr-risk.sh --files-from -
@@ -77,8 +77,7 @@ Measure first, then edit `specs/risk-paths.yaml` (a high change, so you merge it
 3. Narrow a rule only when the files it names cannot weaken a guard or the supply chain.
 4. Keep every PR that touched `hooks/` or `.github/workflows/` high; the replay flags them with `touches_guard`.
 
-On 2026-12-20 the last 40 merged PRs gave 6 low, 3 medium and 31 high. This repository mostly changes gates,
-hooks, CI and the installer, so expect less autonomy than in an application repository.
+The last 40 merged PRs (2026-11-06 to 2026-12-20) give 8 low, 3 medium and 29 high, so the agent would have merged 11. This repository mostly changes gates, hooks, CI and the installer, so expect less autonomy than in an application repository.
 
 ## Using it in another project
 
@@ -96,7 +95,12 @@ only deletion and non-fast-forward pushes. Add **Require status checks to pass**
 ## Known limits
 
 - The hook reads command text. It cannot see `bash -c "$VAR"`, a GraphQL query read from a file, a `gh alias`,
-  or a script that calls `gh pr merge` inside.
+  a script file piped into a shell, or a script that calls `gh pr merge` inside. It also does not cover another
+  CLI (`hub pr merge`) or a direct ref update through `gh api repos/.../git/refs/...`.
+- It cannot tell a command from data: `echo gh pr merge docs` and a heredoc line that spells a merge are
+  blocked (a false positive, the safe direction). Quote the text.
+- `land-branch.sh` asks for a terminal and the branch name. A process that opens a pseudo-terminal can supply
+  both, so this stops a tool-driven shell, not a determined one. The ruleset is the boundary.
 - The guards of Cline, CodeBuddy, Codex, Hermes, Kilocode, Qwen, Trae and Windsurf, and the shared core that
   Cursor and Gemini use, still match literal substrings. See `specs/verifications/generalize-sweep-BUG-2026-12-20-guard-argv-bypass-separators.json`.
 - The hook that runs on your machine is the installed copy. It gets these rules only after the release that
