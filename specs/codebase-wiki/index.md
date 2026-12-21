@@ -1,6 +1,6 @@
 ---
 type: Index
-generated_at: 2026-12-21T01:06:16.013000+00:00
+generated_at: 2026-12-21T01:16:23.624000+00:00
 total_concepts: 194
 ---
 
@@ -101,9 +101,9 @@ Auto-generated OKF bundle from trace-stories.sh.
 | [e51s03](./e51s03.md) | kickoff-branch + verify-work — Preflight hard block and CI g | high | 71 |
 | [e51s04](./e51s04.md) | audit-code, develop-tdd, quick-fix, fix-bug — fix-or-log rou | high | 332 |
 | [e51s05](./e51s05.md) | CLAUDE.md — solo-default agent rules + bigpowers Preflight c | high | 9 |
-| [e52s01](./e52s01.md) | document MCP config ownership + approval path | high | 3 |
-| [e52s02](./e52s02.md) | ADR — MCP config ownership | high | 3 |
-| [e52s03](./e52s03.md) | profile file + per-host projection | high | 4 |
+| [e52s01](./e52s01.md) | document MCP config ownership + approval path | high | 6 |
+| [e52s02](./e52s02.md) | ADR — MCP config ownership | high | 6 |
+| [e52s03](./e52s03.md) | profile file + per-host projection | high | 8 |
 | [e52s04](./e52s04.md) | dual-install smoke test | high | 14 |
 | [e53s01](./e53s01.md) | Commit the untracked GOLDEN baseline | high | 13 |
 | [e53s02](./e53s02.md) | Build the tombstone-alias mechanism | high | 8 |
@@ -159,7 +159,7 @@ Auto-generated OKF bundle from trace-stories.sh.
 | [e79s02](./e79s02.md) | Validator script + craft-skill HARD GATE | high | 21 |
 | [e79s03](./e79s03.md) | seed-conventions applies ruleset | high | 20 |
 | [e79s04](./e79s04.md) | stocktake-skills violation scanner | high | 20 |
-| [e80s01](./e80s01.md) | Core verify skills → verify directives | high | 103 |
+| [e80s01](./e80s01.md) | Core verify skills → verify directives | high | 104 |
 | [e80s02](./e80s02.md) | smoke-test and validate-contracts real bodies | high | 33 |
 | [e80s03](./e80s03.md) | develop-tdd RED commit isolation check | high | 10 |
 | [e80s04](./e80s04.md) | generalize-fix phase in validate-fix | high | 33 |
@@ -193,7 +193,7 @@ Auto-generated OKF bundle from trace-stories.sh.
 | [e89s03](./e89s03.md) | discovery-root and install-channel conformance | high | 3 |
 | [e89s04](./e89s04.md) | single run-host-conformance entrypoint + sandboxed $HOME fix | high | 5 |
 | [e89s05](./e89s05.md) | Claude Code / Cursor / Gemini CLI / Antigravity artifact con | high | 3 |
-| [e89s06](./e89s06.md) | MCP startup conformance (shipped config, runtime deps, proje | high | 13 |
+| [e89s06](./e89s06.md) | MCP startup conformance (shipped config, runtime deps, proje | high | 16 |
 | [e89s07](./e89s07.md) | Historical defects reintroduced as fixtures (#121, | high | 3 |
 | [e90s01](./e90s01.md) | duplicate-channel detection + pi channel matrix doc | high | 3 |
 | [e90s02](./e90s02.md) | Antigravity render relocated out of pi discovery | high | 1 |

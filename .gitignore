@@ -49,4 +49,6 @@ allure-results/
 specs/benchmarks/reports/ab-live.jsonl
 
 # Generated render targets (not committed)
-.bigpowers/
+.bigpowers/*
+# The MCP profile is the committed source for .mcp.json (ADR-0009, e52s03).
+!.bigpowers/mcp.profile.yaml

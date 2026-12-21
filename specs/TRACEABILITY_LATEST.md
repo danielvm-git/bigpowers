@@ -1,16 +1,16 @@
 # Traceability Matrix
 
-**Generated:** 2026-12-21 01:06:16 UTC
+**Generated:** 2026-12-21 01:16:23 UTC
 **Total stories:** 194
 **Tagged stories:** 167
 **Dark stories:** 0
 **Orphan tags:** 144
-**Stale tags:** 157
+**Stale tags:** 158
 
 ## Oracle Stats
 
-- **High** (explicit tag): 1000
-- **Medium** (file heuristic): 3028
+- **High** (explicit tag): 1004
+- **Medium** (file heuristic): 3038
 - **Low** (task reference): 118
 
 ## Story Coverage
@@ -108,9 +108,9 @@
 | e51s03 | kickoff-branch + verify-work — Preflight hard block and CI g | e51 | 2 | 7.0 | done | 71 |
 | e51s04 | audit-code, develop-tdd, quick-fix, fix-bug — fix-or-log rou | e51 | 2 | 7.0 | done | 332 |
 | e51s05 | CLAUDE.md — solo-default agent rules + bigpowers Preflight c | e51 | 2 | 7.0 | done | 9 |
-| e52s01 | document MCP config ownership + approval path | e52 | 0 | 6.0 | done | 3 |
-| e52s02 | ADR — MCP config ownership | e52 | 0 | 6.0 | done | 3 |
-| e52s03 | profile file + per-host projection | e52 | 0 | 6.0 | backlog | 4 |
+| e52s01 | document MCP config ownership + approval path | e52 | 0 | 6.0 | done | 6 |
+| e52s02 | ADR — MCP config ownership | e52 | 0 | 6.0 | done | 6 |
+| e52s03 | profile file + per-host projection | e52 | 0 | 6.0 | done | 8 |
 | e52s04 | dual-install smoke test | e52 | 0 | 6.0 | backlog | 14 |
 | e53s01 | Commit the untracked GOLDEN baseline | e53 | 1 | 8.0 | done | 13 |
 | e53s02 | Build the tombstone-alias mechanism | e53 | 3 | 8.0 | done | 8 |
@@ -166,7 +166,7 @@
 | e79s02 | Validator script + craft-skill HARD GATE | e79 | 0 | 6.0 | done | 21 |
 | e79s03 | seed-conventions applies ruleset | e79 | 0 | 6.0 | done | 20 |
 | e79s04 | stocktake-skills violation scanner | e79 | 0 | 6.0 | done | 20 |
-| e80s01 | Core verify skills → verify directives | e80 | 0 | 7.5 | done | 103 |
+| e80s01 | Core verify skills → verify directives | e80 | 0 | 7.5 | done | 104 |
 | e80s02 | smoke-test and validate-contracts real bodies | e80 | 0 | 7.5 | done | 33 |
 | e80s03 | develop-tdd RED commit isolation check | e80 | 0 | 7.5 | done | 10 |
 | e80s04 | generalize-fix phase in validate-fix | e80 | 0 | 7.5 | done | 33 |
@@ -200,7 +200,7 @@
 | e89s03 | discovery-root and install-channel conformance | e89 | 0 | 9.0 | done | 3 |
 | e89s04 | single run-host-conformance entrypoint + sandboxed $HOME fix | e89 | 0 | 9.0 | done | 5 |
 | e89s05 | Claude Code / Cursor / Gemini CLI / Antigravity artifact con | e89 | 0 | 9.0 | done | 3 |
-| e89s06 | MCP startup conformance (shipped config, runtime deps, proje | e89 | 0 | 9.0 | done | 13 |
+| e89s06 | MCP startup conformance (shipped config, runtime deps, proje | e89 | 0 | 9.0 | done | 16 |
 | e89s07 | Historical defects reintroduced as fixtures (#121, | e89 | 0 | 9.0 | done | 3 |
 | e90s01 | duplicate-channel detection + pi channel matrix doc | e90 | 0 | 8.0 | done | 3 |
 | e90s02 | Antigravity render relocated out of pi discovery | e90 | 0 | 8.0 | done | 1 |
@@ -433,6 +433,7 @@
 - `e51s05`
 - `e52s01`
 - `e52s02`
+- `e52s03`
 - `e53s01`
 - `e53s02`
 - `e53s03`

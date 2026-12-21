@@ -155,6 +155,8 @@ GOLDEN_GATES=(
   "distribution-targets:bash tests/test-validate-distribution-targets.sh:false"
   # bigpowers doctor: failing checks exit 1 with a fix line; MCP misplacement warns (e50s03/s04).
   "doctor:bash tests/test-doctor.sh:false"
+  # .mcp.json is generated from .bigpowers/mcp.profile.yaml and must not drift (e52s03, ADR-0009).
+  "mcp-profile:bash tests/test-generate-mcp-config.sh:false"
   # The runner itself: failing output is shown, skips are named and reasoned.
   "golden-gate-runner:bash scripts/test-golden-gate-runner.sh:false"
   # Pipefail SIGPIPE races: fix shapes hold, git output never feeds grep -q/head.

@@ -480,7 +480,7 @@ development_status:
   e52: in_progress
   e52s01: done
   e52s02: done
-  e52s03: backlog
+  e52s03: done
   e52s04: backlog
   generated_at: '2026-07-07T04:00:00Z'
   heuristic_ratio: 0.8
@@ -4075,7 +4075,7 @@ stories:
     bcps: 1
     epic: e52
   e52s03:
-    status: backlog
+    status: done
     title: "profile file + per-host projection"
     bcps: 3
     epic: e52

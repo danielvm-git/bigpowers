@@ -39,7 +39,7 @@ stories:
     tags: ["story: e52s02"]
   - id: e52s03
     title: profile file + per-host projection
-    status: todo
+    status: done
     bcps: 3
     description: >
       One .bigpowers/mcp.profile.yaml projected to .mcp.json (OMP/Claude) and
