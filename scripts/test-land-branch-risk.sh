@@ -131,6 +131,26 @@ before="$(main_sha "$R")"
 land "$R" loosen   # run with the loosened branch still checked out
 if [ "$CODE" -ne 0 ] && ! landed "$R" "$before" && printf '%s' "$OUT" | grep -qi "human"; then ok "a branch that loosens the policy is still judged by the base policy"; else bad "a branch that loosens the policy is still judged by the base policy" "exit $CODE: $OUT"; fi
 
+# The branch is pinned to one commit: moving it while the gates run must not land commits that were
+# never judged (review round 4). The repo's compliance script moves the low branch to a high-risk tip.
+R="$(new_repo pinned)"; feature "$R" docs-only docs/new.md
+(
+  cd "$R" && git checkout -q -b risky docs-only && mkdir -p hooks && echo x > hooks/new.sh \
+    && git add . && git commit -q -m "feat: risky" && git checkout -q main
+  printf '{"scripts":{"compliance":"git branch -f docs-only risky"}}\n' > package.json
+  git add package.json && git commit -q -m "chore: gate" && git push -q origin HEAD:main
+  git rebase -q main docs-only 2>/dev/null; git rebase -q docs-only risky 2>/dev/null; git checkout -q main
+)
+before="$(main_sha "$R")"
+CODE=0
+OUT="$(cd "$R" && env -u GIT_BIGPOWERS_LAND bash "$LAND" docs-only "feat(x): land it" < /dev/null 2>&1)" || CODE=$?
+if [ "$CODE" -eq 0 ] && landed "$R" "$before" && ! git -C "$R" cat-file -e main:hooks/new.sh 2>/dev/null \
+  && git -C "$R" cat-file -e main:docs/new.md 2>/dev/null; then
+  ok "a branch moved while the gates run lands only the commit that was judged"
+else
+  bad "a branch moved while the gates run lands only the commit that was judged" "exit $CODE: $OUT"
+fi
+
 echo "-- a human at a terminal"
 if [ "$HAVE_PTY" = yes ]; then
   R="$(new_repo ttyok)"; feature "$R" guard-change hooks/new.sh; before="$(main_sha "$R")"

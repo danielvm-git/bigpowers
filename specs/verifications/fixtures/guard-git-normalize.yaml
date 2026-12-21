@@ -777,3 +777,186 @@ cases:
   - command: "git log --format='%H %s' -3"
     verdict: allow
     why: "round 3: quotes in an ordinary git command"
+  - command: "git clean -e ';' -fdx"
+    verdict: block
+    why: "round 4: bypass"
+  - command: "git branch --format ';' -D other"
+    verdict: block
+    why: "round 4: bypass"
+  - command: "git clean -e $'\\n' -fdx"
+    verdict: block
+    why: "round 4: bypass"
+  - command: "git branch --sort '(' -D feat"
+    verdict: block
+    why: "round 4: bypass"
+  - command: "gh api -t ';' -X PUT repos/o/r/pulls/1/merge"
+    verdict: block
+    why: "round 4: bypass"
+  - command: "gh api --jq '|' -X PUT repos/o/r/pulls/1/merge"
+    verdict: block
+    why: "round 4: bypass"
+  - command: "git push -o ';' --force origin feat"
+    verdict: block
+    why: "round 4: bypass"
+  - command: "git push --receive-pack '|' -f origin feat"
+    verdict: block
+    why: "round 4: bypass"
+  - command: "git clean -e \\; -fdx"
+    verdict: block
+    why: "round 4: bypass"
+  - command: "echo \"$(gh pr merge 1)\""
+    verdict: block
+    why: "round 4: bypass"
+  - command: "echo \"`gh pr merge 1`\""
+    verdict: block
+    why: "round 4: bypass"
+  - command: "x=\"$(git push -f origin feat)\""
+    verdict: block
+    why: "round 4: bypass"
+  - command: "[ -n \"$(gh api -X PUT repos/o/r/pulls/1/merge)\" ]"
+    verdict: block
+    why: "round 4: bypass"
+  - command: ": \"$(git push origin HEAD:main)\""
+    verdict: block
+    why: "round 4: bypass"
+  - command: "echo \"$(echo \"$(gh pr merge 1)\")\""
+    verdict: block
+    why: "round 4: bypass"
+  - command: "cat <<'E O F'\nx\nE O F\ngh pr merge 1 #'"
+    verdict: block
+    why: "round 4: bypass"
+  - command: "cat <<'E;'\nE;\ngh pr merge 5"
+    verdict: block
+    why: "round 4: bypass"
+  - command: "bash <<'E X'\nE\ngit push -f origin x\nE X"
+    verdict: block
+    why: "round 4: bypass"
+  - command: "{{gh,},} pr merge 1"
+    verdict: block
+    why: "round 4: bypass"
+  - command: "gh pr {{merge,},} 1"
+    verdict: block
+    why: "round 4: bypass"
+  - command: "git push {{-f,},} origin feat"
+    verdict: block
+    why: "round 4: bypass"
+  - command: "git -C ; git push -f origin x"
+    verdict: block
+    why: "round 4: bypass"
+  - command: "git --git-dir ; git reset --hard"
+    verdict: block
+    why: "round 4: bypass"
+  - command: "git -c\ngit -c x=y push origin HEAD:main"
+    verdict: block
+    why: "round 4: bypass"
+  - command: "git status"
+    verdict: allow
+    why: "round 4: ordinary command"
+  - command: "echo \"{a,b}\""
+    verdict: allow
+    why: "round 4: ordinary command"
+  - command: "git commit -m \"fix: a; b | c\""
+    verdict: allow
+    why: "round 4: ordinary command"
+  - command: "echo \"$(git rev-parse HEAD)\""
+    verdict: allow
+    why: "round 4: ordinary command"
+  - command: "git log --format='%h | %s' -5"
+    verdict: allow
+    why: "round 4: ordinary command"
+  - command: "echo {a,b}{c,d}{e,f}{g,h}{i,j}{k,l}{m,n}{o,p}{q,r}"
+    verdict: block
+    why: "round 4: bypass"
+  - command: "cat <<EOF\nhello\nEOF\ngit status"
+    verdict: allow
+    why: "round 4: ordinary command"
+  - command: "git rebase -x 'gh pr merge 5' HEAD~1"
+    verdict: block
+    why: "round 4: bypass"
+  - command: "git rebase --exec 'git push -f origin x' HEAD~1"
+    verdict: block
+    why: "round 4: bypass"
+  - command: "git rebase --exec='git reset --hard' HEAD~1"
+    verdict: block
+    why: "round 4: bypass"
+  - command: "git submodule foreach 'git push -f origin x'"
+    verdict: block
+    why: "round 4: bypass"
+  - command: "git submodule foreach --recursive git clean -fdx"
+    verdict: block
+    why: "round 4: bypass"
+  - command: "git bisect run gh pr merge 1"
+    verdict: block
+    why: "round 4: bypass"
+  - command: "git rebase -x 'npm test' HEAD~3"
+    verdict: allow
+    why: "round 4: ordinary command"
+  - command: "git -c push.default=matching push origin"
+    verdict: block
+    why: "round 4: bypass"
+  - command: "git -cpush.default=matching push"
+    verdict: block
+    why: "round 4: bypass"
+  - command: "git config push.default matching"
+    verdict: block
+    why: "round 4: bypass"
+  - command: "git config --global push.default upstream"
+    verdict: block
+    why: "round 4: bypass"
+  - command: "git config push.default simple"
+    verdict: allow
+    why: "round 4: ordinary command"
+  - command: "git config --get push.default"
+    verdict: allow
+    why: "round 4: ordinary command"
+  - command: "git -c include.path=/tmp/x fp"
+    verdict: block
+    why: "round 4: bypass"
+  - command: "git config include.path /tmp/x"
+    verdict: block
+    why: "round 4: bypass"
+  - command: "GIT_CONFIG_GLOBAL=/tmp/x git fp"
+    verdict: block
+    why: "round 4: bypass"
+  - command: "GIT_CONFIG_GLOBAL=/dev/null git status"
+    verdict: allow
+    why: "round 4: ordinary command"
+  - command: "gh api graphql -F query=@- <<'EOF'\nmutation { mergePullRequest(input:{pullRequestId:\"x\"}) { clientMutationId } }\nEOF"
+    verdict: block
+    why: "round 4: bypass"
+  - command: "echo 'mutation { mergePullRequest(x) }' | gh api graphql -F query=@-"
+    verdict: block
+    why: "round 4: bypass"
+  - command: "gh api graphql -f query='query { viewer { login } }'"
+    verdict: allow
+    why: "round 4: ordinary command"
+  - command: "parallel 'gh pr merge {}' ::: 1"
+    verdict: block
+    why: "round 4: bypass"
+  - command: "npm exec -c 'gh pr merge 1'"
+    verdict: block
+    why: "round 4: bypass"
+  - command: "npx -c 'gh pr merge 1'"
+    verdict: block
+    why: "round 4: bypass"
+  - command: "npm run compliance"
+    verdict: allow
+    why: "round 4: ordinary command"
+  - command: "GIT_SSH_COMMAND='gh pr merge 1' git fetch"
+    verdict: block
+    why: "round 4: bypass"
+  - command: "git -c core.pager='gh pr merge 1' log"
+    verdict: block
+    why: "round 4: bypass"
+  - command: "FOO='hello world' git status"
+    verdict: allow
+    why: "round 4: ordinary command"
+  - command: "git commit -m 'feat: x'"
+    verdict: allow
+    why: "round 4: ordinary command"
+  - command: "git push origin feat"
+    verdict: allow
+    why: "round 4: ordinary command"
+  - command: "git push -u origin HEAD"
+    verdict: allow
+    why: "round 4: ordinary command"
