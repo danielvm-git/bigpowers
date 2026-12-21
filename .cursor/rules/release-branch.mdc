@@ -28,7 +28,7 @@ Read `specs/state.yaml` key `workflow_mode` (`team-pr` | `solo-git`). Fall back 
 | Mode | When | Ship path |
 |------|------|-----------|
 | **solo-local** | `workflow_mode: solo-git` | Auto: `scripts/land-branch.sh` if present, else fallback (Step 5) |
-| **team-pr** | `workflow_mode: team-pr` (default) | `gh pr create` → `gh pr merge --squash` |
+| **team-pr** | `workflow_mode: team-pr` (default) | `gh pr create` → `bash scripts/merge-pr.sh <pr>` |
 
 If unsure, prefer **solo-local**. Also read `state.yaml` `vcs.kind`: Git follows the procedures below; Jujutsu uses workspaces/bookmarks and must not call Git-only landing scripts.
 
@@ -85,7 +85,7 @@ jj bookmark set <task-slug> -r @
 jj git push -b <task-slug>
 ```
 
-Jujutsu solo-local landing is unsupported: run `bp_require_vcs_operation "$PWD" land-branch` and stop with its remediation instead of invoking the Git backend.
+Jujutsu solo-local landing is unsupported: run `bp_require_vcs_operation "$PWD" land-branch` and stop with its remediation instead of invoking the Git backend. A high-risk branch is landed only by a human at a terminal who types the branch name; an agent has no terminal, so `land-branch.sh` stops ([Merge by risk](REFERENCE.md#merge-by-risk)).
 
 ### 6. Create PR (team-pr only)
 
@@ -95,7 +95,7 @@ Create the pull request with a **literal provenance marker** in the body so agen
 <!-- bigpowers-provenance: agent-generated -->
 ```
 
-Place the marker on its own line immediately after the `## Summary` heading. Then merge via `gh`:
+Place the marker on its own line immediately after the `## Summary` heading. Then merge with the script:
 
 ```bash
 gh pr create --title "..." --body "$(cat <<'EOF'
@@ -109,8 +109,10 @@ gh pr create --title "..." --body "$(cat <<'EOF'
 
 EOF
 )"
-gh pr merge --squash --delete-branch
+bash scripts/merge-pr.sh <pr-number>
 ```
+
+`merge-pr.sh` decides who merges from the files the PR changes (`specs/risk-paths.yaml`). It waits for every check to finish, so run it in the background. **Exit 3 means a human must merge:** stop, report the reasons it printed and the command it gave, and look for no other way. Never run `gh pr merge` yourself; the hook denies it. Other exit codes and the tuning guide: [Merge by risk](REFERENCE.md#merge-by-risk).
 
 `semantic-release` auto-detects the commit, bumps SemVer, tags the repo, generates release notes.
 
@@ -152,18 +154,19 @@ Report: "Branch released."
 | Lines | Section |
 |-------|---------|
 | 1 | Title |
-| 3–22 | Navigation |
-| 23–31 | PR body template (team-pr mode) |
-| 32–35 | Summary |
-| 36–41 | Verify |
-| 42–47 | specs/ artifacts |
-| 48–58 | Worktree cleanup details |
-| 59–81 | Cycle-time recording |
-| 82–100 | Why not story_start minus story_end? |
-| 101–121 | CI verification |
-| 122–127 | Solo-local fallback detail |
-| 128–134 | Handoff |
-| 135–159 | Reference block 1 |
+| 3–23 | Navigation |
+| 24–32 | PR body template (team-pr mode) |
+| 33–36 | Summary |
+| 37–42 | Verify |
+| 43–48 | specs/ artifacts |
+| 49–59 | Worktree cleanup details |
+| 60–82 | Cycle-time recording |
+| 83–101 | Why not story_start minus story_end? |
+| 102–122 | CI verification |
+| 123–128 | Solo-local fallback detail |
+| 129–135 | Handoff |
+| 136–161 | Reference block 1 |
+| 162–178 | Merge by risk |
 
 # Release Branch — Reference
 
@@ -304,3 +307,21 @@ git push origin "$DEFAULT_BRANCH"
 # Clean up local feature branch
 git branch -d "$FEATURE_BRANCH"
 ```
+
+## Merge by risk
+
+`scripts/merge-pr.sh <pr>` is the only way an agent merges a PR (e94). The tier comes from the changed paths
+in `specs/risk-paths.yaml`, read from the PR's base branch, and fails closed. Full guide:
+[docs/references/merge-by-risk.md](../../docs/references/merge-by-risk.md).
+
+| Exit | Meaning | The agent |
+|------|---------|-----------|
+| 0 | merged | continue with step 7b |
+| 1 | blocked (failed or cancelled check, closed or draft PR, merge refused) | fix the cause |
+| 2 | checks still pending at `--timeout` | run again |
+| 3 | needs a human (high tier, unknown path, no policy on the base) | stop and report |
+| 4 | no checks, or nothing passed | wait for CI or fix it |
+| 5 | the head moved after the checks | run again |
+
+Until `specs/risk-paths.yaml` is on the base branch every PR reads as high. The wait is up to 25 minutes:
+run the script in the background.

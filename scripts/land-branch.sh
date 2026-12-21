@@ -1,7 +1,12 @@
 #!/usr/bin/env bash
+# story: e94s04
 # land-branch.sh — Solo-local integrate: squash-merge feature branch onto main and push.
 # Requires GIT_BIGPOWERS_LAND=1 for hook exceptions on commit/push to protected branches.
 # Usage: bash scripts/land-branch.sh <feature-branch> "<conventional commit message>"
+# A high-risk branch (specs/risk-paths.yaml) is landed only by a human at a terminal who types the
+# branch name; an agent has no terminal, so it stops. Low and medium land as before.
+# This is a barrier, not proof of a human: a process that opens a pseudo-terminal can type the name, which
+# the script prints. The boundary is the owner's ruleset on the base branch (docs/references/merge-by-risk.md).
 # Run from the primary repository root (not a linked worktree).
 set -euo pipefail
 
@@ -85,11 +90,16 @@ echo "    Repo root: $REPO_ROOT"
 if ! git show-ref --verify --quiet "refs/heads/$FEATURE_BRANCH"; then
   land_branch_deny "Feature branch '$FEATURE_BRANCH' does not exist"
 fi
+# Pin the branch to one commit: the attribution scan, the tier, the ancestry check and the squash merge
+# read this commit, so moving the branch while the gates run cannot land commits that were never judged
+# (review round 4). The verification suite runs in this checkout, not on the pinned commit.
+FEATURE_SHA="$(git rev-parse --verify --quiet "refs/heads/$FEATURE_BRANCH^{commit}")" \
+  || land_branch_deny "Feature branch '$FEATURE_BRANCH' does not point to a commit"
 
 # Scan all commits in feature branch for Co-authored-by: footers.
 # Capture first: `git log | grep -q` under pipefail fails at random when grep
 # exits before git finishes writing (SIGPIPE) — BUG-2026-11-02-pipefail-pipe-race.
-FEATURE_BODIES="$(git log "$DEFAULT_BRANCH..$FEATURE_BRANCH" --format="%B" 2>/dev/null || true)"
+FEATURE_BODIES="$(git log "$DEFAULT_BRANCH..$FEATURE_SHA" --format="%B" 2>/dev/null || true)"
 if grep -qiE '^co[- ]authored[- ]by:' <<<"$FEATURE_BODIES"; then
   land_branch_deny "Feature branch '$FEATURE_BRANCH' contains Co-authored-by: footer(s). Amend commits to remove all AI agent attribution before landing."
 fi
@@ -99,6 +109,44 @@ for protected in main master; do
     land_branch_deny "Cannot land protected branch '$FEATURE_BRANCH'"
   fi
 done
+
+# Merge tier (e94s04). Judged from the policy on the base branch, so a branch cannot loosen the rule
+# it is judged by. A high tier, an unknown tier or a failure to classify all need a human at a terminal.
+LAND_SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$LAND_SCRIPT_DIR/lib/land-risk-engine.sh"
+
+classify_branch_risk() {
+  local base_ref="$DEFAULT_BRANCH"
+  # Bring origin's base up to date first, so neither a stale policy nor a local base that was moved
+  # decides the tier. A failed fetch (offline) keeps the last known ref.
+  git fetch -q origin "$DEFAULT_BRANCH" 2>/dev/null || true
+  git show-ref --verify --quiet "refs/remotes/origin/$DEFAULT_BRANCH" && base_ref="origin/$DEFAULT_BRANCH"
+  RISK_JSON="$(bash "$LAND_SCRIPT_DIR/classify-pr-risk.sh" --range "$base_ref...$FEATURE_SHA" \
+    --config "$REPO_ROOT/specs/risk-paths.yaml" --policy-ref "$base_ref" 2>/dev/null)" || true
+  # Scripts run from the branch being landed judge it only if they are the base's (review round 2).
+  if risk_engine_differs "$LAND_SCRIPT_DIR/.." "$(git rev-parse --show-toplevel 2>/dev/null)" "$base_ref"; then
+    RISK_JSON="{\"tier\":\"high\",\"reasons\":[{\"file\":null,\"rule\":\"engine_differs\",\"tier\":\"high\"}]}"
+  fi
+  RISK_TIER="$(jq -r '.tier // "high"' <<<"$RISK_JSON" 2>/dev/null || true)"
+  case "$RISK_TIER" in low|medium|high) ;; *) RISK_TIER=high ;; esac
+}
+
+require_human_for_high_risk() {
+  [ "$RISK_TIER" = high ] || return 0
+  echo "==> $FEATURE_BRANCH is high risk, so a human must land it:" >&2
+  jq -r '.reasons[]? | select(.tier=="high") | "    - \(.file // "(no file)")  [\(.rule)]"' <<<"$RISK_JSON" 2>/dev/null | head -20 >&2 || true
+  if [ ! -t 0 ] || [ ! -t 2 ]; then
+    land_branch_deny "High-risk branch: a human at a terminal must land it. Review it, then run this script yourself."
+  fi
+  local answer=""
+  printf 'Type the branch name to land it: ' >&2
+  read -r answer || answer=""
+  [ "$answer" = "$FEATURE_BRANCH" ] || land_branch_deny "The confirmation did not match; nothing was landed."
+}
+
+classify_branch_risk
+require_human_for_high_risk
+echo "==> Merge tier: $RISK_TIER"
 
 run_verify_suite() {
   echo "==> Running pre-land verification..."
@@ -144,14 +192,14 @@ if git remote get-url origin >/dev/null 2>&1; then
   git pull --ff-only origin "$DEFAULT_BRANCH" || land_branch_deny "git pull --ff-only failed; resolve before landing"
 fi
 
-if ! git merge-base --is-ancestor "$DEFAULT_BRANCH" "$FEATURE_BRANCH" 2>/dev/null; then
+if ! git merge-base --is-ancestor "$DEFAULT_BRANCH" "$FEATURE_SHA" 2>/dev/null; then
   land_branch_deny "Feature branch '$FEATURE_BRANCH' is not based on current $DEFAULT_BRANCH (rebase or recreate branch)"
 fi
 
 export GIT_BIGPOWERS_LAND=1
 
-echo "==> Squash merge $FEATURE_BRANCH"
-git merge --squash "$FEATURE_BRANCH"
+echo "==> Squash merge $FEATURE_BRANCH ($FEATURE_SHA)"
+git merge --squash "$FEATURE_SHA"
 if git diff-index --quiet HEAD -- 2>/dev/null; then
   land_branch_deny "Squash merge produced no changes (already merged?)"
 fi

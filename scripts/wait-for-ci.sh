@@ -8,7 +8,8 @@
 #   --json      Output machine-readable JSON on completion
 #   --help      Show this message
 #
-# Exit codes: 0 = all workflows green, 1 = any workflow failed, 2 = timeout, 3 = no gh CLI
+# Exit codes: 0 = green (at least one success, nothing failed), 1 = any workflow failed or none succeeded,
+#              2 = timeout, 3 = no gh CLI
 
 set -euo pipefail
 
@@ -94,7 +95,10 @@ while [[ $ELAPSED -lt $TIMEOUT ]]; do
 
   # Check completion
   INCOMPLETE=$(echo "$MATCHING_RUNS" | jq '[.[] | select(.status != "completed")] | length' 2>/dev/null || echo "0")
-  FAILURES=$(echo "$MATCHING_RUNS" | jq '[.[] | select(.status == "completed" and .conclusion == "failure")]' 2>/dev/null || echo "[]")
+  # Only success, skipped and neutral are acceptable; cancelled, timed_out, startup_failure,
+  # action_required and anything unknown count as failures (BUG-2026-12-20-wait-for-ci-fail-open).
+  # Plain comparisons work on every jq (IN needs 1.6); a jq error counts as a failure, never as none.
+  FAILURES=$(echo "$MATCHING_RUNS" | jq '[.[] | select(.status == "completed" and ((.conclusion // "") as $c | $c != "success" and $c != "skipped" and $c != "neutral"))]' 2>/dev/null || echo '[{"conclusion":"jq-error"}]')
   FAILURE_COUNT=$(echo "$FAILURES" | jq 'length' 2>/dev/null || echo "0")
   SUCCESSES=$(echo "$MATCHING_RUNS" | jq '[.[] | select(.status == "completed" and .conclusion == "success")]' 2>/dev/null || echo "[]")
   SUCCESS_COUNT=$(echo "$SUCCESSES" | jq 'length' 2>/dev/null || echo "0")
@@ -103,7 +107,10 @@ while [[ $ELAPSED -lt $TIMEOUT ]]; do
 
   # All complete?
   if [[ "$INCOMPLETE" -eq 0 ]]; then
-    if [[ "$FAILURE_COUNT" -eq 0 ]]; then
+    if [[ "$FAILURE_COUNT" -eq 0 && "$SUCCESS_COUNT" -eq 0 ]]; then
+      echo "❌ No workflow succeeded for $COMMIT_SHORT (nothing to call green)"
+      exit 1
+    elif [[ "$FAILURE_COUNT" -eq 0 ]]; then
       echo "✅ All $SUCCESS_COUNT workflow(s) passed for $COMMIT_SHORT"
       if $OUTPUT_JSON; then
         echo "$SUCCESSES" | jq '{status:"success",commit:$sha,workflows:.}' --arg sha "$COMMIT_SHORT"
@@ -111,7 +118,7 @@ while [[ $ELAPSED -lt $TIMEOUT ]]; do
       exit 0
     else
       echo "❌ $FAILURE_COUNT workflow(s) FAILED:"
-      echo "$FAILURES" | jq -r '.[] | "    \(.workflowName) — https://github.com/'"$REPO"'/actions/runs/\(.databaseId)"'
+      echo "$FAILURES" | jq -r '.[] | "    \(.workflowName) (\(.conclusion)) — https://github.com/'"$REPO"'/actions/runs/\(.databaseId)"'
       echo ""
       echo "Handoff: set handoff.next_skill = fix-bug in specs/state.yaml"
       if $OUTPUT_JSON; then

@@ -388,6 +388,10 @@ export const generatedSidebar = [
 		"label": "Decisions",
 		"items": [
 			{
+				"label": "ADR-0008: Merge Authority Follows File-Path Risk, Failing Closed",
+				"slug": "decisions/0008-merge-authority-follows-path-risk"
+			},
+			{
 				"label": "ADR-0007: Single AGENTS.md Spine with Tool-Specific Context Derivatives",
 				"slug": "decisions/0007-agents-md-spine-context-derivatives"
 			},

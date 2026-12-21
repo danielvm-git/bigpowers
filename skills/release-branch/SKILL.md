@@ -31,7 +31,7 @@ Read `specs/state.yaml` key `workflow_mode` (`team-pr` | `solo-git`). Fall back 
 | Mode | When | Ship path |
 |------|------|-----------|
 | **solo-local** | `workflow_mode: solo-git` | Auto: `scripts/land-branch.sh` if present, else fallback (Step 5) |
-| **team-pr** | `workflow_mode: team-pr` (default) | `gh pr create` → `gh pr merge --squash` |
+| **team-pr** | `workflow_mode: team-pr` (default) | `gh pr create` → `bash scripts/merge-pr.sh <pr>` |
 
 If unsure, prefer **solo-local**. Also read `state.yaml` `vcs.kind`: Git follows the procedures below; Jujutsu uses workspaces/bookmarks and must not call Git-only landing scripts.
 
@@ -88,7 +88,7 @@ jj bookmark set <task-slug> -r @
 jj git push -b <task-slug>
 ```
 
-Jujutsu solo-local landing is unsupported: run `bp_require_vcs_operation "$PWD" land-branch` and stop with its remediation instead of invoking the Git backend.
+Jujutsu solo-local landing is unsupported: run `bp_require_vcs_operation "$PWD" land-branch` and stop with its remediation instead of invoking the Git backend. A high-risk branch is landed only by a human at a terminal who types the branch name; an agent has no terminal, so `land-branch.sh` stops ([Merge by risk](REFERENCE.md#merge-by-risk)).
 
 ### 6. Create PR (team-pr only)
 
@@ -98,7 +98,7 @@ Create the pull request with a **literal provenance marker** in the body so agen
 <!-- bigpowers-provenance: agent-generated -->
 ```
 
-Place the marker on its own line immediately after the `## Summary` heading. Then merge via `gh`:
+Place the marker on its own line immediately after the `## Summary` heading. Then merge with the script:
 
 ```bash
 gh pr create --title "..." --body "$(cat <<'EOF'
@@ -112,8 +112,10 @@ gh pr create --title "..." --body "$(cat <<'EOF'
 
 EOF
 )"
-gh pr merge --squash --delete-branch
+bash scripts/merge-pr.sh <pr-number>
 ```
+
+`merge-pr.sh` decides who merges from the files the PR changes (`specs/risk-paths.yaml`). It waits for every check to finish, so run it in the background. **Exit 3 means a human must merge:** stop, report the reasons it printed and the command it gave, and look for no other way. Never run `gh pr merge` yourself; the hook denies it. Other exit codes and the tuning guide: [Merge by risk](REFERENCE.md#merge-by-risk).
 
 `semantic-release` auto-detects the commit, bumps SemVer, tags the repo, generates release notes.
 

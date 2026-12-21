@@ -16,6 +16,7 @@ docs/references/*
 !docs/references/fowler.md
 !docs/references/kent-beck.md
 !docs/references/model-profiles.md
+!docs/references/merge-by-risk.md
 .DS_Store
 .env
 .env.local

@@ -12,9 +12,11 @@ Installs a shared hook that blocks destructive git operations and enforces workf
 
 ## What gets blocked/enforced
 
-- **Safety**: force push (`-f`, `--force`, `+refspec`), `reset` with `--hard`, `clean` with any `-f*`, `branch -D` / `--delete --force`, `checkout`/`restore` that discard work (`-f`, `.` pathspec).
-- **Argv, not substrings**: the hook tokenizes each command, strips git's global options (`-C <path>`, `-c k=v`, `--no-pager`, `--git-dir=…`) and judges the `(subcommand, arguments)` pair — so `git -C repo reset -q --hard` is blocked, while `git push --force-with-lease` is allowed. Rules live in `scripts/lib/git-argv.js`, mirrored in `extensions/omp-hooks.ts`; `scripts/test-guard-git-normalize.js` fails if the two disagree.
-- **Discipline**: Blocks direct commits or pushes to protected branches (`main`, `master`) unless `GIT_BIGPOWERS_LAND=1` (set only by `scripts/land-branch.sh`).
+- **Safety**: force push (`-f`, `--force`, `+refspec`), `reset` with `--hard`, `clean` with any `-f*`, `branch -D` / `--delete --force`, `checkout`/`restore`/`switch` that discard work (`-f`, `--discard-changes`, a whole-tree pathspec `.` `./` `:/` `*`), `push --mirror`, and a git alias or included config file (`-c alias.*`, `-c include.path`, `git config alias.*`, a `GIT_CONFIG*` variable).
+- **Argv, not substrings**: the hook tokenizes each command, strips git's global options (`-C <path>`, `-c k=v`, `--no-pager`, `--git-dir=…`, and any other leading `-` option) and judges the `(subcommand, arguments)` pair — so `git -C repo reset -q --hard` is blocked, while `git push --force-with-lease` is allowed. Rules live in `scripts/lib/git-argv.js`, mirrored in `extensions/omp-hooks.ts`; `scripts/test-guard-git-normalize.js` fails if the two disagree.
+- **PR merges**: `gh pr merge` (escaped, quoted, `$'...'`, brace words, grouped flags), a pull request merge endpoint, the branch `merges` endpoint and the GraphQL merge mutations are denied, so an agent merges only through `scripts/merge-pr.sh` (risk tier and CI lock). `GIT_BIGPOWERS_LAND=1` does not unlock them. See `docs/references/merge-by-risk.md`.
+- **Command shape**: operators and newlines are split even when glued to a word (a quoted `';'` is data), and the payloads of `bash -c` (and other shells), `eval`, `env -S`, `$(...)` and backticks (also inside double quotes), here-strings, pipes into a shell, `name='several words'` values and `git rebase --exec` / `submodule foreach` / `bisect run` are expanded three levels deep (deeper is blocked), so `git status;git push -f` and `echo "$(git reset --hard)"` are caught. The hook fails closed without `jq` or when its helper gives no verdict. It is a best-effort barrier against accidental risky commands, not a complete defense against adversarial spellings: the branch ruleset with required status checks is the boundary. The limits and the open bypass classes are in `docs/references/merge-by-risk.md`.
+- **Discipline**: Blocks direct commits or pushes to protected branches (`main`, `master`, `HEAD:refs/heads/main`, `--delete main`, `push.default=matching`, anywhere in the command; judged in the repository a `cd` or `git -C` moves to) unless `GIT_BIGPOWERS_LAND=1` (set only by `scripts/land-branch.sh`).
 - **Allows**: `git push origin <feature-branch>` for backup/CI; solo land push to `main` only inside `land-branch.sh`.
 - **Standardization**: Enforces [Conventional Commits](https://www.conventionalcommits.org/) for all `git commit` commands.
 - **Secrets**: Blocks commits containing common secret patterns (`sk-`, `ghp_`, `AKIA`, `xoxb-`, `-----BEGIN` private keys) — see [REFERENCE.md](../../../skills/guard-git/REFERENCE.md).
@@ -38,7 +40,7 @@ Installs a shared hook that blocks destructive git operations and enforces workf
 
 ## Customization
 
-The rule table lives in `scripts/lib/git-argv.js` (shell hooks) and is mirrored in `extensions/omp-hooks.ts`. Add a rule to both and a row to `specs/verifications/fixtures/guard-git-normalize.yaml`.
+The rule table lives in `scripts/lib/git-argv.js` (shell hooks) and is mirrored in `extensions/omp-hooks.ts`. Add a rule to both and a row to `specs/verifications/fixtures/guard-git-normalize.yaml`. The `gh` merge rules are in the same two files.
 
 The TS side is judged through `evaluateBashCall()` — the single pure function the `tool_call` handler calls — so the fixture covers **every** rule (destructive argv, protected-branch push, Conventional Commits), not just the argv table. The gate (`node scripts/test-guard-git-normalize.js`) runs both implementations with `GIT_BIGPOWERS_LAND` unset and fails if they disagree, so a verdict can never depend on the developer's shell.
 
@@ -61,14 +63,15 @@ Full JSON examples, merge rules, Antigravity deny-list entries, and test command
 | Lines | Section |
 |-------|---------|
 | 1 | Title |
-| 3–16 | Navigation |
-| 17–28 | Secret patterns (audit + pre-commit) |
-| 29–46 | Copy layout |
-| 47–72 | Claude Code |
-| 73–94 | Cursor and Cursor CLI |
-| 95–122 | Gemini CLI |
-| 123–137 | Google Antigravity |
-| 138–180 | Verify (local tests) |
+| 3–17 | Navigation |
+| 18–29 | Secret patterns (audit + pre-commit) |
+| 30–47 | Copy layout |
+| 48–73 | Claude Code |
+| 74–95 | Cursor and Cursor CLI |
+| 96–123 | Gemini CLI |
+| 124–138 | Google Antigravity |
+| 139–182 | Verify (local tests) |
+| 183–196 | PR merges (e94) |
 
 ## Secret patterns (audit + pre-commit)
 
@@ -234,3 +237,18 @@ test -x scripts/land-branch.sh && echo OK
 echo '{"tool_input":{"command":"git status"}}' | GIT_GUARDRAILS_MODE=gemini ./pre-tool-use.sh
 # Expected: exit 0, {"decision":"allow"}
 ```
+
+## PR merges (e94)
+
+The hook denies a PR merge that does not go through `scripts/merge-pr.sh`. Check it:
+
+```bash
+echo '{"tool_name":"Bash","tool_input":{"command":"gh pr merge 1 --squash"}}' | bash hooks/pre-tool-use.sh
+# Expected: exit 2, message names scripts/merge-pr.sh
+echo '{"tool_name":"Bash","tool_input":{"command":"bash scripts/merge-pr.sh 1 --dry-run"}}' | bash hooks/pre-tool-use.sh
+# Expected: exit 0
+bash scripts/test-merge-guard-hook.sh && node scripts/test-guard-git-normalize.js
+```
+
+The hook is installed per user: the rules apply on your machine after the release that contains them is installed.
+The guards of Cline, CodeBuddy, Codex, Hermes, Kilocode, Qwen, Trae and Windsurf still match literal substrings.

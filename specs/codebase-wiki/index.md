@@ -1,6 +1,6 @@
 ---
 type: Index
-generated_at: 2026-12-20T19:42:46.890000+00:00
+generated_at: 2026-12-21T02:18:50.067000+00:00
 total_concepts: 194
 ---
 
@@ -69,22 +69,22 @@ Auto-generated OKF bundle from trace-stories.sh.
 | [e45s41](./e45s41.md) | security-review: proven authorship SQL-safety doctrine | high | 18 |
 | [e48s01](./e48s01.md) | Generate epics-wiki and adr-wiki as OKF concept bundles from | high | 39 |
 | [e48s02](./e48s02.md) | Emit verification reports as OKF bundles from run-golden-sui | medium | 39 |
-| [e48s03](./e48s03.md) | OKF-ify bug-registry: specs/bugs/registry.yaml emits concept | high | 285 |
+| [e48s03](./e48s03.md) | OKF-ify bug-registry: specs/bugs/registry.yaml emits concept | high | 292 |
 | [e48s04](./e48s04.md) | Create viz.html — interactive force-layout graph companion f | medium | 12 |
-| [e48s05](./e48s05.md) | Wire OKF validation into CI (sync-skills.yml) and document i | medium | 263 |
+| [e48s05](./e48s05.md) | Wire OKF validation into CI (sync-skills.yml) and document i | medium | 266 |
 | [e48s06](./e48s06.md) | Add tier: field (core/extended/specialized) to OKF wiki inde | medium | 16 |
 | [e48s07](./e48s07.md) | Create publish-to-wiki kernel tool | high | 2 |
 | [e48s08](./e48s08.md) | Add GitHub Action Template for publish-wiki.yml [HARD GATE] | high | 8 |
 | [e48s09](./e48s09.md) | Create Wiki Scaffold Templates and provenance header injecti | medium | 2 |
 | [e48s10](./e48s10.md) | Extend bigspec init with --with-wiki flag | medium | 15 |
-| [e48s11](./e48s11.md) | BCP Plus counter integration — install and smoke-test big-co | medium | 34 |
+| [e48s11](./e48s11.md) | BCP Plus counter integration — install and smoke-test big-co | medium | 35 |
 | [e48s12](./e48s12.md) | BCP Plus template — 13-dimension breakdown in story specs | high | 9 |
 | [e48s13](./e48s13.md) | NFR Gate integration — security-review and wire-observabilit | high | 19 |
 | [e48s14](./e48s14.md) | Build-epic integration — BCP Plus in story sizing workflow | high | 14 |
 | [e48s15](./e48s15.md) | Refactor Skills Render Pipeline to Hybrid JSON Seam | high | 11 |
 | [e49s01](./e49s01.md) | Epic board e00–e99 computed per request from specs/ and git | high | 7 |
 | [e49s02](./e49s02.md) | bigpowers cockpit: runs in any project and follows its chang | medium | 12 |
-| [e49s03](./e49s03.md) | Status-consistency rules and an opt-in --check for CI | medium | 17 |
+| [e49s03](./e49s03.md) | Status-consistency rules and an opt-in --check for CI | medium | 18 |
 | [e49s04](./e49s04.md) | Evidence-freshness rules: tags, receipts, ledger, matrix | low | 1 |
 | [e49s05](./e49s05.md) | Delivery charts by day, week, month and year | medium | 2 |
 | [e49s06](./e49s06.md) | Are we delivering: four goal-carrying tiles and goals.yaml | low | 1 |
@@ -98,7 +98,7 @@ Auto-generated OKF bundle from trace-stories.sh.
 | [e50s04](./e50s04.md) | frontmatter + MCP placement checks in doctor | high | 1 |
 | [e51s01](./e51s01.md) | CONVENTIONS — Always Green, Shift Left, Discovered Defects,  | high | 8 |
 | [e51s02](./e51s02.md) | seed-conventions — Preflight default, solo-git default, embe | high | 41 |
-| [e51s03](./e51s03.md) | kickoff-branch + verify-work — Preflight hard block and CI g | high | 71 |
+| [e51s03](./e51s03.md) | kickoff-branch + verify-work — Preflight hard block and CI g | high | 72 |
 | [e51s04](./e51s04.md) | audit-code, develop-tdd, quick-fix, fix-bug — fix-or-log rou | high | 332 |
 | [e51s05](./e51s05.md) | CLAUDE.md — solo-default agent rules + bigpowers Preflight c | high | 9 |
 | [e52s01](./e52s01.md) | document MCP config ownership + approval path | high | 1 |
@@ -124,7 +124,7 @@ Auto-generated OKF bundle from trace-stories.sh.
 | [e58s07](./e58s07.md) | Docker sandbox for agent runs and grading | high | 22 |
 | [e58s08](./e58s08.md) | value stream map per run (stage classifier) | high | 3 |
 | [e58s09](./e58s09.md) | lean waste metrics per run | high | 2 |
-| [e58s10](./e58s10.md) | value stream and waste views in progress and reports | high | 128 |
+| [e58s10](./e58s10.md) | value stream and waste views in progress and reports | high | 129 |
 | [e58s11](./e58s11.md) | three tasks with changing, spread and implied requirements | high | 13 |
 | [e60s01](./e60s01.md) | Interactive installer with ASCII banner, global/local, tool  | high | 9 |
 | [e61s01](./e61s01.md) | Hermes adapter + hook templates (Wave A) | high | 10 |
@@ -160,14 +160,14 @@ Auto-generated OKF bundle from trace-stories.sh.
 | [e79s03](./e79s03.md) | seed-conventions applies ruleset | high | 20 |
 | [e79s04](./e79s04.md) | stocktake-skills violation scanner | high | 20 |
 | [e80s01](./e80s01.md) | Core verify skills → verify directives | high | 96 |
-| [e80s02](./e80s02.md) | smoke-test and validate-contracts real bodies | high | 32 |
+| [e80s02](./e80s02.md) | smoke-test and validate-contracts real bodies | high | 33 |
 | [e80s03](./e80s03.md) | develop-tdd RED commit isolation check | high | 10 |
 | [e80s04](./e80s04.md) | generalize-fix phase in validate-fix | high | 33 |
 | [e80s05](./e80s05.md) | security-review fixture table growth | high | 13 |
 | [e81s01](./e81s01.md) | AGENTS.md template Token Economy section + reference doc | high | 9 |
 | [e82s01](./e82s01.md) | Add project-runtime.sh — configurable specs dir + VCS kind r | high | 3 |
-| [e82s02](./e82s02.md) | Jujutsu-aware lifecycle skills (commit-message, kickoff-bran | high | 89 |
-| [e82s03](./e82s03.md) | OMP plugin extension — bigpowers as native oh-my-pi (OMP) en | high | 7 |
+| [e82s02](./e82s02.md) | Jujutsu-aware lifecycle skills (commit-message, kickoff-bran | high | 90 |
+| [e82s03](./e82s03.md) | OMP plugin extension — bigpowers as native oh-my-pi (OMP) en | high | 61 |
 | [e82s04](./e82s04.md) | Community attribution — CONTRIBUTORS.md + CHANGELOG credit e | high | 2 |
 | [e83s01](./e83s01.md) | Release mirror stamps last_tag and skill counts | high | 11 |
 | [e83s02](./e83s02.md) | bigpowers status counts only bigpowers-owned skills | high | 17 |
@@ -184,8 +184,8 @@ Auto-generated OKF bundle from trace-stories.sh.
 | [e86s04](./e86s04.md) | Production deploys ask before running | low | 1 |
 | [e87s01](./e87s01.md) | Opt-in agent review on every PR | high | 3 |
 | [e87s02](./e87s02.md) | Failed CI builds get an agent triage note | low | 1 |
-| [e87s03](./e87s03.md) | deploy gains a rehearsed rollback and risk-tier autonomy | medium | 4 |
-| [e88s01](./e88s01.md) | Control bands on the daily cron open a BUG spec | high | 20 |
+| [e87s03](./e87s03.md) | deploy gains a rehearsed rollback and risk-tier autonomy | medium | 5 |
+| [e88s01](./e88s01.md) | Control bands on the daily cron open a BUG spec | high | 22 |
 | [e88s02](./e88s02.md) | Weekly deterministic security scan opens BUG specs | medium | 7 |
 | [e88s03](./e88s03.md) | Breaches and weekly scans get a read-only agent diagnosis | medium | 9 |
 | [e89s01](./e89s01.md) | pi frontmatter parser conformance (yaml uniqueKeys) | high | 1 |

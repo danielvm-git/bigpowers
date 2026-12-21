@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# story: e94s04
 # bigpowers — pre-tool-use.sh
 # Harness-agnostic Git Safety Hook for Claude Code, Cursor, and Gemini CLI.
 # Enforces:
@@ -18,6 +19,7 @@ LEGACY_DANGEROUS=(
   "git branch -D"
   "push --force"
   "push -f"
+  "gh pr merge"
 )
 CONVENTIONAL_COMMITS_REGEX='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\(.+\))?!?:[[:space:]].+'
 LAND_MODE="${GIT_BIGPOWERS_LAND:-}"
@@ -42,22 +44,32 @@ GUARD_ROOT="$(cd "$(dirname "$SELF_PATH")/.." 2>/dev/null && pwd -P || true)"
 GIT_ARGV="$GUARD_ROOT/scripts/lib/git-argv.js"
 
 # classify_git_argv <command>: echoes "block: <reason>" or nothing.
-# Fast path: a command with no "git" token cannot contain a git invocation, so
+# Fast path: a command with no "git" or "gh" token cannot contain a git or gh invocation, so
 # the helper (a node start) is skipped. Returns 1 when the helper cannot run
 # (node missing, or hook symlinked outside the package): the caller must then
-# fall back to the legacy literal patterns instead of allowing everything.
+# fall back to the legacy literal patterns instead of allowing everything. When node runs
+# but the helper gives no verdict (a crash, a command too large to read), the command is blocked.
 classify_git_argv() {
   local cmd="$1" out=""
+  # Skip the helper only for plain words with no "git" or "gh" in any case. Quotes, escapes, $, globs,
+  # braces, operators and newlines can spell any word (g''h, $'\x67h', g[h], {gh,}), so such a
+  # command always goes to the helper.
   case "$cmd" in
-    *git*) ;;
+    *[!A-Za-z0-9\ _./:=,@%+-]*|*[Gg][Ii][Tt]*|*[Gg][Hh]*) ;;
     *) return 0 ;;
   esac
   command -v node >/dev/null 2>&1 && [ -f "$GIT_ARGV" ] || return 1
-  out="$(node "$GIT_ARGV" --command "$cmd" 2>/dev/null || true)"
+  # The protected-branch rules judge the session's branch, or the repository a cd or git -C moves to.
+  # The command goes on stdin: an argument has a size limit, and a failed start must not read as allow.
+  local branch cwd="${HOOK_CWD:-$PWD}"
+  # A payload cwd that does not exist falls back to the hook process cwd, as the text checks do.
+  [ -d "$cwd" ] || cwd="$PWD"
+  branch="$(git -C "$cwd" rev-parse --abbrev-ref HEAD 2>/dev/null || true)"
+  out="$(printf '%s' "$cmd" | GIT_GUARD_BRANCH="$branch" GIT_GUARD_CWD="$cwd" node "$GIT_ARGV" --stdin 2>/dev/null || true)"
   case "$out" in
     block:*) printf '%s' "$out" ;;
     allow) ;;
-    *) return 1 ;;
+    *) printf '%s' "block: the git guard helper gave no verdict" ;;
   esac
   return 0
 }
@@ -100,6 +112,18 @@ path_in_bigpowers_checkout() {
 # Read input from stdin
 INPUT=$(cat)
 
+# Without jq the payload cannot be read. A shell command is then blocked, not allowed unread.
+if ! command -v jq >/dev/null 2>&1; then
+  case "$INPUT" in
+    *'"command"'*)
+      NO_JQ="BLOCKED: the bigpowers guard needs jq to read this command. Install jq."
+      if [ "$MODE" = "gemini" ]; then printf '{"decision":"deny","reason":"%s"}\n' "$NO_JQ"; exit 0; fi
+      echo "$NO_JQ" >&2
+      exit 2 ;;
+  esac
+  exit 0
+fi
+
 # Extract command and file path using jq (standard in bigpowers)
 COMMAND=$(echo "$INPUT" | jq -r '.command // .tool_input.command // empty')
 FILE_PATH=$(echo "$INPUT" | jq -r '.file_path // .tool_input.file_path // .path // .tool_input.path // .target_file // .tool_input.target_file // empty')
@@ -136,8 +160,11 @@ if [ -z "$COMMAND" ]; then
   exit 0
 fi
 
-# 1. Normalized git argv (git push is NOT blanket-blocked)
+# 1. Normalized git argv (git push is NOT blanket-blocked). The helper also judges pushes to and
+# commits on protected branches from the argv of every git command; ENGINE_OK records that it ran.
+ENGINE_OK=false
 if GIT_VERDICT="$(classify_git_argv "$COMMAND")"; then
+  ENGINE_OK=true
   if [ -n "$GIT_VERDICT" ]; then
     deny "BLOCKED: ${GIT_VERDICT#block: }. Use a safer approach or ask the user."
   fi
@@ -157,11 +184,10 @@ if [[ "$COMMAND" =~ git[[:space:]]+commit ]] || [[ "$COMMAND" =~ git[[:space:]]+
     CURRENT_BRANCH=$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo "unknown")
   fi
 
-  # Push to protected branches. Judge only the push segment (up to the next
-  # command separator): a protected name in trailing prose or a later command
-  # must not block an unrelated feature push
-  # (BUG-2026-11-03-guard-push-target-matches-text).
-  if [[ "$COMMAND" =~ git[[:space:]]+push ]]; then
+  # Push to protected branches, from the text, only when the helper could not run (it reads the
+  # target from the argv instead, so `git log main; git push origin feat` is not a push to main).
+  # Judge only the push segment (BUG-2026-11-03-guard-push-target-matches-text).
+  if [ "$ENGINE_OK" != true ] && [[ "$COMMAND" =~ git[[:space:]]+push ]]; then
     PUSH_SEG="${COMMAND%%[;&|]*}"
     PUSH_TARGETS_PROTECTED=false
     for b in "${PROTECTED_BRANCHES[@]}"; do
@@ -217,9 +243,10 @@ if [[ "$COMMAND" =~ git[[:space:]]+commit ]] || [[ "$COMMAND" =~ git[[:space:]]+
       fi
     fi
 
-    # Block direct commits to main unless land script is active
+    # Block direct commits to main unless land script is active. The helper judges this itself, in
+    # the repository a cd or git -C moves to; this text check runs only when the helper could not.
     for b in "${PROTECTED_BRANCHES[@]}"; do
-      if [[ "$CURRENT_BRANCH" == "$b" ]]; then
+      if [ "$ENGINE_OK" != true ] && [[ "$CURRENT_BRANCH" == "$b" ]]; then
         if [ "$LAND_MODE" != "1" ]; then
           deny "BLOCKED: Direct commits to protected branch '$b' are forbidden. Use kickoff-branch to start a feature branch, or scripts/land-branch.sh to integrate."
         fi

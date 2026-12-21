@@ -163,6 +163,13 @@ GOLDEN_GATES=(
   # done. Tier 1 (SKILL.md) is run-skill-verify.sh in test-build-release.yml.
   "story-verify-selftest:bash scripts/run-story-verify.sh --self-test:false"
   "story-verify:bash scripts/run-story-verify.sh:false"
+  # Merge by risk (e94): the classifier, merge-pr with its CI lock, wait-for-ci, the merge guard
+  # and land-branch. The shell and TS verdict table is the guard-git-normalize gate above.
+  "merge-by-risk-classifier:bash scripts/test-classify-pr-risk.sh && bash scripts/test-generated-trees-owned.sh --self-test && bash scripts/test-generated-trees-owned.sh:false"
+  "merge-by-risk-merge-pr:bash scripts/test-merge-pr.sh && bash scripts/test-wait-for-ci.sh:false"
+  "merge-by-risk-guard:bash scripts/test-merge-guard-hook.sh && bash scripts/test-land-branch-risk.sh:false"
+  # main requires green checks with no Actions bypass: the release must not commit back to main.
+  "release-no-push:bash scripts/test-release-config-no-push.sh:false"
 )
 
 GOLDEN_GREEN='\033[0;32m'

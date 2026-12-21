@@ -5,18 +5,19 @@
 | Lines | Section |
 |-------|---------|
 | 1 | Title |
-| 3–22 | Navigation |
-| 23–31 | PR body template (team-pr mode) |
-| 32–35 | Summary |
-| 36–41 | Verify |
-| 42–47 | specs/ artifacts |
-| 48–58 | Worktree cleanup details |
-| 59–81 | Cycle-time recording |
-| 82–100 | Why not story_start minus story_end? |
-| 101–121 | CI verification |
-| 122–127 | Solo-local fallback detail |
-| 128–134 | Handoff |
-| 135–159 | Reference block 1 |
+| 3–23 | Navigation |
+| 24–32 | PR body template (team-pr mode) |
+| 33–36 | Summary |
+| 37–42 | Verify |
+| 43–48 | specs/ artifacts |
+| 49–59 | Worktree cleanup details |
+| 60–82 | Cycle-time recording |
+| 83–101 | Why not story_start minus story_end? |
+| 102–122 | CI verification |
+| 123–128 | Solo-local fallback detail |
+| 129–135 | Handoff |
+| 136–161 | Reference block 1 |
+| 162–178 | Merge by risk |
 
 # Release Branch — Reference
 
@@ -157,3 +158,22 @@ git push origin "$DEFAULT_BRANCH"
 # Clean up local feature branch
 git branch -d "$FEATURE_BRANCH"
 ```
+
+## Merge by risk
+
+`scripts/merge-pr.sh <pr>` is the only way an agent merges a PR (e94). The tier comes from the changed paths
+in `specs/risk-paths.yaml`, read from the PR's base branch, and fails closed. Full guide:
+[docs/references/merge-by-risk.md](../../docs/references/merge-by-risk.md).
+
+| Exit | Meaning | The agent |
+|------|---------|-----------|
+| 0 | merged | continue with step 7b |
+| 1 | blocked (failed or cancelled check, closed or draft PR, merge refused) | fix the cause |
+| 2 | checks still pending at `--timeout` | run again |
+| 3 | needs a human (high tier, unknown path, no policy on the base) | stop and report |
+| 4 | no checks, or nothing passed | wait for CI or fix it |
+| 5 | the head moved after the checks | run again |
+
+Until `specs/risk-paths.yaml` is on the base branch every PR reads as high. The wait is up to 25 minutes:
+run the script in the background.
+

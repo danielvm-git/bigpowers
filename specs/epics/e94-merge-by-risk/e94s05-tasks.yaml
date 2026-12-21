@@ -1,0 +1,66 @@
+story_id: e94s05
+title: The doctrine says who merges what, and a golden gate keeps it true
+status: passing
+bcps: 5
+depends_on:
+- e94s01
+- e94s02
+- e94s03
+- e94s04
+spec: e94s05-doctrine.md
+tasks:
+- id: 1
+  description: 'CONVENTIONS: the integrate line names merge-pr.sh, and a merge-by-risk rule (P1) is added
+    to the risk tiers; recompile the rule matrix'
+  verify: grep -q 'merge-pr.sh' CONVENTIONS.md && bash scripts/compile-rule-matrix.sh && grep -q merge-by-risk
+    specs/rule-matrix.json
+  risk: P1
+  status: passing
+  allure:
+    severity: high
+    categories:
+    - doctrine
+    - merge-by-risk
+- id: 2
+  description: 'release-branch SKILL and REFERENCE: step 6 uses merge-pr.sh, says what to do on exit 3,
+    and no longer shows a raw gh pr merge'
+  verify: grep -q 'merge-pr.sh' skills/release-branch/SKILL.md && ! grep -q 'gh pr merge --squash --delete-branch'
+    skills/release-branch/SKILL.md && bash scripts/run-skill-verify.sh skills/release-branch
+  risk: P1
+  status: passing
+  allure:
+    severity: high
+    categories:
+    - doctrine
+    - merge-by-risk
+- id: 3
+  description: 'docs/references/merge-by-risk.md: the three tiers, how to tune specs/risk-paths.yaml from
+    a replay, and the recommendation to require status checks in the main ruleset (owner action)'
+  verify: grep -q 'ruleset' docs/references/merge-by-risk.md && grep -q 'risk-paths.yaml' docs/references/merge-by-risk.md
+  risk: P2
+  status: passing
+  allure:
+    severity: normal
+    categories:
+    - doctrine
+    - merge-by-risk
+- id: 4
+  description: Golden gate merge-by-risk runs the classifier, merge-pr, wait-for-ci and hook suites
+  verify: grep -q 'merge-by-risk' scripts/lib/golden-suite-gates.sh
+  risk: P1
+  status: passing
+  allure:
+    severity: high
+    categories:
+    - doctrine
+    - merge-by-risk
+- id: 5
+  description: Story tags are in the implementing files and the generated targets are in sync
+  verify: bash scripts/sync-skills.sh >/dev/null && bash scripts/trace-stories.sh --strict
+  risk: P1
+  status: passing
+  allure:
+    severity: high
+    categories:
+    - doctrine
+    - merge-by-risk

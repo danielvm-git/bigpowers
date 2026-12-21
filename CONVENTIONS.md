@@ -27,7 +27,7 @@ All changes MUST follow [Conventional Commits 1.0.0](https://www.conventionalcom
 ## GitHub & Git Operations
 
 - No direct work on `main` or `master`. Every task MUST start with a feature branch or worktree via `kickoff-branch`.
-- **Integrate:** Use `gh pr create` + `gh pr merge --squash` via `release-branch`. Solo profile: `bash scripts/land-branch.sh <branch> "<msg>"` after release gates.
+- **Integrate:** Use `gh pr create` + `bash scripts/merge-pr.sh <pr>` via `release-branch`; never a raw `gh pr merge` (the hook denies it). Solo profile: `bash scripts/land-branch.sh <branch> "<msg>"` after release gates. A high-risk change is merged by a human: see `docs/references/merge-by-risk.md`.
 - Never push directly to `main`/`master` except via `land-branch.sh` (`GIT_BIGPOWERS_LAND=1`). Use `gh` over git/curl/fetch.
 - **Git Attribution:** NEVER include `Co-authored-by`, `Co-Authored-By`, or any AI attribution footer in git commits. All commits must appear solely authored by the human user.
 - **Pre-Merge Verification Gates:** Run `bash scripts/run-verification-gates.sh` (compliance → G-04 self-test) before any merge.
@@ -61,6 +61,7 @@ Human-readable source of truth for verification depth. Compile: `bash scripts/co
 - **[verify-per-story]**: Every story/task has runnable `verify:` commands; `verify-work` confirms before done. (`plan-work`, `verify-work`)
 - **[test-on-change]**: New functions and bug fixes include tests; regressions get regression tests. (`develop-tdd`, `validate-fix`)
 - **[branch-protection]**: No direct work on `main`/`master`; feature branches via `kickoff-branch`. (`guard-git`)
+- **[merge-by-risk]**: The agent merges a PR only through `scripts/merge-pr.sh`: low and medium after every check has finished green on the head commit, high handed to a human. The tier comes from the changed paths in `specs/risk-paths.yaml` and fails closed. (`release-branch`, `guard-git`)
 
 ### P2 — Medium (address in same epic or next)
 - **[plan-tests-waiver]**: P2/P3-dominant epics may set `test_plan: waived` in `state.yaml`. (`plan-tests`)

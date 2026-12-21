@@ -1,0 +1,127 @@
+# story: e94s01
+# Merge tiers by changed path. Read by scripts/classify-pr-risk.sh.
+# A PR's tier is the highest tier of any file it changes. Per file, the first matching rule wins.
+# A path that no rule names is high (fail closed); `default` must stay high.
+# This file is itself high: a PR cannot lower the policy it is judged by (use --policy-ref).
+#
+# `ignore` holds only files that scripts/sync-skills.sh regenerates, so CI's drift gate rejects a
+# hand edit. Probed on 2026-12-20: it does NOT regenerate .gemini/extensions/bigpowers/hooks,
+# README.md or website/src/content/docs, so those are not ignored.
+# The globs are exact shapes, not whole trees: a stray file under .cursor/rules or .pi/extensions is not
+# ignored. sync does not delete, so scripts/test-generated-trees-owned.sh checks that every ignored file
+# belongs to a skill (review round 1, PR 275), and a pi render must have its source file (round 2).
+version: 1
+default: high
+
+ignore:
+  - .cursor/rules/*.mdc
+  - .gemini/extensions/bigpowers/skills/*/SKILL.md
+  - .gemini/extensions/bigpowers/commands/prompts/*.md
+  - .gemini/extensions/bigpowers/gemini-extension.json
+  - .gemini/extensions/bigpowers/plugin.json
+  - .pi/package.json
+  - .pi/prompts/*.md
+  - .pi/skills/*/**
+  - skills-lock.json
+  - SKILL-INDEX.md
+  - specs/SKILL-SEARCH-INDEX_LATEST.md
+
+rules:
+  # high: code that enforces a guard, ships to users' machines, or changes what the agent obeys
+  - name: hooks
+    tier: high
+    paths: [hooks/**, scripts/hooks/**, extensions/**, .gemini/extensions/bigpowers/hooks/**]
+  - name: ci
+    tier: high
+    paths: [.github/**]
+  - name: agent-instruction-names
+    tier: high
+    # Agents also load nested instruction files (review round 2, PR 275). The names match in any case:
+    # a case-insensitive file system (macOS) serves claude.md as CLAUDE.md (owner decision, PR 275).
+    ignore_case: true
+    paths: ["**/CLAUDE.md", "**/CLAUDE.local.md", "**/AGENTS.md", "**/GEMINI.md", "**/CONVENTIONS.md",
+      constitution.md]
+  - name: agent-instructions
+    tier: high
+    # Every file left in an agent rule tree after the ignore list is hand-made (review round 2, PR 275).
+    paths: [.claude/**, .cursor/**, .gemini/**, .pi/**, .agents/**]
+  - name: doctrine
+    tier: high
+    # constitution.md synthesizes these, and CLAUDE.md makes them the rules every agent follows
+    # (owner decision, PR 275).
+    paths: [docs/PRINCIPLES.md, docs/references/**, specs/adr/**]
+  - name: skills
+    tier: high
+    # A skill's text is what the agent executes (CLAUDE.md: Workflow Mandate), so a skill change can
+    # change what the agent obeys (owner decision, PR 275).
+    paths: [skills/**]
+  - name: supply-chain
+    tier: high
+    # CI builds the site with npm ci and deploys it, so its package files are supply chain too.
+    paths: [package.json, package-lock.json, .npmignore, bin/**, website/package.json, website/package-lock.json]
+  - name: risk-policy
+    tier: high
+    paths:
+      - specs/risk-paths.yaml
+      - scripts/classify-pr-risk.sh
+      - scripts/lib/classify-pr-risk.js
+      - scripts/merge-pr.sh
+  - name: merge-and-gates
+    tier: high
+    paths:
+      - scripts/land-branch.sh
+      - scripts/wait-for-ci.sh
+      - scripts/run-verification-gates.sh
+      - scripts/run-golden-suite.sh
+      - scripts/lib/golden-suite-*.sh
+      - scripts/lib/assert-*.sh
+      - scripts/lib/land-*.sh
+  - name: installer-and-sync
+    tier: high
+    paths:
+      - scripts/install.sh
+      - scripts/verify-install.sh
+      - scripts/sync-skills.sh
+      - scripts/compile-rule-matrix.sh
+      - scripts/validate-*.sh
+      - scripts/lib/install-*
+      - scripts/lib/sync-*.sh
+  # Everything CI or `npm run compliance` runs is high, with its fixtures and the inputs that switch a
+  # check off (waivers, allowlists): an agent that could weaken a gate and merge on the gate's own green
+  # run would defeat the tier. Other specs/ files the checks read are data they verify, not settings.
+  - name: gate-code-and-inputs
+    tier: high
+    paths:
+      - scripts/**
+      - tests/**
+      - specs/verifications/features/**
+      - specs/verifications/steps/**
+      - specs/verifications/fixtures/**
+      # A waiver takes a compliance step out of the score (scripts/lib/audit-compliance-runner.sh).
+      - specs/verifications/waivers.yaml
+      # The allowlist of scripts/check-import-boundaries.sh and the list scripts/validate-tombstones.sh trusts.
+      - specs/import-boundaries.json
+      - specs/tombstones.yaml
+  # medium: the site; generated files CI does not verify
+  - name: website
+    tier: medium
+    paths: [website/**]
+  - name: repo-config
+    tier: medium
+    paths: [.gitignore]
+  - name: generated-unverified
+    tier: medium
+    paths:
+      - .windsurf/**
+      - .kilocode/**
+      - .codex/**
+      - .cline/**
+      - .qwen/**
+      - .trae/**
+      - .copilot/**
+      - .opencode/**
+      - .codebuddy/**
+  # low: documentation and planning
+  - name: docs-and-specs
+    tier: low
+    paths: [docs/**, specs/**, "**/*.md"]
