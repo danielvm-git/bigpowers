@@ -1167,3 +1167,13 @@ bugs:
     approach: "Wrap evaluateBashCall in the tool_call handler in try/catch returning block"
     risk_level: "medium"
     commit_message: "fix(hooks): block when the TS guard engine throws"
+  - id: BUG-2026-12-21-release-commit-blocked-by-required-checks
+    status: fixed
+    severity: high
+    scope: release
+    title: "The release commit to main is rejected once the main ruleset requires green status checks"
+    file: bugs/BUG-2026-12-21-release-commit-blocked-by-required-checks.md
+    files_changed: ".releaserc.json, scripts/test-release-config-no-push.sh, scripts/lib/golden-suite-gates.sh, scripts/sync-version-mirrors.sh, .github/SEMANTIC-RELEASE.md, .github/SETUP.md, .github/CONVENTIONAL-COMMITS.md"
+    approach: "Publish without committing back: drop @semantic-release/git and @semantic-release/changelog; the version is stamped in the CI workspace for the npm package; a gate fails if a plugin that writes to the branch returns"
+    risk_level: "high"
+    commit_message: "fix(release): publish without committing back to main"
