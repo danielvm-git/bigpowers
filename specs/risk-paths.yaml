@@ -9,14 +9,14 @@
 # README.md or website/src/content/docs, so those are not ignored.
 # The globs are exact shapes, not whole trees: a stray file under .cursor/rules or .pi/extensions is not
 # ignored. sync does not delete, so scripts/test-generated-trees-owned.sh checks that every ignored file
-# belongs to a skill (review round 1, PR 275).
+# belongs to a skill (review round 1, PR 275), and a pi render must have its source file (round 2).
 version: 1
 default: high
 
 ignore:
   - .cursor/rules/*.mdc
-  - .gemini/extensions/bigpowers/skills/**
-  - .gemini/extensions/bigpowers/commands/**
+  - .gemini/extensions/bigpowers/skills/*/SKILL.md
+  - .gemini/extensions/bigpowers/commands/prompts/*.md
   - .gemini/extensions/bigpowers/gemini-extension.json
   - .gemini/extensions/bigpowers/plugin.json
   - .pi/package.json
@@ -36,10 +36,14 @@ rules:
     paths: [.github/**]
   - name: agent-instructions
     tier: high
-    paths: [CLAUDE.md, AGENTS.md, GEMINI.md, CONVENTIONS.md, constitution.md, .claude/**]
+    # Agents also load nested instruction files, and every file left in an agent rule tree after the
+    # ignore list is hand-made (review round 2, PR 275).
+    paths: [CLAUDE.md, AGENTS.md, GEMINI.md, CONVENTIONS.md, constitution.md, .claude/**,
+      "**/CLAUDE.md", "**/AGENTS.md", "**/GEMINI.md", .cursor/**, .gemini/**]
   - name: supply-chain
     tier: high
-    paths: [package.json, package-lock.json, .npmignore, bin/**]
+    # CI builds the site with npm ci and deploys it, so its package files are supply chain too.
+    paths: [package.json, package-lock.json, .npmignore, bin/**, website/package.json, website/package-lock.json]
   - name: risk-policy
     tier: high
     paths:

@@ -18,6 +18,7 @@
 # Defaults: --timeout 1500, --interval 30. With no checks at all it waits at most 60 s for CI to start.
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/lib/skill-common.sh"
+source "$(dirname "${BASH_SOURCE[0]}")/lib/land-risk-engine.sh"
 resolve_repo_root
 
 die_usage() { echo "merge-pr: $1" >&2; sed -n '2,17p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//' >&2; exit 64; }
@@ -62,6 +63,9 @@ classify() {
   if [ -n "$top" ] && git fetch -q origin "+refs/heads/$BASE:refs/remotes/origin/$BASE" 2>/dev/null; then
     verdict="$(bash "$REPO_ROOT/scripts/classify-pr-risk.sh" --pr "$PR" \
       --config "$top/specs/risk-paths.yaml" --policy-ref "origin/$BASE" 2>/dev/null)" || true
+    if risk_engine_differs "$REPO_ROOT" "$top" "origin/$BASE"; then
+      verdict="{\"tier\":\"high\",\"reasons\":[{\"file\":null,\"rule\":\"engine_differs\",\"tier\":\"high\",\"detail\":\"the merge scripts here differ from origin/$BASE; run them from $BASE\"}]}"
+    fi
   else
     verdict="{\"tier\":\"high\",\"reasons\":[{\"file\":null,\"rule\":\"classify_error\",\"tier\":\"high\",\"detail\":\"cannot read origin/$BASE\"}]}"
   fi

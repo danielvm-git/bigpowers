@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # story: e94s05
-# Every file the risk policy ignores (a render of a skill) must belong to a real skill.
+# Every file the risk policy ignores (a render of a skill) must belong to a real skill, and a pi render
+# must have its source file under skills/ (review round 2, PR 275).
 # sync-skills.sh never deletes, so a hand-made file dropped into a generated tree would otherwise look
 # like a render, be ignored by the classifier, and reach the agents as instructions or code
 # (review round 1, PR 275).
@@ -21,8 +22,11 @@ strays() {
       .cursor/rules/*.mdc)                          name="$(basename "$rel" .mdc)" ;;
       .pi/prompts/*.md)                             name="$(basename "$rel" .md)" ;;
       .gemini/extensions/bigpowers/commands/prompts/*.md) name="$(basename "$rel" .md)" ;;
-      .pi/skills/*/*)                               name="$(printf '%s' "$rel" | cut -d/ -f3)" ;;
-      .gemini/extensions/bigpowers/skills/*/*)      name="$(printf '%s' "$rel" | cut -d/ -f5)" ;;
+      .gemini/extensions/bigpowers/skills/*/SKILL.md) name="$(printf '%s' "$rel" | cut -d/ -f5)" ;;
+      .pi/skills/*/*)
+        # A copy of skills/<name>/<path>: the source file must exist, not only the skill.
+        [ -f "$root/${rel#.pi/}" ] || { echo "$rel"; continue; }
+        name="$(printf '%s' "$rel" | cut -d/ -f3)" ;;
       *) continue ;;
     esac
     printf '%s\n' "$skills" | grep -qx -- "$name" || echo "$rel"

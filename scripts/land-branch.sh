@@ -108,6 +108,7 @@ done
 # Merge tier (e94s04). Judged from the policy on the base branch, so a branch cannot loosen the rule
 # it is judged by. A high tier, an unknown tier or a failure to classify all need a human at a terminal.
 LAND_SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$LAND_SCRIPT_DIR/lib/land-risk-engine.sh"
 
 classify_branch_risk() {
   local base_ref="$DEFAULT_BRANCH"
@@ -117,6 +118,10 @@ classify_branch_risk() {
   git show-ref --verify --quiet "refs/remotes/origin/$DEFAULT_BRANCH" && base_ref="origin/$DEFAULT_BRANCH"
   RISK_JSON="$(bash "$LAND_SCRIPT_DIR/classify-pr-risk.sh" --range "$base_ref...$FEATURE_BRANCH" \
     --config "$REPO_ROOT/specs/risk-paths.yaml" --policy-ref "$base_ref" 2>/dev/null)" || true
+  # Scripts run from the branch being landed judge it only if they are the base's (review round 2).
+  if risk_engine_differs "$LAND_SCRIPT_DIR/.." "$(git rev-parse --show-toplevel 2>/dev/null)" "$base_ref"; then
+    RISK_JSON="{\"tier\":\"high\",\"reasons\":[{\"file\":null,\"rule\":\"engine_differs\",\"tier\":\"high\"}]}"
+  fi
   RISK_TIER="$(jq -r '.tier // "high"' <<<"$RISK_JSON" 2>/dev/null || true)"
   case "$RISK_TIER" in low|medium|high) ;; *) RISK_TIER=high ;; esac
 }

@@ -24,11 +24,16 @@ any file in it. For each file the first matching rule wins, and a path no rule n
 |------|---------------------|-----------|
 | `low` | `docs/`, `specs/` (except the policy), `*.md` | the agent |
 | `medium` | `skills/` (except the gate skills), `website/`, `.gitignore`, generated files CI does not verify | the agent |
-| `high` | hooks, CI workflows, instruction files, `package.json`, **all of `scripts/` and `tests/`**, the inputs of the checks (`specs/verifications/features`, `steps`, `fixtures`), gate skills, the policy itself, and any unknown path | you |
+| `high` | hooks, CI workflows, instruction files at any depth (`**/CLAUDE.md`, `AGENTS.md`, `GEMINI.md`), hand-made files in `.cursor/` and `.gemini/`, `package.json` (also the site's), **all of `scripts/` and `tests/`**, the inputs of the checks (`specs/verifications/features`, `steps`, `fixtures`), gate skills, the policy itself, and any unknown path | you |
 
 It fails closed: an empty file list, a list at the API cap, a name that is not a clean relative path, a
 policy whose `default` is not `high`, and any error all give `high`. A rename counts under both names.
-Files that `sync-skills.sh` regenerates are ignored, because CI's drift gate catches a hand edit there. The ignore list names exact shapes, and `scripts/test-generated-trees-owned.sh` checks that every ignored file belongs to a real skill, because sync never deletes a stray file.
+Files that `sync-skills.sh` regenerates are ignored, because CI's drift gate catches a hand edit there. The ignore list names exact shapes, and `scripts/test-generated-trees-owned.sh` checks that every ignored file belongs to a real skill (and that a `.pi/skills` copy has its source file), because sync never deletes a stray file.
+
+`merge-pr.sh` and `land-branch.sh` read the policy from the base branch. They also check that the merge
+scripts and the classifier they run are the base branch's: when they run from the repository being merged
+and those files differ from the base, the tier is high (`engine_differs`). So a PR that changes the
+classifier is never judged by its own copy.
 
 ```bash
 printf 'hooks/pre-tool-use.sh\n' | bash scripts/classify-pr-risk.sh --files-from -

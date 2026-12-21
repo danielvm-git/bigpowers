@@ -240,10 +240,10 @@ run_self() {
   : > "$GHLOG"; CODE=0
   OUT="$(cd "$SELF" && PATH="$BIN:$PATH" FX="$FX" GHLOG="$GHLOG" bash "$SELF/scripts/merge-pr.sh" "$@" 2>&1)" || CODE=$?
 }
-pr 30 pass docs/x.md;                     run_self 30 --dry-run
+pr 60 pass docs/x.md;                     run_self 60 --dry-run
 expect "the base's own engine judges a low PR as low" 0 no
 echo "// changed" >> "$SELF/scripts/lib/classify-pr-risk.js"
-pr 31 pass docs/x.md;                     run_self 31 --dry-run
+pr 61 pass docs/x.md;                     run_self 61 --dry-run
 expect "a changed classifier in the working tree hands the PR to the human" 3 no
 expect_out "the handoff says the engine differs from the base" "engine"
 ( cd "$SELF" && git checkout -q -- scripts/lib/classify-pr-risk.js )
