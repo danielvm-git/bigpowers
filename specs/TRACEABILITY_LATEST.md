@@ -1,16 +1,16 @@
 # Traceability Matrix
 
-**Generated:** 2026-12-21 19:37:36 UTC
+**Generated:** 2026-12-21 21:30:21 UTC
 **Total stories:** 194
 **Tagged stories:** 167
 **Dark stories:** 0
 **Orphan tags:** 149
-**Stale tags:** 159
+**Stale tags:** 161
 
 ## Oracle Stats
 
-- **High** (explicit tag): 1006
-- **Medium** (file heuristic): 3180
+- **High** (explicit tag): 1018
+- **Medium** (file heuristic): 3184
 - **Low** (task reference): 118
 
 ## Story Coverage
@@ -84,7 +84,7 @@
 | e48s08 | Add GitHub Action Template for publish-wiki.yml [HARD GATE] | e48 | 1 | 2.5 | done | 8 |
 | e48s09 | Create Wiki Scaffold Templates and provenance header injecti | e48 | 2 | 2.5 | done | 2 |
 | e48s10 | Extend bigspec init with --with-wiki flag | e48 | 2 | 2.5 | done | 15 |
-| e48s11 | BCP Plus counter integration — install and smoke-test big-co | e48 | 5 | 2.5 | done | 35 |
+| e48s11 | BCP Plus counter integration — install and smoke-test big-co | e48 | 5 | 2.5 | done | 36 |
 | e48s12 | BCP Plus template — 13-dimension breakdown in story specs | e48 | 5 | 2.5 | done | 9 |
 | e48s13 | NFR Gate integration — security-review and wire-observabilit | e48 | 4 | 2.5 | done | 19 |
 | e48s14 | Build-epic integration — BCP Plus in story sizing workflow | e48 | 4 | 2.5 | done | 14 |
@@ -100,7 +100,7 @@
 | e49s09 | Roadmap view from value_rank and coverage points | e49 | 0 | 2.6 | backlog | 4 |
 | e49s10 | dashboard/ TUI and web reuse the same cockpit model | e49 | 0 | 2.6 | backlog | 30 |
 | e50s01 | install-channel check | e50 | 0 | 7.0 | done | 3 |
-| e50s02 | render-target and install-manifest checks | e50 | 0 | 7.0 | done | 11 |
+| e50s02 | render-target and install-manifest checks | e50 | 0 | 7.0 | done | 12 |
 | e50s03 | doctor CLI skeleton + registry of checks | e50 | 0 | 7.0 | done | 5 |
 | e50s04 | frontmatter + MCP placement checks in doctor | e50 | 0 | 7.0 | done | 3 |
 | e51s01 | CONVENTIONS — Always Green, Shift Left, Discovered Defects,  | e51 | 3 | 7.0 | done | 8 |
@@ -111,7 +111,7 @@
 | e52s01 | document MCP config ownership + approval path | e52 | 0 | 6.0 | done | 6 |
 | e52s02 | ADR — MCP config ownership | e52 | 0 | 6.0 | done | 6 |
 | e52s03 | profile file + per-host projection | e52 | 0 | 6.0 | done | 8 |
-| e52s04 | dual-install smoke test | e52 | 0 | 6.0 | done | 16 |
+| e52s04 | dual-install smoke test | e52 | 0 | 6.0 | done | 17 |
 | e53s01 | Commit the untracked GOLDEN baseline | e53 | 1 | 8.0 | done | 13 |
 | e53s02 | Build the tombstone-alias mechanism | e53 | 3 | 8.0 | done | 8 |
 | e53s03 | Gate-trace the compliance-to-GOLDEN hard-gate coupling | e53 | 2 | 8.0 | done | 66 |
@@ -166,7 +166,7 @@
 | e79s02 | Validator script + craft-skill HARD GATE | e79 | 0 | 6.0 | done | 21 |
 | e79s03 | seed-conventions applies ruleset | e79 | 0 | 6.0 | done | 20 |
 | e79s04 | stocktake-skills violation scanner | e79 | 0 | 6.0 | done | 20 |
-| e80s01 | Core verify skills → verify directives | e80 | 0 | 7.5 | done | 106 |
+| e80s01 | Core verify skills → verify directives | e80 | 0 | 7.5 | done | 108 |
 | e80s02 | smoke-test and validate-contracts real bodies | e80 | 0 | 7.5 | done | 34 |
 | e80s03 | develop-tdd RED commit isolation check | e80 | 0 | 7.5 | done | 12 |
 | e80s04 | generalize-fix phase in validate-fix | e80 | 0 | 7.5 | done | 33 |
@@ -205,8 +205,8 @@
 | e90s01 | duplicate-channel detection + pi channel matrix doc | e90 | 0 | 8.0 | done | 3 |
 | e90s02 | Antigravity render relocated out of pi discovery | e90 | 0 | 8.0 | done | 1 |
 | e90s03 | distribution-targets.yaml schema + validation | e90 | 0 | 8.0 | done | 5 |
-| e90s04 | route sync-skills / install.sh / bin/setup.js through the ma | e90 | 0 | 8.0 | backlog | 4 |
-| e90s05 | exclusive-per-host setup with conflict refusal | e90 | 0 | 8.0 | backlog | 1 |
+| e90s04 | route sync-skills / install.sh / bin/setup.js through the ma | e90 | 0 | 8.0 | done | 9 |
+| e90s05 | exclusive-per-host setup with conflict refusal | e90 | 0 | 8.0 | done | 7 |
 | e91s01 | frontmatter tags restored to YAML comments | e91 | 0 | 7.0 | done | 3 |
 | e91s02 | ADR — metadata: block vs sidecar | e91 | 0 | 7.0 | done | 2 |
 | e91s03 | migrate sources + readers to the metadata carrier | e91 | 0 | 7.0 | backlog | 1 |
@@ -523,5 +523,7 @@
 - `e90s01`
 - `e90s02`
 - `e90s03`
+- `e90s04`
+- `e90s05`
 - `e91s01`
 - `e91s02`

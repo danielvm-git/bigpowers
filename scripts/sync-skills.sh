@@ -12,6 +12,7 @@
 # story: e39s04
 # story: e29s01
 # story: e29s02
+# story: e90s04
 # sync-skills.sh — generate Cursor, Gemini CLI, pi, and OKF artifacts from SKILL.md source files
 # Architecture: Parse→IR→Render. Each target is its own render_<target>() function.
 # Run this after adding or updating any skill. Symlinks carry changes through automatically.
@@ -54,6 +55,15 @@ source "$(dirname "${BASH_SOURCE[0]}")/lib/skill-common.sh"
 source "$(dirname "${BASH_SOURCE[0]}")/lib/sync-render.sh"
 source "$(dirname "${BASH_SOURCE[0]}")/lib/sync-post.sh"
 resolve_repo_root
+
+# e90s04: the hosts bigpowers installs come from distribution-targets.yaml; refuse to render
+# for a manifest that disagrees with the installer, so setup and install.sh stay in step.
+DIST_MANIFEST="${BIGPOWERS_DISTRIBUTION_TARGETS:-$REPO_ROOT/distribution-targets.yaml}"
+if [[ -f "$DIST_MANIFEST" ]] && ! dist_out="$(bash "$REPO_ROOT/scripts/validate-distribution-targets.sh" --manifest "$DIST_MANIFEST" 2>&1)"; then
+  echo "sync-skills: distribution-targets.yaml check failed ($DIST_MANIFEST):" >&2
+  echo "$dist_out" >&2
+  exit 1
+fi
 
 CURSOR_RULES="$REPO_ROOT/.cursor/rules"
 GEMINI_EXT_DIR="$REPO_ROOT/.gemini/extensions/bigpowers"

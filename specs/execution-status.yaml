@@ -461,12 +461,12 @@ development_status:
   e89s05: done
   e89s06: done
   e89s07: done
-  e90: in_progress
+  e90: done
   e90s01: done
   e90s02: done
   e90s03: done
-  e90s04: backlog
-  e90s05: backlog
+  e90s04: done
+  e90s05: done
   e91: in_progress
   e91s01: done
   e91s02: done
@@ -884,7 +884,7 @@ epics:
     wsjf: 9.0
     total_bcps: 18
   e90:
-    status: in_progress
+    status: done
     title: "Single-channel distribution driven by one target manifest"
     wsjf: 8.0
     total_bcps: 12
@@ -4021,12 +4021,12 @@ stories:
     bcps: 2
     epic: e90
   e90s04:
-    status: backlog
+    status: done
     title: "route sync-skills / install.sh / bin/setup.js through the manifest"
     bcps: 3
     epic: e90
   e90s05:
-    status: backlog
+    status: done
     title: "exclusive-per-host setup with conflict refusal"
     bcps: 3
     epic: e90

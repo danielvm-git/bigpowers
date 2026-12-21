@@ -153,6 +153,9 @@ GOLDEN_GATES=(
   # One owner and one path per host in distribution-targets.yaml, matching what installGlobal()
   # writes (e90s03, GH #214).
   "distribution-targets:bash tests/test-validate-distribution-targets.sh:false"
+  # install.sh, setup and sync-skills read hosts from that manifest; setup refuses a second
+  # channel for one host (e90s04/s05).
+  "install-from-manifest:bash tests/test-install-from-manifest.sh:false"
   # bigpowers doctor: failing checks exit 1 with a fix line; MCP misplacement warns (e50s03/s04).
   "doctor:bash tests/test-doctor.sh:false"
   # .mcp.json is generated from .bigpowers/mcp.profile.yaml and must not drift (e52s03, ADR-0010).

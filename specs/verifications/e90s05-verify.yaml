@@ -1,0 +1,27 @@
+story_id: e90s05
+epic_id: e90
+verified_at: '2026-12-21T20:51:23Z'
+risk: P2
+mode: capsule
+terminal_verdict:
+  command: bash tests/test-install-from-manifest.sh
+  exit_code: 0
+  stdout: >
+    ok  : install.sh --dry-run walks the manifest hosts: claude gemini
+    antigravity pi hermes zcode mimo qwen codebuddy cline kilocode trae windsurf
+    opencode copilot cursor codex 
+
+    ok  : pi install refuses while pi's package setting loads bigpowers
+
+    ok  : pi installs normally with no package channel
+
+    ok  : install.sh skips pi while pi's package setting loads bigpowers
+
+    ok  : setup does not offer a host its package manager owns
+
+    OK: install-from-manifest (tests/test-install-from-manifest.sh)
+commands:
+  - cmd: bash scripts/validate-distribution-targets.sh
+    result: PASS
+    stdout: |
+      validate-distribution-targets: OK (17 hosts, one owner and one path each)

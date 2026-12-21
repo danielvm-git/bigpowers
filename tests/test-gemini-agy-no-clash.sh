@@ -77,12 +77,17 @@ else
 fi
 
 # T7 — the setup menu advertises distinct global paths for the two hosts.
-GEM_HINT=$(grep -oE "id: 'gemini'.*globalPath: '[^']*'" "$REPO_ROOT/bin/setup.js" | sed -E "s/.*globalPath: '([^']*)'/\\1/")
-AGY_HINT=$(grep -oE "id: 'antigravity'.*globalPath: '[^']*'" "$REPO_ROOT/bin/setup.js" | sed -E "s/.*globalPath: '([^']*)'/\\1/")
+# e90s04: the paths come from distribution-targets.yaml via scripts/lib/setup-catalogue.js.
+hint_for() {
+  node -e 'const t=require(process.argv[1]).setupCatalogue(process.argv[2]).TOOLS.find((x)=>x.id===process.argv[3]);console.log(t?t.globalPath:"")' \
+    "$REPO_ROOT/scripts/lib/setup-catalogue.js" "$REPO_ROOT" "$1"
+}
+GEM_HINT=$(hint_for gemini)
+AGY_HINT=$(hint_for antigravity)
 if [[ -n "$GEM_HINT" && "$GEM_HINT" != "$AGY_HINT" ]]; then
-  ok "T7 setup.js globalPath differs: gemini '$GEM_HINT' vs antigravity '$AGY_HINT'"
+  ok "T7 setup globalPath differs: gemini '$GEM_HINT' vs antigravity '$AGY_HINT'"
 else
-  bad "T7 setup.js globalPath clash or missing: gemini='$GEM_HINT' agy='$AGY_HINT'"
+  bad "T7 setup globalPath clash or missing: gemini='$GEM_HINT' agy='$AGY_HINT'"
 fi
 
 printf '\n%s\n' "$( [ "$fail" -eq 0 ] && echo "PASS: $pass/$((pass + fail)) gemini/agy path checks" || echo "FAIL: $fail of $((pass + fail)) checks" )"

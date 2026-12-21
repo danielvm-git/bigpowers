@@ -217,6 +217,9 @@ function installGlobal(tool, repoRoot) {
       break;
     }
     case 'pi': {
+      // e90s05: one channel per host — refuse while pi's package setting loads bigpowers.
+      const other = require('./distribution-targets').otherChannel('pi', homeDir);
+      if (other) throw new Error(other);
       const targetDir = path.join(homeDir, '.pi', 'agent', 'skills');
       fs.mkdirSync(targetDir, { recursive: true });
       linkSkills(skillsDir, targetDir);

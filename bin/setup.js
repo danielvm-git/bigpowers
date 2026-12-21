@@ -9,6 +9,8 @@
 // story: e66s02
 // story: e72s02
 // story: e68s02
+// story: e90s04
+// story: e90s05
 // bigpowers setup — interactive installer
 // Combines GSD simplicity with BMAD visual polish.
 
@@ -58,27 +60,9 @@ ${c.cyan('╚══════════════════════�
 }
 
 // ── Tool definitions ─────────────────────────────────────────────────────────
-const TOOLS = [
-  { id: 'claude', name: 'Claude Code', globalPath: '~/.claude', localPath: '.claude' },
-  { id: 'antigravity', name: 'Antigravity', globalPath: '~/.gemini/config/plugins/bigpowers', localPath: '.agents/skills' },
-  { id: 'augment', name: 'Augment', globalPath: '~/.augment', localPath: '.augment' },
-  { id: 'cline', name: 'Cline', globalPath: '.clinerules', localPath: '.clinerules' },
-  { id: 'codebuddy', name: 'CodeBuddy', globalPath: '~/.codebuddy', localPath: '.codebuddy' },
-  { id: 'codex', name: 'Codex', globalPath: '~/.codex', localPath: '.codex' },
-  { id: 'copilot', name: 'Copilot', globalPath: '~/.copilot', localPath: '.copilot' },
-  { id: 'cursor', name: 'Cursor', globalPath: '~/.cursor', localPath: '.cursor' },
-  { id: 'gemini', name: 'Gemini', globalPath: '~/.gemini/extensions/bigpowers', localPath: '.gemini' },
-  { id: 'hermes', name: 'Hermes Agent', globalPath: '~/.hermes', localPath: '.hermes' },
-  { id: 'mimo', name: 'MiMo Code', globalPath: '~/.mimocode', localPath: '.mimocode' },
-  { id: 'kilo', name: 'Kilo', globalPath: '~/.config/kilo', localPath: '.config/kilo' },
-  { id: 'opencode', name: 'OpenCode', globalPath: '~/.config/opencode', localPath: '.config/opencode' },
-  { id: 'pi', name: 'pi', globalPath: '~/.pi/agent/skills', localPath: '.pi/skills' },
-  { id: 'qwen', name: 'Qwen Code', globalPath: '~/.qwen', localPath: '.qwen' },
-  { id: 'trae', name: 'Trae', globalPath: '~/.trae', localPath: '.trae' },
-  { id: 'windsurf', name: 'Windsurf', globalPath: '~/.codeium/windsurf', localPath: '.codeium/windsurf' },
-  { id: 'zcode', name: 'ZCode', globalPath: '~/.zcode', localPath: '.zcode' },
-];
-const SUPPORTED_IDS = new Set(['claude', 'gemini', 'pi', 'hermes', 'mimo', 'zcode', 'cursor', 'codex', 'antigravity', 'agy', 'qwen', 'codebuddy', 'cline', 'kilo', 'trae', 'windsurf', 'opencode', 'copilot']);
+// The catalogue and which tools are supported come from distribution-targets.yaml
+// (e90s04) through scripts/lib/setup-catalogue.js.
+const { TOOLS, SUPPORTED_IDS } = require('../scripts/lib/setup-catalogue').setupCatalogue(ROOT);
 const UNSUPPORTED_HINT = '(unsupported)';
 
 // ── clack helpers (lazy ESM import from CJS) ─────────────────────────────────

@@ -625,7 +625,7 @@ epics:
     bcps: 12
     capsule_dir: epics/e90-single-channel-distribution
     mode: capsule
-    status: in_progress
+    status: done
     source_issue: https://github.com/danielvm-git/bigpowers/issues/214
     wsjf_rationale: >-
       BV 6 + TC 5 + RR 5 / Job 2 ≈ 8. Five channels shipped the same catalog to four places pi scans

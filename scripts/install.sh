@@ -13,6 +13,8 @@
 # story: e72s02
 # story: e68s02
 # story: e65s02
+# story: e90s04
+# story: e90s05
 # install.sh — global symlink install for bigpowers skills
 #
 # Supported tools:
@@ -24,6 +26,9 @@
 #   MiMo Code    → ~/.mimocode/skills/<name>/ (symlink rendered .mimocode/skills/)
 #   Antigravity  → ~/.gemini/config/plugins/bigpowers (native plugin; Gemini CLI uses ~/.gemini/extensions/)
 #   Cursor       → ~/.cursor/rules/ (one dir symlink; per-project note printed)
+#
+# The hosts and their order come from distribution-targets.yaml (owner: install), the
+# same manifest bin/setup.js reads (e90s04). BIGPOWERS_DISTRIBUTION_TARGETS overrides it.
 #
 # Usage:
 #   ./scripts/install.sh              # install
@@ -101,6 +106,30 @@ source "$_INSTALL_LIB/install-targets-b.sh"
 source "$_INSTALL_LIB/install-targets-c.sh"
 source "$_INSTALL_LIB/install-targets-d.sh"
 
+# ── hosts from distribution-targets.yaml (e90s04) ────────────────────────────
+
+# Manifest host id → install_/uninstall_ function suffix.
+bp_host_fn() {
+  case "$1" in
+    antigravity) echo agy ;;
+    *) echo "$1" ;;
+  esac
+}
+
+BP_DIST_TARGETS="${BIGPOWERS_DISTRIBUTION_TARGETS:-$REPO_ROOT/distribution-targets.yaml}"
+BP_HOSTS=()
+while IFS= read -r host; do
+  [[ -n "$host" ]] && BP_HOSTS+=("$host")
+done < <(node "$REPO_ROOT/scripts/lib/distribution-targets.js" "$REPO_ROOT" "$BP_DIST_TARGETS" --list-install)
+[[ ${#BP_HOSTS[@]} -gt 0 ]] || { echo "install.sh: no install-owned hosts in $BP_DIST_TARGETS" >&2; exit 1; }
+for host in "${BP_HOSTS[@]}"; do
+  fn="$(bp_host_fn "$host")"
+  if ! declare -F "install_$fn" >/dev/null || ! declare -F "uninstall_$fn" >/dev/null; then
+    echo "install.sh: distribution-targets.yaml lists host '$host' but install.sh has no installer for it" >&2
+    exit 1
+  fi
+done
+
 # ── main ──────────────────────────────────────────────────────────────────────
 
 echo "bigpowers install.sh — REPO: $REPO_ROOT"
@@ -108,44 +137,15 @@ $DRY_RUN && echo "(dry-run mode — no changes written)"
 $UNINSTALL && echo "(uninstall mode)"
 
 if $UNINSTALL; then
-  uninstall_claude
-  uninstall_gemini
-  uninstall_pi
-  uninstall_hermes
-  uninstall_zcode
-  uninstall_mimo
-  uninstall_agy
-  uninstall_cursor
-  uninstall_codex
-  uninstall_qwen
-  uninstall_codebuddy
-  uninstall_cline
-  uninstall_kilocode
-  uninstall_trae
-  uninstall_windsurf
-  uninstall_opencode
-  uninstall_copilot
+  for host in "${BP_HOSTS[@]}"; do "uninstall_$(bp_host_fn "$host")"; done
   bp_manifest_replay_cleanup
   echo ""
   echo "bigpowers uninstalled ($BP_UNINSTALL_REMOVED entr$([ "$BP_UNINSTALL_REMOVED" -eq 1 ] && echo y || echo ies) removed)."
 else
-  install_claude
-  install_gemini
-  install_pi
-  install_hermes
-  install_zcode
-  install_mimo
-  install_agy
-  install_cursor
-  install_codex
-  install_qwen
-  install_codebuddy
-  install_cline
-  install_kilocode
-  install_trae
-  install_windsurf
-  install_opencode
-  install_copilot
+  for host in "${BP_HOSTS[@]}"; do
+    echo "bigpowers install host: $host"
+    "install_$(bp_host_fn "$host")"
+  done
   echo ""
   echo "bigpowers installed. Future updates:"
   if [[ -d "$REPO_ROOT/.git" ]]; then
