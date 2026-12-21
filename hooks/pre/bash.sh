@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # story: e82s03
+# story: e94s04
 # bigpowers — pre-tool-use hook for OMP bash tool
 # Shell fallback for runtimes that invoke hooks as processes rather than
 # calling the TypeScript extension directly. Blocks dangerous git commands
@@ -48,7 +49,10 @@ GIT_ARGV="$GUARD_ROOT/scripts/lib/git-argv.js"
 # fall back to the legacy literal patterns instead of allowing everything.
 classify_git_argv() {
   local cmd="$1" out=""
-  case "$cmd" in
+  # Quotes, backslashes and $ can split a word without changing the program (g\h, g""h, g$'h'),
+  # so the fast path looks at the command with them removed.
+  local plain="${cmd//[\\\"\'\$]/}"
+  case "$plain" in
     *git*|*gh*) ;;
     *) return 0 ;;
   esac

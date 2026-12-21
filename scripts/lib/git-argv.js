@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // story: BUG-2026-11-03-guard-git-flag-normalize
+// story: e94s04
 'use strict';
 /*
  * Normalize git argv before applying the guard-git deny rules (#184).
@@ -54,18 +55,42 @@ function readOperator(command, i) {
   return pair === '&&' || pair === '||' ? pair : command[i];
 }
 
+const ANSI_ESCAPES = { n: '\n', t: '\t', r: '\r', a: '\x07', b: '\b', e: '\x1b', f: '\f', v: '\v' };
+
+/** One backslash escape inside $'...' starting after the backslash at `i`: [text, last index used]. */
+function ansiEscape(command, i) {
+  const c = command[i + 1];
+  if (c in ANSI_ESCAPES) return [ANSI_ESCAPES[c], i + 1];
+  const hex = c === 'x' && /^[0-9a-fA-F]{1,2}/.exec(command.slice(i + 2, i + 4));
+  if (hex) return [String.fromCharCode(parseInt(hex[0], 16)), i + 1 + hex[0].length];
+  const oct = /^[0-7]{1,3}/.exec(command.slice(i + 1, i + 4));
+  if (oct) return [String.fromCharCode(parseInt(oct[0], 8)), i + oct[0].length];
+  return c === undefined ? ['', i] : [c, i + 1];
+}
+
+/** Inside a quote. Returns the index of the last character consumed. */
+function consumeQuoted(st, command, i) {
+  const ch = command[i];
+  const next = command[i + 1];
+  if (ch === st.quote || (st.quote === "$'" && ch === "'")) { st.quote = null; return i; }
+  if (ch !== '\\' || st.quote === "'") { st.word += ch; return i; }
+  if (st.quote === "$'") { const [text, last] = ansiEscape(command, i); st.word += text; return last; }
+  if (next !== undefined && '"\\$`'.includes(next)) { st.word += next; return i + 1; }
+  if (next === '\n') return i + 1;
+  st.word += ch;
+  return i;
+}
+
 /** Consume the character at `i`; returns the index of the last character consumed. */
 function consume(st, command, i) {
   const ch = command[i];
-  if (st.quote) {
-    if (ch === st.quote) st.quote = null; else st.word += ch;
-    return i;
+  if (st.quote) return consumeQuoted(st, command, i);
+  if (ch === '\\') {
+    if (command[i + 1] !== undefined && command[i + 1] !== '\n') st.word = (st.word ?? '') + command[i + 1];
+    return command[i + 1] === undefined ? i : i + 1;
   }
-  if (ch === '"' || ch === "'") {
-    st.quote = ch;
-    st.word = st.word ?? '';
-    return i;
-  }
+  if (ch === '$' && command[i + 1] === "'") { st.quote = "$'"; st.word = st.word ?? ''; return i + 1; }
+  if (ch === '"' || ch === "'") { st.quote = ch; st.word = st.word ?? ''; return i; }
   if (ch === '\n' || OPERATOR_CHARS.has(ch)) {
     st.flush();
     const op = readOperator(command, i);
@@ -93,20 +118,42 @@ function tokenize(command) {
 
 const baseName = (token) => token.split('/').pop();
 
-/** Tokens of the payloads of `bash -c "..."` and `eval "..."`, appended as further commands. */
+/** Index of the `-c` payload of a shell invocation starting at `i`, skipping `--`; -1 if none. */
+function shellPayloadIndex(tokens, i) {
+  for (let j = i + 1; j < tokens.length && !SEPARATORS.has(tokens[j]); j++) {
+    if (!/^-[A-Za-z]*c[A-Za-z]*$/.test(tokens[j])) continue;
+    let k = j + 1;
+    while (tokens[k] === '--') k += 1;
+    return k < tokens.length ? k : -1;
+  }
+  return -1;
+}
+
+/** The payload token of `bash -c`, `eval` or `bash <<<`, or null; `piped` is true for `... | bash`. */
+function payloadOf(tokens, i) {
+  const name = baseName(tokens[i]);
+  if (name === 'eval') return { payload: tokens[i + 1] };
+  if (!SHELLS.has(name)) return null;
+  const at = shellPayloadIndex(tokens, i);
+  if (at >= 0) return { payload: tokens[at] };
+  if (tokens[i + 1] === '<<<') return { payload: tokens[i + 2] };
+  return { piped: tokens[i - 1] === '|' };
+}
+
+/** Tokens of the payloads of `bash -c "..."`, `eval "..."`, `bash <<< "..."` and `"..." | bash`, as further commands. */
 function expandPayloads(tokens, depth = MAX_PAYLOAD_DEPTH) {
   if (depth === 0) return tokens;
   const out = tokens.slice();
+  const payloads = [];
   for (let i = 0; i < tokens.length; i++) {
-    const name = baseName(tokens[i]);
-    let payload = null;
-    if (name === 'eval') payload = tokens[i + 1];
-    else if (SHELLS.has(name)) {
-      for (let j = i + 1; j < tokens.length && !SEPARATORS.has(tokens[j]); j++) {
-        if (/^-[A-Za-z]*c[A-Za-z]*$/.test(tokens[j])) { payload = tokens[j + 1]; break; }
-      }
-    }
-    if (payload && !SEPARATORS.has(payload)) out.push('\n', ...expandPayloads(tokenize(payload), depth - 1));
+    const found = payloadOf(tokens, i);
+    if (!found) continue;
+    if (found.payload) payloads.push(found.payload);
+    // A shell reading its commands from a pipe: every multi-word token before it may be a command.
+    if (found.piped) payloads.push(...tokens.slice(0, i).filter((t) => /\s/.test(t)));
+  }
+  for (const payload of new Set(payloads)) {
+    if (!SEPARATORS.has(payload)) out.push('\n', ...expandPayloads(tokenize(payload), depth - 1));
   }
   return out;
 }
@@ -155,11 +202,18 @@ function shortFlagHas(args, letter) {
   return args.some((a) => a.startsWith('-') && !a.startsWith('--') && a.slice(1).includes(letter));
 }
 
+// A + refspec forces the update (`+main`, `HEAD:+main`); --force-with-lease and -f/--force given together
+// leave the bare force in charge.
 function classifyPush(args) {
-  const leased = args.some((a) => a === '--force-with-lease' || a.startsWith('--force-with-lease='));
-  const forced = args.includes('-f') || args.includes('--force')
-    || args.some((a) => a.startsWith('+') && !a.startsWith('++'));
-  return forced && !leased ? 'force push rewrites remote history' : null;
+  const forcedRefspec = args.some((a) => !a.startsWith('-') && /(^|:)\+[^+]/.test(a));
+  const bareForce = shortFlagHas(args, 'f') || args.includes('--force') || forcedRefspec;
+  return bareForce ? 'force push rewrites remote history' : null;
+}
+
+function classifyBranch(args) {
+  const del = args.includes('--delete') || shortFlagHas(args, 'd');
+  const force = args.includes('--force') || shortFlagHas(args, 'f');
+  return shortFlagHas(args, 'D') || (del && force) ? 'git branch -D deletes an unmerged branch' : null;
 }
 
 /** Block reason for one normalized git invocation, or null to allow. */
@@ -171,13 +225,12 @@ function classifyGit(sub, args) {
     case 'clean':
       return shortFlagHas(args, 'f') || has('--force') ? 'git clean -f deletes untracked files' : null;
     case 'branch':
-      return has('-D') || (has('--delete') && (has('--force') || shortFlagHas(args, 'f')))
-        ? 'git branch -D deletes an unmerged branch' : null;
+      return classifyBranch(args);
     case 'checkout':
-      if (has('-f') || has('--force')) return 'git checkout -f discards local changes';
+      if (shortFlagHas(args, 'f') || has('--force')) return 'git checkout -f discards local changes';
       return has('.') ? 'git checkout . discards local changes' : null;
     case 'restore':
-      return has('--worktree') || has('.') ? 'git restore discards local changes' : null;
+      return has('--worktree') || shortFlagHas(args, 'W') || has('.') ? 'git restore discards local changes' : null;
     case 'push':
       return classifyPush(args);
     default:
@@ -219,11 +272,25 @@ function ghPositionals(args) {
   return positional;
 }
 
+// Flags of `gh pr merge` that take a value: the value is data, not a flag (`--body --help`).
+const GH_MERGE_VALUE_FLAGS = new Set(['-A', '--author-email', '-b', '--body', '-F', '--body-file',
+  '-t', '--subject', '--match-head-commit', '-R', '--repo']);
+
+/** The arguments in flag or positional position, with the values of value-taking flags removed. */
+function withoutFlagValues(args) {
+  const out = [];
+  for (let j = 0; j < args.length; j++) {
+    if (GH_MERGE_VALUE_FLAGS.has(args[j])) j += 1; else out.push(args[j]);
+  }
+  return out;
+}
+
 /** Block reason for one gh invocation, or null to allow. */
 function classifyGh(args) {
   const [group, action] = ghPositionals(args);
   if (group === 'pr' && action === 'merge') {
-    if (args.includes('--help') || args.includes('--disable-auto')) return null;
+    const flags = withoutFlagValues(args);
+    if (flags.includes('--help') || flags.includes('--disable-auto')) return null;
     return `gh pr merge skips the risk tier and the CI lock; ${MERGE_HINT}`;
   }
   if (group === 'api' && args.some((a) => MERGE_ENDPOINT.test(a) || GRAPHQL_MERGE.test(a))) {
