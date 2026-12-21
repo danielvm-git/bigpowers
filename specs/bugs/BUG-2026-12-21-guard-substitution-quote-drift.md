@@ -3,7 +3,7 @@ bug_id: BUG-2026-12-21-guard-substitution-quote-drift
 status: open
 severity: high
 scope: guard-git hook
-title: "A quote or ) inside a nested quote of \"$(...)\" puts the guard out of step with bash"
+title: "A quote or ) nested inside a double-quoted `$(...)` puts the guard out of step with bash"
 files_changed: "(none yet)"
 approach: "Reuse the tokenizer state to find the closing parenthesis; add parity rows"
 risk_level: medium

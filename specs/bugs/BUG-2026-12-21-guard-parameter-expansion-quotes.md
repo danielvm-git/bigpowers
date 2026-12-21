@@ -3,7 +3,7 @@ bug_id: BUG-2026-12-21-guard-parameter-expansion-quotes
 status: open
 severity: high
 scope: guard-git hook
-title: "Quotes inside \"${...}\" put the guard out of step with bash"
+title: "Quotes inside a double-quoted `${...}` put the guard out of step with bash"
 files_changed: "(none yet)"
 approach: "Model ${...} in consumeQuoted of both engines; add parity rows"
 risk_level: medium

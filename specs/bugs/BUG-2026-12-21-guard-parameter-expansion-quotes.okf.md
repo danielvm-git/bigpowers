@@ -3,7 +3,7 @@ okf_kind: concept
 okf_version: "0.1"
 type: Bug
 id: "BUG-2026-12-21-guard-parameter-expansion-quotes"
-title: "Quotes inside \'${...}\' put the guard out of step with bash"
+title: "Quotes inside a double-quoted `${...}` put the guard out of step with bash"
 category: bug
 tier: extended
 severity: high
@@ -13,7 +13,7 @@ references:
     - specs/bugs/BUG-2026-12-21-guard-parameter-expansion-quotes.md
 ---
 
-# Quotes inside \'${...}\' put the guard out of step with bash
+# Quotes inside a double-quoted `${...}` put the guard out of step with bash
 
 **Bug:** BUG-2026-12-21-guard-parameter-expansion-quotes | **Severity:** high | **Status:** open | **Scope:** guard-git hook
 **Tier:** extended
