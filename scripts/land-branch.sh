@@ -90,8 +90,9 @@ echo "    Repo root: $REPO_ROOT"
 if ! git show-ref --verify --quiet "refs/heads/$FEATURE_BRANCH"; then
   land_branch_deny "Feature branch '$FEATURE_BRANCH' does not exist"
 fi
-# Pin the branch to one commit: the checks, the tier and the squash merge all read this commit, so
-# moving the branch while the gates run cannot land commits that were never judged (review round 4).
+# Pin the branch to one commit: the attribution scan, the tier, the ancestry check and the squash merge
+# read this commit, so moving the branch while the gates run cannot land commits that were never judged
+# (review round 4). The verification suite runs in this checkout, not on the pinned commit.
 FEATURE_SHA="$(git rev-parse --verify --quiet "refs/heads/$FEATURE_BRANCH^{commit}")" \
   || land_branch_deny "Feature branch '$FEATURE_BRANCH' does not point to a commit"
 

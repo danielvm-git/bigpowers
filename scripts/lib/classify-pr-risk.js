@@ -21,7 +21,8 @@ const GUARD_PATHS = /^(hooks\/|\.github\/workflows\/)/;
 
 class ClassifyError extends Error {}
 
-function globToRegExp(glob) {
+/** A glob as an anchored RegExp; `flags` is '' or 'i' (a rule with ignore_case: true). */
+function globToRegExp(glob, flags = '') {
   let out = '';
   for (let i = 0; i < glob.length; i++) {
     const c = glob[i];
@@ -31,7 +32,7 @@ function globToRegExp(glob) {
     else if (c === '?') out += '[^/]';
     else out += c.replace(/[.+^${}()|[\]\\]/g, '\\$&');
   }
-  return new RegExp(`^${out}$`);
+  return new RegExp(`^${out}$`, flags);
 }
 
 function compilePolicy(text) {
@@ -44,7 +45,12 @@ function compilePolicy(text) {
     if (!r || !(r.tier in RANK) || !Array.isArray(r.paths) || r.paths.length === 0) {
       throw new ClassifyError(`policy rule ${i} needs a tier (low|medium|high) and paths`);
     }
-    return { name: r.name || `rule-${i}`, tier: r.tier, matchers: r.paths.map((p) => globToRegExp(String(p))) };
+    if (r.ignore_case !== undefined && typeof r.ignore_case !== 'boolean') {
+      throw new ClassifyError(`policy rule ${i}: ignore_case must be true or false`);
+    }
+    // ignore_case: a case-insensitive file system (macOS) serves claude.md as CLAUDE.md.
+    const flags = r.ignore_case ? 'i' : '';
+    return { name: r.name || `rule-${i}`, tier: r.tier, matchers: r.paths.map((p) => globToRegExp(String(p), flags)) };
   });
   const ignore = (doc.ignore || []).map((p) => globToRegExp(String(p)));
   return { rules, ignore };

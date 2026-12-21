@@ -34,13 +34,27 @@ rules:
   - name: ci
     tier: high
     paths: [.github/**]
+  - name: agent-instruction-names
+    tier: high
+    # Agents also load nested instruction files (review round 2, PR 275). The names match in any case:
+    # a case-insensitive file system (macOS) serves claude.md as CLAUDE.md (owner decision, PR 275).
+    ignore_case: true
+    paths: ["**/CLAUDE.md", "**/CLAUDE.local.md", "**/AGENTS.md", "**/GEMINI.md", "**/CONVENTIONS.md",
+      constitution.md]
   - name: agent-instructions
     tier: high
-    # Agents also load nested instruction files, and every file left in an agent rule tree after the
-    # ignore list is hand-made (review round 2, PR 275).
-    paths: [CLAUDE.md, AGENTS.md, GEMINI.md, CONVENTIONS.md, constitution.md, .claude/**,
-      "**/CLAUDE.md", "**/CLAUDE.local.md", "**/AGENTS.md", "**/GEMINI.md", .cursor/**, .gemini/**, .pi/**,
-      .agents/**]
+    # Every file left in an agent rule tree after the ignore list is hand-made (review round 2, PR 275).
+    paths: [.claude/**, .cursor/**, .gemini/**, .pi/**, .agents/**]
+  - name: doctrine
+    tier: high
+    # constitution.md synthesizes these, and CLAUDE.md makes them the rules every agent follows
+    # (owner decision, PR 275).
+    paths: [docs/PRINCIPLES.md, docs/references/**, specs/adr/**]
+  - name: skills
+    tier: high
+    # A skill's text is what the agent executes (CLAUDE.md: Workflow Mandate), so a skill change can
+    # change what the agent obeys (owner decision, PR 275).
+    paths: [skills/**]
   - name: supply-chain
     tier: high
     # CI builds the site with npm ci and deploys it, so its package files are supply chain too.
@@ -72,21 +86,6 @@ rules:
       - scripts/validate-*.sh
       - scripts/lib/install-*
       - scripts/lib/sync-*.sh
-  - name: gate-skills
-    tier: high
-    paths:
-      - skills/guard-git/**
-      - skills/release-branch/**
-      - skills/verify-work/**
-      - skills/audit-code/**
-      - skills/gate-trace/**
-      - skills/security-review/**
-      - skills/validate-fix/**
-      - skills/develop-tdd/**
-      - skills/build-epic/**
-      - skills/request-review/**
-      - skills/wire-ci/**
-      - skills/hook-commits/**
   # Everything CI or `npm run compliance` runs is high, with its fixtures and the inputs that switch a
   # check off (waivers, allowlists): an agent that could weaken a gate and merge on the gate's own green
   # run would defeat the tier. Other specs/ files the checks read are data they verify, not settings.
@@ -103,10 +102,7 @@ rules:
       # The allowlist of scripts/check-import-boundaries.sh and the list scripts/validate-tombstones.sh trusts.
       - specs/import-boundaries.json
       - specs/tombstones.yaml
-  # medium: ordinary skills and the site; generated files CI does not verify
-  - name: skills
-    tier: medium
-    paths: [skills/**]
+  # medium: the site; generated files CI does not verify
   - name: website
     tier: medium
     paths: [website/**]

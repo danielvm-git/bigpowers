@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-12-21T02:21:15.792Z",
+  "generated_at": "2026-12-21T12:01:59.670Z",
   "count": 40,
   "distribution": {
-    "low": 8,
-    "medium": 3,
-    "high": 29
+    "low": 7,
+    "medium": 2,
+    "high": 31
   },
   "prs": [
     {
       "number": 273,
       "title": "docs(references): add project setup checklist",
       "mergedAt": "2026-12-20T23:03:27Z",
-      "tier": "low",
+      "tier": "high",
       "file_count": 1,
       "touches_guard": false,
       "triggers": [
-        "docs-and-specs"
+        "doctrine"
       ]
     },
     {
@@ -110,7 +110,7 @@
       "triggers": [
         "hooks",
         "gate-code-and-inputs",
-        "gate-skills"
+        "skills"
       ]
     },
     {
@@ -211,7 +211,7 @@
         "hooks",
         "gate-code-and-inputs",
         "merge-and-gates",
-        "gate-skills"
+        "skills"
       ]
     },
     {
@@ -237,7 +237,8 @@
         "supply-chain",
         "gate-code-and-inputs",
         "merge-and-gates",
-        "installer-and-sync"
+        "installer-and-sync",
+        "skills"
       ]
     },
     {
@@ -268,11 +269,10 @@
       "number": 248,
       "title": "fix(skills): port ste_lint and grid_tokens to Node",
       "mergedAt": "2026-12-08T12:39:42Z",
-      "tier": "medium",
+      "tier": "high",
       "file_count": 42,
       "touches_guard": false,
       "triggers": [
-        "generated-unverified",
         "skills"
       ]
     },
@@ -285,6 +285,7 @@
       "touches_guard": true,
       "triggers": [
         "ci",
+        "doctrine",
         "gate-code-and-inputs",
         "merge-and-gates",
         "installer-and-sync"
@@ -301,7 +302,8 @@
         "hooks",
         "supply-chain",
         "gate-code-and-inputs",
-        "installer-and-sync"
+        "installer-and-sync",
+        "agent-instruction-names"
       ]
     },
     {
@@ -432,6 +434,7 @@
       "touches_guard": false,
       "triggers": [
         "supply-chain",
+        "doctrine",
         "gate-code-and-inputs",
         "merge-and-gates",
         "installer-and-sync"
@@ -445,6 +448,7 @@
       "file_count": 8,
       "touches_guard": false,
       "triggers": [
+        "doctrine",
         "supply-chain",
         "installer-and-sync",
         "gate-code-and-inputs"
