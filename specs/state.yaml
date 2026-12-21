@@ -7,8 +7,8 @@ bug_cycle: null
 handoff:
   next_skill: release-branch
   context: >-
-    e94 complete: five stories done and audited. Branch danielvm-git/plan-merge-by-risk has 30
-    commits, not pushed. Next: request-review, then open the PR with release-branch. The PR is high
+    e94 complete: five stories done and audited, main merged in (10 commits, 3 conflicts resolved by
+    keeping both sides). Next: request-review, then open the PR with release-branch. The PR is high
     by its own policy (hooks, gates, merge scripts, the policy), so the human merges it. After the
     release, run bigpowers update so the installed hook gets the new rules.
   epic: e94
