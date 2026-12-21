@@ -84,7 +84,7 @@ hand_to_human() {
 # script for anything else. An unknown bucket is a failure.
 judge_checks() {
   local bad pending passed
-  bad="$(jq -r '[.[] | select(.bucket as $b | ["pass","skipping","pending"] | index($b) | not) | .name] | join(", ")' <<<"$1" 2>/dev/null)" || bad="checks that could not be read"
+  bad="$(jq -r '[.[] | select(.bucket as $b | ["pass","skipping","pending"] | index($b) | not) | .name] | join(", ")' <<<"$1" 2>/dev/null | tr -d '[:cntrl:]')" || bad="checks that could not be read"
   [ -z "$bad" ] || blocked "checks on PR #$PR did not pass: $bad"
   pending="$(jq '[.[] | select(.bucket == "pending")] | length' <<<"$1" 2>/dev/null)" || pending=1   # unreadable: not green
   [ "$pending" -eq 0 ] || return 1

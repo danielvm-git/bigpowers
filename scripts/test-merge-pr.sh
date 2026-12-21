@@ -169,6 +169,10 @@ ci_lock_tests() {
   pr 36 pending+fail docs/x.md;             run 36 --timeout 10 --interval 1; expect "a failure wins over a pending check" 1 no
   pr 37 skipping docs/x.md;                 run 37 $FAST; expect "only skipped checks is exit 4, no merge" 4 no
   pr 38 pass+skipping docs/x.md;            run 38 $FAST; expect "pass plus skipped merges" 0 yes
+  pr 47 pass docs/x.md
+  printf '[{"name":"evil\\u001b[31mred","bucket":"fail"}]\n' > "$FX/checks-47.0"; cp "$FX/checks-47.0" "$FX/checks-47.last"
+  run 47 $FAST; expect "a failed check with a hostile name still blocks" 1 no
+  if printf '%s' "$OUT" | grep -q $'\x1b'; then bad "a check name cannot carry control characters to the terminal" "$OUT"; else ok "a check name cannot carry control characters to the terminal"; fi
   pr 39 mystery docs/x.md;                  run 39 $FAST; expect "an unknown check bucket blocks" 1 no
   pr 40 pass docs/x.md
   printf '{"baseRefName":"main","headRefOid":"%s","state":"OPEN","isDraft":false,"url":"u"}\n' "$MOVED" > "$FX/view-40.1.json"

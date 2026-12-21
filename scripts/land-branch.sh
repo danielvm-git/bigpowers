@@ -1,9 +1,12 @@
 #!/usr/bin/env bash
+# story: e94s04
 # land-branch.sh — Solo-local integrate: squash-merge feature branch onto main and push.
 # Requires GIT_BIGPOWERS_LAND=1 for hook exceptions on commit/push to protected branches.
 # Usage: bash scripts/land-branch.sh <feature-branch> "<conventional commit message>"
 # A high-risk branch (specs/risk-paths.yaml) is landed only by a human at a terminal who types the
 # branch name; an agent has no terminal, so it stops. Low and medium land as before.
+# This is a barrier, not proof of a human: a process that opens a pseudo-terminal can type the name, which
+# the script prints. The boundary is the owner's ruleset on the base branch (docs/references/merge-by-risk.md).
 # Run from the primary repository root (not a linked worktree).
 set -euo pipefail
 
@@ -108,8 +111,11 @@ LAND_SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 classify_branch_risk() {
   local base_ref="$DEFAULT_BRANCH"
+  # Bring origin's base up to date first, so neither a stale policy nor a local base that was moved
+  # decides the tier. A failed fetch (offline) keeps the last known ref.
+  git fetch -q origin "$DEFAULT_BRANCH" 2>/dev/null || true
   git show-ref --verify --quiet "refs/remotes/origin/$DEFAULT_BRANCH" && base_ref="origin/$DEFAULT_BRANCH"
-  RISK_JSON="$(bash "$LAND_SCRIPT_DIR/classify-pr-risk.sh" --range "$DEFAULT_BRANCH...$FEATURE_BRANCH" \
+  RISK_JSON="$(bash "$LAND_SCRIPT_DIR/classify-pr-risk.sh" --range "$base_ref...$FEATURE_BRANCH" \
     --config "$REPO_ROOT/specs/risk-paths.yaml" --policy-ref "$base_ref" 2>/dev/null)" || true
   RISK_TIER="$(jq -r '.tier // "high"' <<<"$RISK_JSON" 2>/dev/null || true)"
   case "$RISK_TIER" in low|medium|high) ;; *) RISK_TIER=high ;; esac
