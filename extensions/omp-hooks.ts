@@ -38,7 +38,8 @@ const OPERATOR_CHARS = new Set([";", "&", "|", "(", ")", "`"]);
 const SHELLS = new Set(["bash", "sh", "zsh", "dash", "ksh", "ash", "mksh", "yash", "posh", "fish",
   "csh", "tcsh", "script"]);
 // Programs that run a command string given as an argument: their arguments are one command.
-const RUNNERS = new Set(["watch", "su", "flock", "tmux", "screen", "ssh", "pwsh", "powershell"]);
+const RUNNERS = new Set(["watch", "su", "flock", "tmux", "screen", "ssh", "pwsh", "powershell", "parallel",
+  "npx", "npm"]);
 // Programs that run the next program unchanged; a shell after them still reads the pipe.
 const WRAPPERS = new Set(["sudo", "doas", "env", "command", "exec", "nohup", "time", "timeout", "nice",
   "stdbuf", "xargs", "unbuffer"]);
@@ -57,8 +58,14 @@ interface SplitState {
   bodies: string[];
 }
 
+// A word can only spell an operator through quotes or escapes (`';'`, `\|`): it is data, so it is
+// marked and never splits a command. Real operators are pushed by consumeChar() and are never marked.
+const DATA_MARK = "\u0001";
+const asData = (word: string): string =>
+  SEPARATORS.has(word) || word === "<<" || word === "<<<" ? DATA_MARK + word : word;
+
 function flushWord(st: SplitState): void {
-  if (st.word !== null) st.tokens.push(st.word);
+  if (st.word !== null) st.tokens.push(...braceWords(st.word).map(asData));
   st.word = null;
 }
 
@@ -90,6 +97,30 @@ function ansiEscape(command: string, i: number): [string, number] {
   return c === undefined ? ["", i] : [c, i + 1];
 }
 
+/** Index of the backtick that closes one opened before `from` (or the command length). */
+function closingBacktick(command: string, from: number): number {
+  for (let j = from; j < command.length; j++) {
+    if (command[j] === "\\") j += 1;
+    else if (command[j] === "`") return j;
+  }
+  return command.length;
+}
+
+/** Index of the parenthesis that closes a `$(` opened before `from` (or the command length). */
+function closingParen(command: string, from: number): number {
+  let depth = 1;
+  for (let j = from; j < command.length; j++) {
+    const c = command[j];
+    if (c === "\\") j += 1;
+    else if (c === "'") {
+      const k = command.indexOf("'", j + 1);
+      j = k < 0 ? command.length : k;
+    } else if (c === "(") depth += 1;
+    else if (c === ")" && --depth === 0) return j;
+  }
+  return command.length;
+}
+
 /** Inside a quote. Returns the index of the last character consumed. */
 function consumeQuoted(st: SplitState, command: string, i: number): number {
   const ch = command[i];
@@ -97,6 +128,14 @@ function consumeQuoted(st: SplitState, command: string, i: number): number {
   if (ch === st.quote || (st.quote === "$'" && ch === "'")) {
     st.quote = null;
     return i;
+  }
+  // Inside double quotes, $(...) and `...` still run: their text is read as commands too.
+  if (st.quote === '"' && (ch === "`" || (ch === "$" && next === "("))) {
+    const from = ch === "`" ? i + 1 : i + 2;
+    const end = ch === "`" ? closingBacktick(command, from) : closingParen(command, from);
+    st.bodies.push(command.slice(from, end));
+    st.word = (st.word ?? "") + command.slice(i, end + 1);
+    return end;
   }
   if (ch !== "\\" || st.quote === "'") {
     st.word = (st.word ?? "") + ch;
@@ -124,8 +163,20 @@ function readHeredocStart(st: SplitState, command: string, i: number): number {
   while (command[j] === " " || command[j] === "\t") j += 1;
   let delim = "";
   while (j < command.length && !/[\s;&|()<>]/.test(command[j])) {
-    if (command[j] !== '"' && command[j] !== "'" && command[j] !== "\\") delim += command[j];
-    j += 1;
+    const c = command[j];
+    if (c === '"' || c === "'") {
+      // A quoted part of the delimiter may hold spaces and operators (`<<'E O F'`).
+      const close = command.indexOf(c, j + 1);
+      const stop = close < 0 ? command.length : close;
+      delim += command.slice(j + 1, stop);
+      j = stop + 1;
+    } else if (c === "\\") {
+      delim += command[j + 1] ?? "";
+      j += 2;
+    } else {
+      delim += c;
+      j += 1;
+    }
   }
   flushWord(st);
   st.tokens.push("<<");
@@ -209,15 +260,50 @@ export function tokenizeArgs(command: string): string[] {
   const st: SplitState = { tokens: [], word: null, quote: null, heredocs: [], bodies: [] };
   for (let i = 0; i < command.length; i++) i = consumeChar(st, command, i);
   flushWord(st);
-  const tokens = st.tokens.flatMap(braceWords);
+  const tokens = st.tokens;
   for (const body of st.bodies) tokens.push("\n", ...tokenizeArgs(body));
   return tokens;
 }
 
-/** One level of brace expansion of a word without spaces: `{gh,pr,merge}` is three words, `{gh,}` one. */
-function braceWords(token: string): string[] {
-  const m = /^([^{}\s]*)\{([^{}\s]*,[^{}\s]*)\}([^{}\s]*)$/.exec(token);
-  return m ? m[2].split(",").map((part) => m[1] + part + m[3]).filter((w) => w !== "") : [token];
+const MAX_BRACE_WORDS = 256;
+
+/** The first `{a,b}` group of a word that holds a comma at its own level, or null. */
+function braceGroup(word: string): { start: number; end: number; parts: string[] } | null {
+  for (let s = 0; s < word.length; s++) {
+    if (word[s] !== "{") continue;
+    let depth = 0;
+    const cuts = [s];
+    for (let e = s; e < word.length; e++) {
+      if (word[e] === "{") depth += 1;
+      else if (word[e] === "," && depth === 1) cuts.push(e);
+      else if (word[e] === "}" && --depth === 0) {
+        if (cuts.length === 1) break;
+        cuts.push(e);
+        return { start: s, end: e, parts: cuts.slice(1).map((c, k) => word.slice(cuts[k] + 1, c)) };
+      }
+    }
+  }
+  return null;
+}
+
+/** Brace expansion of a word, nested groups included (`{{gh,},}` is `gh`); too many words mark TOO_DEEP. */
+function braceWords(word: string): string[] {
+  if (/\s/.test(word)) return [word];
+  const out: string[] = [];
+  const expand = (w: string): void => {
+    const g = braceGroup(w);
+    if (!g) {
+      out.push(w);
+      return;
+    }
+    for (const part of g.parts) {
+      if (out.length > MAX_BRACE_WORDS) return;
+      expand(w.slice(0, g.start) + part + w.slice(g.end + 1));
+    }
+  };
+  expand(word);
+  if (out.length > MAX_BRACE_WORDS) return [TOO_DEEP];
+  return out.filter((w) => w !== "");
 }
 
 const baseName = (token: string): string => (token.split("/").pop() ?? "").toLowerCase();
@@ -255,13 +341,29 @@ function longOpt(arg: string, full: string): boolean {
 }
 const hasLong = (args: string[], full: string): boolean => args.some((a) => longOpt(a, full));
 
-/** Start and end (exclusive) of the command segment holding token `i`. */
-function segmentOf(tokens: string[], i: number): [number, number] {
-  let start = i;
-  while (start > 0 && !SEPARATORS.has(tokens[start - 1])) start -= 1;
-  let end = i;
-  while (end < tokens.length && !SEPARATORS.has(tokens[end])) end += 1;
-  return [start, end];
+interface Segments {
+  starts: number[];
+  ends: number[];
+}
+
+/** Start and end (exclusive) of the command segment of every token, in one pass. */
+function segments(tokens: string[]): Segments {
+  const starts: number[] = new Array(tokens.length);
+  const ends: number[] = new Array(tokens.length);
+  let start = 0;
+  for (let i = 0; i <= tokens.length; i++) {
+    if (i < tokens.length && !SEPARATORS.has(tokens[i])) {
+      starts[i] = start;
+      continue;
+    }
+    for (let k = start; k < i; k++) ends[k] = i;
+    if (i < tokens.length) {
+      starts[i] = i;
+      ends[i] = i;
+    }
+    start = i + 1;
+  }
+  return { starts, ends };
 }
 
 /** Index of the `-c` payload of a shell invocation starting at `i`, skipping `--`; -1 if none. */
@@ -303,9 +405,12 @@ interface PayloadHit {
  * What a program at `i` runs from text, or null. `stdin` is true for a shell that reads a pipe, a
  * redirect or a process substitution (its commands are other words of the line).
  */
-function payloadOf(tokens: string[], i: number): PayloadHit | null {
+function payloadOf(tokens: string[], i: number, seg: Segments): PayloadHit | null {
   const name = baseName(tokens[i]);
-  const [start, end] = segmentOf(tokens, i);
+  const source = STDIN_SOURCES.has(tokens[i]);
+  if (name !== "eval" && name !== "env" && !RUNNERS.has(name) && !SHELLS.has(name) && !source) return null;
+  const start = seg.starts[i];
+  const end = seg.ends[i];
   const rest = tokens.slice(i + 1, end);
   // eval and the runners join their arguments into one command string.
   if (name === "eval" || RUNNERS.has(name)) return { payloads: rest.length ? [rest.join(" ")] : [], stdin: false };
@@ -313,7 +418,6 @@ function payloadOf(tokens: string[], i: number): PayloadHit | null {
     const split = envSplitString(tokens, i, end);
     if (split !== undefined) return { payloads: [split], stdin: false };
   }
-  const source = STDIN_SOURCES.has(tokens[i]);
   if (!SHELLS.has(name) && !source) return null;
   const at = source ? -1 : shellPayloadIndex(tokens, i, end);
   if (at >= 0) return { payloads: [tokens[at]], stdin: false };
@@ -328,10 +432,21 @@ function payloadOf(tokens: string[], i: number): PayloadHit | null {
   return { payloads: [], stdin: leads && (piped || redirected) };
 }
 
+/**
+ * The value of a `name=value` word when it holds more than one word (`GIT_SSH_COMMAND='gh pr merge 1'`,
+ * `-c core.pager='...'`): such values are often run as commands, so they are read as commands too.
+ */
+function assignedText(token: string): string | null {
+  const m = /^[A-Za-z_][\w.-]*=([\s\S]*\s[\s\S]*)$/.exec(token);
+  return m ? m[1] : null;
+}
+
 /** True when some token starts a payload that was not read. */
 function hasPayload(tokens: string[]): boolean {
+  const seg = segments(tokens);
+  if (tokens.some(assignedText)) return true;
   return tokens.some((_, i) => {
-    const found = payloadOf(tokens, i);
+    const found = payloadOf(tokens, i, seg);
     return Boolean(found && (found.payloads.length || found.stdin));
   });
 }
@@ -340,9 +455,10 @@ function hasPayload(tokens: string[]): boolean {
 export function expandPayloads(tokens: string[], depth = MAX_PAYLOAD_DEPTH): string[] {
   if (depth === 0) return hasPayload(tokens) ? [...tokens, "\n", TOO_DEEP] : tokens;
   const out = tokens.slice();
-  const payloads: string[] = [];
+  const payloads = tokens.map(assignedText).filter((t): t is string => t !== null);
+  const seg = segments(tokens);
   for (let i = 0; i < tokens.length; i++) {
-    const found = payloadOf(tokens, i);
+    const found = payloadOf(tokens, i, seg);
     if (!found) continue;
     payloads.push(...found.payloads);
     // A shell reading a pipe or a redirect: every multi-word token of the line may be a command.
@@ -365,18 +481,46 @@ const GIT_VALUE_FLAGS = new Set([
 /** The config entry a global option sets (`-c key=value`, `-ckey=value`, `--config-env=key=ENV`), or null. */
 function configEntry(tokens: string[], j: number): string | null {
   const opt = tokens[j];
-  if (opt === "-c" || opt === "--config-env") return tokens[j + 1] ?? "";
+  if (opt === "-c" || opt === "--config-env") return SEPARATORS.has(tokens[j + 1]) ? "" : tokens[j + 1] ?? "";
   if (opt.startsWith("--config-env=")) return opt.slice("--config-env=".length);
   if (opt.startsWith("-c")) return opt.slice(2);
   return null;
 }
 
-/** Every (subcommand, args, config) triple in a command, with global options stripped. */
-export function gitInvocations(tokens: string[]): Array<{ sub: string; args: string[]; config: string[] }> {
-  const found: Array<{ sub: string; args: string[]; config: string[] }> = [];
+/** The directories `-C` options move git to, in order. */
+function gitDirs(tokens: string[], from: number, to: number): string[] {
+  const dirs: string[] = [];
+  for (let j = from; j < to; j++) if (tokens[j] === "-C" && j + 1 < to) dirs.push(tokens[j + 1]);
+  return dirs;
+}
+
+export interface GitInvocation {
+  sub: string;
+  args: string[];
+  config: string[];
+  dirs: string[];
+}
+
+/**
+ * Every git invocation in a command, with global options stripped. `dirs` lists the directory changes
+ * before it (a `cd` at the start of an earlier segment, then its `-C` options); a subshell's `cd`
+ * ends with the subshell.
+ */
+export function gitInvocations(tokens: string[]): GitInvocation[] {
+  const found: GitInvocation[] = [];
+  const saved: string[][] = [];
+  let cd: string[] = [];
   let i = 0;
   while (i < tokens.length) {
-    if (!isProgram(tokens[i], "git")) {
+    const t = tokens[i];
+    const segStart = i === 0 || SEPARATORS.has(tokens[i - 1]);
+    if (t === "(") saved.push(cd);
+    else if (t === ")") cd = saved.pop() ?? [];
+    else if (segStart && t === "cd") {
+      const dir = tokens[i + 1];
+      cd = dir === undefined || SEPARATORS.has(dir) ? ["~"] : [...cd, dir];
+    }
+    if (!isProgram(t, "git")) {
       i += 1;
       continue;
     }
@@ -387,7 +531,7 @@ export function gitInvocations(tokens: string[]): Array<{ sub: string; args: str
       if (SEPARATORS.has(opt) || !opt.startsWith("-")) break;
       const entry = configEntry(tokens, j);
       if (entry !== null) config.push(entry);
-      j += GIT_VALUE_FLAGS.has(opt) ? 2 : 1;
+      j += GIT_VALUE_FLAGS.has(opt) && j + 1 < tokens.length && !SEPARATORS.has(tokens[j + 1]) ? 2 : 1;
     }
     if (j >= tokens.length || SEPARATORS.has(tokens[j])) {
       i = j + 1;
@@ -397,10 +541,29 @@ export function gitInvocations(tokens: string[]): Array<{ sub: string; args: str
     const args: string[] = [];
     let k = j + 1;
     while (k < tokens.length && !SEPARATORS.has(tokens[k])) args.push(tokens[k++]);
-    found.push({ sub, args, config });
+    found.push({ sub, args, config, dirs: [...cd, ...gitDirs(tokens, i + 1, j)] });
     i = k;
   }
   return found;
+}
+
+/** Commands git itself runs from its arguments: `rebase --exec`, `submodule foreach`, `bisect run`. */
+function gitPayloads(sub: string, args: string[]): string[] {
+  if (sub === "rebase") {
+    const out: string[] = [];
+    for (let j = 0; j < args.length; j++) {
+      const a = args[j];
+      if (a === "-x" || a === "--exec") out.push(args[j + 1] ?? "");
+      else if (a.startsWith("--exec=")) out.push(a.slice("--exec=".length));
+      else if (/^-x./.test(a)) out.push(a.slice(2));
+    }
+    return out;
+  }
+  const at = sub === "submodule" ? args.indexOf("foreach") : sub === "bisect" && args[0] === "run" ? 0 : -1;
+  if (at < 0) return [];
+  const rest = args.slice(at + 1);
+  while (rest[0] && rest[0].startsWith("-")) rest.shift();
+  return rest.length ? [rest.join(" ")] : [];
 }
 
 function shortFlagHas(args: string[], letter: string): boolean {
@@ -412,6 +575,10 @@ const PUSH_VALUE_FLAGS = new Set(["-o", "--push-option", "--repo", "--receive-pa
 // Config keys that decide what a push sends, or define a command.
 const PUSH_CONFIG = /^remote\..+\.(push|mirror)$/;
 const ALIAS_CONFIG = /^alias\./;
+// Config that loads another config file, which can define aliases.
+const INCLUDE_CONFIG = /^include(if\..*)?\.path$/;
+// push.default values that can send a branch other than the current one to its upstream or namesake.
+const WIDE_PUSH_DEFAULT = new Set(["matching", "upstream", "tracking"]);
 const configKey = (entry: string): string => entry.split("=")[0].toLowerCase();
 // Pathspecs that name the whole working tree.
 const WHOLE_TREE = new Set([".", "./", ":/", ":/.", ":/*", "*", ":(top)"]);
@@ -420,6 +587,14 @@ const WHOLE_TREE = new Set([".", "./", ":/", ":/.", ":/*", "*", ":(top)"]);
 function configReadOnly(args: string[]): boolean {
   const reads = ["--get", "--get-all", "--get-regexp", "--get-urlmatch", "--list", "-l"];
   return args.some((a) => reads.includes(a)) || ["get", "list"].includes(args[0]);
+}
+
+/** True for a `git config` write that defines a command or decides what a push sends. */
+function riskyConfigWrite(args: string[]): boolean {
+  if (configReadOnly(args)) return false;
+  const lower = args.map((a) => a.toLowerCase());
+  if (lower.some((a) => ALIAS_CONFIG.test(a) || PUSH_CONFIG.test(a) || INCLUDE_CONFIG.test(a))) return true;
+  return lower.includes("push.default") && lower.some((a) => WIDE_PUSH_DEFAULT.has(a));
 }
 
 /** Block reason for git restore: work is lost unless only the index is restored. */
@@ -449,9 +624,8 @@ export function classifyGitInvocation(sub: string, args: string[]): string | nul
   if (sub === "switch" && (shortFlagHas(args, "f") || hasLong(args, "--force") || hasLong(args, "--discard-changes"))) {
     return "git switch -f discards local changes";
   }
-  if (sub === "config" && !configReadOnly(args)
-    && args.some((a) => ALIAS_CONFIG.test(a.toLowerCase()) || PUSH_CONFIG.test(a.toLowerCase()))) {
-    return "git config alias.* or remote.*.push changes what a git command runs";
+  if (sub === "config" && riskyConfigWrite(args)) {
+    return "git config alias.*, include.path, remote.*.push or push.default changes what a git command runs";
   }
   if (sub === "push") {
     // A + refspec forces the update (`+main`, `HEAD:+main`); a bare -f, --force or + overrides a lease.
@@ -496,15 +670,21 @@ export function protectedPush(args: string[], branch: string): string | null {
 
 /** Block reason for config given on the command line: an alias, or a push refspec on a push. */
 function configReason(sub: string, config: string[]): string | null {
-  if (config.some((e) => ALIAS_CONFIG.test(configKey(e)))) return "git -c alias.* defines a command the guard cannot read";
-  if (sub === "push" && config.some((e) => PUSH_CONFIG.test(configKey(e)))) return "git -c remote.*.push decides what the push sends";
-  return null;
+  if (config.some((e) => ALIAS_CONFIG.test(configKey(e)) || INCLUDE_CONFIG.test(configKey(e)))) {
+    return "git -c alias.* or include.path defines a command the guard cannot read";
+  }
+  if (sub !== "push") return null;
+  const widePush = (e: string): boolean =>
+    configKey(e) === "push.default" && WIDE_PUSH_DEFAULT.has(e.slice(e.indexOf("=") + 1).toLowerCase());
+  return config.some((e) => PUSH_CONFIG.test(configKey(e)) || widePush(e))
+    ? "git -c remote.*.push or push.default decides what the push sends" : null;
 }
 
 /** Block reason for an environment assignment that configures git (`GIT_CONFIG_KEY_0=alias.x`). */
 function envConfigReason(tokens: string[]): string | null {
-  return tokens.some((t) => /^GIT_CONFIG_(PARAMETERS|COUNT|KEY_\d+|VALUE_\d+)=/.test(t))
-    ? "git configuration from the environment can define aliases the guard cannot read" : null;
+  const configures = (t: string): boolean => /^GIT_CONFIG_(PARAMETERS|COUNT|KEY_\d+|VALUE_\d+)=/.test(t)
+    || (/^GIT_CONFIG(_GLOBAL|_SYSTEM)?=/.test(t) && t.slice(t.indexOf("=") + 1) !== "/dev/null");
+  return tokens.some(configures) ? "git configuration from the environment can define aliases the guard cannot read" : null;
 }
 
 /** Block reason for a push to, or a commit on, a protected branch (outside land mode). */
@@ -594,23 +774,42 @@ export function classifyGhInvocation(args: string[]): string | null {
   return null;
 }
 
+export interface GuardOptions {
+  land?: boolean;
+  /** The session's branch. */
+  branch?: string;
+  /** The branch a list of `cd`/`-C` steps reaches, or undefined to judge `branch`. */
+  branchOf?: (dirs: string[]) => string | undefined;
+}
+
 /**
  * The verdict for a whole shell command, in the order of git-argv.js classify(): a reason to block,
  * or null. `land` allows the protected rules; `branch` is the current branch they judge.
  */
-export function dangerousCommand(command: string, opts: { land?: boolean; branch?: string } = {}): string | null {
+export function dangerousCommand(command: string, opts: GuardOptions = {}, depth = MAX_PAYLOAD_DEPTH): string | null {
   const tokens = expandPayloads(tokenizeArgs(command));
-  if (tokens.includes(TOO_DEEP)) return "shell payloads nested too deep to read";
+  if (tokens.includes(TOO_DEEP) || depth === 0) return "shell payloads nested too deep to read";
   const envReason = envConfigReason(tokens);
   if (envReason) return envReason;
-  for (const { sub, args, config } of gitInvocations(tokens)) {
+  const branch = opts.branch ?? "";
+  for (const { sub, args, config, dirs } of gitInvocations(tokens)) {
+    const at = dirs.length ? opts.branchOf?.(dirs) ?? branch : branch;
     const reason = configReason(sub, config) ?? classifyGitInvocation(sub, args)
-      ?? (opts.land ? null : protectedReason(sub, args, opts.branch ?? ""));
+      ?? (opts.land ? null : protectedReason(sub, args, at));
     if (reason) return reason;
+    for (const payload of gitPayloads(sub, args)) {
+      const inner = dangerousCommand(payload, opts, depth - 1);
+      if (inner) return inner;
+    }
   }
-  for (const args of ghInvocations(tokens)) {
+  const gh = ghInvocations(tokens);
+  for (const args of gh) {
     const reason = classifyGhInvocation(args);
     if (reason) return reason;
+  }
+  // A GraphQL document can reach gh api on standard input (`-F query=@-`, a heredoc, a pipe).
+  if (gh.some((args) => ghPositionals(args)[0] === "api") && GRAPHQL_MERGE.test(command)) {
+    return `merging through the GitHub API skips the risk tier and the CI lock; ${MERGE_HINT}`;
   }
   return null;
 }
@@ -620,7 +819,6 @@ export function dangerousCommand(command: string, opts: { land?: boolean; branch
 const CONVENTIONAL_RE =
   /^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)!?(?:\([^)]+\))?!?:\s.+/;
 
-const PROTECTED_BRANCHES = ["main", "master"] as const;
 
 // ---------------------------------------------------------------------------
 // Types
@@ -745,35 +943,35 @@ function pluginRoot(): string {
 // Git safety helpers
 // ---------------------------------------------------------------------------
 
-// Command-aware branch resolution: `git commit|push` in a bash command must
-// be judged against the repo it will actually run in, not the agent process
-// cwd (which is the session root — often a different repository).
-// Resolve the directory: the last `cd <path>` before it (within the command
-// prefix), overridden by the last `git -C <path>` anywhere in the command.
-// Fail-closed: unresolvable paths fall back to the process cwd — previous
-// behavior, over-blocks, never under-blocks.
-function commandGitCwd(command: string, upTo: number, fallback: string): string {
-  const head = command.slice(0, upTo);
-  const cdMatches = [
-    ...head.matchAll(/\bcd\s+(?:"([^"]+)"|'([^']+)'|([^&|;<(`$][^\s&|;<>]*))/g),
-  ];
-  const cMatches = [
-    ...command.matchAll(/\bgit\s+-C\s+(?:"([^"]+)"|'([^']+)'|([^&|;<(`$][^\s&|;<>]*))/g),
-  ];
-  const m = cMatches.length
-    ? cMatches[cMatches.length - 1]
-    : cdMatches.length
-      ? cdMatches[cdMatches.length - 1]
-      : null;
-  if (!m) return fallback;
-  const p = m[1] ?? m[2] ?? m[3];
-  if (!p || p.includes("$") || p.includes("`")) return fallback;
+/**
+ * The directory a list of `cd`/`-C` steps reaches from `cwd`, or undefined when a step is built at
+ * run time or the directory does not exist. Mirror branchResolver() in git-argv.js.
+ */
+function resolveSteps(cwd: string, dirs: string[]): string | undefined {
+  if (dirs.some((d) => /[$`*?[]/.test(d))) return undefined;
+  const home = process.env.HOME || cwd;
+  const dir = dirs.reduce((acc, d) => resolve(acc, d.replace(/^~(?=$|\/)/, home)), cwd);
   try {
-    const abs = resolve(fallback, p);
-    return statSync(abs).isDirectory() ? abs : fallback;
+    return statSync(dir).isDirectory() ? dir : undefined;
   } catch {
-    return fallback;
+    return undefined;
   }
+}
+
+/** The options the tool_call handler passes to evaluateBashCall() for a session rooted at `root`. */
+export function bashCallOptions(root: string): BashCallOptions {
+  const hasRepo = inGitRepo(root);
+  return {
+    landMode: process.env.GIT_BIGPOWERS_LAND === "1",
+    hasRepo,
+    // `undefined` means "there is no repo here"; the guard then only judges the argv rules.
+    sessionBranch: () => (hasRepo ? currentBranch(root) : undefined),
+    branchOf: (dirs) => {
+      const dir = resolveSteps(root, dirs);
+      const branch = dir ? currentBranch(dir) : "unknown";
+      return branch === "unknown" ? undefined : branch;
+    },
+  };
 }
 
 function inGitRepo(cwd?: string): boolean {
@@ -810,30 +1008,26 @@ function currentBranch(cwd: string): string {
   }
 }
 
+export interface BashCallOptions {
+  landMode: boolean;
+  hasRepo: boolean;
+  /** The session's branch, or undefined when there is no repository. */
+  sessionBranch: () => string | undefined;
+  /** The branch a list of `cd`/`-C` steps reaches, or undefined to judge the session's branch. */
+  branchOf?: (dirs: string[]) => string | undefined;
+}
+
 /** Everything the tool_call handler decides, as a pure function (testable). */
-export function evaluateBashCall(
-  command: string,
-  opts: {
-    landMode: boolean;
-    hasRepo: boolean;
-    branchFor: (upTo: number) => string | undefined;
-  },
-): string | null {
-  // The protected rules judge the session's branch, as the shell hooks do (GIT_GUARD_BRANCH).
-  const branch = opts.hasRepo ? opts.branchFor(0) ?? "" : "";
-  const gitReason = dangerousCommand(command, { land: opts.landMode, branch });
+export function evaluateBashCall(command: string, opts: BashCallOptions): string | null {
+  // The protected rules judge the session's branch, or the repository a cd or git -C moves to, as the
+  // shell hooks do (GIT_GUARD_BRANCH, GIT_GUARD_CWD).
+  const branch = opts.hasRepo ? opts.sessionBranch() ?? "" : "";
+  const gitReason = dangerousCommand(command, { land: opts.landMode, branch, branchOf: opts.branchOf });
   if (gitReason) return `BLOCKED: ${gitReason}. Use a safer approach or ask the user.`;
 
   if (!opts.hasRepo) return null;
 
   if (/git\s+commit/.test(command)) {
-    const commitBranches = [...command.matchAll(/\bgit\s+commit\b/g)].map(
-      (m) => opts.branchFor(m.index ?? 0) ?? "unknown",
-    );
-    const hit = commitBranches.find((b) => (PROTECTED_BRANCHES as readonly string[]).includes(b));
-    if (hit) {
-      return `BLOCKED: Direct commits to '${hit}' are forbidden. Use a feature branch.`;
-    }
     const msg = extractCommitMessage(command);
     if (msg) {
       if (!CONVENTIONAL_RE.test(msg)) {
@@ -1028,17 +1222,7 @@ export default function bigpowers(pi: ExtensionAPI) {
     const { command } = event.input as { command?: string };
     if (!command) return;
 
-    const sessionRoot = process.cwd();
-    const verdict = evaluateBashCall(command, {
-      landMode: process.env.GIT_BIGPOWERS_LAND === "1",
-      // `undefined` means "there is no repo here"; the guard then only judges
-      // the argv rules, which need no branch.
-      branchFor: (upTo: number) =>
-        inGitRepo(sessionRoot)
-          ? currentBranch(commandGitCwd(command, upTo, sessionRoot))
-          : undefined,
-      hasRepo: inGitRepo(sessionRoot),
-    });
+    const verdict = evaluateBashCall(command, bashCallOptions(process.cwd()));
     if (verdict) return { block: true, reason: verdict };
   });
 }

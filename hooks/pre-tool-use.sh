@@ -47,7 +47,8 @@ GIT_ARGV="$GUARD_ROOT/scripts/lib/git-argv.js"
 # Fast path: a command with no "git" or "gh" token cannot contain a git or gh invocation, so
 # the helper (a node start) is skipped. Returns 1 when the helper cannot run
 # (node missing, or hook symlinked outside the package): the caller must then
-# fall back to the legacy literal patterns instead of allowing everything.
+# fall back to the legacy literal patterns instead of allowing everything. When node runs
+# but the helper gives no verdict (a crash, a command too large to read), the command is blocked.
 classify_git_argv() {
   local cmd="$1" out=""
   # Skip the helper only for plain words with no "git" or "gh" in any case. Quotes, escapes, $, globs,
@@ -58,14 +59,17 @@ classify_git_argv() {
     *) return 0 ;;
   esac
   command -v node >/dev/null 2>&1 && [ -f "$GIT_ARGV" ] || return 1
-  # The protected-branch rules judge the session's branch.
-  local branch
-  branch="$(git -C "${HOOK_CWD:-$PWD}" rev-parse --abbrev-ref HEAD 2>/dev/null || true)"
-  out="$(GIT_GUARD_BRANCH="$branch" node "$GIT_ARGV" --command "$cmd" 2>/dev/null || true)"
+  # The protected-branch rules judge the session's branch, or the repository a cd or git -C moves to.
+  # The command goes on stdin: an argument has a size limit, and a failed start must not read as allow.
+  local branch cwd="${HOOK_CWD:-$PWD}"
+  # A payload cwd that does not exist falls back to the hook process cwd, as the text checks do.
+  [ -d "$cwd" ] || cwd="$PWD"
+  branch="$(git -C "$cwd" rev-parse --abbrev-ref HEAD 2>/dev/null || true)"
+  out="$(printf '%s' "$cmd" | GIT_GUARD_BRANCH="$branch" GIT_GUARD_CWD="$cwd" node "$GIT_ARGV" --stdin 2>/dev/null || true)"
   case "$out" in
     block:*) printf '%s' "$out" ;;
     allow) ;;
-    *) return 1 ;;
+    *) printf '%s' "block: the git guard helper gave no verdict" ;;
   esac
   return 0
 }
@@ -107,6 +111,18 @@ path_in_bigpowers_checkout() {
 
 # Read input from stdin
 INPUT=$(cat)
+
+# Without jq the payload cannot be read. A shell command is then blocked, not allowed unread.
+if ! command -v jq >/dev/null 2>&1; then
+  case "$INPUT" in
+    *'"command"'*)
+      NO_JQ="BLOCKED: the bigpowers guard needs jq to read this command. Install jq."
+      if [ "$MODE" = "gemini" ]; then printf '{"decision":"deny","reason":"%s"}\n' "$NO_JQ"; exit 0; fi
+      echo "$NO_JQ" >&2
+      exit 2 ;;
+  esac
+  exit 0
+fi
 
 # Extract command and file path using jq (standard in bigpowers)
 COMMAND=$(echo "$INPUT" | jq -r '.command // .tool_input.command // empty')
@@ -227,9 +243,10 @@ if [[ "$COMMAND" =~ git[[:space:]]+commit ]] || [[ "$COMMAND" =~ git[[:space:]]+
       fi
     fi
 
-    # Block direct commits to main unless land script is active
+    # Block direct commits to main unless land script is active. The helper judges this itself, in
+    # the repository a cd or git -C moves to; this text check runs only when the helper could not.
     for b in "${PROTECTED_BRANCHES[@]}"; do
-      if [[ "$CURRENT_BRANCH" == "$b" ]]; then
+      if [ "$ENGINE_OK" != true ] && [[ "$CURRENT_BRANCH" == "$b" ]]; then
         if [ "$LAND_MODE" != "1" ]; then
           deny "BLOCKED: Direct commits to protected branch '$b' are forbidden. Use kickoff-branch to start a feature branch, or scripts/land-branch.sh to integrate."
         fi
