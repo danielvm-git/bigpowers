@@ -76,7 +76,18 @@ run_files $'hooks/pre-tool-use.sh\n'
 expect_reason "high names the file's rule" "hooks"
 expect_tier "docs only is low" low $'docs/x.md\n'
 expect_tier "an unknown path is high" high $'brand/new/path.txt\n'
-expect_tier "skills plus tests is medium" medium $'skills/plan-work/SKILL.md\nscripts/test-foo.sh\n'
+expect_tier "skills plus the site is medium" medium $'skills/plan-work/SKILL.md\nwebsite/src/pages/x.astro\n'
+# review round 1 (PR 275): CI and gate code, and what the guard is tested against, must not be medium or low
+for f in scripts/lib/git-argv.js scripts/omp-guard-probe.ts scripts/test-guard-git-normalize.js scripts/test-merge-pr.sh \
+         scripts/trace-stories.sh scripts/lib/plan-consistency-check.sh scripts/check-skill-links.js scripts/golden-g12-status-consistency.sh \
+         tests/test-assert-epic-gate.sh specs/verifications/fixtures/guard-git-normalize.yaml \
+         specs/verifications/features/x.feature specs/verifications/steps/x.sh; do
+  expect_tier "gate code or its inputs are high: $f" high "$f"$'\n'
+done
+expect_tier "an audit report is still low" low $'specs/verifications/AUDIT-e94-e94s01.md\n'
+expect_tier "a stray file under the cursor rules is not ignored" high $'.cursor/rules/foo.sh\n'
+expect_tier "a pi extension is not ignored" high $'.pi/extensions/x.ts\n'
+expect_tier "a generated cursor rule is still ignored" low $'.cursor/rules/plan-work.mdc\n'
 expect_tier "a gate skill is high, not medium" high $'skills/guard-git/SKILL.md\n'
 expect_tier "a workflow note stays high, not low" high $'.github/workflows/notes.md\n'
 expect_tier "an instruction file is high" high $'CLAUDE.md\n'

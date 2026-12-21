@@ -305,3 +305,125 @@ cases:
   - command: git merge feature/x
     verdict: allow
     why: 'gh merge: a local git merge is a different rule'
+
+  # --- review round 1 (PR 275): escapes, exemption position, combined flags, shell input ---
+  - command: \gh pr merge 5
+    verdict: block
+    why: 'round 1: a backslash before the program name'
+  - command: g\h pr merge 5
+    verdict: block
+    why: 'round 1: a backslash inside the program name'
+  - command: gh pr mer\ge 5
+    verdict: block
+    why: 'round 1: a backslash inside the action'
+  - command: gh pr $'merge' 5
+    verdict: block
+    why: 'round 1: ANSI-C quoting'
+  - command: gh pr $'m\x65rge' 5
+    verdict: block
+    why: 'round 1: ANSI-C quoting with a hex escape'
+  - command: gh pr "me"rge 5
+    verdict: block
+    why: 'round 1: adjacent quoted parts form one word'
+  - command: \git reset --hard
+    verdict: block
+    why: 'round 1: a backslash before git'
+  - command: bash -c "bash -c \"gh pr merge 5\""
+    verdict: block
+    why: 'round 1: a payload nested two levels with escaped quotes'
+  - command: bash -c 'bash -c "gh pr merge 5"'
+    verdict: block
+    why: 'round 1: a payload nested two levels, single then double quotes'
+  - command: bash -c -- "gh pr merge 5"
+    verdict: block
+    why: 'round 1: -- before the payload'
+  - command: echo "gh pr merge 5" | bash
+    verdict: block
+    why: 'round 1: a command piped into a shell'
+  - command: echo "git reset --hard" | sh -s
+    verdict: block
+    why: 'round 1: a command piped into sh -s'
+  - command: bash <<< "gh pr merge 5"
+    verdict: block
+    why: 'round 1: a here-string into a shell'
+  - command: gh pr merge 5 --body "--disable-auto"
+    verdict: block
+    why: 'round 1: an exemption word as the value of --body'
+  - command: gh pr merge 5 -b --help
+    verdict: block
+    why: 'round 1: --help as the value of -b'
+  - command: gh pr merge 5 --subject --help
+    verdict: block
+    why: 'round 1: --help as the value of --subject'
+  - command: gh pr merge 5 -t --disable-auto
+    verdict: block
+    why: 'round 1: --disable-auto as the value of -t'
+  - command: git push -uf origin x
+    verdict: block
+    why: 'round 1: -f combined with -u'
+  - command: git push -fu origin x
+    verdict: block
+    why: 'round 1: -f first'
+  - command: git push -vf
+    verdict: block
+    why: 'round 1: -f combined with -v'
+  - command: git push origin HEAD:+main
+    verdict: block
+    why: 'round 1: a forced refspec after a colon'
+  - command: git push --force-with-lease -f
+    verdict: block
+    why: 'round 1: a bare -f overrides a lease'
+  - command: git push --force-with-lease origin +x
+    verdict: block
+    why: 'round 1: a + refspec overrides a lease'
+  - command: git branch -Df x
+    verdict: block
+    why: 'round 1: -D combined with -f'
+  - command: git branch -fD x
+    verdict: block
+    why: 'round 1: -D after -f'
+  - command: git branch -d -f x
+    verdict: block
+    why: 'round 1: delete and force as separate flags'
+  - command: git branch -df x
+    verdict: block
+    why: 'round 1: delete and force combined'
+  - command: git checkout -fb x
+    verdict: block
+    why: 'round 1: -f combined with -b'
+  - command: git restore -W x
+    verdict: block
+    why: 'round 1: the short form of --worktree'
+  - command: git push -u origin feature/x
+    verdict: allow
+    why: 'round 1: a plain upstream push'
+  - command: git push --force-with-lease origin x
+    verdict: allow
+    why: 'round 1: a lease alone'
+  - command: git push --force-with-lease=main:abc123 origin x
+    verdict: allow
+    why: 'round 1: a pinned lease alone'
+  - command: git branch -d merged-branch
+    verdict: allow
+    why: 'round 1: a safe delete'
+  - command: git branch -vv
+    verdict: allow
+    why: 'round 1: listing branches'
+  - command: git checkout -b fix/x
+    verdict: allow
+    why: 'round 1: creating a branch'
+  - command: git restore --staged file
+    verdict: allow
+    why: 'round 1: unstaging'
+  - command: echo "gh pr merge 5" | cat
+    verdict: allow
+    why: 'round 1: a quoted command piped into a non-shell'
+  - command: echo hi | bash
+    verdict: allow
+    why: 'round 1: a harmless command piped into a shell'
+  - command: bash -c "echo hi"
+    verdict: allow
+    why: 'round 1: a harmless -c payload'
+  - command: bash scripts/merge-pr.sh 5 --dry-run | cat
+    verdict: allow
+    why: 'round 1: the sanctioned script piped'
