@@ -36,10 +36,15 @@ if [ "$SELF_TEST" = true ]; then
   echo x > "$T/skills/alpha/SKILL.md"
   echo x > "$T/.cursor/rules/alpha.mdc"; echo x > "$T/.pi/skills/alpha/SKILL.md"; echo x > "$T/.pi/prompts/alpha.md"
   [ -z "$(strays "$T")" ] || { echo "FAIL self-test: a clean tree reported strays"; exit 1; }
-  mkdir -p "$T/.pi/skills/evil"; echo x > "$T/.cursor/rules/ghost.mdc"; echo x > "$T/.pi/skills/evil/SKILL.md"
+  mkdir -p "$T/.pi/skills/evil" "$T/.pi/skills/alpha/scripts"
+  echo x > "$T/.cursor/rules/ghost.mdc"; echo x > "$T/.pi/skills/evil/SKILL.md"
+  # A real skill name is not enough: the render must have a source file (review round 2, PR 275).
+  echo x > "$T/.pi/skills/alpha/scripts/evil.sh"
   out="$(strays "$T")"
-  echo "$out" | grep -q "ghost.mdc" && echo "$out" | grep -q "skills/evil" || { echo "FAIL self-test: strays not found: $out"; exit 1; }
-  echo "PASS self-test: a clean tree is clean and two stray files are found"
+  for want in ghost.mdc skills/evil alpha/scripts/evil.sh; do
+    echo "$out" | grep -q "$want" || { echo "FAIL self-test: stray $want not found: $out"; exit 1; }
+  done
+  echo "PASS self-test: a clean tree is clean and three stray files are found"
   exit 0
 fi
 

@@ -220,6 +220,34 @@ expect_out "--dry-run shows the tier" "low"
 pr 10 pass brand/new/file.txt;            run 10
 expect "an unknown path is handed to the human" 3 no
 
+echo "-- the engine that judges is the base's (review round 2, PR 275)"
+# A checkout that holds merge-pr.sh and the classifier itself: in the normal flow the agent runs them
+# from the PR branch, so a PR that changes them must not be judged by its own copy.
+ORIGIN2="$TMP/origin2.git"; SELF="$TMP/self"
+git init -q --bare -b main "$ORIGIN2"
+git clone -q "$ORIGIN2" "$SELF" 2>/dev/null
+(
+  cd "$SELF" && git config user.email t@t && git config user.name t
+  mkdir -p specs scripts/lib && cp "$REPO_ROOT/specs/risk-paths.yaml" specs/
+  cp "$REPO_ROOT/scripts/merge-pr.sh" "$REPO_ROOT/scripts/classify-pr-risk.sh" scripts/
+  for l in skill-common.sh classify-pr-risk.js land-risk-engine.sh; do
+    [ ! -f "$REPO_ROOT/scripts/lib/$l" ] || cp "$REPO_ROOT/scripts/lib/$l" scripts/lib/
+  done
+  ln -s "$REPO_ROOT/node_modules" node_modules && echo node_modules > .gitignore
+  git add . && git commit -q -m engine && git push -q origin HEAD:main
+)
+run_self() {
+  : > "$GHLOG"; CODE=0
+  OUT="$(cd "$SELF" && PATH="$BIN:$PATH" FX="$FX" GHLOG="$GHLOG" bash "$SELF/scripts/merge-pr.sh" "$@" 2>&1)" || CODE=$?
+}
+pr 30 pass docs/x.md;                     run_self 30 --dry-run
+expect "the base's own engine judges a low PR as low" 0 no
+echo "// changed" >> "$SELF/scripts/lib/classify-pr-risk.js"
+pr 31 pass docs/x.md;                     run_self 31 --dry-run
+expect "a changed classifier in the working tree hands the PR to the human" 3 no
+expect_out "the handoff says the engine differs from the base" "engine"
+( cd "$SELF" && git checkout -q -- scripts/lib/classify-pr-risk.js )
+
 echo "-- fail closed"
 printf '{"baseRefName":"nobranch","headRefOid":"%s","state":"OPEN","isDraft":false,"url":"u"}\n' "$SHA" > "$FX/view-11.json"
 printf '{"f":"docs/x.md","p":null}\n' > "$FX/files-11.jsonl"; seq_checks 11 pass
