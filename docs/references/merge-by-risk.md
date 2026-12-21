@@ -71,15 +71,23 @@ The hook denies an agent command that merges: `gh pr merge`, the pull request me
 percent-encoded, in other case or with a query or fragment), the branch `merges` endpoint and the GraphQL
 mutations `mergePullRequest`, `mergeBranch`, `enablePullRequestAutoMerge` and `enqueuePullRequest`. It
 reads the command as the shell does: quotes, backslashes, `$'...'` (also `\u`) and `$"..."`, line
-continuations, brace words, comments, heredoc bodies, program names in any case and option prefixes
-(`--har`); and it looks behind `;`, `&&`, a newline, `$(...)`, `bash -c` (and the other shells,
-`script -c`), `eval`, `env -S`, `watch`, `ssh`, `su`, `flock`, `tmux`, `pwsh`, a here-string, a redirect and a
-pipe into a shell (also after `sudo`, `env` or `timeout`), up to three levels deep. A deeper
-payload is blocked. A git alias set with `-c alias.*`, `git config alias.*` or a `GIT_CONFIG_*` variable is
-blocked, because it can run any command. Outside land mode a push to `main` or `master` is blocked however it
-is spelled (`HEAD:heads/main`, `HEAD` from `main`, `--all`, a glob, `-c remote.*.push`). `GIT_BIGPOWERS_LAND=1` does not unlock a merge. `scripts/land-branch.sh`
-(solo-local) classifies the branch and, for a high one, needs a terminal and the typed branch name, so an
-agent without a terminal stops.
+continuations, nested brace words, comments, heredoc bodies and quoted heredoc delimiters, program names in
+any case and option prefixes (`--har`). A quoted or escaped operator (`';'`) is data, not a separator. It
+looks behind `;`, `&&`, a newline, `$(...)` and backticks (also inside double quotes), `bash -c` (and
+the other shells, `script -c`), `eval`, `env -S`, `watch`, `ssh`, `su`, `flock`, `tmux`, `pwsh`,
+`parallel`, `npx -c`, `npm exec -c`, a here-string, a redirect and a pipe into a shell (also after `sudo`,
+`env` or `timeout`), a `name='several words'` value, and the commands git runs itself (`rebase --exec`,
+`submodule foreach`, `bisect run`), up to three levels deep. A deeper payload is blocked. A GraphQL merge
+mutation anywhere in a command that calls `gh api` is blocked, so a document on standard input is caught.
+A git alias or an included config file (`-c alias.*`, `-c include.path`, `git config alias.*`, a
+`GIT_CONFIG*` variable) is blocked, because it can run any command. Outside land mode a push to `main` or
+`master` is blocked however it is spelled (`HEAD:heads/main`, `HEAD` from `main`, `--all`, a glob,
+`-c remote.*.push`, `push.default=matching`), and so is a commit on them. Both rules judge the branch of
+the repository the command runs in: the session's, or the one a `cd` or `git -C` moves to.
+`GIT_BIGPOWERS_LAND=1` does not unlock a merge. The hook fails closed: without `jq` it blocks a shell
+command, and when node runs but the helper gives no verdict it blocks; only a missing node falls back to
+literal patterns. `scripts/land-branch.sh` (solo-local) pins the branch to one commit, classifies it and,
+for a high one, needs a terminal and the typed branch name, so an agent without a terminal stops.
 
 ## Tuning the policy
 
@@ -109,10 +117,11 @@ only deletion and non-fast-forward pushes. Add **Require status checks to pass**
 
 - The hook reads command text. It cannot see a word built at run time (`bash -c "$VAR"`, `g${x}h`,
   `$(printf ...)`, `base64 -d | bash`, arguments that `xargs` reads from a pipe, a glob that matches only
-  through the file system), a GraphQL query read from a file, a `gh alias`, a script file piped
-  into a shell, a script that calls `gh pr merge` inside, or another interpreter (`python -c`, `node -e`,
-  `perl -e`). It also does not cover another
-  CLI (`hub pr merge`) or a direct ref update through `gh api repos/.../git/refs/...`.
+  through the file system, a `cd "$DIR"`), a GraphQL query read from a file, a `gh alias`, a script file
+  piped into a shell, a script that calls `gh pr merge` inside, another interpreter (`python -c`,
+  `node -e`, `perl -e`), or config set earlier in a file (a `push.default` or an alias written by an
+  editor). It also does not cover another CLI (`hub pr merge`) or a direct ref update through
+  `gh api repos/.../git/refs/...`.
 - It cannot tell a command from data: `echo gh pr merge docs` and a heredoc line that spells a merge are
   blocked (a false positive, the safe direction). Quote the text.
 - `land-branch.sh` asks for a terminal and the branch name. A process that opens a pseudo-terminal can supply
