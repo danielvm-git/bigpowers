@@ -42,4 +42,4 @@ to `main`.
 
 - [x] `.releaserc.json` has no plugin that commits or pushes to `main`
 - [x] A gate fails when one is added back (self-tested)
-- [ ] The first release after this lands publishes to npm with no push to `main`
+- [x] The first release after this lands publishes to npm with no push to `main` (2.100.0, 2026-12-21)
