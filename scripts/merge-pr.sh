@@ -84,11 +84,11 @@ hand_to_human() {
 # script for anything else. An unknown bucket is a failure.
 judge_checks() {
   local bad pending passed
-  bad="$(jq -r '[.[] | select(.bucket as $b | ["pass","skipping","pending"] | index($b) | not) | .name] | join(", ")' <<<"$1")"
+  bad="$(jq -r '[.[] | select(.bucket as $b | ["pass","skipping","pending"] | index($b) | not) | .name] | join(", ")' <<<"$1" 2>/dev/null)" || bad="checks that could not be read"
   [ -z "$bad" ] || blocked "checks on PR #$PR did not pass: $bad"
-  pending="$(jq '[.[] | select(.bucket == "pending")] | length' <<<"$1")"
+  pending="$(jq '[.[] | select(.bucket == "pending")] | length' <<<"$1" 2>/dev/null)" || pending=1   # unreadable: not green
   [ "$pending" -eq 0 ] || return 1
-  passed="$(jq '[.[] | select(.bucket == "pass")] | length' <<<"$1")"
+  passed="$(jq '[.[] | select(.bucket == "pass")] | length' <<<"$1" 2>/dev/null)" || passed=0
   [ "$passed" -gt 0 ] || fail_code 4 "no check passed on PR #$PR (only skipped ones)"
 }
 
@@ -97,7 +97,8 @@ wait_for_checks() {
   grace_end=$((SECONDS + (TIMEOUT < 60 ? TIMEOUT : 60)))
   while :; do
     json="$(gh pr checks "$PR" --json name,bucket 2>/dev/null || true)"
-    if jq -e 'type == "array" and length > 0' <<<"$json" >/dev/null 2>&1; then
+    # Test for an empty reply in the shell: jq -e on empty input exits 4 in some versions and 0 in others.
+    if [ -n "$json" ] && jq -e 'type == "array" and length > 0' <<<"$json" >/dev/null 2>&1; then
       if judge_checks "$json"; then return 0; fi
       [ "$DRY_RUN" = false ] || { echo "merge-pr: checks on PR #$PR are pending; a real run would wait up to ${TIMEOUT}s (would wait)"; exit 0; }
     elif [ "$SECONDS" -ge "$grace_end" ] || [ "$DRY_RUN" = true ]; then

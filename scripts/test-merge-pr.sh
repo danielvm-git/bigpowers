@@ -110,6 +110,21 @@ run_without_node() {
   OUT="$(cd "$CLONE" && PATH="$BIN:$NONODE" FX="$FX" GHLOG="$GHLOG" bash "$MERGE" "$@" 2>&1)" || CODE=$?
 }
 
+# A jq that treats an empty input with -e as success, as some versions do (the CI runner's jq did;
+# this is the bug "a PR with no checks" hit there: the empty reply was judged as a list of checks).
+JQ_REAL="$(command -v jq)"; JQ_LAX="$TMP/jqlax"; mkdir -p "$JQ_LAX"
+cat > "$JQ_LAX/jq" <<LAX
+#!/usr/bin/env bash
+in="\$(cat)"
+[ -n "\${in//[[:space:]]/}" ] || exit 0
+printf '%s' "\$in" | exec "$JQ_REAL" "\$@"
+LAX
+chmod +x "$JQ_LAX/jq"
+run_lax_jq() {
+  : > "$GHLOG"; CODE=0
+  OUT="$(cd "$CLONE" && PATH="$JQ_LAX:$BIN:$PATH" FX="$FX" GHLOG="$GHLOG" bash "$MERGE" "$@" 2>&1)" || CODE=$?
+}
+
 merged() { grep -q '^pr merge' "$GHLOG"; }
 polls() { grep -c '^pr checks' "$GHLOG" || true; }
 
@@ -144,6 +159,8 @@ ci_lock_tests() {
   pr 31 pending docs/x.md;                  run 31 $FAST; expect "pending at the timeout is exit 2, no merge" 2 no
   expect_out "the timeout never says merged" "pending"
   pr 32 none docs/x.md;                     run 32 $FAST; expect "a PR with no checks is exit 4, no merge" 4 no
+  pr 46 none docs/x.md;                     run_lax_jq 46 $FAST; expect "no checks is exit 4 even where jq -e accepts an empty input" 4 no
+  if printf '%s' "$OUT" | grep -q "integer expression"; then bad "no shell errors from an empty reply" "$OUT"; else ok "no shell errors from an empty reply"; fi
   pr 33 none docs/x.md; seq_checks 33 none none pass
   run 33 --timeout 10 --interval 1;         expect "checks that appear late are waited for" 0 yes
   pr 34 fail docs/x.md;                     run 34 --timeout 10 --interval 1; expect "a failed check stops at once, exit 1" 1 no
