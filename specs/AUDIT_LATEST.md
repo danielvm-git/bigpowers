@@ -1,6 +1,6 @@
 # Audit Code: e94 / e94s05 (doctrine and golden gates), and the epic
 
-audited_range: { base: dfccc8a1fefe4a40c4807e6b6a1a800846f7a1fc, head: bbfba940db7426701fffd4690400e575a7b7f02a, commits: 38 }
+audited_range: { base: dfccc8a1fefe4a40c4807e6b6a1a800846f7a1fc, head: 7cbc246e009ac2cab777601bd8e88df8f565fdb8, commits: 44 }
 
 The last commit is the one that adds this file, the security review and the status update.
 Generated adapters, wiki pages and the replay file are renders and are not reviewed line by line.
