@@ -45,7 +45,7 @@ stories:
     tags: ["story: e90s02"]
   - id: e90s03
     title: distribution-targets.yaml schema + validation
-    status: todo
+    status: done
     bcps: 2
     description: >
       Add the manifest schema (hosts: pi/claude/cursor/gemini/antigravity/…, each

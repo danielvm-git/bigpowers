@@ -1,16 +1,16 @@
 # Traceability Matrix
 
-**Generated:** 2026-12-21 00:25:19 UTC
+**Generated:** 2026-12-21 00:36:09 UTC
 **Total stories:** 194
 **Tagged stories:** 167
 **Dark stories:** 0
 **Orphan tags:** 144
-**Stale tags:** 152
+**Stale tags:** 153
 
 ## Oracle Stats
 
-- **High** (explicit tag): 988
-- **Medium** (file heuristic): 3014
+- **High** (explicit tag): 992
+- **Medium** (file heuristic): 3016
 - **Low** (task reference): 118
 
 ## Story Coverage
@@ -166,8 +166,8 @@
 | e79s02 | Validator script + craft-skill HARD GATE | e79 | 0 | 6.0 | done | 21 |
 | e79s03 | seed-conventions applies ruleset | e79 | 0 | 6.0 | done | 20 |
 | e79s04 | stocktake-skills violation scanner | e79 | 0 | 6.0 | done | 20 |
-| e80s01 | Core verify skills → verify directives | e80 | 0 | 7.5 | done | 98 |
-| e80s02 | smoke-test and validate-contracts real bodies | e80 | 0 | 7.5 | done | 32 |
+| e80s01 | Core verify skills → verify directives | e80 | 0 | 7.5 | done | 99 |
+| e80s02 | smoke-test and validate-contracts real bodies | e80 | 0 | 7.5 | done | 33 |
 | e80s03 | develop-tdd RED commit isolation check | e80 | 0 | 7.5 | done | 10 |
 | e80s04 | generalize-fix phase in validate-fix | e80 | 0 | 7.5 | done | 33 |
 | e80s05 | security-review fixture table growth | e80 | 0 | 7.5 | done | 13 |
@@ -204,7 +204,7 @@
 | e89s07 | Historical defects reintroduced as fixtures (#121, | e89 | 0 | 9.0 | done | 3 |
 | e90s01 | duplicate-channel detection + pi channel matrix doc | e90 | 0 | 8.0 | done | 3 |
 | e90s02 | Antigravity render relocated out of pi discovery | e90 | 0 | 8.0 | done | 1 |
-| e90s03 | distribution-targets.yaml schema + validation | e90 | 0 | 8.0 | backlog | 1 |
+| e90s03 | distribution-targets.yaml schema + validation | e90 | 0 | 8.0 | done | 5 |
 | e90s04 | route sync-skills / install.sh / bin/setup.js through the ma | e90 | 0 | 8.0 | backlog | 4 |
 | e90s05 | exclusive-per-host setup with conflict refusal | e90 | 0 | 8.0 | backlog | 1 |
 | e91s01 | frontmatter tags restored to YAML comments | e91 | 0 | 7.0 | done | 3 |
@@ -512,4 +512,5 @@
 - `e89s07`
 - `e90s01`
 - `e90s02`
+- `e90s03`
 - `e91s01`

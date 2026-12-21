@@ -150,6 +150,9 @@ GOLDEN_GATES=(
   # Story done-ness must agree between epic.yaml and execution-status.yaml; 79 stories
   # in 16 done epics had drifted (BUG-001 class, story level).
   "story-status-drift:bash tests/test-story-status-drift.sh:false"
+  # One owner and one path per host in distribution-targets.yaml, matching what installGlobal()
+  # writes (e90s03, GH #214).
+  "distribution-targets:bash tests/test-validate-distribution-targets.sh:false"
   # The runner itself: failing output is shown, skips are named and reasoned.
   "golden-gate-runner:bash scripts/test-golden-gate-runner.sh:false"
   # Pipefail SIGPIPE races: fix shapes hold, git output never feeds grep -q/head.

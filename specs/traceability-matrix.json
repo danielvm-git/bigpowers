@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T00:25:19.896000+00:00",
+  "generated_at": "2026-12-21T00:36:09.571000+00:00",
   "matrix_version": "1.0",
   "stories": [
     {
@@ -23400,6 +23400,12 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/verifications/e90s03-verify.yaml",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/verifications/generalize-sweep-BUG-2026-11-03-story-verify-ab-sandbox-daemon-required.json",
           "line": 0,
           "confidence": "medium",
@@ -23460,7 +23466,7 @@
           "method": "task_reference"
         }
       ],
-      "link_count": 98
+      "link_count": 99
     },
     {
       "id": "e80s02",
@@ -23646,6 +23652,12 @@
           "method": "file_heuristic"
         },
         {
+          "file": "tests/test-validate-distribution-targets.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "website/src/content/docs/skills/smoke-test.mdx",
           "line": 0,
           "confidence": "medium",
@@ -23664,7 +23676,7 @@
           "method": "task_reference"
         }
       ],
-      "link_count": 32
+      "link_count": 33
     },
     {
       "id": "e80s03",
@@ -26883,16 +26895,40 @@
       "epic_title": "Single-channel distribution driven by one target manifest",
       "bcp": 0,
       "wsjf": 8.0,
-      "status": "backlog",
+      "status": "done",
       "links": [
+        {
+          "file": "distribution-targets.yaml",
+          "line": 1,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "scripts/lib/distribution-targets.js",
+          "line": 2,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "scripts/validate-distribution-targets.sh",
+          "line": 2,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
         {
           "file": "specs/epics/e90-single-channel-distribution/epic.yaml",
           "line": 57,
           "confidence": "high",
           "method": "explicit_tag"
+        },
+        {
+          "file": "tests/test-validate-distribution-targets.sh",
+          "line": 2,
+          "confidence": "high",
+          "method": "explicit_tag"
         }
       ],
-      "link_count": 1
+      "link_count": 5
     },
     {
       "id": "e90s04",
@@ -27355,12 +27391,13 @@
       "e89s07",
       "e90s01",
       "e90s02",
+      "e90s03",
       "e91s01"
     ],
-    "stale_count": 152,
+    "stale_count": 153,
     "oracle_stats": {
-      "high": 988,
-      "medium": 3014,
+      "high": 992,
+      "medium": 3016,
       "low": 118
     }
   }

@@ -464,7 +464,7 @@ development_status:
   e90: in_progress
   e90s01: done
   e90s02: done
-  e90s03: backlog
+  e90s03: done
   e90s04: backlog
   e90s05: backlog
   e91: in_progress
@@ -4010,7 +4010,7 @@ stories:
     bcps: 2
     epic: e90
   e90s03:
-    status: backlog
+    status: done
     title: "distribution-targets.yaml schema + validation"
     bcps: 2
     epic: e90

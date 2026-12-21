@@ -1,0 +1,22 @@
+story_id: e90s03
+epic_id: e90
+verified_at: "2026-12-21T00:26:53Z"
+risk: P2
+mode: capsule
+terminal_verdict:
+  command: bash scripts/validate-distribution-targets.sh
+  exit_code: 0
+  stdout: |
+    validate-distribution-targets: OK (17 hosts, one owner and one path each)
+commands:
+  - cmd: bash tests/test-validate-distribution-targets.sh
+    result: PASS
+    stdout: |
+      ok  : repo manifest passes, installer paths covered
+      ok  : rejects a host with two owners
+      ok  : rejects two hosts on one path
+      ok  : rejects an unknown mode
+      ok  : rejects an unknown owner
+      ok  : rejects an absolute path
+      ok  : rejects a manifest that misses installer hosts
+      PASS: validate-distribution-targets

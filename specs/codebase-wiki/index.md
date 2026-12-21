@@ -1,6 +1,6 @@
 ---
 type: Index
-generated_at: 2026-12-21T00:25:19.923000+00:00
+generated_at: 2026-12-21T00:36:09.598000+00:00
 total_concepts: 194
 ---
 
@@ -159,8 +159,8 @@ Auto-generated OKF bundle from trace-stories.sh.
 | [e79s02](./e79s02.md) | Validator script + craft-skill HARD GATE | high | 21 |
 | [e79s03](./e79s03.md) | seed-conventions applies ruleset | high | 20 |
 | [e79s04](./e79s04.md) | stocktake-skills violation scanner | high | 20 |
-| [e80s01](./e80s01.md) | Core verify skills → verify directives | high | 98 |
-| [e80s02](./e80s02.md) | smoke-test and validate-contracts real bodies | high | 32 |
+| [e80s01](./e80s01.md) | Core verify skills → verify directives | high | 99 |
+| [e80s02](./e80s02.md) | smoke-test and validate-contracts real bodies | high | 33 |
 | [e80s03](./e80s03.md) | develop-tdd RED commit isolation check | high | 10 |
 | [e80s04](./e80s04.md) | generalize-fix phase in validate-fix | high | 33 |
 | [e80s05](./e80s05.md) | security-review fixture table growth | high | 13 |
@@ -197,7 +197,7 @@ Auto-generated OKF bundle from trace-stories.sh.
 | [e89s07](./e89s07.md) | Historical defects reintroduced as fixtures (#121, | high | 3 |
 | [e90s01](./e90s01.md) | duplicate-channel detection + pi channel matrix doc | high | 3 |
 | [e90s02](./e90s02.md) | Antigravity render relocated out of pi discovery | high | 1 |
-| [e90s03](./e90s03.md) | distribution-targets.yaml schema + validation | high | 1 |
+| [e90s03](./e90s03.md) | distribution-targets.yaml schema + validation | high | 5 |
 | [e90s04](./e90s04.md) | route sync-skills / install.sh / bin/setup.js through the ma | high | 4 |
 | [e90s05](./e90s05.md) | exclusive-per-host setup with conflict refusal | high | 1 |
 | [e91s01](./e91s01.md) | frontmatter tags restored to YAML comments | high | 3 |
