@@ -48,7 +48,7 @@ This is a self-review by the coding agent. No independent reviewer ran; `request
 Defects found while building and fixed: BUG-2026-12-20-wait-for-ci-fail-open, BUG-2026-12-20-guard-argv-bypass-separators,
 the pi/OMP fallback that never ran the normalizer, a stale `align-grid` page, a red g12 status gate. Mutation runs killed 33 of 33 once
 test gaps were closed (9 on the CI lock, 6 on merge-pr, 18 on the guard); the runs found four tests that passed for the wrong reason.
-Replay of the last 40 merged PRs: 6 low, 3 medium, 31 high, so the agent would have merged 9.
+Replay of the last 40 merged PRs: 7 low, 2 medium, 31 high, so the agent would have merged 9.
 
 ## Found while verifying (fixed here)
 
