@@ -22,9 +22,13 @@ any file in it. For each file the first matching rule wins, and a path no rule n
 
 | Tier | What it covers here | Who merges |
 |------|---------------------|-----------|
-| `low` | `docs/`, `specs/` (except the policy), `*.md` | the agent |
-| `medium` | `skills/` (except the gate skills), `website/`, `.gitignore`, generated files CI does not verify | the agent |
-| `high` | hooks, CI workflows, instruction files at any depth (`**/CLAUDE.md`, `AGENTS.md`, `GEMINI.md`), hand-made files in `.cursor/` and `.gemini/`, `package.json` (also the site's), **all of `scripts/` and `tests/`**, the inputs of the checks (`specs/verifications/features`, `steps`, `fixtures`), gate skills, the policy itself, and any unknown path | you |
+| `low` | `docs/` and `specs/` other than the doctrine and the policy, `*.md` | the agent |
+| `medium` | `website/`, `.gitignore`, generated files CI does not verify | the agent |
+| `high` | hooks, CI workflows, **all of `skills/`**, the doctrine (`docs/PRINCIPLES.md`, `docs/references/`, `specs/adr/`, `constitution.md`, `CONVENTIONS.md`), instruction files at any depth and in any case (`**/CLAUDE.md`, `claude.md`, `AGENTS.md`, `GEMINI.md`), hand-made files in `.cursor/` and `.gemini/`, `package.json` (also the site's), **all of `scripts/` and `tests/`**, the inputs of the checks (`specs/verifications/features`, `steps`, `fixtures`, waivers, allowlists), the policy itself, and any unknown path | you |
+
+A skill is what the agent executes and the doctrine is what every agent follows, so a change to either can
+change what the agent obeys: both are high (owner decision, PR 275). Instruction names match in any case,
+because a case-insensitive file system (macOS) serves `claude.md` as `CLAUDE.md`.
 
 It fails closed: an empty file list, a list at the API cap, a name that is not a clean relative path, a
 policy whose `default` is not `high`, and any error all give `high`. A rename counts under both names.
@@ -67,6 +71,11 @@ including the PR that introduces the policy.
 
 ## What stops the shortcuts
 
+**The hook is a best-effort barrier against accidental risky git and gh commands, not a complete defense
+against adversarial spellings.** A text guard cannot match every way a shell can spell a command; five
+rounds of blind review kept finding new ones (see the known limits). The enforcement boundary is the
+branch ruleset of `main` with required status checks ("Your part: the ruleset" below).
+
 The hook denies an agent command that merges: `gh pr merge`, the pull request merge endpoint (also
 percent-encoded, in other case or with a query or fragment), the branch `merges` endpoint and the GraphQL
 mutations `mergePullRequest`, `mergeBranch`, `enablePullRequestAutoMerge` and `enqueuePullRequest`. It
@@ -98,7 +107,7 @@ Measure first, then edit `specs/risk-paths.yaml` (a high change, so you merge it
 3. Narrow a rule only when the files it names cannot weaken a guard or the supply chain.
 4. Keep every PR that touched `hooks/` or `.github/workflows/` high; the replay flags them with `touches_guard`.
 
-The last 40 merged PRs (2026-11-06 to 2026-12-20) give 8 low, 3 medium and 29 high, so the agent would have merged 11. This repository mostly changes gates, hooks, CI and the installer, so expect less autonomy than in an application repository.
+The last 40 merged PRs (2026-11-06 to 2026-12-20) give 7 low, 2 medium and 31 high, so the agent would have merged 9. This repository mostly changes gates, hooks, CI and the installer, so expect less autonomy than in an application repository.
 
 ## Using it in another project
 
@@ -115,6 +124,22 @@ only deletion and non-fast-forward pushes. Add **Require status checks to pass**
 
 ## Known limits
 
+- Bypass classes found in the last review round, open as follow-ups (`specs/bugs/`):
+  - a redirect word before the subcommand (`gh 2>/dev/null pr merge 1`) and the `&` or `|` inside a
+    redirect (`git push 2>&1 --force`): `BUG-2026-12-21-guard-redirect-word-hides-subcommand`,
+    `BUG-2026-12-21-guard-redirect-ampersand-splits`;
+  - quotes nested inside `"$(...)"` or `"${...}"`: `BUG-2026-12-21-guard-substitution-quote-drift`,
+    `BUG-2026-12-21-guard-parameter-expansion-quotes`;
+  - a branch switch earlier in the command (`git checkout main && git commit`):
+    `BUG-2026-12-21-guard-branch-switch-in-command`;
+  - directory changes other than a plain `cd` or `git -C` (`pushd`, `cd -P`, `GIT_DIR=`, `--git-dir`):
+    `BUG-2026-12-21-guard-directory-change-forms`;
+  - command values of `git config` writes, `difftool -x`, `filter-branch`, `send-pack`, `subtree push`, a
+    JSON `\u` escape in a GraphQL body: `BUG-2026-12-21-guard-config-command-values`,
+    `BUG-2026-12-21-guard-git-runner-commands`, `BUG-2026-12-21-guard-graphql-json-escape`;
+  - the TS handler does not catch an engine error: `BUG-2026-12-21-omp-guard-handler-throws`;
+  - a quoted heredoc that only feeds a commit message is judged as commands (a false positive):
+    `BUG-2026-12-21-guard-heredoc-body-false-positive`.
 - The hook reads command text. It cannot see a word built at run time (`bash -c "$VAR"`, `g${x}h`,
   `$(printf ...)`, `base64 -d | bash`, arguments that `xargs` reads from a pipe, a glob that matches only
   through the file system, a `cd "$DIR"`), a GraphQL query read from a file, a `gh alias`, a script file
@@ -125,7 +150,8 @@ only deletion and non-fast-forward pushes. Add **Require status checks to pass**
 - It cannot tell a command from data: `echo gh pr merge docs` and a heredoc line that spells a merge are
   blocked (a false positive, the safe direction). Quote the text.
 - `land-branch.sh` asks for a terminal and the branch name. A process that opens a pseudo-terminal can supply
-  both, so this stops a tool-driven shell, not a determined one. The ruleset is the boundary.
+  both, so this stops a tool-driven shell, not a determined one. The ruleset is the boundary; this limit is
+  accepted (owner decision, PR 275).
 - The guards of Cline, CodeBuddy, Codex, Hermes, Kilocode, Qwen, Trae and Windsurf, and the shared core that
   Cursor and Gemini use, still match literal substrings. See `specs/verifications/generalize-sweep-BUG-2026-12-20-guard-argv-bypass-separators.json`.
 - The hook that runs on your machine is the installed copy. It gets these rules only after the release that

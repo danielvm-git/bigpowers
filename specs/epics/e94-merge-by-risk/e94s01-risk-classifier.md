@@ -20,7 +20,7 @@ Merge authority needs a decision that does not depend on the agent's mood. This 
 
 ## Decisions to confirm
 
-- Tiers: `low` = docs and specs only; `medium` = skills, tests and ordinary scripts; `high` = code that enforces a guard, ships CI or the installer, or changes the supply chain. The replay measured 8 low, 3 medium and 29 high of the last 40 PRs (the agent would merge 11, or 28%); `scripts/`, `tests/` and the inputs of the checks are high.
+- Tiers: `low` = docs and specs other than the doctrine; `medium` = the site and generated files CI does not verify; `high` = code that enforces a guard, ships CI or the installer, changes the supply chain, or changes what the agent obeys (skills, doctrine, instruction files in any case). The replay measured 7 low, 2 medium and 31 high of the last 40 PRs (the agent would merge 9, or 23%); `scripts/`, `tests/` and the inputs of the checks are high.
 - `medium` is merged by the agent, as in the source flow. A stricter choice is to treat `medium` as `high` until the replay shows a quarter of PRs as `medium` with no regressions.
 
 ## Out of scope

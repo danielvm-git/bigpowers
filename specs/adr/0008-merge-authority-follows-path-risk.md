@@ -38,12 +38,12 @@ accepted here:
 
 | Tier | PRs |
 |------|-----|
-| low | 8 |
-| medium | 3 |
-| high | 29 |
+| low | 7 |
+| medium | 2 |
+| high | 31 |
 
-All 11 PRs that touched `hooks/` or `.github/workflows/` are high. The agent would have merged 11 of
-40 (28%). Most of the work in this period was on gates, hooks, CI and the installer, which are the
+All 11 PRs that touched `hooks/` or `.github/workflows/` are high. The agent would have merged 9 of
+40 (23%). Most of the work in this period was on gates, hooks, CI and the installer, which are the
 files this policy protects. Expect less autonomy than in an application repository. The number is
 a measurement, not a target.
 
@@ -53,6 +53,23 @@ gate scripts (15), `package.json` and `.npmignore` (13), the installer and sync 
 (`specs/verifications/features`, `steps`, `fixtures`) to `high`: CI and `npm run compliance` run them, so an
 agent that could edit one and merge on its own green run would defeat the tier. The measured autonomy
 barely moved (9 of 40 became 11 of 40 on a newer window), because the sensitive PRs were already high.
+The owner's decisions after review (below) moved one skills PR and one doctrine PR to high: 9 of 40.
+
+## Owner decisions after review (PR 275)
+
+- **`skills/**` is high.** A skill's text is what the agent executes (CLAUDE.md, Workflow Mandate), so it
+  is agent instruction like `CLAUDE.md`.
+- **The doctrine is high:** `docs/PRINCIPLES.md`, `docs/references/**`, `specs/adr/**`, `constitution.md`
+  and `CONVENTIONS.md`. `constitution.md` synthesizes them and they govern every agent.
+- **Instruction file names match in any case** (`ignore_case: true` on the rule): macOS serves
+  `claude.md` as `CLAUDE.md`.
+- **The hook is a best-effort barrier** against accidental risky commands, not a complete defense against
+  adversarial spellings. Five blind review rounds kept finding new spellings; the iteration-5 classes are
+  open bugs (`BUG-2026-12-21-guard-*`, `BUG-2026-12-21-omp-guard-handler-throws`). The boundary is the
+  ruleset of `main` with required status checks.
+- **The `land-branch.sh` pseudo-terminal limit is accepted**, for the same reason.
+- **The long commit subjects on the branch stay**: rewriting them needs a force push, and the squash
+  merge replaces them.
 
 ## Alternatives considered
 
@@ -62,11 +79,12 @@ barely moved (9 of 40 became 11 of 40 on a newer window), because the sensitive 
   cheap, deterministic and testable; content rules can refine a tier later.
 - **Rely on the GitHub ruleset alone.** Not enough: it is the owner's setting and applies to
   humans too. It remains the recommended boundary; this rule is the agent-side barrier.
-- **Treat `medium` as `high`.** Open. The source flow lets the agent merge medium. Only 3 of 40
+- **Treat `medium` as `high`.** Open. The source flow lets the agent merge medium. Only 2 of 40
   PRs are medium here, so the choice moves little today.
 
 ## Consequences
 
 - A new directory or root file is `high` until someone names it. That costs one edit to the policy.
 - Editing the policy is a `high` PR, so the human always decides what the agent may merge.
-- The hook is a barrier, not a boundary: a host without it, or a human shell, can still merge.
+- The hook is a best-effort barrier, not a boundary: a host without it, a human shell, or an adversarial
+  spelling can still merge. The ruleset with required status checks is the boundary.
