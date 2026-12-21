@@ -1,0 +1,13 @@
+story_id: e91s02
+epic_id: e91
+verified_at: "2026-12-21T00:37:19Z"
+risk: P2
+mode: capsule
+terminal_verdict:
+  command: test -f specs/adr/0008-skill-metadata.md
+  exit_code: 0
+  stdout: ""
+decision: "metadata: block with bigpowers- prefixed string keys; no sidecar; host fields projected by adapters"
+sources:
+  - https://agentskills.io/specification
+  - https://code.claude.com/docs/en/skills

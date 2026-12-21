@@ -31,7 +31,7 @@ stories:
     tags: ["story: e91s01"]
   - id: e91s02
     title: "ADR — metadata: block vs sidecar"
-    status: todo
+    status: done
     bcps: 2
     description: >
       Decide the canonical metadata carrier (Agent Skills `metadata:` field vs a
