@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T00:46:46.842000+00:00",
+  "generated_at": "2026-12-21T01:06:15.987000+00:00",
   "matrix_version": "1.0",
   "stories": [
     {
@@ -15045,16 +15045,40 @@
       "epic_title": "bigpowers doctor \u2014 self-diagnose host integration defects",
       "bcp": 0,
       "wsjf": 7.0,
-      "status": "backlog",
+      "status": "done",
       "links": [
+        {
+          "file": "bin/bigpowers.js",
+          "line": 4,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "scripts/doctor.sh",
+          "line": 2,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "scripts/lib/doctor.js",
+          "line": 2,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
         {
           "file": "specs/epics/e50-bigpowers-doctor/epic.yaml",
           "line": 54,
           "confidence": "high",
           "method": "explicit_tag"
+        },
+        {
+          "file": "tests/test-doctor.sh",
+          "line": 2,
+          "confidence": "high",
+          "method": "explicit_tag"
         }
       ],
-      "link_count": 1
+      "link_count": 5
     },
     {
       "id": "e50s04",
@@ -15063,16 +15087,28 @@
       "epic_title": "bigpowers doctor \u2014 self-diagnose host integration defects",
       "bcp": 0,
       "wsjf": 7.0,
-      "status": "backlog",
+      "status": "done",
       "links": [
+        {
+          "file": "scripts/lib/doctor.js",
+          "line": 3,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
         {
           "file": "specs/epics/e50-bigpowers-doctor/epic.yaml",
           "line": 65,
           "confidence": "high",
           "method": "explicit_tag"
+        },
+        {
+          "file": "tests/test-doctor.sh",
+          "line": 3,
+          "confidence": "high",
+          "method": "explicit_tag"
         }
       ],
-      "link_count": 1
+      "link_count": 3
     },
     {
       "id": "e51s01",
@@ -23340,6 +23376,18 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/verifications/e50s03-verify.yaml",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/verifications/e50s04-verify.yaml",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/verifications/e52s02-verify.yaml",
           "line": 0,
           "confidence": "medium",
@@ -23520,7 +23568,7 @@
           "method": "task_reference"
         }
       ],
-      "link_count": 101
+      "link_count": 103
     },
     {
       "id": "e80s02",
@@ -27375,6 +27423,8 @@
       "e48s15",
       "e50s01",
       "e50s02",
+      "e50s03",
+      "e50s04",
       "e51s01",
       "e51s02",
       "e51s03",
@@ -27468,10 +27518,10 @@
       "e91s01",
       "e91s02"
     ],
-    "stale_count": 155,
+    "stale_count": 157,
     "oracle_stats": {
-      "high": 994,
-      "medium": 3026,
+      "high": 1000,
+      "medium": 3028,
       "low": 118
     }
   }

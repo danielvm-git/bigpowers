@@ -1,6 +1,6 @@
 ---
 type: Index
-generated_at: 2026-12-21T00:46:46.874000+00:00
+generated_at: 2026-12-21T01:06:16.013000+00:00
 total_concepts: 194
 ---
 
@@ -94,8 +94,8 @@ Auto-generated OKF bundle from trace-stories.sh.
 | [e49s10](./e49s10.md) | dashboard/ TUI and web reuse the same cockpit model | medium | 30 |
 | [e50s01](./e50s01.md) | install-channel check | high | 3 |
 | [e50s02](./e50s02.md) | render-target and install-manifest checks | high | 11 |
-| [e50s03](./e50s03.md) | doctor CLI skeleton + registry of checks | high | 1 |
-| [e50s04](./e50s04.md) | frontmatter + MCP placement checks in doctor | high | 1 |
+| [e50s03](./e50s03.md) | doctor CLI skeleton + registry of checks | high | 5 |
+| [e50s04](./e50s04.md) | frontmatter + MCP placement checks in doctor | high | 3 |
 | [e51s01](./e51s01.md) | CONVENTIONS — Always Green, Shift Left, Discovered Defects,  | high | 8 |
 | [e51s02](./e51s02.md) | seed-conventions — Preflight default, solo-git default, embe | high | 41 |
 | [e51s03](./e51s03.md) | kickoff-branch + verify-work — Preflight hard block and CI g | high | 71 |
@@ -159,7 +159,7 @@ Auto-generated OKF bundle from trace-stories.sh.
 | [e79s02](./e79s02.md) | Validator script + craft-skill HARD GATE | high | 21 |
 | [e79s03](./e79s03.md) | seed-conventions applies ruleset | high | 20 |
 | [e79s04](./e79s04.md) | stocktake-skills violation scanner | high | 20 |
-| [e80s01](./e80s01.md) | Core verify skills → verify directives | high | 101 |
+| [e80s01](./e80s01.md) | Core verify skills → verify directives | high | 103 |
 | [e80s02](./e80s02.md) | smoke-test and validate-contracts real bodies | high | 33 |
 | [e80s03](./e80s03.md) | develop-tdd RED commit isolation check | high | 10 |
 | [e80s04](./e80s04.md) | generalize-fix phase in validate-fix | high | 33 |

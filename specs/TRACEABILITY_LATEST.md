@@ -1,16 +1,16 @@
 # Traceability Matrix
 
-**Generated:** 2026-12-21 00:46:46 UTC
+**Generated:** 2026-12-21 01:06:16 UTC
 **Total stories:** 194
 **Tagged stories:** 167
 **Dark stories:** 0
 **Orphan tags:** 144
-**Stale tags:** 155
+**Stale tags:** 157
 
 ## Oracle Stats
 
-- **High** (explicit tag): 994
-- **Medium** (file heuristic): 3026
+- **High** (explicit tag): 1000
+- **Medium** (file heuristic): 3028
 - **Low** (task reference): 118
 
 ## Story Coverage
@@ -101,8 +101,8 @@
 | e49s10 | dashboard/ TUI and web reuse the same cockpit model | e49 | 0 | 2.6 | backlog | 30 |
 | e50s01 | install-channel check | e50 | 0 | 7.0 | done | 3 |
 | e50s02 | render-target and install-manifest checks | e50 | 0 | 7.0 | done | 11 |
-| e50s03 | doctor CLI skeleton + registry of checks | e50 | 0 | 7.0 | backlog | 1 |
-| e50s04 | frontmatter + MCP placement checks in doctor | e50 | 0 | 7.0 | backlog | 1 |
+| e50s03 | doctor CLI skeleton + registry of checks | e50 | 0 | 7.0 | done | 5 |
+| e50s04 | frontmatter + MCP placement checks in doctor | e50 | 0 | 7.0 | done | 3 |
 | e51s01 | CONVENTIONS — Always Green, Shift Left, Discovered Defects,  | e51 | 3 | 7.0 | done | 8 |
 | e51s02 | seed-conventions — Preflight default, solo-git default, embe | e51 | 3 | 7.0 | done | 41 |
 | e51s03 | kickoff-branch + verify-work — Preflight hard block and CI g | e51 | 2 | 7.0 | done | 71 |
@@ -166,7 +166,7 @@
 | e79s02 | Validator script + craft-skill HARD GATE | e79 | 0 | 6.0 | done | 21 |
 | e79s03 | seed-conventions applies ruleset | e79 | 0 | 6.0 | done | 20 |
 | e79s04 | stocktake-skills violation scanner | e79 | 0 | 6.0 | done | 20 |
-| e80s01 | Core verify skills → verify directives | e80 | 0 | 7.5 | done | 101 |
+| e80s01 | Core verify skills → verify directives | e80 | 0 | 7.5 | done | 103 |
 | e80s02 | smoke-test and validate-contracts real bodies | e80 | 0 | 7.5 | done | 33 |
 | e80s03 | develop-tdd RED commit isolation check | e80 | 0 | 7.5 | done | 10 |
 | e80s04 | generalize-fix phase in validate-fix | e80 | 0 | 7.5 | done | 33 |
@@ -424,6 +424,8 @@
 - `e48s15`
 - `e50s01`
 - `e50s02`
+- `e50s03`
+- `e50s04`
 - `e51s01`
 - `e51s02`
 - `e51s03`

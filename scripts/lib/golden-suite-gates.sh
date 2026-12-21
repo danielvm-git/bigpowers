@@ -153,6 +153,8 @@ GOLDEN_GATES=(
   # One owner and one path per host in distribution-targets.yaml, matching what installGlobal()
   # writes (e90s03, GH #214).
   "distribution-targets:bash tests/test-validate-distribution-targets.sh:false"
+  # bigpowers doctor: failing checks exit 1 with a fix line; MCP misplacement warns (e50s03/s04).
+  "doctor:bash tests/test-doctor.sh:false"
   # The runner itself: failing output is shown, skips are named and reasoned.
   "golden-gate-runner:bash scripts/test-golden-gate-runner.sh:false"
   # Pipefail SIGPIPE races: fix shapes hold, git output never feeds grep -q/head.

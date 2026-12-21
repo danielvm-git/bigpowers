@@ -648,7 +648,7 @@ epics:
     bcps: 8
     capsule_dir: epics/e50-bigpowers-doctor
     mode: capsule
-    status: in_progress
+    status: done
     source_issue: https://github.com/danielvm-git/bigpowers/issues/216
     wsjf_rationale: >-
       BV 5 + TC 4 + RR 5 / Job 2 ≈ 7. Diagnosing the four startup-warning classes required reading

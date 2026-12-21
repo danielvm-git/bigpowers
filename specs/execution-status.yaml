@@ -472,11 +472,11 @@ development_status:
   e91s02: done
   e91s03: backlog
   e91s04: backlog
-  e50: in_progress
+  e50: done
   e50s01: done
   e50s02: done
-  e50s03: backlog
-  e50s04: backlog
+  e50s03: done
+  e50s04: done
   e52: in_progress
   e52s01: done
   e52s02: done
@@ -888,7 +888,7 @@ epics:
     wsjf: 7.0
     total_bcps: 8
   e50:
-    status: in_progress
+    status: done
     title: "bigpowers doctor — self-diagnose host integration defects"
     wsjf: 7.0
     total_bcps: 8
@@ -4055,12 +4055,12 @@ stories:
     bcps: 2
     epic: e50
   e50s03:
-    status: backlog
+    status: done
     title: "doctor CLI skeleton + registry of checks"
     bcps: 2
     epic: e50
   e50s04:
-    status: backlog
+    status: done
     title: "frontmatter + MCP placement checks in doctor"
     bcps: 2
     epic: e50
