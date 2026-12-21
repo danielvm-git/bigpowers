@@ -469,7 +469,7 @@ development_status:
   e90s05: backlog
   e91: in_progress
   e91s01: done
-  e91s02: backlog
+  e91s02: done
   e91s03: backlog
   e91s04: backlog
   e50: in_progress
@@ -479,7 +479,7 @@ development_status:
   e50s04: backlog
   e52: in_progress
   e52s01: done
-  e52s02: backlog
+  e52s02: done
   e52s03: backlog
   e52s04: backlog
   generated_at: '2026-07-07T04:00:00Z'
@@ -4030,7 +4030,7 @@ stories:
     bcps: 2
     epic: e91
   e91s02:
-    status: backlog
+    status: done
     title: "ADR — metadata: block vs sidecar"
     bcps: 2
     epic: e91
@@ -4070,7 +4070,7 @@ stories:
     bcps: 2
     epic: e52
   e52s02:
-    status: backlog
+    status: done
     title: "ADR — MCP config ownership"
     bcps: 1
     epic: e52

@@ -388,6 +388,14 @@ export const generatedSidebar = [
 		"label": "Decisions",
 		"items": [
 			{
+				"label": "ADR-0009: MCP Config Ownership — One Profile, Projected per Host",
+				"slug": "decisions/0009-mcp-config-ownership"
+			},
+			{
+				"label": "ADR-0008: Skill Metadata Lives in the `metadata:` Block",
+				"slug": "decisions/0008-skill-metadata"
+			},
+			{
 				"label": "ADR-0007: Single AGENTS.md Spine with Tool-Specific Context Derivatives",
 				"slug": "decisions/0007-agents-md-spine-context-derivatives"
 			},
