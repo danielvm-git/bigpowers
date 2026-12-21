@@ -987,12 +987,6 @@ bugs:
     approach: "One Node CLI (scripts/lib/bp-yaml.js, on js-yaml) for the YAML/JSON reads and writes; port each consumer script's inline python to it; port extract-story-verify.py to Node"
     risk_level: "medium"
     commit_message: "fix(scripts): run consumer-tier scripts on Node, not python3"
-  - id: BUG-2026-12-20-okf-printf-locale
-    status: resolved
-    severity: medium
-    scope: validators
-    title: "validate-okf prints wrong scores and errors under decimal-comma locales"
-    file: bugs/BUG-2026-12-20-okf-printf-locale.md
   - id: BUG-2026-12-09-okf-references-order-nondeterministic
     status: fixed
     severity: low
@@ -1023,36 +1017,6 @@ bugs:
     approach: "Found while porting to Node; the port builds the report text and writes it with the atomic writer, as the code meant to"
     risk_level: "low"
     commit_message: "fix(scripts): run-benchmark writes its report (was a NameError); port to Node"
-  - id: BUG-2026-12-20-generated-path-guard-absolute
-    status: fixed
-    severity: medium
-    scope: hooks
-    title: "The generated-path guard allows every edit sent with an absolute path"
-    file: bugs/BUG-2026-12-20-generated-path-guard-absolute.md
-    files_changed: "hooks/pre-tool-use.sh, scripts/test-generated-path-hook.sh, skills/guard-git/REFERENCE.md"
-    approach: "Resolve the path to its bigpowers checkout before matching; cover .pi and website docs; document the Edit and Write matcher"
-    risk_level: "low"
-    commit_message: "fix(hooks): block generated files sent as absolute paths"
-  - id: BUG-2026-12-20-website-docs-drift-unchecked
-    status: open
-    severity: low
-    scope: ci / website
-    title: "CI's generated-artifact diff covers website/src/content/docs, but sync-skills never regenerates it, so stale website pages pass"
-    file: bugs/BUG-2026-12-20-website-docs-drift-unchecked.md
-    files_changed: "(none yet)"
-    approach: "Either run website/scripts/prebuild.mjs before the CI diff (and in sync-skills), or untrack website/src/content/ to match .gitignore and drop it from the diff list"
-    risk_level: "low"
-    commit_message: "fix(ci): make the website docs drift check real"
-  - id: BUG-2026-12-20-gemini-agy-install-path-clash
-    status: fixed
-    severity: medium
-    scope: installer
-    title: "Gemini CLI and Antigravity install to the same path, ~/.gemini/config/plugins/bigpowers"
-    file: bugs/BUG-2026-12-20-gemini-agy-install-path-clash.md
-    files_changed: "scripts/lib/install-targets-a.sh, scripts/lib/install-helpers.js, scripts/check-host-artifacts.sh, bin/setup.js, scripts/install.sh"
-    approach: "Install Gemini CLI to ~/.gemini/extensions/bigpowers (where it loads extensions); keep Antigravity at config/plugins; migrate only Gemini's own old link"
-    risk_level: "medium"
-    commit_message: "fix(installer): stop Gemini CLI and Antigravity sharing one install path"
   - id: BUG-2026-12-20-done-stories-missing-verify-evidence
     status: open
     severity: medium
@@ -1063,6 +1027,166 @@ bugs:
     approach: "Backfill evidence for the 54 live-capsule stories by re-running their verify commands; baseline the 277 archived stories in one dated file that blind-spots reads, so only new gaps fire"
     risk_level: "low"
     commit_message: "fix(verify): backfill or baseline verify evidence for done stories"
+  - id: BUG-2026-12-20-gemini-agy-install-path-clash
+    status: resolved
+    severity: medium
+    scope: installer
+    title: "Gemini CLI and Antigravity install to the same path, ~/.gemini/config/plugins/bigpowers"
+    file: bugs/BUG-2026-12-20-gemini-agy-install-path-clash.md
+  - id: BUG-2026-12-20-generated-path-guard-absolute
+    status: resolved
+    severity: medium
+    scope: hooks
+    title: "The generated-path guard allows every edit sent with an absolute path"
+    file: bugs/BUG-2026-12-20-generated-path-guard-absolute.md
+  - id: BUG-2026-12-20-guard-argv-bypass-separators
+    status: resolved
+    severity: high
+    scope: guard-git hook
+    title: "The git argv guard misses a destructive command after a glued separator, a newline, a substitution or inside bash -c"
+    file: bugs/BUG-2026-12-20-guard-argv-bypass-separators.md
+  - id: BUG-2026-12-20-okf-printf-locale
+    status: resolved
+    severity: medium
+    scope: validators
+    title: "validate-okf prints wrong scores and errors under decimal-comma locales"
+    file: bugs/BUG-2026-12-20-okf-printf-locale.md
+  - id: BUG-2026-12-20-wait-for-ci-fail-open
+    status: resolved
+    severity: high
+    scope: release gate
+    title: "wait-for-ci.sh reports success when every run was cancelled or timed out"
+    file: bugs/BUG-2026-12-20-wait-for-ci-fail-open.md
+  - id: BUG-2026-12-20-website-docs-drift-unchecked
+    status: open
+    severity: low
+    scope: ci / website
+    title: "CI's generated-artifact diff covers website/src/content/docs, but sync-skills never regenerates it, so stale website pages pass"
+    file: bugs/BUG-2026-12-20-website-docs-drift-unchecked.md
+    files_changed: "(none yet)"
+    approach: "Either run website/scripts/prebuild.mjs before the CI diff (and in sync-skills), or untrack website/src/content/ to match .gitignore and drop it from the diff list"
+    risk_level: "low"
+    commit_message: "fix(ci): make the website docs drift check real"
+  - id: BUG-2026-12-21-guard-branch-switch-in-command
+    status: open
+    severity: high
+    scope: guard-git hook
+    title: "A branch switch earlier in the same command is not tracked by the protected-branch rules"
+    file: bugs/BUG-2026-12-21-guard-branch-switch-in-command.md
+    files_changed: "(none yet)"
+    approach: "Track the branch through the segments in classify(); add parity rows"
+    risk_level: "medium"
+    commit_message: "fix(hooks): follow a branch switch inside one command"
+  - id: BUG-2026-12-21-guard-config-command-values
+    status: open
+    severity: medium
+    scope: guard-git hook
+    title: "git config writes that define a command (core.pager, core.sshCommand, credential.helper) are allowed"
+    file: bugs/BUG-2026-12-21-guard-config-command-values.md
+    files_changed: "(none yet)"
+    approach: "In classifyGit config, read value arguments as payloads"
+    risk_level: "medium"
+    commit_message: "fix(hooks): read the command values of git config writes"
+  - id: BUG-2026-12-21-guard-directory-change-forms
+    status: open
+    severity: medium
+    scope: guard-git hook
+    title: "Only the plain `cd dir` form moves the protected-branch rules to another repository"
+    file: bugs/BUG-2026-12-21-guard-directory-change-forms.md
+    files_changed: "(none yet)"
+    approach: "Read cd options, pushd, builtin/command, compound-command keywords, GIT_DIR and --git-dir in gitInvocations; fail closed on unresolved targets"
+    risk_level: "medium"
+    commit_message: "fix(hooks): follow every literal directory change of a git command"
+  - id: BUG-2026-12-21-guard-git-runner-commands
+    status: open
+    severity: medium
+    scope: guard-git hook
+    title: "Other git commands that run or push are not judged (difftool -x, filter-branch, send-pack, subtree push)"
+    file: bugs/BUG-2026-12-21-guard-git-runner-commands.md
+    files_changed: "(none yet)"
+    approach: "Extend gitPayloads and the push rules in both engines"
+    risk_level: "medium"
+    commit_message: "fix(hooks): judge the commands of difftool, filter-branch and send-pack"
+  - id: BUG-2026-12-21-guard-graphql-json-escape
+    status: open
+    severity: medium
+    scope: guard-git hook
+    title: "A JSON \\u escape hides a GraphQL merge mutation sent with gh api --input"
+    file: bugs/BUG-2026-12-21-guard-graphql-json-escape.md
+    files_changed: "(none yet)"
+    approach: "Decode JSON escapes of the command text before GRAPHQL_MERGE"
+    risk_level: "medium"
+    commit_message: "fix(hooks): decode JSON escapes before the GraphQL merge check"
+  - id: BUG-2026-12-21-guard-heredoc-body-false-positive
+    status: open
+    severity: low
+    scope: guard-git hook
+    title: "A quoted heredoc body is judged as commands even when it only feeds a commit or PR message"
+    file: bugs/BUG-2026-12-21-guard-heredoc-body-false-positive.md
+    files_changed: "(none yet)"
+    approach: "Read a heredoc body as commands only when its consumer runs it"
+    risk_level: "medium"
+    commit_message: "fix(hooks): read a quoted heredoc body as data when nothing runs it"
+  - id: BUG-2026-12-21-guard-parameter-expansion-quotes
+    status: open
+    severity: high
+    scope: guard-git hook
+    title: "Quotes inside a double-quoted `${...}` put the guard out of step with bash"
+    file: bugs/BUG-2026-12-21-guard-parameter-expansion-quotes.md
+    files_changed: "(none yet)"
+    approach: "Model ${...} in consumeQuoted of both engines; add parity rows"
+    risk_level: "medium"
+    commit_message: "fix(hooks): read parameter expansions inside double quotes"
+  - id: BUG-2026-12-21-guard-redirect-ampersand-splits
+    status: open
+    severity: high
+    scope: guard-git hook
+    title: "The & or | inside a redirect (2>&1, >&2, &>, >|) is read as a command separator"
+    file: bugs/BUG-2026-12-21-guard-redirect-ampersand-splits.md
+    files_changed: "(none yet)"
+    approach: "Recognize the redirect operators in readOperator/consume in both engines; add parity rows"
+    risk_level: "medium"
+    commit_message: "fix(hooks): read redirect operators that contain & or |"
+  - id: BUG-2026-12-21-guard-redirect-word-hides-subcommand
+    status: open
+    severity: high
+    scope: guard-git hook
+    title: "A redirect word before the subcommand hides a gh or git subcommand from the guard"
+    file: bugs/BUG-2026-12-21-guard-redirect-word-hides-subcommand.md
+    files_changed: "(none yet)"
+    approach: "Strip redirect words in gitInvocations/ghInvocations in scripts/lib/git-argv.js and extensions/omp-hooks.ts; add parity rows"
+    risk_level: "medium"
+    commit_message: "fix(hooks): read argv after removing redirect words"
+  - id: BUG-2026-12-21-guard-substitution-quote-drift
+    status: open
+    severity: high
+    scope: guard-git hook
+    title: "A quote or ) nested inside a double-quoted `$(...)` puts the guard out of step with bash"
+    file: bugs/BUG-2026-12-21-guard-substitution-quote-drift.md
+    files_changed: "(none yet)"
+    approach: "Reuse the tokenizer state to find the closing parenthesis; add parity rows"
+    risk_level: "medium"
+    commit_message: "fix(hooks): end a quoted substitution where bash ends it"
+  - id: BUG-2026-12-21-omp-guard-handler-throws
+    status: open
+    severity: medium
+    scope: guard-git hook
+    title: "The TS tool_call handler does not catch an engine error"
+    file: bugs/BUG-2026-12-21-omp-guard-handler-throws.md
+    files_changed: "(none yet)"
+    approach: "Wrap evaluateBashCall in the tool_call handler in try/catch returning block"
+    risk_level: "medium"
+    commit_message: "fix(hooks): block when the TS guard engine throws"
+  - id: BUG-2026-12-21-release-commit-blocked-by-required-checks
+    status: fixed
+    severity: high
+    scope: release
+    title: "The release commit to main is rejected once the main ruleset requires green status checks"
+    file: bugs/BUG-2026-12-21-release-commit-blocked-by-required-checks.md
+    files_changed: ".releaserc.json, scripts/test-release-config-no-push.sh, scripts/lib/golden-suite-gates.sh, scripts/sync-version-mirrors.sh, .github/SEMANTIC-RELEASE.md, .github/SETUP.md, .github/CONVENTIONAL-COMMITS.md"
+    approach: "Publish without committing back: drop @semantic-release/git and @semantic-release/changelog; the version is stamped in the CI workspace for the npm package; a gate fails if a plugin that writes to the branch returns"
+    risk_level: "high"
+    commit_message: "fix(release): publish without committing back to main"
   - id: BUG-2026-12-21-skill-effort-not-host-values
     status: open
     severity: low
@@ -1070,6 +1194,6 @@ bugs:
     title: "All 80 skills set effort: standard or light, which are not Claude Code effort values (low, medium, high, xhigh, max), so the field Claude Code acts on carries bigpowers' own tiers"
     file: bugs/BUG-2026-12-21-skill-effort-not-host-values.md
     files_changed: "(none yet)"
-    approach: "Per ADR-0008: move the tier to metadata.bigpowers-effort and project host values in rendered copies (e91s03)"
+    approach: "Per ADR-0009: move the tier to metadata.bigpowers-effort and project host values in rendered copies (e91s03)"
     risk_level: "low"
     commit_message: "fix(skills): project host effort values instead of bigpowers tiers"

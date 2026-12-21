@@ -1,5 +1,5 @@
 # story: e52s03
-# bigpowers MCP profile — the one source for bigpowers' MCP servers (ADR-0009).
+# bigpowers MCP profile — the one source for bigpowers' MCP servers (ADR-0010).
 # Regenerate host files with: bash scripts/generate-mcp-config.sh
 #
 # servers.<name>:

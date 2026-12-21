@@ -1,4 +1,4 @@
-# ADR-0009: MCP Config Ownership — One Profile, Projected per Host
+# ADR-0010: MCP Config Ownership — One Profile, Projected per Host
 
 <!-- story: e52s02 -->
 

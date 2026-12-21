@@ -35,7 +35,7 @@ stories:
       Record the MCP file ownership decision in specs/adr/ so it is not re-litigated.
     files:
       - specs/adr/
-    verify: test -f specs/adr/0009-mcp-config-ownership.md
+    verify: test -f specs/adr/0010-mcp-config-ownership.md
     tags: ["story: e52s02"]
   - id: e52s03
     title: profile file + per-host projection

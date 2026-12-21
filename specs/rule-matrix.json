@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-11-03T19:38:05Z",
+  "generated_at": "2026-12-20T23:07:00Z",
   "matrix_version": "1.0.0",
   "source": "CONVENTIONS.md",
-  "source_hash": "15607788ab8fc6e8",
+  "source_hash": "01fdf7779f1600d0",
   "source_section": "Risk Tiers (Effective Rule Matrix)",
   "tiers": {
     "P0": [
@@ -69,6 +69,14 @@
         ],
         "id": "branch-protection",
         "text": "No direct work on `main`/`master`; feature branches via `kickoff-branch`"
+      },
+      {
+        "enforce": [
+          "release-branch",
+          "guard-git"
+        ],
+        "id": "merge-by-risk",
+        "text": "The agent merges a PR only through `scripts/merge-pr.sh`: low and medium after every check has finished green on the head commit, high handed to a human. The tier comes from the changed paths in `specs/risk-paths.yaml` and fails closed"
       }
     ],
     "P2": [

@@ -16,7 +16,7 @@ const { spawnSync } = require('child_process');
 const ROOT = path.resolve(process.argv[2] || path.join(__dirname, '..', '..'));
 const JSON_OUT = process.argv.includes('--json');
 const HOME = process.env.HOME || os.homedir();
-// pi-mcp-adapter keys that pi's own mcp.json schema strips (issue #211, ADR-0009).
+// pi-mcp-adapter keys that pi's own mcp.json schema strips (issue #211, ADR-0010).
 const ADAPTER_ONLY_KEYS = ['directTools', 'toolExposure'];
 
 function runTool(args) {

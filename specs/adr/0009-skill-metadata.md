@@ -1,4 +1,4 @@
-# ADR-0008: Skill Metadata Lives in the `metadata:` Block
+# ADR-0009: Skill Metadata Lives in the `metadata:` Block
 
 <!-- story: e91s02 -->
 

@@ -18,28 +18,32 @@
 // moment it ran on `main`. The harness gives the shell hook the same per-row
 // branch (a throwaway repo checked out on it) and strips GIT_BIGPOWERS_LAND, so
 // neither verdict can depend on the machine or the checked-out branch.
+//
+// A row with `cwd` instead runs with the handler's own options for a session rooted there
+// (bashCallOptions), so a `cd` or `git -C` is judged against the real branch of the directory it reaches.
 
 import { readFileSync } from "node:fs";
-import { evaluateBashCall } from "../extensions/omp-hooks.ts";
+import { bashCallOptions, evaluateBashCall } from "../extensions/omp-hooks.ts";
 
 const source = readFileSync(new URL("../extensions/omp-hooks.ts", import.meta.url), "utf8");
 const handlerStart = source.indexOf('pi.on("tool_call"');
 if (handlerStart < 0) throw new Error("tool_call handler not found in extensions/omp-hooks.ts");
-if (!source.slice(handlerStart).includes("evaluateBashCall(")) {
+if (!source.slice(handlerStart).includes("evaluateBashCall(command, bashCallOptions(")) {
   throw new Error("tool_call handler does not call evaluateBashCall() — the guard is not wired");
 }
 
 const DEFAULT_BRANCH = "fix/guard-git-normalize";
-type Row = { command: string; branch?: string };
+type Row = { command: string; branch?: string; cwd?: string };
 
 const input = JSON.parse(readFileSync(0, "utf8")) as Array<Row | string>;
 const rows: Row[] = input.map((row) => (typeof row === "string" ? { command: row } : row));
 const verdicts = rows.map((row) =>
-  evaluateBashCall(row.command, {
-    landMode: false,
-    hasRepo: true,
-    branchFor: () => row.branch ?? DEFAULT_BRANCH,
-  })
+  evaluateBashCall(
+    row.command,
+    row.cwd
+      ? { ...bashCallOptions(row.cwd), landMode: false }
+      : { landMode: false, hasRepo: true, sessionBranch: () => row.branch ?? DEFAULT_BRANCH },
+  )
     ? "block"
     : "allow",
 );

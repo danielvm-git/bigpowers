@@ -1,18 +1,29 @@
-# Security Review: BUG-2026-12-20-generated-path-guard-absolute
+# Security Review: epic e94, story e94s05 (doctrine and golden gates)
 
-Reviewed: `e1467bd5..ce8c4fe6`, excluding generated adapter copies.
+Branch `danielvm-git/plan-merge-by-risk` vs `main`. Reviewed `dfccc8a1..4de8a975`,
+excluding generated adapter copies, wiki pages and the replay file.
 
-**Verdict: no HIGH findings. No new dependency, network, auth, PII or deserialization surface.**
+**Verdict: no HIGH findings. No new dependency, network service, credential or deserialization surface.**
+
+Threat model: `specs/security/epics/e94/THREAT_MODEL.md`. Earlier stories: `specs/verifications/AUDIT-e94-e94s01.md` to `AUDIT-e94-e94s04.md`.
+
+## Checks performed
 
 | Check | Result |
 |---|---|
-| Secrets | no match for the `guard-git` patterns in the diff |
-| Injection | the payload path is only quoted data for `dirname`, `cd` and string matching; a path holding `$(...)` did not execute |
-| Writes | none; the hook only reads the file system |
-| Termination | both loops climb to `/` and stop |
+| Secrets in the branch diff | only false positives (the `sk-` pattern matches `risk-classifier.md`) |
+| Doctrine weakens a control | no: it removes the raw `gh pr merge` from `release-branch` and CONVENTIONS and says the hook denies it |
+| Agent instructions | exit 3 tells the agent to stop and report; the doctrine forbids looking for another way |
+| Gate list | three gates added; none removed or relaxed; the existing parity gate is kept |
+| Packaging | the new reference page is on the `.npmignore` allow list, so a shipped skill never links to a file the package omits (`package-contents` passes) |
+| Owner-only setting | the ruleset change is named as the owner's step; nothing here changes it |
 
-The guard is a convenience barrier, not a security boundary: Bash can still write generated files, and the CI drift gate catches that.
+## Residual risk
 
-One check is looser by design: a relative `.cursor/rules/` path in a project without the generator is now allowed, because those files are hand-written there.
+| Item | Severity | Status |
+|---|---|---|
+| The agent path is a barrier; another host or a shell can still merge | Medium | the ruleset on `main` is the boundary, the owner's setting |
+| 9 guards of other hosts still match substrings | Medium | tracked in the sweep file; a follow-up |
+| The installed hook is the previous release until the next one is installed | Low | the reference page and the handoff say to run `bigpowers update` |
 
-No unresolved HIGH finding with confidence >= 8.
+No unresolved HIGH finding with confidence >= 8 in the epic.

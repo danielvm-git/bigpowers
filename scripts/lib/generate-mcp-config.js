@@ -2,7 +2,7 @@
 // story: e52s03
 'use strict';
 /*
- * Projects .bigpowers/mcp.profile.yaml to host files (ADR-0009):
+ * Projects .bigpowers/mcp.profile.yaml to host files (ADR-0010):
  *   project .mcp.json        — servers whose hosts include omp or claude (launch spec only)
  *   project .pi/mcp-adapter.json — pi-mcp-adapter-only keys, when a server declares any
  * Never writes pi's own mcp.json or any settings.* key. --check exits 1 when a file would change.
@@ -33,7 +33,7 @@ function checkServer(name, s) {
 }
 
 function project(profile) {
-  if ('settings' in profile) refuse('profile must not set settings: (settings.projectServers is the user\'s choice, ADR-0009)');
+  if ('settings' in profile) refuse('profile must not set settings: (settings.projectServers is the user\'s choice, ADR-0010)');
   const servers = profile.servers && typeof profile.servers === 'object' ? profile.servers : refuse('profile has no servers:');
   const mcp = {};
   const adapter = {};

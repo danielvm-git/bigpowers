@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # story: e52s03
-# generate-mcp-config.sh — project .bigpowers/mcp.profile.yaml to .mcp.json and .pi/mcp-adapter.json (ADR-0009).
+# generate-mcp-config.sh — project .bigpowers/mcp.profile.yaml to .mcp.json and .pi/mcp-adapter.json (ADR-0010).
 # Usage: bash scripts/generate-mcp-config.sh [--check] [--root DIR]
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

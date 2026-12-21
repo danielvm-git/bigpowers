@@ -5,14 +5,14 @@ severity: low
 scope: skills / frontmatter
 title: "All 80 skills set effort: standard or light, which are not Claude Code effort values (low, medium, high, xhigh, max), so the field Claude Code acts on carries bigpowers' own tiers"
 files_changed: "(none yet)"
-approach: "Per ADR-0008: move the tier to metadata.bigpowers-effort and project host values in rendered copies (e91s03)"
+approach: "Per ADR-0009: move the tier to metadata.bigpowers-effort and project host values in rendered copies (e91s03)"
 risk_level: low
 commit_message: "fix(skills): project host effort values instead of bigpowers tiers"
 ---
 
 # BUG-2026-12-21: skill `effort:` uses bigpowers tiers, not host values
 
-Found while writing ADR-0008 (e91s02).
+Found while writing ADR-0009 (e91s02).
 
 ## Problem
 
@@ -23,7 +23,7 @@ Found while writing ADR-0008 (e91s02).
 
 ## Fix
 
-ADR-0008: move the tier to `metadata.bigpowers-effort`; adapters project the host value
+ADR-0009: move the tier to `metadata.bigpowers-effort`; adapters project the host value
 (`light` → `low`, `standard` → `medium`, `deep` → `high`) in rendered copies. Scheduled with e91s03, which
 waits for e56.
 

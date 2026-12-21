@@ -4,7 +4,7 @@ verified_at: "2026-12-21T00:37:40Z"
 risk: P3
 mode: capsule
 terminal_verdict:
-  command: test -f specs/adr/0009-mcp-config-ownership.md
+  command: test -f specs/adr/0010-mcp-config-ownership.md
   exit_code: 0
   stdout: ""
 decision: "One .bigpowers/mcp.profile.yaml; generator owns .mcp.json and adapter keys in mcp-adapter.json; never writes pi's mcp.json or settings.projectServers"

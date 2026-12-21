@@ -38,7 +38,7 @@ stories:
       sidecar skill.meta.yaml) and record it in specs/adr/.
     files:
       - specs/adr/
-    verify: test -f specs/adr/0008-skill-metadata.md
+    verify: test -f specs/adr/0009-skill-metadata.md
     tags: ["story: e91s02"]
   - id: e91s03
     title: migrate sources + readers to the metadata carrier

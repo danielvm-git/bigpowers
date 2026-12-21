@@ -90,7 +90,7 @@ try {
     const lines = probe.stdout.trim().split('\n');
     const ts = JSON.parse(lines[lines.length - 1]);
     const repos = {};
-    let shellFails = 0, tsFails = 0, disagree = 0;
+    let shellFails = 0, tsFails = 0, disagree = 0, piFails = 0, piRows = 0;
     cases.forEach((c, i) => {
       const { command, branch } = rows[i];
       repos[branch] = repos[branch] || makeRepo(tmp, branch);
@@ -98,11 +98,19 @@ try {
       if (shell !== c.verdict) { shellFails++; console.log(`  SHELL_FAIL expected=${c.verdict} got=${shell} :: ${command}`); }
       if (ts[i] !== c.verdict) { tsFails++; console.log(`  TS_FAIL expected=${c.verdict} got=${ts[i]} :: ${command}`); }
       if (shell !== ts[i]) { disagree++; console.log(`  PARITY_FAIL shell=${shell} ts=${ts[i]} :: ${command}`); }
+      // The pi/OMP fallback has no commit-subject or footer rules; it must match every feature-branch row.
+      if (branch === DEFAULT_BRANCH) {
+        piRows++;
+        const out = runHook(PI_HOOK, command, repos[branch]).stdout;
+        const pi = /"decision":"block"/.test(out) ? 'block' : 'allow';
+        if (pi !== c.verdict) { piFails++; console.log(`  PI_FAIL expected=${c.verdict} got=${pi} :: ${command}`); }
+      }
     });
     const n = cases.length;
     shellFails === 0 ? ok(`(a) shell hook matches all ${n} fixture rows`) : bad(`(a) shell hook missed ${shellFails} of ${n} rows (see above)`);
     tsFails === 0 ? ok(`(b) TS extension matches all ${n} fixture rows`) : bad(`(b) TS extension missed ${tsFails} of ${n} rows (see above)`);
     disagree === 0 ? ok(`(c) shell and TS agree on all ${n} rows`) : bad(`(c) shell and TS disagree on ${disagree} of ${n} rows (see above)`);
+    piFails === 0 ? ok(`(e) pi fallback hook matches all ${piRows} feature-branch rows`) : bad(`(e) pi fallback hook missed ${piFails} of ${piRows} rows (see above)`);
   }
 
   // (d) the rules that share this hook must keep working.
