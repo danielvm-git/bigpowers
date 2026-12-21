@@ -176,7 +176,7 @@ epics:
     bcps: 36
     capsule_dir: epics/e84-agents-md-first
     mode: capsule
-    status: scoped
+    status: done
     wsjf_rationale: BV 8 + TC 8 + RR 5 / Job 2 ≈ 10.5
     source: Playbook value-engineering pass 2026-10-30 — see specs/VALUE-ENGINEERING-playbook-compat.md
   - id: e83

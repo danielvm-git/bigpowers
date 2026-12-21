@@ -1,6 +1,6 @@
 ---
 type: Index
-generated_at: 2026-12-20T23:57:04.085000+00:00
+generated_at: 2026-12-21T00:25:19.923000+00:00
 total_concepts: 194
 ---
 
@@ -159,7 +159,7 @@ Auto-generated OKF bundle from trace-stories.sh.
 | [e79s02](./e79s02.md) | Validator script + craft-skill HARD GATE | high | 21 |
 | [e79s03](./e79s03.md) | seed-conventions applies ruleset | high | 20 |
 | [e79s04](./e79s04.md) | stocktake-skills violation scanner | high | 20 |
-| [e80s01](./e80s01.md) | Core verify skills → verify directives | high | 97 |
+| [e80s01](./e80s01.md) | Core verify skills → verify directives | high | 98 |
 | [e80s02](./e80s02.md) | smoke-test and validate-contracts real bodies | high | 32 |
 | [e80s03](./e80s03.md) | develop-tdd RED commit isolation check | high | 10 |
 | [e80s04](./e80s04.md) | generalize-fix phase in validate-fix | high | 33 |
@@ -175,7 +175,7 @@ Auto-generated OKF bundle from trace-stories.sh.
 | [e83s04](./e83s04.md) | VISION refreshed and catalog-freeze breaks resolved | high | 10 |
 | [e83s05](./e83s05.md) | Investigate spec-version-gap blocked with no active flow | high | 6 |
 | [e84s01](./e84s01.md) | AGENTS.md is the canonical instruction file in this repo | high | 12 |
-| [e84s02](./e84s02.md) | seed-conventions writes AGENTS.md-first by default | medium | 8 |
+| [e84s02](./e84s02.md) | seed-conventions writes AGENTS.md-first by default | high | 36 |
 | [e85s01](./e85s01.md) | Count the 10 functional dimensions with worked-example self- | high | 6 |
 | [e85s02](./e85s02.md) | NFR dimensions, maturity gate and count provenance | medium | 9 |
 | [e86s01](./e86s01.md) | Generated paths are blocked at edit time | high | 3 |

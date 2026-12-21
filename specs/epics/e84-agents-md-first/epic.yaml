@@ -5,7 +5,7 @@ wsjf: 10.5
 bcps: 36
 capsule_dir: epics/e84-agents-md-first
 mode: capsule
-status: scoped
+status: done
 sliced: '2026-10-30'
 wsjf_rationale: BV 8 + TC 8 + RR 5 / Job 2 ≈ 10.5
 source: >-
@@ -52,7 +52,7 @@ stories:
   verify: test -f AGENTS.md && [ "$(readlink CLAUDE.md)" = AGENTS.md ] && [ $(wc -l < AGENTS.md) -le 150 ] && [ $(wc -l < CONVENTIONS.md) -le 150 ]
 - id: e84s02
   title: seed-conventions writes AGENTS.md-first by default
-  status: todo
+  status: done
   bcps: 22
   bcp_13d:
     dimensions:

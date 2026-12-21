@@ -434,9 +434,9 @@ development_status:
   e83s03: done
   e83s04: done
   e83s05: done
-  e84: backlog
+  e84: done
   e84s01: done
-  e84s02: backlog
+  e84s02: done
   e85: deferred
   e85s01: backlog
   e85s02: backlog
@@ -848,7 +848,7 @@ epics:
     wsjf: 6.0
     total_bcps: 47
   e84:
-    status: backlog
+    status: done
     title: 'AGENTS.md First — One Harness-Neutral Instruction File'
     wsjf: 10.5
     total_bcps: 36
@@ -3848,12 +3848,12 @@ stories:
     tasks_failing: 0
     risk_max: P2
   e84s02:
-    status: backlog
+    status: done
     title: 'seed-conventions writes AGENTS.md-first by default'
     bcps: 22
     epic: e84
     tasks_total: 3
-    tasks_passing: 0
+    tasks_passing: 3
     tasks_failing: 0
     risk_max: P2
   e85s01:

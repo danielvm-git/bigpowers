@@ -1,16 +1,16 @@
 # Traceability Matrix
 
-**Generated:** 2026-12-20 23:57:04 UTC
+**Generated:** 2026-12-21 00:25:19 UTC
 **Total stories:** 194
-**Tagged stories:** 166
+**Tagged stories:** 167
 **Dark stories:** 0
 **Orphan tags:** 144
-**Stale tags:** 151
+**Stale tags:** 152
 
 ## Oracle Stats
 
-- **High** (explicit tag): 958
-- **Medium** (file heuristic): 3015
+- **High** (explicit tag): 988
+- **Medium** (file heuristic): 3014
 - **Low** (task reference): 118
 
 ## Story Coverage
@@ -166,7 +166,7 @@
 | e79s02 | Validator script + craft-skill HARD GATE | e79 | 0 | 6.0 | done | 21 |
 | e79s03 | seed-conventions applies ruleset | e79 | 0 | 6.0 | done | 20 |
 | e79s04 | stocktake-skills violation scanner | e79 | 0 | 6.0 | done | 20 |
-| e80s01 | Core verify skills → verify directives | e80 | 0 | 7.5 | done | 97 |
+| e80s01 | Core verify skills → verify directives | e80 | 0 | 7.5 | done | 98 |
 | e80s02 | smoke-test and validate-contracts real bodies | e80 | 0 | 7.5 | done | 32 |
 | e80s03 | develop-tdd RED commit isolation check | e80 | 0 | 7.5 | done | 10 |
 | e80s04 | generalize-fix phase in validate-fix | e80 | 0 | 7.5 | done | 33 |
@@ -182,7 +182,7 @@
 | e83s04 | VISION refreshed and catalog-freeze breaks resolved | e83 | 0 | 6.0 | done | 10 |
 | e83s05 | Investigate spec-version-gap blocked with no active flow | e83 | 0 | 6.0 | done | 6 |
 | e84s01 | AGENTS.md is the canonical instruction file in this repo | e84 | 0 | 10.5 | done | 12 |
-| e84s02 | seed-conventions writes AGENTS.md-first by default | e84 | 0 | 10.5 | backlog | 8 |
+| e84s02 | seed-conventions writes AGENTS.md-first by default | e84 | 0 | 10.5 | done | 36 |
 | e85s01 | Count the 10 functional dimensions with worked-example self- | e85 | 0 | 4.3 | backlog | 6 |
 | e85s02 | NFR dimensions, maturity gate and count provenance | e85 | 0 | 4.3 | backlog | 9 |
 | e86s01 | Generated paths are blocked at edit time | e86 | 0 | 4.2 | done | 3 |
@@ -500,6 +500,7 @@
 - `e83s04`
 - `e83s05`
 - `e84s01`
+- `e84s02`
 - `e86s01`
 - `e86s02`
 - `e89s01`

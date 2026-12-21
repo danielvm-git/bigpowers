@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T23:57:04.046000+00:00",
+  "generated_at": "2026-12-21T00:25:19.896000+00:00",
   "matrix_version": "1.0",
   "stories": [
     {
@@ -5587,7 +5587,7 @@
         },
         {
           "file": ".cline/skills/seed-conventions/SKILL.md",
-          "line": 124,
+          "line": 134,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -5599,7 +5599,7 @@
         },
         {
           "file": ".codebuddy/skills/seed-conventions/SKILL.md",
-          "line": 124,
+          "line": 134,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -5611,7 +5611,7 @@
         },
         {
           "file": ".codex/skills/seed-conventions/SKILL.md",
-          "line": 124,
+          "line": 134,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -5623,7 +5623,7 @@
         },
         {
           "file": ".copilot/skills/seed-conventions/SKILL.md",
-          "line": 124,
+          "line": 134,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -5635,7 +5635,7 @@
         },
         {
           "file": ".gemini/extensions/bigpowers/commands/prompts/seed-conventions.md",
-          "line": 123,
+          "line": 133,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -5647,7 +5647,7 @@
         },
         {
           "file": ".gemini/extensions/bigpowers/skills/seed-conventions/SKILL.md",
-          "line": 125,
+          "line": 135,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -5659,7 +5659,7 @@
         },
         {
           "file": ".kilocode/rules/seed-conventions.md",
-          "line": 124,
+          "line": 134,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -5671,7 +5671,7 @@
         },
         {
           "file": ".opencode/skills/seed-conventions/SKILL.md",
-          "line": 124,
+          "line": 134,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -5683,7 +5683,7 @@
         },
         {
           "file": ".pi/prompts/seed-conventions.md",
-          "line": 123,
+          "line": 133,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -5701,7 +5701,7 @@
         },
         {
           "file": ".pi/skills/seed-conventions/SKILL.md",
-          "line": 124,
+          "line": 134,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -5713,7 +5713,7 @@
         },
         {
           "file": ".qwen/skills/seed-conventions/SKILL.md",
-          "line": 124,
+          "line": 134,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -5725,7 +5725,7 @@
         },
         {
           "file": ".trae/skills/seed-conventions/SKILL.md",
-          "line": 124,
+          "line": 134,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -5737,13 +5737,13 @@
         },
         {
           "file": ".windsurf/rules/seed-conventions.md",
-          "line": 124,
+          "line": 134,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": "docs/templates/AGENTS.md",
-          "line": 2,
+          "line": 3,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -15133,7 +15133,7 @@
         },
         {
           "file": ".cline/skills/seed-conventions/SKILL.md",
-          "line": 123,
+          "line": 133,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -15145,7 +15145,7 @@
         },
         {
           "file": ".codebuddy/skills/seed-conventions/SKILL.md",
-          "line": 123,
+          "line": 133,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -15157,7 +15157,7 @@
         },
         {
           "file": ".codex/skills/seed-conventions/SKILL.md",
-          "line": 123,
+          "line": 133,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -15169,7 +15169,7 @@
         },
         {
           "file": ".copilot/skills/seed-conventions/SKILL.md",
-          "line": 123,
+          "line": 133,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -15181,7 +15181,7 @@
         },
         {
           "file": ".gemini/extensions/bigpowers/commands/prompts/seed-conventions.md",
-          "line": 122,
+          "line": 132,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -15193,7 +15193,7 @@
         },
         {
           "file": ".gemini/extensions/bigpowers/skills/seed-conventions/SKILL.md",
-          "line": 124,
+          "line": 134,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -15205,7 +15205,7 @@
         },
         {
           "file": ".kilocode/rules/seed-conventions.md",
-          "line": 123,
+          "line": 133,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -15217,7 +15217,7 @@
         },
         {
           "file": ".opencode/skills/seed-conventions/SKILL.md",
-          "line": 123,
+          "line": 133,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -15229,7 +15229,7 @@
         },
         {
           "file": ".pi/prompts/seed-conventions.md",
-          "line": 122,
+          "line": 132,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -15247,7 +15247,7 @@
         },
         {
           "file": ".pi/skills/seed-conventions/SKILL.md",
-          "line": 123,
+          "line": 133,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -15259,7 +15259,7 @@
         },
         {
           "file": ".qwen/skills/seed-conventions/SKILL.md",
-          "line": 123,
+          "line": 133,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -15271,7 +15271,7 @@
         },
         {
           "file": ".trae/skills/seed-conventions/SKILL.md",
-          "line": 123,
+          "line": 133,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -15283,7 +15283,7 @@
         },
         {
           "file": ".windsurf/rules/seed-conventions.md",
-          "line": 123,
+          "line": 133,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -23394,6 +23394,12 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/verifications/e84s02-verify.yaml",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/verifications/generalize-sweep-BUG-2026-11-03-story-verify-ab-sandbox-daemon-required.json",
           "line": 0,
           "confidence": "medium",
@@ -23454,7 +23460,7 @@
           "method": "task_reference"
         }
       ],
-      "link_count": 97
+      "link_count": 98
     },
     {
       "id": "e80s02",
@@ -24049,7 +24055,7 @@
         },
         {
           "file": "docs/templates/AGENTS.md",
-          "line": 3,
+          "line": 4,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -25761,22 +25767,190 @@
       "epic_title": "AGENTS.md First \u2014 One Harness-Neutral Instruction File",
       "bcp": 0,
       "wsjf": 10.5,
-      "status": "backlog",
+      "status": "done",
       "links": [
         {
-          "file": ".continue/rules/seed-conventions.md",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
+          "file": ".cline/skills/seed-conventions/SKILL.md",
+          "line": 13,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".cline/skills/seed-conventions/SKILL.md",
+          "line": 135,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".codebuddy/skills/seed-conventions/SKILL.md",
+          "line": 13,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".codebuddy/skills/seed-conventions/SKILL.md",
+          "line": 135,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".codex/skills/seed-conventions/SKILL.md",
+          "line": 13,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".codex/skills/seed-conventions/SKILL.md",
+          "line": 135,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".copilot/skills/seed-conventions/SKILL.md",
+          "line": 13,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".copilot/skills/seed-conventions/SKILL.md",
+          "line": 135,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".gemini/extensions/bigpowers/commands/prompts/seed-conventions.md",
+          "line": 12,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".gemini/extensions/bigpowers/commands/prompts/seed-conventions.md",
+          "line": 134,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".gemini/extensions/bigpowers/skills/seed-conventions/SKILL.md",
+          "line": 14,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".gemini/extensions/bigpowers/skills/seed-conventions/SKILL.md",
+          "line": 136,
+          "confidence": "high",
+          "method": "explicit_tag"
         },
         {
           "file": ".kilocode/rules/seed-conventions.md",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
+          "line": 13,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".kilocode/rules/seed-conventions.md",
+          "line": 135,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".opencode/skills/seed-conventions/SKILL.md",
+          "line": 13,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".opencode/skills/seed-conventions/SKILL.md",
+          "line": 135,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".pi/prompts/seed-conventions.md",
+          "line": 12,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".pi/prompts/seed-conventions.md",
+          "line": 134,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".pi/skills/seed-conventions/REFERENCE.md",
+          "line": 3,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".pi/skills/seed-conventions/SKILL.md",
+          "line": 13,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".pi/skills/seed-conventions/SKILL.md",
+          "line": 135,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".qwen/skills/seed-conventions/SKILL.md",
+          "line": 13,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".qwen/skills/seed-conventions/SKILL.md",
+          "line": 135,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".trae/skills/seed-conventions/SKILL.md",
+          "line": 13,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".trae/skills/seed-conventions/SKILL.md",
+          "line": 135,
+          "confidence": "high",
+          "method": "explicit_tag"
         },
         {
           "file": ".windsurf/rules/seed-conventions.md",
+          "line": 13,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".windsurf/rules/seed-conventions.md",
+          "line": 135,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "docs/templates/AGENTS.md",
+          "line": 2,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "skills/seed-conventions/REFERENCE.md",
+          "line": 3,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "skills/seed-conventions/SKILL.md",
+          "line": 14,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": ".continue/rules/seed-conventions.md",
           "line": 0,
           "confidence": "medium",
           "method": "file_heuristic"
@@ -25812,7 +25986,7 @@
           "method": "task_reference"
         }
       ],
-      "link_count": 8
+      "link_count": 36
     },
     {
       "id": "e85s01",
@@ -26879,7 +27053,7 @@
   ],
   "summary": {
     "total_stories": 194,
-    "tagged_stories": 166,
+    "tagged_stories": 167,
     "dark_stories": [],
     "dark_count": 0,
     "orphan_tags": [
@@ -27169,6 +27343,7 @@
       "e83s04",
       "e83s05",
       "e84s01",
+      "e84s02",
       "e86s01",
       "e86s02",
       "e89s01",
@@ -27182,10 +27357,10 @@
       "e90s02",
       "e91s01"
     ],
-    "stale_count": 151,
+    "stale_count": 152,
     "oracle_stats": {
-      "high": 958,
-      "medium": 3015,
+      "high": 988,
+      "medium": 3014,
       "low": 118
     }
   }
