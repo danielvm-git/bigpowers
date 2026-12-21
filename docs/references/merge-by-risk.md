@@ -62,9 +62,14 @@ including the PR that introduces the policy.
 
 ## What stops the shortcuts
 
-The hook denies an agent command that merges: `gh pr merge` in any spelling, the pull request merge
-endpoint, the branch `merges` endpoint and the GraphQL merge mutations, also behind `;`, `&&`, a newline,
-`$(...)`, `bash -c` or `eval`. `GIT_BIGPOWERS_LAND=1` does not unlock it. `scripts/land-branch.sh`
+The hook denies an agent command that merges: `gh pr merge`, the pull request merge endpoint (also
+percent-encoded, in other case or with a query or fragment), the branch `merges` endpoint and the GraphQL
+mutations `mergePullRequest`, `mergeBranch`, `enablePullRequestAutoMerge` and `enqueuePullRequest`. It
+reads the command as the shell does: quotes, backslashes, `$'...'` and `$"..."`, line continuations and
+brace words; and it looks behind `;`, `&&`, a newline, `$(...)`, `bash -c` (and the other shells,
+`script -c`), `eval`, `env -S`, a here-string and a pipe into a shell, up to three levels deep. A deeper
+payload is blocked. A git alias set with `-c alias.*` or `git config alias.*` is blocked, because it can run
+any command. `GIT_BIGPOWERS_LAND=1` does not unlock a merge. `scripts/land-branch.sh`
 (solo-local) classifies the branch and, for a high one, needs a terminal and the typed branch name, so an
 agent without a terminal stops.
 
@@ -94,8 +99,10 @@ only deletion and non-fast-forward pushes. Add **Require status checks to pass**
 
 ## Known limits
 
-- The hook reads command text. It cannot see `bash -c "$VAR"`, a GraphQL query read from a file, a `gh alias`,
-  a script file piped into a shell, or a script that calls `gh pr merge` inside. It also does not cover another
+- The hook reads command text. It cannot see a word built at run time (`bash -c "$VAR"`, `g${x}h`,
+  `$(printf ...)`, `base64 -d | bash`), a GraphQL query read from a file, a `gh alias`, a script file piped
+  into a shell, a script that calls `gh pr merge` inside, or another interpreter (`python -c`, `node -e`,
+  `perl -e`). It also does not cover another
   CLI (`hub pr merge`) or a direct ref update through `gh api repos/.../git/refs/...`.
 - It cannot tell a command from data: `echo gh pr merge docs` and a heredoc line that spells a merge are
   blocked (a false positive, the safe direction). Quote the text.

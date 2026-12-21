@@ -49,11 +49,10 @@ GIT_ARGV="$GUARD_ROOT/scripts/lib/git-argv.js"
 # fall back to the legacy literal patterns instead of allowing everything.
 classify_git_argv() {
   local cmd="$1" out=""
-  # Quotes, backslashes and $ can split a word without changing the program (g\h, g""h, g$'h'),
-  # so the fast path looks at the command with them removed.
-  local plain="${cmd//[\\\"\'\$]/}"
-  case "$plain" in
-    *git*|*gh*) ;;
+  # A backslash or a $ can spell any word ($'\x67h', g\<newline>h, $"gh"), so such a command
+  # always goes to the helper; otherwise a command without "git" or "gh" cannot run either.
+  case "$cmd" in
+    *'$'*|*\\*|*git*|*gh*) ;;
     *) return 0 ;;
   esac
   command -v node >/dev/null 2>&1 && [ -f "$GIT_ARGV" ] || return 1
