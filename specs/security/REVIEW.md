@@ -1,6 +1,6 @@
 # Security Review: epic e94, story e94s05 (doctrine and golden gates)
 
-Branch `danielvm-git/plan-merge-by-risk` vs `main`. Reviewed `dfccc8a1..7cbc246e`,
+Branch `danielvm-git/plan-merge-by-risk` vs `main`. Reviewed `dfccc8a1..8a5346be`,
 excluding generated adapter copies, wiki pages and the replay file.
 
 **Verdict: no HIGH findings. No new dependency, network service, credential or deserialization surface.**
