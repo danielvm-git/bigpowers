@@ -148,7 +148,7 @@ checks_gate_tests() {
   pr 20 fail+pass docs/x.md;                run 20 $FAST; expect "a failed check blocks a low PR" 1 no
   expect_out "the block names the failing check" "c1"
   pr 21 pending docs/x.md;                  run 21 $FAST; expect "checks that never finish time out" 2 no
-  pr 22 pass+pass skills/a/SKILL.md;        run 22 $FAST; expect "a medium PR with green checks merges" 0 yes
+  pr 22 pass+pass website/src/pages/a.astro; run 22 $FAST; expect "a medium PR with green checks merges" 0 yes
 }
 
 ci_lock_tests() {

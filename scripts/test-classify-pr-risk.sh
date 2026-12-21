@@ -76,7 +76,30 @@ run_files $'hooks/pre-tool-use.sh\n'
 expect_reason "high names the file's rule" "hooks"
 expect_tier "docs only is low" low $'docs/x.md\n'
 expect_tier "an unknown path is high" high $'brand/new/path.txt\n'
-expect_tier "skills plus the site is medium" medium $'skills/plan-work/SKILL.md\nwebsite/src/pages/x.astro\n'
+expect_tier "the site alone is medium" medium $'website/src/pages/x.astro\n'
+# Owner decisions on PR 275: a skill is agent instruction, and the doctrine files govern every agent.
+expect_tier "an ordinary skill is high" high $'skills/plan-work/SKILL.md\n'
+expect_tier "a skill reference file is high" high $'skills/plan-work/REFERENCE.md\n'
+expect_tier "docs/PRINCIPLES.md is high" high $'docs/PRINCIPLES.md\n'
+expect_tier "a reference doc is high" high $'docs/references/merge-by-risk.md\n'
+expect_tier "an ADR is high" high $'specs/adr/0008-merge-authority-follows-path-risk.md\n'
+expect_tier "constitution.md is high" high $'constitution.md\n'
+expect_tier "other docs stay low" low $'docs/guides/setup.md\n'
+# A case-insensitive file system (macOS) serves claude.md as CLAUDE.md.
+expect_tier "claude.md in any case is high" high $'docs/claude.md\n'
+expect_tier "Agents.md in any case is high" high $'specs/Agents.md\n'
+expect_tier "gemini.MD in any case is high" high $'notes/gemini.MD\n'
+expect_tier "Claude.local.md in any case is high" high $'Claude.local.md\n'
+expect_tier "a name that only contains claude stays low" low $'docs/claude-notes.md\n'
+# ignore_case must be a boolean: a typo must not silently make a rule case-sensitive.
+if node -e "
+  const { compilePolicy } = require('$REPO_ROOT/scripts/lib/classify-pr-risk.js');
+  try { compilePolicy('default: high\nrules:\n  - {tier: high, ignore_case: \"yes\", paths: [CLAUDE.md]}\n'); process.exit(1); }
+  catch (e) { process.exit(/ignore_case/.test(e.message) ? 0 : 1); }"; then
+  ok "a policy with a non-boolean ignore_case is refused"
+else
+  bad "a policy with a non-boolean ignore_case is refused" "compilePolicy accepted it"
+fi
 # review round 1 (PR 275): CI and gate code, and what the guard is tested against, must not be medium or low
 for f in scripts/lib/git-argv.js scripts/omp-guard-probe.ts scripts/test-guard-git-normalize.js scripts/test-merge-pr.sh \
          scripts/trace-stories.sh scripts/lib/plan-consistency-check.sh scripts/check-skill-links.js scripts/golden-g12-status-consistency.sh \
