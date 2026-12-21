@@ -46,6 +46,7 @@ const SEPARATORS = new Set([';', '&&', '||', '|', '&', '(', ')', '\n', '`']);
 const OPERATOR_CHARS = new Set([';', '&', '|', '(', ')', '`']);
 const SHELLS = new Set(['bash', 'sh', 'zsh', 'dash', 'ksh', 'ash']);
 const MAX_PAYLOAD_DEPTH = 3;
+const isShortFlag = (opt) => opt.startsWith('-') && !opt.startsWith('--') && opt.length > 1;
 
 /** The operator starting at `i`: `&&` and `||` are two characters, everything else one. */
 function readOperator(command, i) {
@@ -118,7 +119,7 @@ function skipGlobalOptions(tokens, j) {
     const name = opt.split('=')[0];
     if (VALUE_FLAGS.has(name)) {
       j += opt.includes('=') ? 1 : 2;
-    } else if (BARE_FLAGS.has(name) || (opt.startsWith('-') && !opt.startsWith('--') && opt.length > 1)) {
+    } else if (BARE_FLAGS.has(name) || isShortFlag(opt)) {
       j += 1;
     } else {
       break;

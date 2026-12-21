@@ -1,8 +1,8 @@
 id: e90
 title: "Single-channel distribution driven by one target manifest"
-status: active
-wsjf: 7.5
-bcps: 10
+status: in_progress
+wsjf: 8.0
+bcps: 12
 mode: capsule
 wsjf_rationale: >
   BV 6 + TC 5 + RR 5 / Job 2 ≈ 8. Five channels shipped the same catalog to four

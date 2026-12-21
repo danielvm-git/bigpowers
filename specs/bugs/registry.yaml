@@ -987,6 +987,12 @@ bugs:
     approach: "One Node CLI (scripts/lib/bp-yaml.js, on js-yaml) for the YAML/JSON reads and writes; port each consumer script's inline python to it; port extract-story-verify.py to Node"
     risk_level: "medium"
     commit_message: "fix(scripts): run consumer-tier scripts on Node, not python3"
+  - id: BUG-2026-12-20-okf-printf-locale
+    status: resolved
+    severity: medium
+    scope: validators
+    title: "validate-okf prints wrong scores and errors under decimal-comma locales"
+    file: bugs/BUG-2026-12-20-okf-printf-locale.md
   - id: BUG-2026-12-09-okf-references-order-nondeterministic
     status: fixed
     severity: low
@@ -1027,6 +1033,26 @@ bugs:
     approach: "Resolve the path to its bigpowers checkout before matching; cover .pi and website docs; document the Edit and Write matcher"
     risk_level: "low"
     commit_message: "fix(hooks): block generated files sent as absolute paths"
+  - id: BUG-2026-12-20-website-docs-drift-unchecked
+    status: open
+    severity: low
+    scope: ci / website
+    title: "CI's generated-artifact diff covers website/src/content/docs, but sync-skills never regenerates it, so stale website pages pass"
+    file: bugs/BUG-2026-12-20-website-docs-drift-unchecked.md
+    files_changed: "(none yet)"
+    approach: "Either run website/scripts/prebuild.mjs before the CI diff (and in sync-skills), or untrack website/src/content/ to match .gitignore and drop it from the diff list"
+    risk_level: "low"
+    commit_message: "fix(ci): make the website docs drift check real"
+  - id: BUG-2026-12-20-gemini-agy-install-path-clash
+    status: fixed
+    severity: medium
+    scope: installer
+    title: "Gemini CLI and Antigravity install to the same path, ~/.gemini/config/plugins/bigpowers"
+    file: bugs/BUG-2026-12-20-gemini-agy-install-path-clash.md
+    files_changed: "scripts/lib/install-targets-a.sh, scripts/lib/install-helpers.js, scripts/check-host-artifacts.sh, bin/setup.js, scripts/install.sh"
+    approach: "Install Gemini CLI to ~/.gemini/extensions/bigpowers (where it loads extensions); keep Antigravity at config/plugins; migrate only Gemini's own old link"
+    risk_level: "medium"
+    commit_message: "fix(installer): stop Gemini CLI and Antigravity sharing one install path"
   - id: BUG-2026-12-20-wait-for-ci-fail-open
     status: fixed
     severity: high

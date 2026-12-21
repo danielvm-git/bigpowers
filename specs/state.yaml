@@ -2,7 +2,7 @@ active_flow: build_epic
 active_epic: e94
 active_story: null
 bug_id: null
-bigpowers_version: 2.99.1
+bigpowers_version: 2.99.3
 bug_cycle: null
 handoff:
   next_skill: release-branch
@@ -40,8 +40,8 @@ decisions:
       yaml parser: 80/80 parse, keys name/description/model/effort/phase.
   - gate: epic-tracking
     reason: >-
-      Epics #213-#217 became capsules e89-e93 in the bug-batch PR; not yet registered in
-      release-plan.yaml / execution-status.yaml (build-epic step 1 for each epic).
+      Epics #213-#217 became capsules e89-e93 in the bug-batch PR. Registered in release-plan.yaml /
+      execution-status.yaml on 2026-12-20, with e92 renumbered to e50 and e93 to e52.
   - gate: bug-batch-complete
     reason: >-
       All 10 SCOPE issues closed via 7 PRs: #173/#207, #218, #219/#220, #209, #208, #210/#211/#212.
@@ -85,6 +85,12 @@ decisions:
       template remains in e49, e85-e88 (not done, so dormant); the guard turns it into a clear FAIL.
   - gate: preflight-green-e83
     reason: 'After the fix: compliance GATE PASS 98%, golden gates 62/62, trace-stories strict exit 0.'
+  - gate: roadmap-review-2026-12-20
+    reason: >-
+      build_order now e84, e90, e50, e91 (s02 only), e52, e86, e56, e49, e87, e88. e57, e85, e59,
+      e75 parked with resume conditions in release-plan.yaml. e86s05 cut. Six checks that passed
+      before any work tightened; 22 story verifies that called run-story-verify.sh replaced by their
+      task checks; ADR verify paths fixed to the NNNN-slug.md form.
 metrics:
   story_start: null
   story_end: null
@@ -111,7 +117,7 @@ release:
   ci_verified: true
   last_commit: 2be64ecc
   last_epic: e79-simple-english-skill
-  last_tag: v2.99.1
+  last_tag: v2.99.3
   last_publish: '2026-11-04T01:52:15Z'
 git:
   branch: main

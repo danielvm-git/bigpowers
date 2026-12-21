@@ -98,7 +98,8 @@ function reportResults(results, { tools, root, c }) {
     const icon = r.ok ? c.green('✓') : c.red('✗');
     console.log(`  ${icon} ${r.name} — ${r.ok ? c.dim(r.path) : c.red(r.error)}`);
   }
-  if (tools.includes('cursor') && results.some((r) => r.name === 'Cursor' && r.ok)) {
+  const cursorInstalled = results.some((r) => r.name === 'Cursor' && r.ok);
+  if (tools.includes('cursor') && cursorInstalled) {
     console.log(`  ${c.dim('NOTE: Cursor does not scan ~/.cursor/rules globally — also symlink into each project:')}`);
     console.log(`  ${c.dim('  ln -sfn ' + path.join(root, '.cursor', 'rules') + ' .cursor/rules')}`);
   }

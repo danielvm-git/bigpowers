@@ -1,5 +1,5 @@
 release:
-  version: 2.99.1
+  version: 2.99.3
   codename: Foundation
   status: released
   next_release: Reach
@@ -27,10 +27,68 @@ build_order:
   - e71
   - e76
   - e74
-  - e75
   - e77
   - e78
   - e79
+  - e84
+  - e90
+  - e50
+  - e91
+  - e52
+  - e86
+  - e56
+  - e49
+  - e87
+  - e88
+build_order_notes:
+  date: '2026-12-20'
+  rule: >-
+    WSJF order, except where an epic depends on another or the A/B evidence contradicts the score
+    (TRUE-NORTH_LATEST.md: prove it or delete it). Two old BCP scales are mixed here, so dates are
+    not forecast.
+  e50_before_e91: WSJF tie at 7.0; e50 has less work left.
+  e91_split: >-
+    Build only e91s02 (the ADR) in e91's slot. e91s03 and e91s04 depend on e56, so metadata is not
+    migrated on skills that e56 deletes.
+  e86_e56_promoted: >-
+    Ahead of e57 and e85. The 2026-11-03 A/B run (120 runs, pi-docker, deepseek-v4.1-flash, k=10)
+    had bigpowers at 0.97 pass vs 0.98 vanilla, at 2.0x the cost and 1.7x the lead time
+    (benchmarks/reports/AB-2026-11-03-pi-docker-flash-k10-hard.yaml). e86 adds mechanical checks;
+    e56 cuts the catalog using that data. Tasks were mostly easy, so the result is not final.
+  e86s05_cut: e56 ends the catalog freeze that e86s05 guarded (VALUE-ENGINEERING §9 decision 2).
+parked:
+  - id: e57
+    reason: >-
+      Reorganises internals with no user-facing gain until evals show the core helps (TRUE-NORTH
+      §4).
+    resume_when: e56 has cut the catalog and a rerun of the A/B suite shows a positive delta.
+  - id: e85
+    reason: >-
+      Adds sizing ceremony that has never been measured; cycle-times.yaml had 0 story entries when
+      TRUE-NORTH was written. BCP stays optional.
+    resume_when: The cycle-time ledger holds enough measured stories to calibrate against.
+  - id: e59
+    reason: Depends on e57 and fails the maturity check (VALUE-ENGINEERING §6).
+    resume_when: e57 resumes.
+  - id: e75
+    reason: >-
+      The capsule targets aaditmshah/augment, a 2019 JavaScript library, not the Augment Code agent.
+      TRUE-NORTH also stops new per-tool adapters.
+    resume_when: >-
+      Someone confirms the real target (likely augmentcode/auggie) and that it needs more than
+      AGENTS.md.
+renumbered:
+  note: >-
+    e50 and e52 earlier named other, retired epics (Codex reach / AGENTS.md spine and Integration
+    Registry, merged into e37). Archived epics, ADR-0007, CHANGELOG and git history before
+    2026-12-20 keep that older meaning.
+  map:
+    - from: e92
+      to: e50
+      date: '2026-12-20'
+    - from: e93
+      to: e52
+      date: '2026-12-20'
 done_epics_summary:
   count: 67
   source: >-
@@ -136,13 +194,13 @@ epics:
     bcps: 42
     capsule_dir: epics/e85-count-bcp-13d
     mode: capsule
-    status: scoped
+    status: deferred
     wsjf_rationale: BV 5 + TC 3 + RR 5 / Job 3 ≈ 4.3
     source: Playbook value-engineering pass 2026-10-30 — see specs/VALUE-ENGINEERING-playbook-compat.md
   - id: e86
     title: Hooks Enforce — Turn Prose Nevers into Checks
     wsjf: 4.2
-    bcps: 98
+    bcps: 83
     capsule_dir: epics/e86-hooks-enforce
     mode: capsule
     status: in_progress
@@ -249,11 +307,11 @@ epics:
     source: Research session 2026-07-23. Skills at ~/.zcode/skills/. Plugin-scoped hooks.
   - id: e75
     title: 'Integration: Augment — Unknown Capabilities'
-    wsjf: 3
+    wsjf: 2.3
     bcps: 0
     capsule_dir: epics/e75-integration-augment
     mode: capsule
-    status: scoped
+    status: deferred
     wsjf_rationale: BV 3 + TC 2 + RR 2 / Job 3 ≈ 2.3. Unknown capabilities.
     source: Research session 2026-07-23. Minimal documentation.
   - id: e74
@@ -495,7 +553,7 @@ epics:
     bcps: 0
     capsule_dir: epics/e57-adopt-okf-envelope
     mode: capsule
-    status: scoped
+    status: deferred
     wsjf_rationale: >
       BV 6 (universal envelope per constitution B8) + TC 4 + RR 5 / Job 3 ≈ 5.0. Provisional — zero
       real stories sliced yet, so bcps is 0 (epic.yaml carries a bcps_projected estimate of 8). Only
@@ -527,7 +585,7 @@ epics:
     bcps: 0
     capsule_dir: epics/e59-absorb-fresh-references
     mode: capsule
-    status: scoped
+    status: deferred
     wsjf_rationale: >
       BV 4 + TC 3 + RR 4 / Job 3 ≈ 3.7. Lowest in the sequence — an ongoing maintenance capability,
       not a one-time blocking transformation. Provisional — zero real stories sliced yet, so bcps is
@@ -549,3 +607,62 @@ epics:
     wsjf_rationale: >-
       BV 5 (discoverability + honest sizing) + TC 3 (internal tooling) + RR 4 (OKF/wiki parity) /
       Job 5 ≈ 2.5. Merges former e45 OKF, e49 wiki, e37 BCP Plus.
+  - id: e89
+    title: Host conformance harness — no host-visible warning may pass CI
+    wsjf: 9
+    bcps: 18
+    capsule_dir: epics/e89-host-conformance
+    mode: capsule
+    status: done
+    source_issue: https://github.com/danielvm-git/bigpowers/issues/213
+    wsjf_rationale: >-
+      BV 8 + TC 5 + RR 7 / Job 2 ≈ 10. Four host-integration defects in six months (skills dropped,
+      duplicate commands, MCP crash, collisions) all reached users because no gate executed the
+      host's own rules. The harness is the only thing that stops the regression family.
+  - id: e90
+    title: Single-channel distribution driven by one target manifest
+    wsjf: 8
+    bcps: 12
+    capsule_dir: epics/e90-single-channel-distribution
+    mode: capsule
+    status: in_progress
+    source_issue: https://github.com/danielvm-git/bigpowers/issues/214
+    wsjf_rationale: >-
+      BV 6 + TC 5 + RR 5 / Job 2 ≈ 8. Five channels shipped the same catalog to four places pi scans
+      (80 collisions/start). One manifest is the source of truth for which path each host owns.
+  - id: e91
+    title: Move bigpowers metadata out of the Agent Skills frontmatter contract
+    wsjf: 7
+    bcps: 8
+    capsule_dir: epics/e91-metadata-separation
+    mode: capsule
+    status: in_progress
+    source_issue: https://github.com/danielvm-git/bigpowers/issues/215
+    wsjf_rationale: >-
+      BV 6 + TC 4 + RR 4 / Job 2 ≈ 7. Story tags/model/effort injected into the frontmatter have
+      broken a host parser twice (#108, #173). The spec sanctions `metadata:` for vendor extensions;
+      bigpowers should use it.
+  - id: e50
+    title: bigpowers doctor — self-diagnose host integration defects
+    wsjf: 7
+    bcps: 8
+    capsule_dir: epics/e50-bigpowers-doctor
+    mode: capsule
+    status: in_progress
+    source_issue: https://github.com/danielvm-git/bigpowers/issues/216
+    wsjf_rationale: >-
+      BV 5 + TC 4 + RR 5 / Job 2 ≈ 7. Diagnosing the four startup-warning classes required reading
+      pi's and the adapter's source by hand; users cannot. A read-only doctor makes the checks
+      self-serve.
+  - id: e52
+    title: MCP integration profile — one config source projected per host
+    wsjf: 6
+    bcps: 8
+    capsule_dir: epics/e52-mcp-integration-profile
+    mode: capsule
+    status: in_progress
+    source_issue: https://github.com/danielvm-git/bigpowers/issues/217
+    wsjf_rationale: >-
+      BV 4 + TC 4 + RR 4 / Job 2 ≈ 6. Three MCP config files with three owners and no documented
+      mapping produced blocked servers and ignored settings on every start. One profile projected
+      per host removes the confusion.

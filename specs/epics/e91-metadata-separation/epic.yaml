@@ -1,7 +1,7 @@
 id: e91
 title: "Move bigpowers metadata out of the Agent Skills frontmatter contract"
-status: active
-wsjf: 6.0
+status: in_progress
+wsjf: 7.0
 bcps: 8
 mode: capsule
 wsjf_rationale: >
@@ -9,6 +9,9 @@ wsjf_rationale: >
   frontmatter have broken a host parser twice (#108, #173). The spec sanctions
   `metadata:` for vendor extensions; bigpowers should use it.
 github_issue: 215
+build_note: >-
+  Only e91s02 (the ADR) is built before e56. e91s03 and e91s04 wait for e56, so
+  metadata is not migrated on skills that the catalog reclassification deletes.
 source: >
   GH #215 — machine metadata lives in spec-legal fields only (metadata: block or
   a sidecar), never as HTML comments or bare keys in the frontmatter block.
@@ -35,7 +38,7 @@ stories:
       sidecar skill.meta.yaml) and record it in specs/adr/.
     files:
       - specs/adr/
-    verify: test -f specs/adr/ADR-0008-skill-metadata.md
+    verify: test -f specs/adr/0008-skill-metadata.md
     tags: ["story: e91s02"]
   - id: e91s03
     title: migrate sources + readers to the metadata carrier
@@ -50,7 +53,11 @@ stories:
       - scripts/trace-stories.sh
       - scripts/lib/trace-matrix.py
       - scripts/lib/skill-common.sh
-    verify: bash scripts/trace-stories.sh --strict
+    depends_on: [e91s02, e56]
+    # Tightened 2026-12-20: trace-stories --strict already passed before any work.
+    verify: >-
+      node scripts/validate-skill-yaml.js && ! grep -qE '^(model|effort):' skills/*/SKILL.md
+      && bash scripts/trace-stories.sh --strict
     tags: ["story: e91s03"]
   - id: e91s04
     title: enforce "spec keys + '#' comments only" in the validator
@@ -63,5 +70,9 @@ stories:
       - scripts/validate-skill-yaml.js
       - skills/craft-skill/SKILL.md
       - docs/references/traceability-gate.md
-    verify: bash tests/test-skill-frontmatter-strict.sh
+    depends_on: [e91s03]
+    # Tightened 2026-12-20: the existing strict test already passed before any work.
+    verify: >-
+      grep -q 'R6' scripts/validate-skill-yaml.js && grep -q 'T6' tests/test-skill-frontmatter-strict.sh
+      && bash tests/test-skill-frontmatter-strict.sh
     tags: ["story: e91s04"]

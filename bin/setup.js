@@ -67,7 +67,7 @@ const TOOLS = [
   { id: 'codex', name: 'Codex', globalPath: '~/.codex', localPath: '.codex' },
   { id: 'copilot', name: 'Copilot', globalPath: '~/.copilot', localPath: '.copilot' },
   { id: 'cursor', name: 'Cursor', globalPath: '~/.cursor', localPath: '.cursor' },
-  { id: 'gemini', name: 'Gemini', globalPath: '~/.gemini', localPath: '.gemini' },
+  { id: 'gemini', name: 'Gemini', globalPath: '~/.gemini/extensions/bigpowers', localPath: '.gemini' },
   { id: 'hermes', name: 'Hermes Agent', globalPath: '~/.hermes', localPath: '.hermes' },
   { id: 'mimo', name: 'MiMo Code', globalPath: '~/.mimocode', localPath: '.mimocode' },
   { id: 'kilo', name: 'Kilo', globalPath: '~/.config/kilo', localPath: '.config/kilo' },

@@ -88,7 +88,8 @@ function hasTestFiles(codeFiles) {
     const stem = pyStem(cf);
     return allCodeFiles.some((tf) => {
       const name = path.basename(tf);
-      if (path.dirname(tf) === dir && TEST_PATTERNS.some((p) => p.test(name)) && name.includes(stem)) return true;
+      const sameDirTest = path.dirname(tf) === dir && TEST_PATTERNS.some((p) => p.test(name));
+      if (sameDirTest && name.includes(stem)) return true;
       return ['tests', 'test', '__tests__'].some((t) => tf.includes(path.join(dir, t)) && name.includes(stem));
     });
   });
@@ -126,7 +127,8 @@ for (const dir of capsuleDirs()) {
   if (!fs.existsSync(path.join(dir, 'epic.yaml'))) continue;
   for (const name of tasksIn(dir, /^e.*[0-9]-tasks\.yaml$/)) {
     const sid = /^(e\d+s\d+)/.exec(name)?.[1];
-    if (sid && ['done', 'active'].includes(devStatus[sid] ?? 'backlog') && !taggedFiles.has(sid)) {
+    const orphan = sid && ['done', 'active'].includes(devStatus[sid] ?? 'backlog') && !taggedFiles.has(sid);
+    if (orphan) {
       add({ check: 'epic-orphan', story_id: sid, severity: 'LOW',
         description: `Story ${sid} has capsule tasks but no story tags found in any code file`,
         remediation: `Add \`// story: ${sid}\` tags to implementing files` });

@@ -50,7 +50,9 @@ stories:
   - specs/bands.yaml
   - .github/workflows/test-build-release.yml
   tasks: e88s01-tasks.yaml
-  verify: bash scripts/run-story-verify.sh e88s01
+  verify: >-
+    bash scripts/test-watch-bands.sh
+    && grep -q 'watch-bands.sh' .github/workflows/test-build-release.yml
 - id: e88s02
   title: Weekly deterministic security scan opens BUG specs
   status: todo
@@ -80,7 +82,9 @@ stories:
   - .github/workflows/weekly-security-scan.yml
   - scripts/security-scan-to-bug.sh
   tasks: e88s02-tasks.yaml
-  verify: bash scripts/run-story-verify.sh e88s02
+  verify: >-
+    grep -q 'schedule' .github/workflows/weekly-security-scan.yml
+    && bash scripts/test-security-scan-to-bug.sh
 - id: e88s03
   title: Breaches and weekly scans get a read-only agent diagnosis
   status: todo
@@ -113,4 +117,6 @@ stories:
   - scripts/watch-bands.sh
   - .github/workflows/weekly-security-scan.yml
   tasks: e88s03-tasks.yaml
-  verify: bash scripts/run-story-verify.sh e88s03
+  verify: >-
+    grep -q 'diagnose' specs/bands.yaml && bash scripts/test-watch-bands.sh
+    && grep -q 'security-review' .github/workflows/weekly-security-scan.yml
