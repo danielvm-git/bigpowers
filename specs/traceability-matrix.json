@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T01:16:23.598000+00:00",
+  "generated_at": "2026-12-21T01:25:57.355000+00:00",
   "matrix_version": "1.0",
   "stories": [
     {
@@ -18099,8 +18099,20 @@
       "epic_title": "MCP integration profile \u2014 one config source projected per host",
       "bcp": 0,
       "wsjf": 6.0,
-      "status": "backlog",
+      "status": "done",
       "links": [
+        {
+          "file": "scripts/mcp-smoke.ts",
+          "line": 2,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "scripts/validate-mcp-package.sh",
+          "line": 3,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
         {
           "file": "specs/epics/e52-mcp-integration-profile/epic.yaml",
           "line": 65,
@@ -18186,7 +18198,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 14
+      "link_count": 16
     },
     {
       "id": "e53s01",
@@ -23460,6 +23472,12 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/verifications/e52s04-verify.yaml",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/verifications/e53s01-verify.yaml",
           "line": 0,
           "confidence": "medium",
@@ -23634,7 +23652,7 @@
           "method": "task_reference"
         }
       ],
-      "link_count": 104
+      "link_count": 105
     },
     {
       "id": "e80s02",
@@ -27517,6 +27535,7 @@
       "e52s01",
       "e52s02",
       "e52s03",
+      "e52s04",
       "e53s01",
       "e53s02",
       "e53s03",
@@ -27603,10 +27622,10 @@
       "e91s01",
       "e91s02"
     ],
-    "stale_count": 158,
+    "stale_count": 159,
     "oracle_stats": {
-      "high": 1004,
-      "medium": 3038,
+      "high": 1006,
+      "medium": 3039,
       "low": 118
     }
   }

@@ -1,7 +1,7 @@
 id: e52
 formerly: e93
 title: "MCP integration profile — one config source projected per host"
-status: in_progress
+status: done
 wsjf: 6.0
 bcps: 8
 mode: capsule
@@ -52,7 +52,7 @@ stories:
     tags: ["story: e52s03"]
   - id: e52s04
     title: dual-install smoke test
-    status: todo
+    status: done
     bcps: 2
     description: >
       Prove bigpowers-mcp starts from both an installed package and an OMP plugin;

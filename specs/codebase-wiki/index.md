@@ -1,6 +1,6 @@
 ---
 type: Index
-generated_at: 2026-12-21T01:16:23.624000+00:00
+generated_at: 2026-12-21T01:25:57.379000+00:00
 total_concepts: 194
 ---
 
@@ -104,7 +104,7 @@ Auto-generated OKF bundle from trace-stories.sh.
 | [e52s01](./e52s01.md) | document MCP config ownership + approval path | high | 6 |
 | [e52s02](./e52s02.md) | ADR — MCP config ownership | high | 6 |
 | [e52s03](./e52s03.md) | profile file + per-host projection | high | 8 |
-| [e52s04](./e52s04.md) | dual-install smoke test | high | 14 |
+| [e52s04](./e52s04.md) | dual-install smoke test | high | 16 |
 | [e53s01](./e53s01.md) | Commit the untracked GOLDEN baseline | high | 13 |
 | [e53s02](./e53s02.md) | Build the tombstone-alias mechanism | high | 8 |
 | [e53s03](./e53s03.md) | Gate-trace the compliance-to-GOLDEN hard-gate coupling | high | 66 |
@@ -159,7 +159,7 @@ Auto-generated OKF bundle from trace-stories.sh.
 | [e79s02](./e79s02.md) | Validator script + craft-skill HARD GATE | high | 21 |
 | [e79s03](./e79s03.md) | seed-conventions applies ruleset | high | 20 |
 | [e79s04](./e79s04.md) | stocktake-skills violation scanner | high | 20 |
-| [e80s01](./e80s01.md) | Core verify skills → verify directives | high | 104 |
+| [e80s01](./e80s01.md) | Core verify skills → verify directives | high | 105 |
 | [e80s02](./e80s02.md) | smoke-test and validate-contracts real bodies | high | 33 |
 | [e80s03](./e80s03.md) | develop-tdd RED commit isolation check | high | 10 |
 | [e80s04](./e80s04.md) | generalize-fix phase in validate-fix | high | 33 |

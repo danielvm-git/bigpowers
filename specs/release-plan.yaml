@@ -660,7 +660,7 @@ epics:
     bcps: 8
     capsule_dir: epics/e52-mcp-integration-profile
     mode: capsule
-    status: in_progress
+    status: done
     source_issue: https://github.com/danielvm-git/bigpowers/issues/217
     wsjf_rationale: >-
       BV 4 + TC 4 + RR 4 / Job 2 ≈ 6. Three MCP config files with three owners and no documented

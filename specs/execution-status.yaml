@@ -477,11 +477,11 @@ development_status:
   e50s02: done
   e50s03: done
   e50s04: done
-  e52: in_progress
+  e52: done
   e52s01: done
   e52s02: done
   e52s03: done
-  e52s04: backlog
+  e52s04: done
   generated_at: '2026-07-07T04:00:00Z'
   heuristic_ratio: 0.8
   verdict: PASS
@@ -893,7 +893,7 @@ epics:
     wsjf: 7.0
     total_bcps: 8
   e52:
-    status: in_progress
+    status: done
     title: "MCP integration profile — one config source projected per host"
     wsjf: 6.0
     total_bcps: 8
@@ -4080,7 +4080,7 @@ stories:
     bcps: 3
     epic: e52
   e52s04:
-    status: backlog
+    status: done
     title: "dual-install smoke test"
     bcps: 2
     epic: e52

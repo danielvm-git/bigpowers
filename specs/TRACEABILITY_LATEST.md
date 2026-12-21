@@ -1,16 +1,16 @@
 # Traceability Matrix
 
-**Generated:** 2026-12-21 01:16:23 UTC
+**Generated:** 2026-12-21 01:25:57 UTC
 **Total stories:** 194
 **Tagged stories:** 167
 **Dark stories:** 0
 **Orphan tags:** 144
-**Stale tags:** 158
+**Stale tags:** 159
 
 ## Oracle Stats
 
-- **High** (explicit tag): 1004
-- **Medium** (file heuristic): 3038
+- **High** (explicit tag): 1006
+- **Medium** (file heuristic): 3039
 - **Low** (task reference): 118
 
 ## Story Coverage
@@ -111,7 +111,7 @@
 | e52s01 | document MCP config ownership + approval path | e52 | 0 | 6.0 | done | 6 |
 | e52s02 | ADR — MCP config ownership | e52 | 0 | 6.0 | done | 6 |
 | e52s03 | profile file + per-host projection | e52 | 0 | 6.0 | done | 8 |
-| e52s04 | dual-install smoke test | e52 | 0 | 6.0 | backlog | 14 |
+| e52s04 | dual-install smoke test | e52 | 0 | 6.0 | done | 16 |
 | e53s01 | Commit the untracked GOLDEN baseline | e53 | 1 | 8.0 | done | 13 |
 | e53s02 | Build the tombstone-alias mechanism | e53 | 3 | 8.0 | done | 8 |
 | e53s03 | Gate-trace the compliance-to-GOLDEN hard-gate coupling | e53 | 2 | 8.0 | done | 66 |
@@ -166,7 +166,7 @@
 | e79s02 | Validator script + craft-skill HARD GATE | e79 | 0 | 6.0 | done | 21 |
 | e79s03 | seed-conventions applies ruleset | e79 | 0 | 6.0 | done | 20 |
 | e79s04 | stocktake-skills violation scanner | e79 | 0 | 6.0 | done | 20 |
-| e80s01 | Core verify skills → verify directives | e80 | 0 | 7.5 | done | 104 |
+| e80s01 | Core verify skills → verify directives | e80 | 0 | 7.5 | done | 105 |
 | e80s02 | smoke-test and validate-contracts real bodies | e80 | 0 | 7.5 | done | 33 |
 | e80s03 | develop-tdd RED commit isolation check | e80 | 0 | 7.5 | done | 10 |
 | e80s04 | generalize-fix phase in validate-fix | e80 | 0 | 7.5 | done | 33 |
@@ -434,6 +434,7 @@
 - `e52s01`
 - `e52s02`
 - `e52s03`
+- `e52s04`
 - `e53s01`
 - `e53s02`
 - `e53s03`
