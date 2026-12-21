@@ -7,16 +7,21 @@
 # `ignore` holds only files that scripts/sync-skills.sh regenerates, so CI's drift gate rejects a
 # hand edit. Probed on 2026-12-20: it does NOT regenerate .gemini/extensions/bigpowers/hooks,
 # README.md or website/src/content/docs, so those are not ignored.
+# The globs are exact shapes, not whole trees: a stray file under .cursor/rules or .pi/extensions is not
+# ignored. sync does not delete, so scripts/test-generated-trees-owned.sh checks that every ignored file
+# belongs to a skill (review round 1, PR 275).
 version: 1
 default: high
 
 ignore:
-  - .cursor/rules/**
+  - .cursor/rules/*.mdc
   - .gemini/extensions/bigpowers/skills/**
   - .gemini/extensions/bigpowers/commands/**
   - .gemini/extensions/bigpowers/gemini-extension.json
   - .gemini/extensions/bigpowers/plugin.json
-  - .pi/**
+  - .pi/package.json
+  - .pi/prompts/*.md
+  - .pi/skills/**
   - skills-lock.json
   - SKILL-INDEX.md
   - specs/SKILL-SEARCH-INDEX_LATEST.md
@@ -77,13 +82,20 @@ rules:
       - skills/request-review/**
       - skills/wire-ci/**
       - skills/hook-commits/**
-  # medium: ordinary skills, scripts, tests and the site; generated files CI does not verify
+  # Everything CI or `npm run compliance` runs, and everything those checks read, is high: an agent
+  # that could weaken a gate and merge on the gate's own green run would defeat the tier.
+  - name: gate-code-and-inputs
+    tier: high
+    paths:
+      - scripts/**
+      - tests/**
+      - specs/verifications/features/**
+      - specs/verifications/steps/**
+      - specs/verifications/fixtures/**
+  # medium: ordinary skills and the site; generated files CI does not verify
   - name: skills
     tier: medium
     paths: [skills/**]
-  - name: scripts-and-tests
-    tier: medium
-    paths: [scripts/**, tests/**]
   - name: website
     tier: medium
     paths: [website/**]
