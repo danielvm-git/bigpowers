@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T19:00:14.203000+00:00",
+  "generated_at": "2026-12-21T19:37:36.560000+00:00",
   "matrix_version": "1.0",
   "stories": [
     {
@@ -11922,6 +11922,18 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/bugs/BUG-2026-12-21-squash-adds-ai-coauthor.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/bugs/BUG-2026-12-21-squash-adds-ai-coauthor.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/epics/archive/e26-security-review/e26s07-fix-bug-integration.md",
           "line": 0,
           "confidence": "medium",
@@ -12006,7 +12018,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 324
+      "link_count": 326
     },
     {
       "id": "e48s04",
@@ -13140,6 +13152,12 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/bugs/BUG-2026-12-21-squash-adds-ai-coauthor.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/epics-wiki/e01.okf.md",
           "line": 0,
           "confidence": "medium",
@@ -13818,7 +13836,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 286
+      "link_count": 287
     },
     {
       "id": "e48s06",
@@ -13914,6 +13932,12 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/bugs/BUG-2026-12-21-squash-adds-ai-coauthor.okf.md",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/epics/archive/e39-knowledge-graph/e39s04-okf-skills-wiki.md",
           "line": 0,
           "confidence": "medium",
@@ -13944,7 +13968,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 19
+      "link_count": 20
     },
     {
       "id": "e48s07",
@@ -28452,7 +28476,7 @@
     "stale_count": 159,
     "oracle_stats": {
       "high": 1006,
-      "medium": 3176,
+      "medium": 3180,
       "low": 118
     }
   }

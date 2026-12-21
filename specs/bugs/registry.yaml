@@ -1197,3 +1197,13 @@ bugs:
     approach: "Per ADR-0009: move the tier to metadata.bigpowers-effort and project host values in rendered copies (e91s03)"
     risk_level: "low"
     commit_message: "fix(skills): project host effort values instead of bigpowers tiers"
+  - id: BUG-2026-12-21-squash-adds-ai-coauthor
+    status: fixed
+    severity: medium
+    scope: git-attribution
+    title: "A squash merge adds an AI Co-authored-by trailer to main when the branch commits carry an AI identity"
+    file: bugs/BUG-2026-12-21-squash-adds-ai-coauthor.md
+    files_changed: "tests/test-no-ai-coauthors.sh"
+    approach: "Fail the no-ai-coauthors gate on the branch when any commit's author or committer is an AI identity, so the trailer can't be produced at merge time"
+    risk_level: "low"
+    commit_message: "fix(tests): fail on AI-authored commits before squash merge"
