@@ -106,6 +106,12 @@ for f in docs/CLAUDE.md specs/AGENTS.md website/CLAUDE.md .gemini/extensions/big
   website/package.json website/package-lock.json; do
   expect_tier "an agent instruction or supply-chain file is high: $f" high "$f"$'\n'
 done
+# Review round 3: a gate's waiver list, more instruction files, and the pi and agents trees.
+for f in specs/verifications/waivers.yaml CLAUDE.local.md docs/CLAUDE.local.md .pi/SYSTEM.md .pi/APPEND_SYSTEM.md \
+  .agents/skills/x/SKILL.md .pi/skills/evil.md; do
+  expect_tier "a gate input or agent instruction file is high: $f" high "$f"$'\n'
+done
+expect_tier "a generated pi skill is still ignored" low $'.pi/skills/plan-work/SKILL.md\n'
 expect_tier "a generated Gemini prompt is still ignored" low $'.gemini/extensions/bigpowers/commands/prompts/plan-work.md\n'
 expect_tier "a generated Gemini skill is still ignored" low $'.gemini/extensions/bigpowers/skills/plan-work/SKILL.md\n'
 

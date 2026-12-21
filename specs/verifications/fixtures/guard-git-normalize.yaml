@@ -611,3 +611,169 @@ cases:
   - command: "git push origin feat/main-fix"
     verdict: allow
     why: "round 2: a branch name that contains main"
+  # --- review round 3 (PR 275) ----------------------------------------------
+  - command: "g''h pr merge 1"
+    verdict: block
+    why: "round 3: empty quotes split gh (hooks fast path)"
+  - command: "\"g\"h pr merge 1"
+    verdict: block
+    why: "round 3: a quoted letter splits gh"
+  - command: "g\"h\" pr merge 1"
+    verdict: block
+    why: "round 3: a quoted letter ends gh"
+  - command: "gi''t reset --hard"
+    verdict: block
+    why: "round 3: empty quotes split git"
+  - command: "GH pr merge 1 --squash"
+    verdict: block
+    why: "round 3: a case-insensitive file system runs GH as gh"
+  - command: "Gh pr merge 1"
+    verdict: block
+    why: "round 3: mixed case gh"
+  - command: "GIT reset --hard"
+    verdict: block
+    why: "round 3: upper case git"
+  - command: "Git push --force origin feat/x"
+    verdict: block
+    why: "round 3: mixed case git"
+  - command: "/opt/homebrew/bin/g[h] pr merge 1"
+    verdict: block
+    why: "round 3: a glob that matches gh"
+  - command: "git reset --har HEAD"
+    verdict: block
+    why: "round 3: git accepts a unique prefix of --hard"
+  - command: "git clean --forc -d"
+    verdict: block
+    why: "round 3: a prefix of --force"
+  - command: "git checkout --forc main"
+    verdict: block
+    why: "round 3: a prefix of --force on checkout"
+  - command: "git switch --discard main"
+    verdict: block
+    why: "round 3: a prefix of --discard-changes"
+  - command: "git branch --del --forc feat/y"
+    verdict: block
+    why: "round 3: prefixes of --delete and --force"
+  - command: "git push --mirro origin"
+    verdict: block
+    why: "round 3: a prefix of --mirror"
+  - command: "{gh,} pr merge 1"
+    verdict: block
+    why: "round 3: bash drops the empty brace word"
+  - command: "git push origin HEAD:heads/main"
+    verdict: block
+    why: "round 3: git resolves heads/main to refs/heads/main"
+  - command: "git push --all origin"
+    verdict: block
+    why: "round 3: --all pushes main too"
+  - command: "git push origin 'refs/heads/*:refs/heads/*'"
+    verdict: block
+    why: "round 3: a glob refspec covers main"
+  - command: "echo 'gh pr merge 1' | sudo bash"
+    verdict: block
+    why: "round 3: a wrapper before the piped shell"
+  - command: "echo 'gh pr merge 1' | env bash"
+    verdict: block
+    why: "round 3: env before the piped shell"
+  - command: "echo 'gh pr merge 1' | timeout 60 bash"
+    verdict: block
+    why: "round 3: timeout before the piped shell"
+  - command: "printf 'gh pr merge 1' | xargs -0 bash -c"
+    verdict: block
+    why: "round 3: bash -c reads its payload from xargs"
+  - command: "bash <(echo 'gh pr merge 1')"
+    verdict: block
+    why: "round 3: a shell reading a process substitution"
+  - command: "bash < <(echo 'gh pr merge 1')"
+    verdict: block
+    why: "round 3: a shell redirected from a process substitution"
+  - command: "env -vS 'gh pr merge 1'"
+    verdict: block
+    why: "round 3: -S in a group of env flags"
+  - command: "pwsh -c 'gh pr merge 1'"
+    verdict: block
+    why: "round 3: PowerShell runs a command string"
+  - command: "watch -n1 'gh pr merge 1'"
+    verdict: block
+    why: "round 3: watch runs a command string"
+  - command: "su me -c 'gh pr merge 1'"
+    verdict: block
+    why: "round 3: su -c"
+  - command: "flock /tmp/l -c 'gh pr merge 1'"
+    verdict: block
+    why: "round 3: flock -c"
+  - command: "tmux new-session -d 'gh pr merge 1'"
+    verdict: block
+    why: "round 3: tmux runs a command string"
+  - command: "ssh localhost 'gh pr merge 1'"
+    verdict: block
+    why: "round 3: ssh runs a command string"
+  - command: "echo hi # it's\ngh pr merge 1 # '"
+    verdict: block
+    why: "round 3: an apostrophe in a comment opens no quote"
+  - command: "echo hi # it's\ngit push -f origin feat/x # '"
+    verdict: block
+    why: "round 3: the same with a force push"
+  - command: "cat <<'E' >/dev/null\n'\nE\ngh pr merge 1 #'"
+    verdict: block
+    why: "round 3: a quote in a heredoc body opens no quote"
+  - command: "echo hi # gh pr merge 1"
+    verdict: allow
+    why: "round 3: a comment does not run"
+  - command: "$'\\u0067h' pr merge 1"
+    verdict: block
+    why: "round 3: a \\u escape spells gh"
+  - command: "gh pr $'\\u006derge' 1"
+    verdict: block
+    why: "round 3: a \\u escape spells merge"
+  - command: "$'\\U00000067'it push -f origin feat/x"
+    verdict: block
+    why: "round 3: a \\U escape spells git"
+  - command: "GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=alias.m GIT_CONFIG_VALUE_0='!gh pr merge 1' git m"
+    verdict: block
+    why: "round 3: an alias from the environment"
+  - command: "GIT_CONFIG_PARAMETERS=\"'alias.m=!gh pr merge 1'\" git m"
+    verdict: block
+    why: "round 3: an alias from GIT_CONFIG_PARAMETERS"
+  - command: "git -c remote.origin.push=HEAD:main push origin"
+    verdict: block
+    why: "round 3: a push refspec from -c"
+  - command: "git -c remote.origin.push=+HEAD:refs/heads/main push origin"
+    verdict: block
+    why: "round 3: a forced push refspec from -c"
+  - command: "git -c remote.origin.mirror=true push origin"
+    verdict: block
+    why: "round 3: mirror from -c"
+  - command: "git config remote.origin.push HEAD:main"
+    verdict: block
+    why: "round 3: storing a push refspec"
+  - command: "git config push.autoSetupRemote true"
+    verdict: allow
+    why: "round 3: an ordinary push setting"
+  - command: "git push origin HEAD"
+    verdict: block
+    branch: main
+    why: "round 3: HEAD is main on main"
+  - command: "git push origin @"
+    verdict: block
+    branch: main
+    why: "round 3: @ is main on main"
+  - command: "git -C . commit -m \"fix: x\""
+    verdict: block
+    branch: main
+    why: "round 3: a commit on main behind -C"
+  - command: "git push origin HEAD"
+    verdict: allow
+    why: "round 3: HEAD is the feature branch"
+  - command: "git log main; git push origin feat/x"
+    verdict: allow
+    why: "round 3: main in an earlier command is not the push target"
+  - command: "git restore --staged ."
+    verdict: allow
+    why: "round 3: unstaging everything keeps the work"
+  - command: "ls *.md && echo {a,b}"
+    verdict: allow
+    why: "round 3: globs and braces in ordinary commands"
+  - command: "git log --format='%H %s' -3"
+    verdict: allow
+    why: "round 3: quotes in an ordinary git command"

@@ -248,6 +248,11 @@ expect "a changed classifier in the working tree hands the PR to the human" 3 no
 expect_out "the handoff says the engine differs from the base" "engine"
 ( cd "$SELF" && git checkout -q -- scripts/lib/classify-pr-risk.js )
 
+# Every file the merge scripts source must be in the engine list, or a changed copy judges itself.
+for f in $(cd "$REPO_ROOT/scripts" && /usr/bin/grep -hoE 'lib/[A-Za-z0-9_.-]+\.sh' merge-pr.sh land-branch.sh lib/land-branch-push.sh | sort -u); do
+  if /usr/bin/grep -q "scripts/$f$" "$REPO_ROOT/scripts/lib/land-risk-engine.sh"; then ok "the engine list holds scripts/$f"; else bad "the engine list holds scripts/$f" "missing from RISK_ENGINE_FILES"; fi
+done
+
 echo "-- fail closed"
 printf '{"baseRefName":"nobranch","headRefOid":"%s","state":"OPEN","isDraft":false,"url":"u"}\n' "$SHA" > "$FX/view-11.json"
 printf '{"f":"docs/x.md","p":null}\n' > "$FX/files-11.jsonl"; seq_checks 11 pass
