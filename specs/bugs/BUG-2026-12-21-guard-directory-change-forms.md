@@ -1,10 +1,10 @@
 ---
 bug_id: BUG-2026-12-21-guard-directory-change-forms
-status: open
+status: fixed
 severity: medium
 scope: guard-git hook
 title: "Only the plain `cd dir` form moves the protected-branch rules to another repository"
-files_changed: "(none yet)"
+files_changed: "scripts/lib/git-argv.js, extensions/omp-hooks.ts, scripts/test-guard-git-normalize.js, specs/verifications/fixtures/guard-git-normalize.yaml, docs/references/merge-by-risk.md"
 approach: "Read cd options, pushd, builtin/command, compound-command keywords, GIT_DIR and --git-dir in gitInvocations; fail closed on unresolved targets"
 risk_level: medium
 commit_message: "fix(hooks): follow every literal directory change of a git command"
@@ -24,5 +24,11 @@ commit_message: "fix(hooks): follow every literal directory change of a git comm
 
 ## Acceptance Criteria
 
-- [ ] Each reproduction above has a row in `specs/verifications/fixtures/guard-git-normalize.yaml` (or a test) that fails before the fix
-- [ ] The shell hook, the pi fallback hook and the TS guard agree on the new rows
+- [x] Each reproduction above has a row in `specs/verifications/fixtures/guard-git-normalize.yaml` (or a test) that fails before the fix
+- [x] The shell hook, the pi fallback hook and the TS guard agree on the new rows
+
+## Fix
+
+The same walk follows `cd` with its options, `cd -`, `pushd`, `popd`, `builtin`/`command cd`, compound commands and functions, `GIT_DIR` (a prefix, `env`, `export`) and `--git-dir`. A subshell, a pipeline part, a background list and a child shell restore the directory. A target built at run time or a directory that is no repository yet blocks a commit or push that depends on its branch; `cd "$(git rev-parse --show-toplevel)"` and `$HOME` are resolved.
+
+The walk was compared with bash on 6000 generated scripts (a stub `git` logged the branch of every commit and push) and allowed none that reached main. An earlier run found one drift, a background switch that ends after later commands ran; it is listed in the known limits.

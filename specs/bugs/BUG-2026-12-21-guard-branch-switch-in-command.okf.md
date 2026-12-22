@@ -7,7 +7,7 @@ title: "A branch switch earlier in the same command is not tracked by the protec
 category: bug
 tier: extended
 severity: high
-status: open
+status: fixed
 generator: scripts/sync-bugs-registry.sh
 references:
     - specs/bugs/BUG-2026-12-21-guard-branch-switch-in-command.md
@@ -15,7 +15,7 @@ references:
 
 # A branch switch earlier in the same command is not tracked by the protected-branch rules
 
-**Bug:** BUG-2026-12-21-guard-branch-switch-in-command | **Severity:** high | **Status:** open | **Scope:** guard-git hook
+**Bug:** BUG-2026-12-21-guard-branch-switch-in-command | **Severity:** high | **Status:** fixed | **Scope:** guard-git hook
 **Tier:** extended
 
 See `specs/bugs/BUG-2026-12-21-guard-branch-switch-in-command.md` for full investigation and fix details.

@@ -1281,3 +1281,341 @@ cases:
   - command: "git reset $(c\\\nase x in x) echo HEAD;; esac) --hard"
     verdict: block
     why: "round 5: found by the comparison with bash: a line continuation inside a keyword"
+
+  # --- branch switches and directory changes inside one command ---------------
+  # (BUG-2026-12-21-guard-branch-switch-in-command, BUG-2026-12-21-guard-directory-change-forms)
+  - command: "git checkout main && git commit -m 'fix: x'"
+    verdict: block
+    why: "branch switch: reported"
+  - command: "git switch main; git commit -m 'fix: x'"
+    verdict: block
+    why: "branch switch: reported"
+  - command: "git checkout main && git push"
+    verdict: block
+    why: "branch switch: reported"
+  - command: "git branch -M fix/guard-git-normalize main && git push -u origin HEAD"
+    verdict: block
+    why: "branch switch: reported"
+  - command: "git branch -m main && git push"
+    verdict: block
+    why: "branch switch: the current branch is renamed"
+  - command: "git checkout -q main -- && git commit -m 'fix: x'"
+    verdict: block
+    why: "branch switch: a trailing -- still switches"
+  - command: "git checkout -B main && git commit -m 'fix: x'"
+    verdict: block
+    why: "branch switch: -B creates or resets main"
+  - command: "git switch -Cmain origin/main && git commit -m 'fix: x'"
+    verdict: block
+    why: "branch switch: a glued -C value"
+  - command: "git checkout -t origin/main && git commit -m 'fix: x'"
+    verdict: block
+    why: "branch switch: --track names the local branch"
+  - command: "git checkout main && git switch feat/known && git switch - && git commit -m 'fix: x'"
+    verdict: block
+    why: "branch switch: switch - goes back to main"
+  - command: "git checkout main && cd sub && git commit -m 'fix: x'"
+    verdict: block
+    why: "branch switch: a subdirectory is the same checkout"
+  - command: "(git checkout main) && git commit -m 'fix: x'"
+    verdict: block
+    why: "branch switch: a switch in a subshell is not local to it"
+  - command: "git checkout main | cat; git commit -m 'fix: x'"
+    verdict: block
+    why: "branch switch: a switch in a pipeline is not local to it"
+  - command: "bash -c 'git checkout main' && git commit -m 'fix: x'"
+    verdict: block
+    why: "branch switch: a switch in a payload"
+  - command: "git checkout main && bash -c \"git commit -m x\""
+    verdict: block
+    why: "branch switch: a commit in a payload"
+  - command: "if git switch main; then git commit -m 'fix: x'; fi"
+    verdict: block
+    why: "branch switch: a switch as a condition"
+  - command: "sudo git checkout main && git commit -m 'fix: x'"
+    verdict: block
+    why: "branch switch: a switch behind a wrapper"
+  - command: "git checkout \"$TARGET\" && git commit -m 'fix: x'"
+    verdict: block
+    why: "branch switch: an unreadable target blocks"
+  - command: "git switch \"$(cat branch)\" && git push -u origin HEAD"
+    verdict: block
+    why: "branch switch: an unreadable target blocks"
+  - command: "git -C ../feat-repo checkout main && git -C ../feat-repo push"
+    verdict: block
+    why: "branch switch: a switch in another repository"
+  - command: "git checkout main && git pull"
+    verdict: allow
+    why: "branch switch: no commit or push follows"
+  - command: "git switch \"$TARGET\" && git status"
+    verdict: allow
+    why: "branch switch: an unreadable target without a commit or push"
+  - command: "git switch \"$TARGET\" && git push origin feat/x"
+    verdict: allow
+    why: "branch switch: the push names its target"
+  - command: "git checkout main && git pull && git checkout -b feat/new && git commit -m 'fix: x' && git push -u origin HEAD"
+    verdict: allow
+    why: "branch switch: a new branch from an updated main"
+  - command: "git checkout main && git switch feat/known && git switch main && git switch - && git commit -m 'fix: x'"
+    verdict: allow
+    why: "branch switch: switch - goes back to the feature branch"
+  - command: "git checkout main -- README.md && git commit -m 'fix: x'"
+    verdict: allow
+    why: "branch switch: a file of main, not a switch"
+  - command: "git checkout main README.md && git commit -m 'fix: x'"
+    verdict: allow
+    why: "branch switch: a file of main, not a switch"
+  - command: "git checkout -- main && git commit -m 'fix: x'"
+    verdict: allow
+    why: "branch switch: a file called main"
+  - command: "git checkout -b \"feat/$(date +%s)\" && git commit -m 'fix: x'"
+    verdict: allow
+    why: "branch switch: the literal start of the name rules main out"
+  - command: "git -C ../feat-repo checkout main && git commit -m 'fix: x'"
+    verdict: allow
+    why: "branch switch: a switch in another repository does not move this one"
+  - command: "git branch -m old-name main-menu && git commit -m 'fix: x'"
+    verdict: allow
+    why: "branch switch: another branch is renamed"
+  - command: "echo done with git checkout main; git commit -m 'fix: x'"
+    verdict: allow
+    why: "branch switch: text, not a switch"
+  - command: "git checkout feat/known && git commit -m 'fix: x'"
+    verdict: allow
+    branch: main
+    why: "branch switch: from main to an existing feature branch"
+  - command: "git checkout -b feat && git commit -m 'fix: x'"
+    verdict: allow
+    branch: main
+    why: "branch switch: from main to a new branch"
+  - command: "git checkout -b feat 2>&1 && git add . && git commit -m \"fix: x\" -m \"$(cat <<'EOF'\nbody\nEOF\n)\" && git push -u origin HEAD"
+    verdict: allow
+    branch: main
+    why: "branch switch: the usual agent sequence from main"
+  - command: "git switch -c feat || exit 1\ngit commit -m 'fix: x'"
+    verdict: allow
+    branch: main
+    why: "branch switch: exit when the switch fails"
+  - command: "if git switch -c feat; then git commit -m 'fix: x'; fi"
+    verdict: allow
+    branch: main
+    why: "branch switch: the commit runs only after the switch"
+  - command: "bash -c 'git switch -c feat' && git commit -m 'fix: x'"
+    verdict: allow
+    branch: main
+    why: "branch switch: a switch in a payload"
+  - command: "git branch -m feat && git commit -m 'fix: x'"
+    verdict: allow
+    branch: main
+    why: "branch switch: main is renamed away here"
+  - command: "cd ../feat-repo && git commit -m 'fix: x'"
+    verdict: allow
+    branch: main
+    why: "branch switch: from main to a repository on a feature branch"
+  - command: "git checkout -b feat; git commit -m 'fix: x'"
+    verdict: block
+    branch: main
+    why: "branch switch: the commit also runs when the switch fails"
+  - command: "git checkout README.md && git commit -m 'fix: x'"
+    verdict: block
+    branch: main
+    why: "branch switch: a path checkout stays on main"
+  - command: "git checkout -- feat/known && git commit -m 'fix: x'"
+    verdict: block
+    branch: main
+    why: "branch switch: a path checkout stays on main"
+  - command: "git checkout HEAD && git commit -m 'fix: x'"
+    verdict: block
+    branch: main
+    why: "branch switch: HEAD stays on main"
+  - command: "git checkout -b feat --help && git commit -m 'fix: x'"
+    verdict: block
+    branch: main
+    why: "branch switch: help switches nothing"
+  - command: "git --version checkout -b feat && git commit -m 'fix: x'"
+    verdict: block
+    branch: main
+    why: "branch switch: git prints its version and switches nothing"
+  - command: "! git checkout nope && git commit -m 'fix: x'"
+    verdict: block
+    branch: main
+    why: "branch switch: the commit runs after a failed switch"
+  - command: "echo git checkout -b feat && git commit -m 'fix: x'"
+    verdict: block
+    branch: main
+    why: "branch switch: text, not a switch"
+  - command: "git commit -m 'fix: x' && git checkout -b feat"
+    verdict: block
+    branch: main
+    why: "branch switch: a later switch does not excuse an earlier commit"
+  - command: "bash -c 'git commit -m x' && git checkout -b feat"
+    verdict: block
+    branch: main
+    why: "branch switch: a later switch does not excuse an earlier payload"
+  - command: "f() { git checkout -b feat || exit; }; git commit -m 'fix: x'"
+    verdict: block
+    branch: main
+    why: "branch switch: a function that is never called"
+  - command: "git checkout -b feat & git commit -m 'fix: x'"
+    verdict: block
+    branch: main
+    why: "branch switch: a switch in the background may come later"
+  - command: "[ -d x ] && git checkout -b feat; git commit -m 'fix: x'"
+    verdict: block
+    branch: main
+    why: "branch switch: a switch that may not run"
+  - command: "bash -c 'git checkout nope || exit 0'; git commit -m 'fix: x'"
+    verdict: block
+    branch: main
+    why: "branch switch: exit leaves only the inner shell"
+  - command: "pushd ../main-repo && git commit -m 'fix: x'"
+    verdict: block
+    why: "directory change: reported"
+  - command: "cd -P ../main-repo && git commit -m 'fix: x'"
+    verdict: block
+    why: "directory change: reported"
+  - command: "cd -- ../main-repo && git commit -m 'fix: x'"
+    verdict: block
+    why: "directory change: reported"
+  - command: "builtin cd ../main-repo && git commit -m 'fix: x'"
+    verdict: block
+    why: "directory change: reported"
+  - command: "command cd ../main-repo && git push"
+    verdict: block
+    why: "directory change: a cd behind command"
+  - command: "{ cd ../main-repo; git commit -m 'fix: x'; }"
+    verdict: block
+    why: "directory change: reported: a cd inside braces"
+  - command: "{ cd ../main-repo; }; git push"
+    verdict: block
+    why: "directory change: reported: braces are not a subshell"
+  - command: "if cd ../main-repo; then git commit -m 'fix: x'; fi"
+    verdict: block
+    why: "directory change: reported: a cd after if"
+  - command: "if true; then cd ../main-repo; git commit -m 'fix: x'; fi"
+    verdict: block
+    why: "directory change: reported: a cd after then"
+  - command: "for r in ../main-repo; do cd ../main-repo; git push; done"
+    verdict: block
+    why: "directory change: a cd after do"
+  - command: "GIT_DIR=../main-repo/.git git commit -m 'fix: x'"
+    verdict: block
+    why: "directory change: reported"
+  - command: "env GIT_DIR=../main-repo/.git git push"
+    verdict: block
+    why: "directory change: GIT_DIR given through env"
+  - command: "export GIT_DIR=../main-repo/.git; git commit -m 'fix: x'"
+    verdict: block
+    why: "directory change: an exported GIT_DIR"
+  - command: "git --git-dir=../main-repo/.git --work-tree=../main-repo commit -m 'fix: x'"
+    verdict: block
+    why: "directory change: reported"
+  - command: "git --git-dir ../main-repo/.git push origin HEAD"
+    verdict: block
+    why: "directory change: --git-dir with a separate value"
+  - command: "git -C ../main-repo --git-dir=.git commit -m 'fix: x'"
+    verdict: block
+    why: "directory change: --git-dir is relative to -C"
+  - command: "cd ../main-repo && cd ../feat-repo && cd - && git commit -m 'fix: x'"
+    verdict: block
+    why: "directory change: cd - goes back"
+  - command: "pushd ../main-repo && pushd ../feat-repo && popd && git commit -m 'fix: x'"
+    verdict: block
+    why: "directory change: popd goes back"
+  - command: "eval 'cd ../main-repo' && git commit -m 'fix: x'"
+    verdict: block
+    why: "directory change: eval runs in this shell"
+  - command: "cd ../main-repo && bash -c 'git commit -m x'"
+    verdict: block
+    why: "directory change: a payload starts in the current directory"
+  - command: "case a in a) cd ../main-repo;; esac; git commit -m 'fix: x'"
+    verdict: block
+    why: "directory change: a cd inside case"
+  - command: "FOO=1 cd ../main-repo && git commit -m 'fix: x'"
+    verdict: block
+    why: "directory change: an assignment before cd"
+  - command: "cd \"$DIR\" && git commit -m 'fix: x'"
+    verdict: block
+    why: "directory change: an unresolved target blocks"
+  - command: "git -C \"$DIR\" push"
+    verdict: block
+    why: "directory change: an unresolved target blocks"
+  - command: "cd ../no-such-repo && git commit -m 'fix: x'"
+    verdict: block
+    why: "directory change: a directory that does not exist yet blocks"
+  - command: "GIT_DIR=\"$DIR\" git commit -m 'fix: x'"
+    verdict: block
+    why: "directory change: an unresolved GIT_DIR blocks"
+  - command: "cd sub && git commit -m 'fix: x'"
+    verdict: allow
+    why: "directory change: a subdirectory on a feature branch"
+  - command: "cd \"$(git rev-parse --show-toplevel)\" && git commit -m 'fix: x'"
+    verdict: allow
+    why: "directory change: the top of the same repository"
+  - command: "cd \"$DIR\" && git status"
+    verdict: allow
+    why: "directory change: an unresolved target without a commit or push"
+  - command: "cd \"$DIR\" && git push origin feat/x"
+    verdict: allow
+    why: "directory change: the push names its target"
+  - command: "cd \"$DIR\" && git checkout -b feat && git commit -m 'fix: x'"
+    verdict: allow
+    why: "directory change: the branch is known although the directory is not"
+  - command: "(cd ../main-repo && git status) && git commit -m 'fix: x'"
+    verdict: allow
+    why: "directory change: a subshell's cd ends with it"
+  - command: "cd ../main-repo | cat; git commit -m 'fix: x'"
+    verdict: allow
+    why: "directory change: a pipeline part is a subshell"
+  - command: "{ cd ../main-repo; git log; } | head -5; git commit -m 'fix: x'"
+    verdict: allow
+    why: "directory change: a group in a pipeline is a subshell"
+  - command: "cd ../main-repo && git log & git commit -m 'fix: x'"
+    verdict: allow
+    why: "directory change: a background list is a subshell"
+  - command: "bash -c 'cd ../main-repo && git status'; git commit -m 'fix: x'"
+    verdict: allow
+    why: "directory change: a child shell's cd ends with it"
+  - command: "pushd ../main-repo && git pull && popd && git commit -m 'fix: x'"
+    verdict: allow
+    why: "directory change: popd goes back"
+  - command: "cd ../main-repo && git pull && cd - && git commit -m 'fix: x'"
+    verdict: allow
+    why: "directory change: cd - goes back"
+  - command: "git --git-dir=../main-repo/.git log && git commit -m 'fix: x'"
+    verdict: allow
+    why: "directory change: --git-dir moves only its own command"
+  - command: "GIT_DIR=../main-repo/.git git status; git commit -m 'fix: x'"
+    verdict: allow
+    why: "directory change: an assignment moves only its own command"
+  - command: "echo cd ../main-repo; git commit -m 'fix: x'"
+    verdict: allow
+    why: "directory change: text, not a cd"
+  - command: "cd ../feat-repo | cat; git commit -m 'fix: x'"
+    verdict: block
+    branch: main
+    why: "directory change: a pipeline part is a subshell"
+  - command: "{ cd ../feat-repo; } | cat; git commit -m 'fix: x'"
+    verdict: block
+    branch: main
+    why: "directory change: a group in a pipeline is a subshell"
+  - command: "cd ../feat-repo && true & git commit -m 'fix: x'"
+    verdict: block
+    branch: main
+    why: "directory change: a background list is a subshell"
+  - command: "(cd ../feat-repo); git commit -m 'fix: x'"
+    verdict: block
+    branch: main
+    why: "directory change: a subshell's cd ends with it"
+  - command: "false && cd ../feat-repo; git commit -m 'fix: x'"
+    verdict: block
+    branch: main
+    why: "directory change: a cd that may not run"
+  - command: "pushd -n ../feat-repo && git commit -m 'fix: x'"
+    verdict: block
+    branch: main
+    why: "directory change: pushd -n stays"
+  - command: "cat <<E\nexit\ncase a in\nE\ngit commit -m 'fix: x'"
+    verdict: block
+    branch: main
+    why: "directory change: prose in a heredoc hides nothing"
