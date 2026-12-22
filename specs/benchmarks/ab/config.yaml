@@ -1,0 +1,52 @@
+# story: e58s01 e58s04 e58s06 e58s07
+# A/B eval config — read by scripts/run-ab-eval.sh. Arms and adapters are data:
+# another arm or harness is one entry here, not new code.
+#
+# Commands run with bash inside the temp workdir. Variables available:
+#   $AB_PROMPT   task prompt        $AB_MODEL  --model value (may be empty)
+#   $AB_WORKDIR  temp workdir       $AB_BP_ROOT  this bigpowers checkout
+#   $AB_SKILLS   comma list from --skills-file (arm setup only)
+k: 3
+default_adapter: pi-docker
+
+arms:
+  vanilla:
+    setup: "true"
+  bigpowers:
+    # Every skill, scripts/, specs/ folders and the CLAUDE.md/AGENTS.md seed in
+    # arms/bigpowers/. Record any change to the seed: it is part of the result.
+    setup: AB_BP_SKILLS=all bash "$AB_BP_ROOT/scripts/lib/ab-arm-bigpowers.sh"
+  bp-subset:
+    # The same seed and scripts with only the skills listed in --skills-file: the cut-catalog
+    # arm for epic e56. Lists live in skill-sets/.
+    needs_skills_file: true
+    setup: AB_BP_SKILLS="$AB_SKILLS" bash "$AB_BP_ROOT/scripts/lib/ab-arm-bigpowers.sh"
+  bp-seed:
+    # The seed instructions alone, no skills and no scripts: the floor any catalog must beat.
+    setup: AB_BP_SKILLS=none bash "$AB_BP_ROOT/scripts/lib/ab-arm-bigpowers.sh"
+
+adapters:
+  pi-docker:
+    # pi inside a fresh bp-ab-agent container per run (e58s07). The container mounts only the
+    # run's workdir and $AB_HOME (which gets just a copy of your pi auth.json), runs on the
+    # internal network with no route to the internet, and reaches only opencode.ai through the
+    # allowlisting proxy. CPU, memory and process limits apply, and an in-container `timeout`
+    # stops the agent $AB_TIMEOUT seconds in, before the runner's own timeout. Build and start the
+    # sandbox once with `bash scripts/ab-sandbox.sh up`.
+    command: >-
+      mkdir -p "$AB_HOME/.pi/agent" &&
+      install -m 600 "${AB_PI_AUTH:-$HOME/.pi/agent/auth.json}" "$AB_HOME/.pi/agent/auth.json" &&
+      docker run --rm --network "${AB_SANDBOX_NET:-bp-ab-internal}"
+      --cpus "${AB_CPUS:-2}" --memory "${AB_MEMORY:-4g}" --pids-limit "${AB_PIDS:-512}"
+      -e HOME=/home/node -e PI_CODING_AGENT_DIR=/home/node/.pi/agent
+      -v "$AB_WORKDIR:/work" -v "$AB_HOME:/home/node" -w /work
+      "${AB_IMAGE:-bp-ab-agent:pi-1.5.0}"
+      timeout "$AB_TIMEOUT" pi -p --mode json --approve --no-session --no-mcp --offline
+      --model "$AB_MODEL" "$AB_PROMPT"
+    # Grading runs agent-written code, so it gets its own container with no network at all. The
+    # in-container timeout ends before the runner's 300 s one, so a hung grade leaves nothing behind.
+    grade_wrapper: >-
+      docker run --rm --network none -v "$AB_WORKDIR:/work" -w /work
+      "${AB_IMAGE:-bp-ab-agent:pi-1.5.0}" timeout 280 bash -c "$AB_CMD"
+    parser: pi-json
+    default_model: opencode-go/deepseek-v4.1-flash

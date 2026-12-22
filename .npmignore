@@ -37,3 +37,9 @@ scripts/check-host-commands.sh
 scripts/mcp-smoke.ts
 scripts/omp-guard-probe.ts
 scripts/omp-smoke.ts
+# A/B eval harness (e58): maintainers run it from a clone; it needs Python and Docker.
+scripts/run-ab-eval.sh
+scripts/ab-sandbox.sh
+scripts/lib/ab-*
+scripts/lib/ab_*
+__pycache__/

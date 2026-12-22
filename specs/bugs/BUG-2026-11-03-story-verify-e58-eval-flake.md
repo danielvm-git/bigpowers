@@ -1,13 +1,13 @@
 ---
 bug_id: BUG-2026-11-03-story-verify-e58-eval-flake
-status: resolved
+status: fixed
 severity: high
 scope: ci / story-verify
 title: "story-verify goes red on main for e58s01/e58s02/e58s03 on an intermittent failure inside test_ab_eval.py that does not reproduce locally"
-files_changed: "scripts/run-story-verify.sh"
-approach: "Gate now prints a 'detail:' line naming the failing test so the next occurrence is diagnosable; root cause unknown after ~280 reproduction attempts, so it is logged rather than papered over"
+files_changed: "scripts/run-story-verify.sh, specs/benchmarks/ab/tasks/ab-07-retry-backoff/, specs/benchmarks/ab/tasks/ab-04-rate-limiter-window/, tests/test_ab_tasks.py, tests/fixtures/ab-hostile-clock.mjs"
+approach: "ab-07 failed a right solution when two timers read 299 ms instead of 300. Task grades now leave slack below, judge upper bounds on the fastest of five attempts or freeze Date, and a hostile-clock test replays the flake every time"
 risk_level: low
-commit_message: "fix(scripts): name the failing test when story verify goes red"
+commit_message: "fix(benchmarks): make A/B task grades independent of machine load"
 ---
 
 # BUG-2026-11-03: intermittent story-verify red on the e58 eval suite
@@ -77,3 +77,23 @@ shipping (2026-11-03) and the deletion, no failing `main` run named an e58 story
 `Test Build Release` on `main` since then failed on `prod-dependency-audit` or `no-ai-coauthors`.
 Root cause stays unknown; there is nothing left to reproduce. The `detail:` line in
 `scripts/run-story-verify.sh` stays, since it helps any future flake.
+
+## Root cause found (2026-12-22)
+
+The harness came back, so the hunt was reopened. The flake was in `TestStarterTasks`, the class ruled
+out above after 12 runs per task, which was too few to see it.
+
+- **Cause:** the visible test of `ab-07-retry-backoff` waits 100 ms and 200 ms and requires
+  `Date.now()` to show at least 300 ms. Node may fire a timer up to 1 ms early by that clock. The
+  reference solution is right, but the grade fails.
+- **Evidence:** 1 of 600 runs of the reference solution, 8 at a time, failed with
+  `Duration 299ms should be at least 300ms`. One CI failure is a single failing subtest, which matches
+  the logged `Ran 29 tests in 3.213s FAILED (failures=1)`. That log did not name the test, so the link
+  to the original red run is a strong inference, not proof.
+- **Two more of the same kind, found by replaying:** a 250 ms stall breaks `ab-07`'s hidden upper bound,
+  and slow calls break `ab-04`'s 100 ms window.
+- **Fix:** `ab-07` accepts 295 ms and judges upper bounds on the fastest of five attempts. `ab-04` freezes
+  `Date` in its hidden tests and uses a 500 ms window in its visible test. The hidden tests still reject
+  a constant 300 ms delay and an extra wait after the last attempt.
+- **Regression test:** `test_solutions_pass_on_a_hostile_clock` in `tests/test_ab_tasks.py` replays early
+  timers, a stall and slow calls on every run. It failed on three cases before the fix.

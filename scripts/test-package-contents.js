@@ -26,9 +26,10 @@ check-stale-locks cleanup-worktrees wait-for-ci generate-allure-report validate-
 verify-adversarial verify-tdd-red-commit run-story-verify wire-ci migrate-version
 check-spec-version-gap`.split(/\s+/).map((n) => `scripts/${n}.sh`);
 
-// Never shipped: the Tier 2 tests and probes.
+// Never shipped: the Tier 2 tests and probes, and the A/B eval harness (Python, maintainer only).
 const FORBIDDEN = [/^tests\//, /^scripts\/test-/, /^scripts\/golden-/, /^scripts\/run-golden-suite\.sh$/,
-  /^scripts\/(mcp-smoke|omp-guard-probe|omp-smoke)\.ts$/];
+  /^scripts\/(mcp-smoke|omp-guard-probe|omp-smoke)\.ts$/,
+  /^scripts\/(run-ab-eval|ab-sandbox)\.sh$/, /^scripts\/lib\/ab[-_]/, /__pycache__/];
 
 // Mentioned by shipped files but not required. Each one is guarded or only named in a comment.
 const OPTIONAL = new Set([

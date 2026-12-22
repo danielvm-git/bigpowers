@@ -1,5 +1,8 @@
 # Handoff: run the hard A/B tasks 100 times (k=100)
 
+> **Superseded (2026-12-22).** Use [`RUN-BASELINE_LATEST.md`](RUN-BASELINE_LATEST.md). The harness
+> came back without `ab_progress.py` and shard support, so the commands below no longer all work.
+
 Paste everything below the line into the agent (pi via Orca). It is self-contained.
 
 ---

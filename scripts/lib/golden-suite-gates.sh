@@ -91,6 +91,8 @@ GOLDEN_GATES=(
   # The renderer (srp-engine.js, link-utils.js) is Node; its unit tests moved off Python.
   "srp-engine-unit:node --test tests/srp-engine.test.js:false"
   "okf-benchmark-unit:node --test tests/okf-benchmark.test.js:false"
+  # A/B eval harness: fake agents only, so no Docker, network or cost (~15 s). Container tests skip.
+  "ab-eval-unit:bash scripts/test-ab-eval.sh:false"
   # audit-compliance-report.sh emits pass-warn for a score of 94-96; the OKF validator must accept it.
   "okf-gate-status:bash tests/test-okf-gate-status.sh:false"
   # Step 3 of the lean map: the package ships what Tier 1 and the CLI reach and

@@ -1,0 +1,9 @@
+# story: e58s04
+# The six skills the A/B seed (arms/bigpowers/CLAUDE.md) names. One skill per line; # starts a comment.
+# Usage: bash scripts/run-ab-eval.sh --arms vanilla,bigpowers,bp-subset --skills-file specs/benchmarks/ab/skill-sets/core.txt
+survey-context
+plan-work
+develop-tdd
+verify-work
+audit-code
+fix-bug

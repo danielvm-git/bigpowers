@@ -783,15 +783,15 @@ bugs:
     risk_level: "low"
     commit_message: "fix(ci): remove live docker daemon requirement from e58s07 story verify"
   - id: BUG-2026-11-03-story-verify-e58-eval-flake
-    status: resolved
+    status: fixed
     severity: high
     scope: ci / story-verify
     title: "story-verify goes red on main for e58s01/e58s02/e58s03 on an intermittent failure inside test_ab_eval.py that does not reproduce locally"
     file: bugs/BUG-2026-11-03-story-verify-e58-eval-flake.md
-    files_changed: "scripts/run-story-verify.sh"
-    approach: "Gate now prints a 'detail:' line naming the failing test so the next occurrence is diagnosable; root cause unknown after ~280 reproduction attempts, so it is logged rather than papered over"
+    files_changed: "scripts/run-story-verify.sh, specs/benchmarks/ab/tasks/ab-07-retry-backoff/, specs/benchmarks/ab/tasks/ab-04-rate-limiter-window/, tests/test_ab_tasks.py, tests/fixtures/ab-hostile-clock.mjs"
+    approach: "ab-07 failed a right solution when two timers read 299 ms instead of 300. Task grades now leave slack below, judge upper bounds on the fastest of five attempts or freeze Date, and a hostile-clock test replays the flake every time"
     risk_level: "low"
-    commit_message: "fix(scripts): name the failing test when story verify goes red"
+    commit_message: "fix(benchmarks): make A/B task grades independent of machine load"
   - id: BUG-2026-11-03-trace-indexes-other-worktrees
     status: fixed
     severity: medium
