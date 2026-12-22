@@ -134,6 +134,9 @@ GOLDEN_GATES=(
   "guard-git-normalize:node scripts/test-guard-git-normalize.js:false"
   # Guard reads branch from session cwd, not hook process cwd.
   "guard-session-cwd:bash scripts/test-guard-session-cwd.sh:false"
+  # Production deploys ask, and a commit that adds a secret is blocked, in every harness (e86s03/s04).
+  "deploy-ask-hook:bash scripts/test-deploy-ask-hook.sh:false"
+  "secret-hook:bash scripts/test-secret-hook.sh:false"
   "specs-parse:bash scripts/validate-specs-yaml.sh:false"
   # CI's sync job validates OKF bundles in six specs/ dirs; the local gate set did
   # not, so a green Preflight coexisted with a red CI sync job (e83s03, source

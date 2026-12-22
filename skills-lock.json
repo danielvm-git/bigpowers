@@ -68,7 +68,7 @@
     },
     "deploy": {
       "description": "\"Build → verify artifact → deploy → wait → smoke deployment pipeline. Platform-agnostic (MCP or CLI), with configurable timeout, retry with exponential backoff, and integrated health-check. The deploy half of CI/CD: run after build to push to production.\"",
-      "sha256": "d355906aff894cfc",
+      "sha256": "31e7783f1cdce667",
       "path": "skills/deploy/SKILL.md"
     },
     "design-interface": {
@@ -158,7 +158,7 @@
     },
     "guard-git": {
       "description": "Block dangerous git commands (push, force push, reset --hard, clean, branch -D, checkout/restore .) and enforce Conventional Commits & Branch Protection before an AI agent runs them. Installs hook scripts for Claude Code, Cursor, Cursor CLI, and Gemini CLI; documents Google Antigravity Terminal deny lists. Use when the user wants git safety hooks, to block git push or destructive git in agents, or to mirror the same policy across AI coding tools.",
-      "sha256": "cb3eefe5e3451829",
+      "sha256": "db29a14a1c5885b8",
       "path": "skills/guard-git/SKILL.md"
     },
     "harden-vps": {
@@ -168,7 +168,7 @@
     },
     "hook-commits": {
       "description": "Set up pre-commit hooks with lint-staged (Prettier), type checking, and tests in the current repo. Use when user wants to add pre-commit hooks, set up Husky, configure lint-staged, or add commit-time formatting/typechecking/testing.",
-      "sha256": "ac5be2537ce599d7",
+      "sha256": "fc2903c09f1a6966",
       "path": "skills/hook-commits/SKILL.md"
     },
     "inspect-quality": {

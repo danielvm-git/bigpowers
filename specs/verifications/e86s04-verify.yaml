@@ -1,0 +1,24 @@
+story_id: e86s04
+epic_id: e86
+verified_at: '2026-12-22T11:38:49Z'
+risk: P1
+mode: capsule
+terminal_verdict:
+  command: bash scripts/test-deploy-ask-hook.sh
+  exit_code: 0
+  stdout: |
+    deploy-gate table: 149 passed, 0 failed
+    === Summary: 42 passed, 0 failed ===
+commands:
+  - cmd: bash scripts/test-deploy-ask-hook.sh claude
+    result: PASS
+    stdout: |
+      === Summary: 20 passed, 0 failed ===
+  - cmd: bash scripts/test-deploy-ask-hook.sh gemini
+    result: PASS
+    stdout: |
+      === Summary: 6 passed, 0 failed ===
+  - cmd: bash scripts/validate-omp-extension.sh
+    result: PASS
+    stdout: |
+      OMP extension validation passed

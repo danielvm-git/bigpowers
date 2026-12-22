@@ -1,0 +1,25 @@
+story_id: e86s03
+epic_id: e86
+verified_at: '2026-12-22T11:38:00Z'
+risk: P1
+mode: capsule
+terminal_verdict:
+  command: bash scripts/test-secret-hook.sh
+  exit_code: 0
+  stdout: |
+    secret-scan table: 64 passed, 0 failed
+    PASS no output ever held the secret
+    === Summary: 66 passed, 0 failed ===
+commands:
+  - cmd: grep -c 'secret-allowlist' skills/hook-commits/SKILL.md
+    result: PASS
+    stdout: |
+      2
+  - cmd: node scripts/test-package-contents.js
+    result: PASS
+    stdout: |
+      package-contents: OK (138 files in the Tier 1 + CLI closure all ship; 222 scripts/ files packed, no Tier 2 tests)
+  - cmd: node scripts/test-guard-git-normalize.js
+    result: PASS
+    stdout: |
+      5 passed, 0 failed

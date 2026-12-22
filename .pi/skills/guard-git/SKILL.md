@@ -19,13 +19,14 @@ Installs a shared hook that blocks destructive git operations and enforces workf
 - **Discipline**: Blocks direct commits or pushes to protected branches (`main`, `master`, `HEAD:refs/heads/main`, `--delete main`, `push.default=matching`, anywhere in the command; judged in the repository a `cd` or `git -C` moves to) unless `GIT_BIGPOWERS_LAND=1` (set only by `scripts/land-branch.sh`).
 - **Allows**: `git push origin <feature-branch>` for backup/CI; solo land push to `main` only inside `land-branch.sh`.
 - **Standardization**: Enforces [Conventional Commits](https://www.conventionalcommits.org/) for all `git commit` commands.
-- **Secrets**: Blocks commits containing common secret patterns (`sk-`, `ghp_`, `AKIA`, `xoxb-`, `-----BEGIN` private keys) — see [REFERENCE.md](../../../skills/guard-git/REFERENCE.md).
+- **Secrets**: Blocks a `git commit` whose added lines hold a credential with a known format (private keys, AWS, GitHub, npm, Slack, Stripe, OpenAI and others), honours `.bigpowers/secret-allowlist`, and blocks when the scan cannot run — see [REFERENCE.md](../../../skills/guard-git/REFERENCE.md).
+- **Production deploys**: `ask` in Claude Code, a confirm dialog in pi, a deny with the approval route in Cursor and Gemini — see [REFERENCE.md](../../../skills/guard-git/REFERENCE.md).
 
 ## Quick start
 
 1. **Scope**: ask project-only vs global (paths differ per product).
-2. **Write the hook bundle** from [REFERENCE.md](../../../skills/guard-git/REFERENCE.md) into the client's hooks directory.
-3. **Run `chmod +x`** on `pre-tool-use.sh`.
+2. **Link the hook** from the bigpowers package into the client's hooks directory ([REFERENCE.md](../../../skills/guard-git/REFERENCE.md)). A copy cannot find its helpers and blocks every commit.
+3. **Check** that `node` and `jq` are on the PATH of the agent.
 4. **Merge** the hook snippet from [REFERENCE.md](../../../skills/guard-git/REFERENCE.md) into the right settings file — do not wipe unrelated keys.
 5. **Verify** with the tests in [REFERENCE.md](../../../skills/guard-git/REFERENCE.md).
 
@@ -63,34 +64,43 @@ Full JSON examples, merge rules, Antigravity deny-list entries, and test command
 | Lines | Section |
 |-------|---------|
 | 1 | Title |
-| 3–17 | Navigation |
-| 18–29 | Secret patterns (audit + pre-commit) |
-| 30–47 | Copy layout |
-| 48–73 | Claude Code |
-| 74–95 | Cursor and Cursor CLI |
-| 96–123 | Gemini CLI |
-| 124–138 | Google Antigravity |
-| 139–182 | Verify (local tests) |
-| 183–196 | PR merges (e94) |
+| 3–18 | Navigation |
+| 19–33 | Secret patterns (audit + pre-commit) |
+| 34–38 | Production deploys |
+| 39–56 | Copy layout |
+| 57–82 | Claude Code |
+| 83–103 | Cursor and Cursor CLI |
+| 104–131 | Gemini CLI |
+| 132–146 | Google Antigravity |
+| 147–190 | Verify (local tests) |
+| 191–204 | PR merges (e94) |
 
 ## Secret patterns (audit + pre-commit)
 
-Agents must not commit files containing:
+`scripts/lib/secret-scan.js` reads the lines that a `git commit` adds: the index, plus the working tree for
+`commit -a`, `commit <path>` and a `git add` in the same command. It also reads the command itself (message,
+heredocs). The formats are in `scripts/lib/secret-patterns.js`; each needs a fixed prefix or name and a random
+part, so `ghp_xxxx`, a documented example or a PEM header without a key passes. A plain `password = "..."` is not
+matched.
 
-- `sk-` (OpenAI API keys)
-- `ghp_` / `gho_` (GitHub tokens)
-- `AKIA` (AWS access key id)
-- `xoxb-` (Slack bot tokens)
-- `-----BEGIN` private keys
+False positives go into `.bigpowers/secret-allowlist` with the user's consent (format: the `hook-commits` skill).
+When the scan cannot run, the commit is blocked with the cause.
 
-Use `audit-code` supply-chain checklist before commit. Consider `git-secrets` or custom pre-commit hook in target projects.
+**Not seen:** a commit that a script or a git alias makes, `git merge --continue` and similar, and commands inside
+`git submodule foreach`. The pre-commit step of `hook-commits` covers those. Secrets already in history need a
+history scanner.
+
+## Production deploys
+
+`scripts/lib/deploy-gate.js` finds the deploy; the `deploy` skill's reference has the rules, the approval routes
+and the log. The Cursor hook must run on every shell command for this, so its entry below has no `matcher`.
 
 ## Copy layout
 
-The main script is `pre-tool-use.sh`.
+The main script is `pre-tool-use.sh`. Link it; do not copy it: it finds its rules in `scripts/lib/` of the package.
 
-```text
-<hooks-dir>/pre-tool-use.sh
+```bash
+ln -s "$(npm root -g)/bigpowers/hooks/pre-tool-use.sh" <hooks-dir>/pre-tool-use.sh
 ```
 
 Example project locations:
@@ -141,8 +151,7 @@ Use `beforeShellExecution`. Set `GIT_GUARDRAILS_MODE=cursor`.
   "hooks": {
     "beforeShellExecution": [
       {
-        "command": "GIT_GUARDRAILS_MODE=cursor .cursor/hooks/pre-tool-use.sh",
-        "matcher": "git"
+        "command": "GIT_GUARDRAILS_MODE=cursor .cursor/hooks/pre-tool-use.sh"
       }
     ]
   }

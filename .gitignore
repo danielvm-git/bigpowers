@@ -54,3 +54,5 @@ specs/benchmarks/reports/traces/
 .bigpowers/*
 # The MCP profile is the committed source for .mcp.json (ADR-0009, e52s03).
 !.bigpowers/mcp.profile.yaml
+# Reviewed exceptions of the commit secret scan (e86s03).
+!.bigpowers/secret-allowlist

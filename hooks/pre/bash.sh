@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # story: e82s03
-# story: e94s04
+# story: e94s04 e86s03 e86s04
 # bigpowers — pre-tool-use hook for OMP bash tool
 # Shell fallback for runtimes that invoke hooks as processes rather than
 # calling the TypeScript extension directly. Blocks dangerous git commands
@@ -129,5 +129,26 @@ if [[ "$COMMAND" =~ git[[:space:]]+commit ]]; then
     fi
   done
 fi
+
+# The gates of hooks/pre-tool-use.sh. This runtime has no "ask", so a deploy is blocked with its approval route.
+block() { jq -nc --arg reason "$1" '{decision: "block", reason: $reason}'; exit 0; }
+if ! . "$GUARD_ROOT/scripts/lib/command-gates.sh" 2>/dev/null; then
+  if [[ "$COMMAND" =~ git([[:space:]]+-[^;\&|]*)?[[:space:]]+commit([[:space:]]|$) ]]; then
+    block "BLOCKED: the secret scan could not run on this commit: scripts/lib/command-gates.sh is missing. Install the hook as a link to the bigpowers package, not as a copy."
+  fi
+  if [[ "$COMMAND" =~ --prod([[:space:]]|$)|[[:space:]:]deploy([[:space:]]|$) ]]; then
+    block "BLOCKED: this may be a production deploy, and the hook cannot check it: scripts/lib/command-gates.sh is missing."
+  fi
+  gate_secret() { :; }
+  gate_deploy() { :; }
+fi
+
+# e86s03: a commit must not add a secret.
+GATE_CWD="$(echo "$INPUT" | jq -r '.cwd // .tool_input.cwd // empty' 2>/dev/null || true)"
+[ -d "$GATE_CWD" ] || GATE_CWD="$PWD"
+SECRET_REASON="$(gate_secret "$COMMAND" "$GATE_CWD")"
+[ -z "$SECRET_REASON" ] || block "$SECRET_REASON"
+DEPLOY_WHAT="$(gate_deploy "$COMMAND" deny pi)"
+[ -z "$DEPLOY_WHAT" ] || block "$(gate_deploy_deny_reason "$DEPLOY_WHAT")"
 
 exit 0
