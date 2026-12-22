@@ -47,7 +47,7 @@ expect_reason() {
 drift_list_test() {
   echo "=== Ignore list stays inside what CI verifies (e94s01) ==="
   local wf="$REPO_ROOT/.github/workflows/test-build-release.yml" drift globs g prefix covered d
-  drift="$(awk '/git diff --exit-code/{f=1;next} f&&/\|\| \{/{exit} f{gsub(/[ \\]/,""); if($0!="")print}' "$wf")"
+  drift="$(awk '/git diff --exit-code/{f=1;next} f{last=/\|\| \{/; gsub(/\|\| \{|[ \\]/,""); if($0!="")print; if(last)exit}' "$wf")"
   [ -n "$drift" ] || { bad "read the drift paths from the workflow" "empty"; return; }
   globs="$(node -e "const y=require('$REPO_ROOT/node_modules/js-yaml');console.log(y.load(require('fs').readFileSync('$CONFIG','utf8')).ignore.join('\n'))")"
   while IFS= read -r g; do

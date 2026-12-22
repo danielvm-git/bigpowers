@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-20T23:07:00Z",
+  "generated_at": "2026-12-22T10:41:26Z",
   "matrix_version": "1.0.0",
   "source": "CONVENTIONS.md",
-  "source_hash": "01fdf7779f1600d0",
+  "source_hash": "abe162c52082052f",
   "source_section": "Risk Tiers (Effective Rule Matrix)",
   "tiers": {
     "P0": [

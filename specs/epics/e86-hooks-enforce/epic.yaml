@@ -53,7 +53,8 @@ stories:
   playbook_coverage_points: 0.25
   description: >-
     Edit and Write to the P0 [no-generated-edits] paths are denied at edit time with a remediation hint
-    (run sync-skills.sh), and the CI drift diff adds website/src/content/docs.
+    (run sync-skills.sh), and stale website/src/content/docs pages cannot reach main (untracked since
+    BUG-2026-12-20-website-docs-drift-unchecked; the site build writes them).
   files:
   - hooks/pre-tool-use.sh
   - .github/workflows/test-build-release.yml

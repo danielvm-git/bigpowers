@@ -1058,13 +1058,13 @@ bugs:
     title: "wait-for-ci.sh reports success when every run was cancelled or timed out"
     file: bugs/BUG-2026-12-20-wait-for-ci-fail-open.md
   - id: BUG-2026-12-20-website-docs-drift-unchecked
-    status: open
+    status: fixed
     severity: low
     scope: ci / website
     title: "CI's generated-artifact diff covers website/src/content/docs, but sync-skills never regenerates it, so stale website pages pass"
     file: bugs/BUG-2026-12-20-website-docs-drift-unchecked.md
-    files_changed: "(none yet)"
-    approach: "Either run website/scripts/prebuild.mjs before the CI diff (and in sync-skills), or untrack website/src/content/ to match .gitignore and drop it from the diff list"
+    files_changed: "website/src/content/docs (untracked), .github/workflows/test-build-release.yml, tests/test-website-pages-untracked.sh, scripts/lib/golden-suite-gates.sh, scripts/validate-docs-base-path.sh, scripts/test-classify-pr-risk.sh, AGENTS.md, CONVENTIONS.md, website/README.md"
+    approach: "Untrack website/src/content/docs to match .gitignore and drop it from the CI diff list; every site build runs prebuild.mjs, and a gate fails if a page is tracked again"
     risk_level: "low"
     commit_message: "fix(ci): make the website docs drift check real"
   - id: BUG-2026-12-21-guard-branch-switch-in-command
