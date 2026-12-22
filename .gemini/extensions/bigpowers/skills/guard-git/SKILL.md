@@ -74,7 +74,7 @@ Full JSON examples, merge rules, Antigravity deny-list entries, and test command
 | 104–131 | Gemini CLI |
 | 132–146 | Google Antigravity |
 | 147–190 | Verify (local tests) |
-| 191–205 | PR merges (e94) |
+| 191–204 | PR merges (e94) |
 
 ## Secret patterns (audit + pre-commit)
 
