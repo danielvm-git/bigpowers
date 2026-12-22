@@ -1,10 +1,10 @@
 ---
 bug_id: BUG-2026-12-21-guard-substitution-quote-drift
-status: open
+status: fixed
 severity: high
 scope: guard-git hook
 title: "A quote or ) nested inside a double-quoted `$(...)` puts the guard out of step with bash"
-files_changed: "(none yet)"
+files_changed: "scripts/lib/git-argv.js, extensions/omp-hooks.ts, specs/verifications/fixtures/guard-git-normalize.yaml"
 approach: "Reuse the tokenizer state to find the closing parenthesis; add parity rows"
 risk_level: medium
 commit_message: "fix(hooks): end a quoted substitution where bash ends it"
@@ -24,5 +24,11 @@ commit_message: "fix(hooks): end a quoted substitution where bash ends it"
 
 ## Acceptance Criteria
 
-- [ ] Each reproduction above has a row in `specs/verifications/fixtures/guard-git-normalize.yaml` (or a test) that fails before the fix
-- [ ] The shell hook, the pi fallback hook and the TS guard agree on the new rows
+- [x] Each reproduction above has a row in `specs/verifications/fixtures/guard-git-normalize.yaml` (or a test) that fails before the fix
+- [x] The shell hook, the pi fallback hook and the TS guard agree on the new rows
+
+## Fix
+
+The same reader that reads the command line reads the commands of a `$(...)` and returns where it ends, so quotes, comments, heredocs and `case` patterns inside it cannot move the end. An unterminated quote is read as text, so it hides nothing.
+
+Both engines were compared with bash 5.2 on generated commands (argv logged by a stub `git` and `gh`); the drifts found that way have rows of their own (`round 5: found by the comparison with bash`).

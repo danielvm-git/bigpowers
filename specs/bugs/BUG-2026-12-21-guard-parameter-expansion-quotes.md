@@ -1,10 +1,10 @@
 ---
 bug_id: BUG-2026-12-21-guard-parameter-expansion-quotes
-status: open
+status: fixed
 severity: high
 scope: guard-git hook
 title: "Quotes inside a double-quoted `${...}` put the guard out of step with bash"
-files_changed: "(none yet)"
+files_changed: "scripts/lib/git-argv.js, extensions/omp-hooks.ts, specs/verifications/fixtures/guard-git-normalize.yaml"
 approach: "Model ${...} in consumeQuoted of both engines; add parity rows"
 risk_level: medium
 commit_message: "fix(hooks): read parameter expansions inside double quotes"
@@ -24,5 +24,11 @@ commit_message: "fix(hooks): read parameter expansions inside double quotes"
 
 ## Acceptance Criteria
 
-- [ ] Each reproduction above has a row in `specs/verifications/fixtures/guard-git-normalize.yaml` (or a test) that fails before the fix
-- [ ] The shell hook, the pi fallback hook and the TS guard agree on the new rows
+- [x] Each reproduction above has a row in `specs/verifications/fixtures/guard-git-normalize.yaml` (or a test) that fails before the fix
+- [x] The shell hook, the pi fallback hook and the TS guard agree on the new rows
+
+## Fix
+
+`${...}` is read with its own quote pairing. When single quotes in the word would move the end in another shell, the command is blocked as uncertain.
+
+Both engines were compared with bash 5.2 on generated commands (argv logged by a stub `git` and `gh`); the drifts found that way have rows of their own (`round 5: found by the comparison with bash`).

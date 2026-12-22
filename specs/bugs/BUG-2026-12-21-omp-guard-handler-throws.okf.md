@@ -7,7 +7,7 @@ title: "The TS tool_call handler does not catch an engine error"
 category: bug
 tier: extended
 severity: medium
-status: open
+status: fixed
 generator: scripts/sync-bugs-registry.sh
 references:
     - specs/bugs/BUG-2026-12-21-omp-guard-handler-throws.md
@@ -15,7 +15,7 @@ references:
 
 # The TS tool_call handler does not catch an engine error
 
-**Bug:** BUG-2026-12-21-omp-guard-handler-throws | **Severity:** medium | **Status:** open | **Scope:** guard-git hook
+**Bug:** BUG-2026-12-21-omp-guard-handler-throws | **Severity:** medium | **Status:** fixed | **Scope:** guard-git hook
 **Tier:** extended
 
 See `specs/bugs/BUG-2026-12-21-omp-guard-handler-throws.md` for full investigation and fix details.

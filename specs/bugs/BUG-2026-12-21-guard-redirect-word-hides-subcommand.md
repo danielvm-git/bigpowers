@@ -1,10 +1,10 @@
 ---
 bug_id: BUG-2026-12-21-guard-redirect-word-hides-subcommand
-status: open
+status: fixed
 severity: high
 scope: guard-git hook
 title: "A redirect word before the subcommand hides a gh or git subcommand from the guard"
-files_changed: "(none yet)"
+files_changed: "scripts/lib/git-argv.js, extensions/omp-hooks.ts, specs/verifications/fixtures/guard-git-normalize.yaml"
 approach: "Strip redirect words in gitInvocations/ghInvocations in scripts/lib/git-argv.js and extensions/omp-hooks.ts; add parity rows"
 risk_level: medium
 commit_message: "fix(hooks): read argv after removing redirect words"
@@ -24,5 +24,11 @@ commit_message: "fix(hooks): read argv after removing redirect words"
 
 ## Acceptance Criteria
 
-- [ ] Each reproduction above has a row in `specs/verifications/fixtures/guard-git-normalize.yaml` (or a test) that fails before the fix
-- [ ] The shell hook, the pi fallback hook and the TS guard agree on the new rows
+- [x] Each reproduction above has a row in `specs/verifications/fixtures/guard-git-normalize.yaml` (or a test) that fails before the fix
+- [x] The shell hook, the pi fallback hook and the TS guard agree on the new rows
+
+## Fix
+
+The reader keeps each redirect (operator, descriptor and target) as one marked token behind the words of its command, so the subcommand, flags and positionals are read from argv alone.
+
+Both engines were compared with bash 5.2 on generated commands (argv logged by a stub `git` and `gh`); the drifts found that way have rows of their own (`round 5: found by the comparison with bash`).
