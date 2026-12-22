@@ -89,6 +89,13 @@ new_repo
 run "printf 'T=$SECRET' > .env && git add .env && $COMMIT"; blocks "a secret written by the command itself blocks" "github-token"
 run "git commit -m 'feat: use $SECRET'"; blocks "a secret in the commit message blocks" "github-token"
 
+HEREDOC_COMMIT="$(printf "git commit -F - <<'EOF'\nfeat: x\n\nkeep --git-dir, then\ngit add .\ncd \$X && git commit\nEOF")"
+run "$HEREDOC_COMMIT"; allows "commands quoted in a heredoc message run nothing"
+leak_in app.js; git -C "$REPO" add app.js; run "$HEREDOC_COMMIT"; blocks "a heredoc message does not hide the commit" "app.js:1"
+run "$(printf 'cat > notes.md <<EOF\ncd "$X" && git commit\nEOF')"; allows "a document that mentions a commit is not one"
+run "$(printf "bash <<'EOF'\ngit commit -m 'feat: x'\nEOF")"; blocks "a commit in a shell's heredoc is one" "app.js:1"
+run "git commit -m 'fix: read --git-dir=x'"; blocks "an option named in the message changes nothing" "app.js:1"
+
 echo "-- the repository the commit runs in"
 new_repo; DIRTY="$REPO"; leak_in app.js; git -C "$REPO" add -A; git -C "$REPO" worktree add -q "$TMP/wt" -b feat/wt
 new_repo

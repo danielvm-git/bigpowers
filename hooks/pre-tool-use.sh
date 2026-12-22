@@ -7,7 +7,8 @@
 # 2. Enforce Conventional Commits for 'git commit'
 # 3. Block direct commits/pushes to protected branches (main, master)
 #    unless GIT_BIGPOWERS_LAND=1 (scripts/land-branch.sh only)
-# 4. Ask before a production deploy (deny where the harness has no reliable ask)
+# 4. Block a commit that adds a secret (e86s03)
+# 5. Ask before a production deploy (deny where the harness has no reliable ask)
 
 set -euo pipefail
 
@@ -271,11 +272,21 @@ fi
 
 # 3. Gates that live in the package, next to the git rules.
 if ! . "$GUARD_ROOT/scripts/lib/command-gates.sh" 2>/dev/null; then
+  if [[ "$COMMAND" =~ git([[:space:]]+-[^;\&|]*)?[[:space:]]+commit([[:space:]]|$) ]]; then
+    deny "BLOCKED: the secret scan could not run on this commit: scripts/lib/command-gates.sh is missing. Install the hook as a link to the bigpowers package, not as a copy."
+  fi
   if [[ "$COMMAND" =~ --prod([[:space:]]|$)|[[:space:]:]deploy([[:space:]]|$) ]]; then
     deny "BLOCKED: this may be a production deploy, and the hook cannot check it: scripts/lib/command-gates.sh is missing. Install the hook as a link to the bigpowers package, not as a copy."
   fi
+  gate_secret() { :; }
   gate_deploy() { :; }
 fi
+
+# e86s03: a commit must not add a secret.
+GATE_CWD="${HOOK_CWD:-$PWD}"
+[ -d "$GATE_CWD" ] || GATE_CWD="$PWD"
+SECRET_REASON="$(gate_secret "$COMMAND" "$GATE_CWD")"
+[ -z "$SECRET_REASON" ] || deny "$SECRET_REASON"
 
 # e86s04: a production deploy asks. Only Claude Code enforces "ask", and in bypassPermissions only a
 # deny is documented to hold (https://code.claude.com/docs/en/hooks-guide). Cursor ignores a hook's "ask"

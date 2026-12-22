@@ -18,7 +18,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { gitInvocations, tokenize, expandPayloads } = require('./git-argv.js');
-const { commandsOf } = require('./shell-commands.js');
+const { commandsOf, withoutHeredocText } = require('./shell-commands.js');
 
 const PRODUCTION = new Set(['prod', 'production', 'prd']);
 const NOT_PRODUCTION = new Set(['staging', 'stage', 'dev', 'develop', 'development', 'test', 'testing', 'preview',
@@ -208,7 +208,8 @@ function gitPushRule(line) {
 }
 
 /** What `line` deploys to production, or null. */
-function deployRule(line) {
+function deployRule(command) {
+  const line = withoutHeredocText(command);
   const commands = commandsOf(line);
   if (!commands) return 'a command that cannot be read';
   for (const words of commands) {

@@ -14,6 +14,24 @@ const DATA_MARK = '\u0001';
 // A line the reader gives up on is one marker token (too deep, or read differently by shells).
 const UNREADABLE = '\u0000';
 
+// A program on the heredoc's line that runs what it reads. `run.sh` is a file name, `/bin/sh` is a shell.
+const RUNS_STDIN = /(?<![.\w-])(?:(?:ba|z|da|k|a|fi)?sh|eval|source|ssh|su|sudo|xargs|parallel|tmux|screen|script)(?![\w.-])|(?:^|\s)\.\s/;
+const HEREDOC = /^(.*?<<-?[ \t]*(['"]?)([\w.-]+)\2(?![\w'"]).*)\n([\s\S]*?)(?=^\t*\3(?:\)|$))/gm;
+
+/**
+ * `line` without the heredoc bodies that are only data: a document or a commit message that quotes
+ * `git commit` runs nothing. The reader takes every body as commands, which is right for a guard that
+ * blocks, but a gate that must also read folders and files would then stop harmless commands. A body
+ * stays when a shell reads it, or when it is unquoted and holds a substitution.
+ */
+function withoutHeredocText(line) {
+  if (!line.includes('<<')) return line;
+  return line.replace(HEREDOC, (all, opening, quote, _word, body) => {
+    const runs = RUNS_STDIN.test(opening) || (!quote && /\$\(|`/.test(body));
+    return runs ? all : `${opening}\n`;
+  });
+}
+
 /** The words of every simple command of `line` (redirects left out), or null when it cannot be read. */
 function commandsOf(line) {
   const commands = [];
@@ -30,4 +48,4 @@ function commandsOf(line) {
   return commands;
 }
 
-module.exports = { commandsOf };
+module.exports = { commandsOf, withoutHeredocText };

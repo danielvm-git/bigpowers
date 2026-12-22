@@ -18,6 +18,7 @@ const DEPLOYS = [
   'pnpm dlx vercel --prod', 'pnpm vercel --prod', 'yarn vercel --prod', 'bunx vercel --prod', 'npm exec vercel -- --prod',
   './node_modules/.bin/vercel --prod', 'rtk vercel --prod', 'doppler run -- fly deploy',
   'if true; then vercel --prod; fi', 'for i in 1 2; do vercel --prod; done', 'ssh box "vercel --prod"',
+  "bash <<'EOF'\nvercel --prod\nEOF", 'cat <<EOF\n$(vercel --prod)\nEOF', "cat > a <<'EOF'\nx\nEOF\nvercel --prod",
   // the platforms
   'vercel --target=production', 'vercel deploy --target production', 'vercel promote dpl_1', 'vercel rollback',
   'vercel --token x --cwd web --prod', 'ntl deploy -p', 'fly deploy', 'flyctl --app shop deploy', 'wrangler deploy',
@@ -53,6 +54,8 @@ const HARMLESS = [
   'git push origin feat/deploy-prod', 'git log --grep production', 'git checkout -b deploy', 'ls deploy', 'cd deploy && ls',
   'gh workflow run test.yml', 'gh workflow view deploy.yml', 'gh run list --workflow deploy.yml', 'NODE_ENV=production npm run build',
   'NODE_ENV=production node server.js', 'docker build -t shop:prod .', 'rsync -a a/ b/', 'curl https://prod.example.com', '# vercel --prod', '',
+  "cat > docs/deploy.md <<'EOF'\nvercel --prod\nEOF", 'cat > run.sh <<EOF\nvercel --prod\nEOF\nchmod +x run.sh',
+  'git commit -m "$(cat <<\'EOF\'\ndocs: how to deploy\n\nvercel --prod\nEOF\n)"',
 ];
 
 let failed = 0;

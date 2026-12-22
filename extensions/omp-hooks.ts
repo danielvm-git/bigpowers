@@ -2505,6 +2505,11 @@ function quotedMessage(command: string): string | null {
 
 const packageRequire = createRequire(import.meta.url);
 
+/** e86s03: the reason to block a commit that adds a secret, or that cannot be read. */
+function secretBlock(command: string): string | null {
+  return packageRequire("../scripts/lib/secret-scan.js").commandReason(command, process.cwd());
+}
+
 /** e86s04: a production deploy needs the user's yes. Without a dialog it is blocked with the approval route. */
 async function deployBlock(command: string, ctx?: ExtensionContext): Promise<string | null> {
   const { deployRule, approvedByUser, denyReason, logDecision } = packageRequire("../scripts/lib/deploy-gate.js");
@@ -2698,7 +2703,7 @@ export default function bigpowers(pi: ExtensionAPI) {
     try {
       if (typeof command !== "string") throw new TypeError("the command is not text");
       const verdict = evaluateBashCall(command, bashCallOptions(process.cwd()));
-      const reason = verdict ?? (await deployBlock(command, ctx));
+      const reason = verdict ?? secretBlock(command) ?? (await deployBlock(command, ctx));
       if (reason) return { block: true, reason };
     } catch {
       return { block: true, reason: "BLOCKED: the git guard gave no verdict on this command. Use a simpler command or ask the user." };

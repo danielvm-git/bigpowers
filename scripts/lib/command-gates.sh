@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # story: e86s03 e86s04
 # The gates that follow the git guard in hooks/pre-tool-use.sh and hooks/pre/bash.sh. Sourced, not run.
-# The verdicts come from secret-scan.js and deploy-gate.js; this file only decides whether node must start.
+# The verdicts come from scripts/lib/secret-scan.js and scripts/lib/deploy-gate.js; this file only decides whether node must start.
 GATES_LIB="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 # Literal spellings, used only when node is missing.
 COMMIT_LITERAL='git([[:space:]]+-[^;&|]*)?[[:space:]]+commit([[:space:]]|$)'
@@ -20,6 +20,24 @@ gate_mentions() {
   done
   shopt -u nocasematch
   return 1
+}
+
+# gate_secret <command> <session-dir>: echoes the reason to block a commit, or nothing. A scan that
+# cannot run is a reason: the commit must not pass unread.
+gate_secret() {
+  local out cause=""
+  gate_mentions "$1" "commit" || return 0
+  if ! command -v node >/dev/null 2>&1; then
+    [[ ! "$1" =~ $COMMIT_LITERAL ]] || cause="node is not on the agent's PATH"
+  else
+    out="$(printf '%s' "$1" | HOOK_CWD="$2" node "$GATES_LIB/secret-scan.js" 2>/dev/null || true)"
+    case "$out" in
+      allow) ;;
+      block:*) printf '%s' "${out#block: }" ;;
+      *) cause="it gave no verdict" ;;
+    esac
+  fi
+  [ -z "$cause" ] || printf '%s' "BLOCKED: the secret scan could not run on this commit: $cause. Fix the cause, or ask the user to commit from their own terminal."
 }
 
 # gate_deploy <command> <decision: ask|deny> <harness>: echoes what is deployed to production, or nothing.
