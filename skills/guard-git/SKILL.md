@@ -20,13 +20,14 @@ Installs a shared hook that blocks destructive git operations and enforces workf
 - **Discipline**: Blocks direct commits or pushes to protected branches (`main`, `master`, `HEAD:refs/heads/main`, `--delete main`, `push.default=matching`, anywhere in the command; judged in the repository a `cd` or `git -C` moves to) unless `GIT_BIGPOWERS_LAND=1` (set only by `scripts/land-branch.sh`).
 - **Allows**: `git push origin <feature-branch>` for backup/CI; solo land push to `main` only inside `land-branch.sh`.
 - **Standardization**: Enforces [Conventional Commits](https://www.conventionalcommits.org/) for all `git commit` commands.
-- **Secrets**: Blocks commits containing common secret patterns (`sk-`, `ghp_`, `AKIA`, `xoxb-`, `-----BEGIN` private keys) — see [REFERENCE.md](REFERENCE.md).
+- **Secrets**: Blocks a `git commit` whose added lines hold a credential with a known format (private keys, AWS, GitHub, npm, Slack, Stripe, OpenAI and others), honours `.bigpowers/secret-allowlist`, and blocks when the scan cannot run — see [REFERENCE.md](REFERENCE.md).
+- **Production deploys**: `ask` in Claude Code, a confirm dialog in pi, a deny with the approval route in Cursor and Gemini — see [REFERENCE.md](REFERENCE.md).
 
 ## Quick start
 
 1. **Scope**: ask project-only vs global (paths differ per product).
-2. **Write the hook bundle** from [REFERENCE.md](REFERENCE.md) into the client's hooks directory.
-3. **Run `chmod +x`** on `pre-tool-use.sh`.
+2. **Link the hook** from the bigpowers package into the client's hooks directory ([REFERENCE.md](REFERENCE.md)). A copy cannot find its helpers and blocks every commit.
+3. **Check** that `node` and `jq` are on the PATH of the agent.
 4. **Merge** the hook snippet from [REFERENCE.md](REFERENCE.md) into the right settings file — do not wipe unrelated keys.
 5. **Verify** with the tests in [REFERENCE.md](REFERENCE.md).
 

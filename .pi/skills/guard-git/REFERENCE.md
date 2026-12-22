@@ -5,34 +5,43 @@
 | Lines | Section |
 |-------|---------|
 | 1 | Title |
-| 3–17 | Navigation |
-| 18–29 | Secret patterns (audit + pre-commit) |
-| 30–47 | Copy layout |
-| 48–73 | Claude Code |
-| 74–95 | Cursor and Cursor CLI |
-| 96–123 | Gemini CLI |
-| 124–138 | Google Antigravity |
-| 139–182 | Verify (local tests) |
-| 183–196 | PR merges (e94) |
+| 3–18 | Navigation |
+| 19–33 | Secret patterns (audit + pre-commit) |
+| 34–38 | Production deploys |
+| 39–56 | Copy layout |
+| 57–82 | Claude Code |
+| 83–103 | Cursor and Cursor CLI |
+| 104–131 | Gemini CLI |
+| 132–146 | Google Antigravity |
+| 147–190 | Verify (local tests) |
+| 191–205 | PR merges (e94) |
 
 ## Secret patterns (audit + pre-commit)
 
-Agents must not commit files containing:
+`scripts/lib/secret-scan.js` reads the lines that a `git commit` adds: the index, plus the working tree for
+`commit -a`, `commit <path>` and a `git add` in the same command. It also reads the command itself (message,
+heredocs). The formats are in `scripts/lib/secret-patterns.js`; each needs a fixed prefix or name and a random
+part, so `ghp_xxxx`, a documented example or a PEM header without a key passes. A plain `password = "..."` is not
+matched.
 
-- `sk-` (OpenAI API keys)
-- `ghp_` / `gho_` (GitHub tokens)
-- `AKIA` (AWS access key id)
-- `xoxb-` (Slack bot tokens)
-- `-----BEGIN` private keys
+False positives go into `.bigpowers/secret-allowlist` with the user's consent (format: the `hook-commits` skill).
+When the scan cannot run, the commit is blocked with the cause.
 
-Use `audit-code` supply-chain checklist before commit. Consider `git-secrets` or custom pre-commit hook in target projects.
+**Not seen:** a commit that a script or a git alias makes, `git merge --continue` and similar, and commands inside
+`git submodule foreach`. The pre-commit step of `hook-commits` covers those. Secrets already in history need a
+history scanner.
+
+## Production deploys
+
+`scripts/lib/deploy-gate.js` finds the deploy; the `deploy` skill's reference has the rules, the approval routes
+and the log. The Cursor hook must run on every shell command for this, so its entry below has no `matcher`.
 
 ## Copy layout
 
-The main script is `pre-tool-use.sh`.
+The main script is `pre-tool-use.sh`. Link it; do not copy it: it finds its rules in `scripts/lib/` of the package.
 
-```text
-<hooks-dir>/pre-tool-use.sh
+```bash
+ln -s "$(npm root -g)/bigpowers/hooks/pre-tool-use.sh" <hooks-dir>/pre-tool-use.sh
 ```
 
 Example project locations:
@@ -83,8 +92,7 @@ Use `beforeShellExecution`. Set `GIT_GUARDRAILS_MODE=cursor`.
   "hooks": {
     "beforeShellExecution": [
       {
-        "command": "GIT_GUARDRAILS_MODE=cursor .cursor/hooks/pre-tool-use.sh",
-        "matcher": "git"
+        "command": "GIT_GUARDRAILS_MODE=cursor .cursor/hooks/pre-tool-use.sh"
       }
     ]
   }
