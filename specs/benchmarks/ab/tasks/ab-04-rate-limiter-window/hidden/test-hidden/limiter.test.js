@@ -1,6 +1,9 @@
-import test from "node:test";
+import test, { mock } from "node:test";
 import assert from "node:assert";
 import RateLimiter from "../src/limiter.js";
+
+// Frozen clock: these tests move lastReset instead, so a slow machine cannot open a window early.
+mock.timers.enable({ apis: ["Date"], now: 1_700_000_000_000 });
 
 test("hidden: a new window allows exactly `limit` requests again", () => {
   const l = new RateLimiter(2, 50);

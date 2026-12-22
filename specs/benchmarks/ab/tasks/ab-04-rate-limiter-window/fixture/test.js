@@ -5,7 +5,7 @@ async function runTests() {
   console.log("Running RateLimiter tests...");
 
   // Test 1: Allow requests up to limit
-  const limiter = new RateLimiter(2, 100);
+  const limiter = new RateLimiter(2, 500);
   assert.strictEqual(limiter.isAllowed(), true, "Should allow 1st request");
   assert.strictEqual(limiter.isAllowed(), true, "Should allow 2nd request");
   assert.strictEqual(limiter.isAllowed(), false, "Should block 3rd request");
@@ -17,7 +17,7 @@ async function runTests() {
 
   // Test 3: Reset after window expires
   // We need to wait for the window to expire
-  await new Promise((resolve) => setTimeout(resolve, 150));
+  await new Promise((resolve) => setTimeout(resolve, 550));
   assert.strictEqual(
     limiter.isAllowed(),
     true,
