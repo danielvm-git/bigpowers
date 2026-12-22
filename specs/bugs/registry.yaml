@@ -1068,12 +1068,12 @@ bugs:
     risk_level: "low"
     commit_message: "fix(ci): make the website docs drift check real"
   - id: BUG-2026-12-21-guard-branch-switch-in-command
-    status: open
+    status: fixed
     severity: high
     scope: guard-git hook
     title: "A branch switch earlier in the same command is not tracked by the protected-branch rules"
     file: bugs/BUG-2026-12-21-guard-branch-switch-in-command.md
-    files_changed: "(none yet)"
+    files_changed: "scripts/lib/git-argv.js, extensions/omp-hooks.ts, scripts/test-guard-git-normalize.js, specs/verifications/fixtures/guard-git-normalize.yaml, docs/references/merge-by-risk.md"
     approach: "Track the branch through the segments in classify(); add parity rows"
     risk_level: "medium"
     commit_message: "fix(hooks): follow a branch switch inside one command"
@@ -1088,12 +1088,12 @@ bugs:
     risk_level: "medium"
     commit_message: "fix(hooks): read the command values of git config writes"
   - id: BUG-2026-12-21-guard-directory-change-forms
-    status: open
+    status: fixed
     severity: medium
     scope: guard-git hook
     title: "Only the plain `cd dir` form moves the protected-branch rules to another repository"
     file: bugs/BUG-2026-12-21-guard-directory-change-forms.md
-    files_changed: "(none yet)"
+    files_changed: "scripts/lib/git-argv.js, extensions/omp-hooks.ts, scripts/test-guard-git-normalize.js, specs/verifications/fixtures/guard-git-normalize.yaml, docs/references/merge-by-risk.md"
     approach: "Read cd options, pushd, builtin/command, compound-command keywords, GIT_DIR and --git-dir in gitInvocations; fail closed on unresolved targets"
     risk_level: "medium"
     commit_message: "fix(hooks): follow every literal directory change of a git command"

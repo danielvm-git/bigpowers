@@ -91,8 +91,11 @@ mutation anywhere in a command that calls `gh api` is blocked, so a document on 
 A git alias or an included config file (`-c alias.*`, `-c include.path`, `git config alias.*`, a
 `GIT_CONFIG*` variable) is blocked, because it can run any command. Outside land mode a push to `main` or
 `master` is blocked however it is spelled (`HEAD:heads/main`, `HEAD` from `main`, `--all`, a glob,
-`-c remote.*.push`, `push.default=matching`), and so is a commit on them. Both rules judge the branch of
-the repository the command runs in: the session's, or the one a `cd` or `git -C` moves to.
+`-c remote.*.push`, `push.default=matching`), and so is a commit on them. Both rules judge the branch
+the command runs on: the hook follows `cd`, `pushd`, `popd`, `git -C`, `--git-dir` and `GIT_DIR`, and a
+`checkout`, `switch` or `branch -m` earlier in the same command. A switch or `cd` that can fail counts as
+done only behind `&&`, so from `main` write `git switch -c feat && git commit`, not `;`. A commit or push
+whose directory or branch cannot be read (`cd "$DIR" && git commit`) is blocked.
 `GIT_BIGPOWERS_LAND=1` does not unlock a merge. The hook fails closed: without `jq` it blocks a shell
 command, and when node runs but the helper gives no verdict it blocks; only a missing node falls back to
 literal patterns. `scripts/land-branch.sh` (solo-local) pins the branch to one commit, classifies it and,
@@ -125,10 +128,6 @@ only deletion and non-fast-forward pushes. Add **Require status checks to pass**
 ## Known limits
 
 - Bypass classes found in the last review round, open as follow-ups (`specs/bugs/`):
-  - a branch switch earlier in the command (`git checkout main && git commit`):
-    `BUG-2026-12-21-guard-branch-switch-in-command`;
-  - directory changes other than a plain `cd` or `git -C` (`pushd`, `cd -P`, `GIT_DIR=`, `--git-dir`):
-    `BUG-2026-12-21-guard-directory-change-forms`;
   - command values of `git config` writes, `difftool -x`, `filter-branch`, `send-pack`, `subtree push`, a
     JSON `\u` escape in a GraphQL body: `BUG-2026-12-21-guard-config-command-values`,
     `BUG-2026-12-21-guard-git-runner-commands`, `BUG-2026-12-21-guard-graphql-json-escape`;
@@ -136,11 +135,16 @@ only deletion and non-fast-forward pushes. Add **Require status checks to pass**
     `BUG-2026-12-21-guard-heredoc-body-false-positive`.
 - The hook reads command text. It cannot see a word built at run time (`bash -c "$VAR"`, `g${x}h`,
   `git push ${x:---force}`, `$(printf ...)`, `base64 -d | bash`, arguments that `xargs` reads from a pipe, a
-  glob that matches only through the file system, a `cd "$DIR"`), a GraphQL query read from a file, a
+  glob that matches only through the file system), a GraphQL query read from a file, a
   `gh alias`, a script file piped into a shell, a script that calls `gh pr merge` inside, another interpreter
   (`python -c`, `node -e`, `perl -e`), or config set earlier in a file (a `push.default` or an alias written
   by an editor). It also does not cover another CLI (`hub pr merge`) or a direct ref update through
   `gh api repos/.../git/refs/...`.
+- The branch it judges can still be wrong when something other than `checkout`, `switch` or `branch -m`
+  moves it (`git symbolic-ref`, `git stash branch`, `git rebase <upstream> main`, `gh pr checkout`), when the
+  directory changes through a program option (`env -C`, `sudo -D`), `CDPATH` or an alias or function named
+  `cd`, in the second round of a loop, in a function defined before the switch and called after it, and while a
+  background switch still runs. It follows bash: a part of a pipeline is a subshell (in zsh the last is not).
 - It reads quotes, expansions and redirects as bash does. A command whose quotes other shells read differently
   (`"${x:-'"'}"`), or with substitutions nested more than 64 deep, is blocked: write it in a simpler form. A
   command that bash rejects for an unterminated quote is still judged, with that quote read as text.

@@ -1,10 +1,10 @@
 ---
 bug_id: BUG-2026-12-21-guard-branch-switch-in-command
-status: open
+status: fixed
 severity: high
 scope: guard-git hook
 title: "A branch switch earlier in the same command is not tracked by the protected-branch rules"
-files_changed: "(none yet)"
+files_changed: "scripts/lib/git-argv.js, extensions/omp-hooks.ts, scripts/test-guard-git-normalize.js, specs/verifications/fixtures/guard-git-normalize.yaml, docs/references/merge-by-risk.md"
 approach: "Track the branch through the segments in classify(); add parity rows"
 risk_level: medium
 commit_message: "fix(hooks): follow a branch switch inside one command"
@@ -24,5 +24,11 @@ commit_message: "fix(hooks): follow a branch switch inside one command"
 
 ## Acceptance Criteria
 
-- [ ] Each reproduction above has a row in `specs/verifications/fixtures/guard-git-normalize.yaml` (or a test) that fails before the fix
-- [ ] The shell hook, the pi fallback hook and the TS guard agree on the new rows
+- [x] Each reproduction above has a row in `specs/verifications/fixtures/guard-git-normalize.yaml` (or a test) that fails before the fix
+- [x] The shell hook, the pi fallback hook and the TS guard agree on the new rows
+
+## Fix
+
+The protected rules no longer judge the session's branch. A walk over the command (`BranchTracker` and `Walk` in both engines) keeps every state the shell can be in (directory, `GIT_DIR`, the branch each repository was left on) and judges each commit and push in the states that reach it. `checkout`, `switch` (also `-`, `-b/-c`, `--track`, `--detach`) and `branch -m|-M` move the branch; a path checkout, `--help` and text do not. Behind `&&` only the success counts, behind `;` also the failure. An unreadable target blocks a later commit or push that depends on it, nothing else.
+
+The walk was compared with bash on 6000 generated scripts (a stub `git` logged the branch of every commit and push) and allowed none that reached main. An earlier run found one drift, a background switch that ends after later commands ran; it is listed in the known limits.
