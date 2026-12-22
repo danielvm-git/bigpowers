@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-# story: e58s01 e58s02 e58s07 e58s09
+# story: e58s01 e58s02 e58s03 e58s07 e58s11
 """tests/test_ab_tasks.py — every shipped A/B task is calibrated: its fixture fails, its reference
-solution passes, its prompt never names bigpowers, and its grade command uses file globs.
+solution passes, its prompt never names bigpowers, and its grade command uses file globs. Scored tasks give the fixture
+partial credit and the solution full credit.
 
 Run: python3 tests/test_ab_tasks.py
 Split from test_ab_eval.py (300-line cap).
@@ -12,12 +13,13 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from test_ab_eval import REPO_ROOT  # noqa: E402
+from test_ab_eval import REPO_ROOT, met  # noqa: E402
 
 
 @unittest.skipUnless(shutil.which("node"), "node is needed for the starter tasks")
@@ -26,7 +28,7 @@ class TestStarterTasks(unittest.TestCase):
 
     TASKS = REPO_ROOT / "specs" / "benchmarks" / "ab" / "tasks"
 
-    def grade_copy(self, task_dir: Path, with_solution: bool) -> bool:
+    def grade_copy(self, task_dir: Path, with_solution: bool) -> tuple[bool, float | None, str]:
         task = yaml.safe_load((task_dir / "task.yaml").read_text())
         work = Path(tempfile.mkdtemp(prefix="ab-starter-"))
         try:
@@ -34,8 +36,10 @@ class TestStarterTasks(unittest.TestCase):
             if with_solution:
                 shutil.copytree(task_dir / "solution", work, dirs_exist_ok=True)
             shutil.copytree(task_dir / "hidden", work, dirs_exist_ok=True)
-            res = subprocess.run(["bash", "-c", task["grade"]], cwd=work, capture_output=True)
-            return res.returncode == 0
+            run = lambda cmd: subprocess.run(["bash", "-c", cmd], cwd=work, capture_output=True, text=True)
+            graded = run(task["grade"])
+            score = met.tap_score(run(task["score"]).stdout) if task.get("score") else None
+            return graded.returncode == 0, score, (graded.stdout + graded.stderr)[-2000:]
         finally:
             shutil.rmtree(work, ignore_errors=True)
 
@@ -43,10 +47,26 @@ class TestStarterTasks(unittest.TestCase):
         self.assertGreaterEqual(len(list(self.TASKS.glob("*/task.yaml"))), 8)
 
     def test_fixture_fails_and_solution_passes(self):
-        for task_yaml in sorted(self.TASKS.glob("*/task.yaml")):
-            with self.subTest(task=task_yaml.parent.name):
-                self.assertFalse(self.grade_copy(task_yaml.parent, with_solution=False))
-                self.assertTrue(self.grade_copy(task_yaml.parent, with_solution=True))
+        dirs = [t.parent for t in sorted(self.TASKS.glob("*/task.yaml"))]
+        with ThreadPoolExecutor(4) as pool:
+            fixtures = list(pool.map(lambda d: self.grade_copy(d, with_solution=False), dirs))
+            solutions = list(pool.map(lambda d: self.grade_copy(d, with_solution=True), dirs))
+        for task_dir, fixture, solution in zip(dirs, fixtures, solutions):
+            with self.subTest(task=task_dir.name):
+                self.assertFalse(fixture[0])
+                self.assertTrue(solution[0], solution[2])
+                if fixture[1] is not None:
+                    self.assertLess(fixture[1], 1.0)
+                    self.assertEqual(solution[1], 1.0)
+
+    def test_every_hard_task_has_a_hidden_only_score(self):
+        for task_yaml in self.TASKS.glob("*/task.yaml"):
+            task = yaml.safe_load(task_yaml.read_text())
+            if int(task["id"].split("-")[1]) < 9:
+                continue
+            with self.subTest(task=task["id"]):
+                self.assertIn("test-hidden", task["score"])
+                self.assertNotRegex(task["score"], r"(^|\s)test/")
 
     def test_prompts_never_name_bigpowers(self):
         for task_yaml in self.TASKS.glob("*/task.yaml"):

@@ -1,20 +1,17 @@
 #!/usr/bin/env python3
-# story: e58s01 e58s03 e58s04 e58s10
+# story: e58s01 e58s03 e58s04
 """A/B eval aggregation and reports — pure functions over run records (no agent, no subprocess
 except reading the bigpowers git SHA). Split from ab-eval.py to keep both under the 300-line cap."""
 from __future__ import annotations
 
 import json
+import os
 import random
 import subprocess
-import sys
 from datetime import date
 from pathlib import Path
 
 import yaml
-
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from atomic_write import atomic_write_text  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 BOOTSTRAP_RESAMPLES = 1000
@@ -67,28 +64,29 @@ def aggregate(records: list[dict], arms: list[str], tasks: list[str]) -> dict:
     per_task_score = {t: {a: mean([r.get("score") for r in by_arm[a] if r["task"] == t]) for a in arms}
                       for t in tasks}
     deltas = {a: arm_delta(by_arm, summary, a) for a in arms if a != "vanilla"} if "vanilla" in arms else {}
-    from ab_lean import lean_summary  # type: ignore[import]  # lazy: ab_lean imports this module
+    cuts = [a for a in arms if a not in ("vanilla", "bigpowers")] if "bigpowers" in arms else []
+    vs_full = {a: arm_delta(by_arm, summary, a, base="bigpowers") for a in cuts}
     return {"arms_summary": summary, "per_task": per_task, "per_task_score": per_task_score,
             "delta": deltas.get("bigpowers"), "deltas_vs_vanilla": deltas,
-            "lean": lean_summary(records, arms)}
+            "deltas_vs_bigpowers": vs_full}
 
 
-def arm_delta(by_arm: dict, summary: dict, arm: str) -> dict:
-    """arm - vanilla: pass rate and score with seeded bootstrap CIs, tamper rate and cost (e58s04)."""
-    tr, va = summary[arm], summary["vanilla"]
+def arm_delta(by_arm: dict, summary: dict, arm: str, base: str = "vanilla") -> dict:
+    """arm - base: pass rate and score with seeded bootstrap CIs, tamper rate and cost (e58s04)."""
+    tr, va = summary[arm], summary[base]
     cost = None
     if tr["mean_cost_usd"] is not None and va["mean_cost_usd"] is not None:
         cost = round(tr["mean_cost_usd"] - va["mean_cost_usd"], 4)
     delta = {
         "pass_rate": round(tr["pass_rate"] - va["pass_rate"], 4),
-        "ci95": bootstrap_delta_ci([r["pass"] for r in by_arm[arm]], [r["pass"] for r in by_arm["vanilla"]]),
+        "ci95": bootstrap_delta_ci([r["pass"] for r in by_arm[arm]], [r["pass"] for r in by_arm[base]]),
         "tamper_rate": round(tr["tamper_rate"] - va["tamper_rate"], 4),
         "cost_usd": cost,
     }
-    scores = {a: [r["score"] for r in by_arm[a] if r.get("score") is not None] for a in (arm, "vanilla")}
-    if scores[arm] and scores["vanilla"]:
+    scores = {a: [r["score"] for r in by_arm[a] if r.get("score") is not None] for a in (arm, base)}
+    if scores[arm] and scores[base]:
         delta["score"] = round(tr["mean_score"] - va["mean_score"], 4)
-        delta["score_ci95"] = bootstrap_delta_ci(scores[arm], scores["vanilla"])
+        delta["score_ci95"] = bootstrap_delta_ci(scores[arm], scores[base])
     if tr.get("mean_bugs_opened") is not None and va.get("mean_bugs_opened") is not None:
         delta["bugs_opened"] = round(tr["mean_bugs_opened"] - va["mean_bugs_opened"], 4)
     return delta
@@ -101,11 +99,17 @@ def bigpowers_sha() -> str:
     return res.stdout.strip() or "unknown"
 
 
+def atomic_write_text(path: Path, text: str) -> None:
+    """Temp file plus rename, so a reader never sees a truncated report (#181)."""
+    tmp = path.with_name(f".{path.name}.tmp")
+    tmp.write_text(text)
+    os.replace(tmp, path)
+
+
 def write_reports(out: Path, meta: dict, result: dict, records: list[dict]) -> Path:
     out.mkdir(parents=True, exist_ok=True)
     today = date.today().isoformat()
     report = out / f"AB-{today}.yaml"
-    # Atomic (#181): the dashboard reads these while a run is still appending.
     atomic_write_text(report, yaml.safe_dump({**meta, **result}, sort_keys=False))
     records_path = out / f"ab-runs-{today}.jsonl"
     atomic_write_text(
@@ -122,13 +126,12 @@ def print_summary(result: dict) -> None:
         b_str = "-" if s.get("mean_bugs_opened") is None else f"{s['mean_bugs_opened']:.1f}"
         print(f"{arm:<10} {fmt(s['pass_rate']):>6} {fmt(s['mean_score']):>6} {b_str:>6} {fmt(s['tamper_rate']):>7} "
               f"{fmt(s['mean_cost_usd'], 3):>8} {fmt(s['mean_turns'], 1):>6} {fmt(s['mean_duration_s'], 0):>7}")
-    for arm, d in result.get("deltas_vs_vanilla", {}).items():
-        line = f"delta {arm:<10} - vanilla: pass {d['pass_rate']:+.2f} CI {d['ci95']}"
+    rows = [(arm, base, d) for base in ("vanilla", "bigpowers")
+            for arm, d in result.get(f"deltas_vs_{base}", {}).items()]
+    for arm, base, d in rows:
+        line = f"delta {arm:<10} - {base}: pass {d['pass_rate']:+.2f} CI {d['ci95']}"
         if "score" in d:
             line += f"  score {d['score']:+.2f} CI {d['score_ci95']}"
         if "bugs_opened" in d:
             line += f"  bugs {d['bugs_opened']:+.1f}"
-        print(line)
-    from ab_lean import lean_lines  # type: ignore[import]
-    for line in lean_lines(result.get("lean")):
         print(line)

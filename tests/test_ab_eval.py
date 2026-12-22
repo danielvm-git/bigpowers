@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-# story: e58s01
+# story: e58s01 e58s02 e58s05
 """tests/test_ab_eval.py — A/B eval runner (vanilla vs bigpowers) with a fake adapter.
 
 Run: python3 tests/test_ab_eval.py
 No agent is called: every adapter here is a small shell command.
 """
+import gzip
 import importlib.util
 import io
 import json
@@ -14,6 +15,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
+from unittest import mock
 
 import yaml
 
@@ -33,15 +35,8 @@ def load_module(name: str, filename: str):
 ab = load_module("ab_eval", "ab-eval.py")
 rep = load_module("ab_report", "ab_report.py")
 met = load_module("ab_metrics", "ab_metrics.py")
-bench = load_module("run_benchmark", "run-benchmark.py")
 
 SOLVE_IF_SKILLS = 'if [ -d .claude/skills ]; then echo 42 > answer.txt; fi'
-CLAUDE_JSON = json.dumps({
-    "type": "result", "subtype": "success", "is_error": False, "num_turns": 7,
-    "total_cost_usd": 0.1234, "usage": {"input_tokens": 1500, "output_tokens": 300},
-    "modelUsage": {"claude-opus-5-5": {"costUSD": 0.1}, "claude-haiku-5-5": {"costUSD": 0.0234}},
-})
-
 
 class Sandbox(unittest.TestCase):
     """Builds a throwaway config + one task, so tests never touch specs/benchmarks/ab/."""
@@ -65,7 +60,7 @@ class Sandbox(unittest.TestCase):
         self.config.write_text(yaml.safe_dump({
             "k": 1,
             "arms": {"vanilla": {"setup": "true"}, "bigpowers": {"setup": "mkdir -p .claude/skills"}},
-            "adapters": {"claude": {"command": "false", "parser": "claude-json"}},
+            "adapters": {"pi-docker": {"command": "false", "parser": "pi-json"}},
         }))
         self.out = self.tmp / "out"
 
@@ -139,26 +134,21 @@ class TestRunRecord(Sandbox):
         self.assertTrue(rec["agent_error"])
         self.assertFalse(rec["pass"])
 
+    def test_grade_that_hangs_is_a_fail_not_a_crash(self):  # one hung run must not end a long eval
+        task_yaml = self.tasks_dir / "t-01" / "task.yaml"
+        task_yaml.write_text(task_yaml.read_text().replace("sh secret.check", "exec sleep 60"))
+        with mock.patch.object(ab, "GRADE_TIMEOUT_S", 0.2):
+            code, _ = self.run_main("--adapter-cmd", "true", "--arms", "vanilla")
+        self.assertEqual(code, 0)
+        self.assertFalse(self.records()[0]["pass"])
+
     def test_prompt_reaches_adapter(self):
         self.run_main("--adapter-cmd", 'printf "%s" "$AB_PROMPT" > got.txt; cp got.txt ' + str(self.tmp),
                       "--arms", "vanilla")
         self.assertEqual((self.tmp / "got.txt").read_text(), "Write 42 to answer.txt")
 
 
-class TestMetrics(unittest.TestCase):
-    def test_claude_json_fields_are_parsed(self):
-        m = met.parse_metrics("claude-json", "noise line\n" + CLAUDE_JSON + "\n")
-        self.assertEqual(m["cost_usd"], 0.1234)
-        self.assertEqual(m["input_tokens"], 1500)
-        self.assertEqual(m["output_tokens"], 300)
-        self.assertEqual(m["turns"], 7)
-        self.assertEqual(m["models"], ["claude-haiku-5-5", "claude-opus-5-5"])
-        self.assertFalse(m["agent_reported_error"])
-
-    def test_unparseable_output_gives_nulls(self):
-        m = met.parse_metrics("claude-json", "not json")
-        self.assertIsNone(m["cost_usd"])
-
+class TestBootstrap(unittest.TestCase):
     def test_bootstrap_is_deterministic_and_brackets_estimate(self):
         a = [True, True, False, True, True, False]
         b = [False, True, False, False, True, False]
@@ -167,35 +157,6 @@ class TestMetrics(unittest.TestCase):
         self.assertEqual(ci1, ci2)
         self.assertLessEqual(ci1[0], 2 / 6)
         self.assertGreaterEqual(ci1[1], 2 / 6)
-
-
-OPENCODE_JSONL = "\n".join(json.dumps(e) for e in [
-    {"type": "step_start", "part": {"type": "step-start"}},
-    {"type": "step_finish", "part": {"type": "step-finish", "cost": 0.01,
-                                     "tokens": {"input": 100, "output": 20, "reasoning": 5,
-                                                "cache": {"read": 300, "write": 50}}}},
-    {"type": "text", "part": {"type": "text", "text": "done"}},
-    {"type": "step_finish", "part": {"type": "step-finish", "cost": 0.02,
-                                     "tokens": {"input": 10, "output": 2, "reasoning": 0,
-                                                "cache": {"read": 400, "write": 0}}}},
-])
-
-
-class TestOpencodeParser(unittest.TestCase):
-    def test_opencode_jsonl_sums_steps(self):
-        m = met.parse_metrics("opencode-jsonl", "log noise\n" + OPENCODE_JSONL + "\n")
-        self.assertAlmostEqual(m["cost_usd"], 0.03)
-        self.assertEqual(m["input_tokens"], 100 + 300 + 50 + 10 + 400)
-        self.assertEqual(m["output_tokens"], 20 + 5 + 2)
-        self.assertEqual(m["turns"], 2)
-        self.assertFalse(m["agent_reported_error"])
-
-    def test_opencode_error_event_is_agent_error(self):
-        out = OPENCODE_JSONL + "\n" + json.dumps({"type": "error", "error": {"name": "APIError"}})
-        self.assertTrue(met.parse_metrics("opencode-jsonl", out)["agent_reported_error"])
-
-    def test_opencode_without_steps_gives_nulls(self):
-        self.assertIsNone(met.parse_metrics("opencode-jsonl", "")["cost_usd"])
 
 
 class TestRunEnvironment(Sandbox):
@@ -248,17 +209,26 @@ class TestCli(Sandbox):
         self.assertIsNone(report["delta"])
 
 
-class TestRunBenchmarkHonesty(unittest.TestCase):
-    def test_without_skill_arm_is_unmeasured_not_zero(self):
-        sc = {"id": "s1", "grader": {"type": "code", "command": "true"}}
-        _, status = bench.scenario_pass_rate(sc, runs=1, with_skill=False)
-        self.assertEqual(status, "unmeasured")
-        report = bench.build_split_report([sc], runs=1)
-        self.assertIsNone(report["without_skill"])
-        self.assertIsNone(report["delta"])
+class TestLiveRun(Sandbox):
+    def live(self):
+        return [json.loads(line) for line in (self.out / "ab-live.jsonl").read_text().splitlines()]
 
-    def test_summary_says_unmeasured(self):
-        self.assertIn("UNMEASURED", bench.delta_summary(None))
+    def test_records_stream_with_sha_and_model(self):
+        self.run_main("--adapter-cmd", "echo 42 > answer.txt", "--k", "2", "--model", "m-1")
+        live = self.live()
+        self.assertEqual(len(live), 4)
+        self.assertTrue(all(r["bigpowers_sha"] and r["model"] == "m-1" for r in live))
+
+    def test_runs_are_interleaved(self):
+        self.run_main("--adapter-cmd", "echo 42 > answer.txt", "--k", "2")
+        order = [(r["run"], r["arm"]) for r in self.live()]
+        self.assertEqual(order, [(1, "vanilla"), (1, "bigpowers"), (2, "vanilla"), (2, "bigpowers")])
+
+    def test_transcripts_are_saved(self):
+        self.run_main("--adapter-cmd", "echo transcript-line; echo 42 > answer.txt", "--arms", "vanilla")
+        traces = sorted((self.out / "traces").glob("*.jsonl.gz"))
+        self.assertEqual([t.name for t in traces], ["t-01-vanilla-1.jsonl.gz"])
+        self.assertIn("transcript-line", gzip.decompress(traces[0].read_bytes()).decode())
 
 
 if __name__ == "__main__":

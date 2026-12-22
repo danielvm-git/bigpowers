@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # story: e58s07
+# bp-manual-utility: maintainers start the eval sandbox by hand (specs/benchmarks/RUN-BASELINE_LATEST.md)
 # ab-sandbox.sh — up|down|status for the A/B eval Docker sandbox.
 #
 # up      builds the pinned agent and proxy images, creates an internal network (no route to the
