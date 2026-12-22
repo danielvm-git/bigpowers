@@ -86,6 +86,19 @@ deny() {
   fi
 }
 
+# commit_subject <message> <command>: the first line of a commit message. For `-m "$(cat <<'EOF'` the
+# message is the heredoc body, and git drops the blank lines before it.
+HEREDOC_MSG_RE='^\$\([[:space:]]*cat[[:space:]]+<<'
+HEREDOC_BODY_RE='-m[[:space:]]+"\$\([[:space:]]*cat[[:space:]]+<<-?[[:blank:]]*[^[:space:]|;&<>()]+[[:blank:]]*'$'\n''(.*)'
+commit_subject() {
+  local text="$1"
+  if [[ "$text" =~ $HEREDOC_MSG_RE ]] && [[ "$2" =~ $HEREDOC_BODY_RE ]]; then
+    text="${BASH_REMATCH[1]}"
+    text="${text#"${text%%[![:space:]]*}"}"
+  fi
+  printf '%s' "${text%%$'\n'*}"
+}
+
 # Trees written by sync-skills.sh or the website prebuild, relative to the repo root.
 GENERATED_PATHS_REGEX='^(\.cursor/rules|\.gemini/extensions|\.windsurf|\.pi/(prompts|skills)|website/src/content/docs)/'
 
@@ -225,7 +238,7 @@ if [[ "$COMMAND" =~ git[[:space:]]+commit ]] || [[ "$COMMAND" =~ git[[:space:]]+
     fi
 
     if [ -n "$MSG" ]; then
-      SUBJECT=$(echo "$MSG" | head -n 1)
+      SUBJECT="$(commit_subject "$MSG" "$COMMAND")"
       if [[ ! "$SUBJECT" =~ $CONVENTIONAL_COMMITS_REGEX ]]; then
         deny "BLOCKED: Commit message must follow Conventional Commits: <type>(<scope>): <subject>. Valid types: feat, fix, docs, style, refactor, perf, test, build, ci, chore."
       fi

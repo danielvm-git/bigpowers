@@ -80,6 +80,19 @@ classify_git_argv() {
   return 0
 }
 
+# commit_subject <message> <command>: the first line of a commit message. For `-m "$(cat <<'EOF'` the
+# message is the heredoc body, and git drops the blank lines before it.
+HEREDOC_MSG_RE='^\$\([[:space:]]*cat[[:space:]]+<<'
+HEREDOC_BODY_RE='-m[[:space:]]+"\$\([[:space:]]*cat[[:space:]]+<<-?[[:blank:]]*[^[:space:]|;&<>()]+[[:blank:]]*'$'\n''(.*)'
+commit_subject() {
+  local text="$1"
+  if [[ "$text" =~ $HEREDOC_MSG_RE ]] && [[ "$2" =~ $HEREDOC_BODY_RE ]]; then
+    text="${BASH_REMATCH[1]}"
+    text="${text#"${text%%[![:space:]]*}"}"
+  fi
+  printf '%s' "${text%%$'\n'*}"
+}
+
 ENGINE_OK=false
 if GIT_VERDICT="$(classify_git_argv "$COMMAND")"; then
   ENGINE_OK=true
@@ -102,7 +115,7 @@ if [[ "$COMMAND" =~ git[[:space:]]+commit ]]; then
   # pattern: bash parses `([^"]+)` as a syntax error (pre-existing since #118,
   # so this fallback hook never ran; BUG-2026-11-03-guard-git-flag-normalize).
   if [[ "$COMMAND" =~ $COMMIT_MSG_RE ]]; then MSG="${BASH_REMATCH[1]}"; fi
-  if [ -n "$MSG" ] && [[ ! "$MSG" =~ $CONVENTIONAL_RE ]]; then
+  if [ -n "$MSG" ] && [[ ! "$(commit_subject "$MSG" "$COMMAND")" =~ $CONVENTIONAL_RE ]]; then
     echo '{"decision":"block","reason":"BLOCKED: Conventional Commits required"}'
     exit 0
   fi

@@ -111,6 +111,33 @@ interface ReadContext {
   steps: number;
   limit: number;
   depth: number;
+  heredocs: HeredocBody[]; // every heredoc body read, by the number in its HEREDOC token
+}
+
+interface HeredocBody {
+  commands: string[];
+  data: string[] | null; // the commands it still runs when it is only text, or null when that is unsure
+}
+
+/** The commands of a substitution; `heredoc`: the body it prints, when it is one quoted `$(cat <<EOF)`. */
+interface Body {
+  tokens: string[];
+  heredoc: number | null;
+}
+
+/** A git or gh command that takes heredoc bodies as message text; `next` is the index of the operator after it. */
+interface MessageCommand {
+  at: number;
+  next: number;
+  bodies: number[];
+}
+
+interface HeredocStart {
+  delim: string;
+  strip: boolean;
+  quoted: boolean;
+  plain: boolean;
+  id: number;
 }
 
 interface Reading {
@@ -133,8 +160,11 @@ interface ReadState {
   from: number; // index where the word starts
   op: string | null; // redirect operator waiting for its target
   redirects: string[]; // redirects of the current command
-  bodies: string[][]; // token lists of the substitutions in the current command
-  heredocs: Array<{ delim: string; strip: boolean }>; // their bodies start after the next newline
+  bodies: Body[]; // the substitutions in the current command
+  heredocs: HeredocStart[]; // their bodies start after the next newline
+  own: number[]; // heredocs of the current command
+  messages: MessageCommand[];
+  grouped: boolean; // a parenthesis outside a substitution: a subshell, a function or a case
   // Inside `$(...)`: what is open, and what the next word is, to tell a case pattern's `)` from the end.
   nest: Nest | null;
 }
@@ -173,6 +203,9 @@ function newState(ctx: ReadContext, command: string, literal: Set<number>, neste
     redirects: [],
     bodies: [],
     heredocs: [],
+    own: [],
+    messages: [],
+    grouped: false,
     nest: nested ? { open: [], expect: "command" } : null,
   };
 }
@@ -200,14 +233,17 @@ function endWord(st: ReadState, i: number): void {
 function endCommand(st: ReadState, i: number): void {
   endWord(st, i);
   st.op = null;
+  const message = messageCommand(st);
   append(st.tokens, st.redirects);
   for (const body of st.bodies) {
     st.tokens.push(SUBSTITUTION, "(");
-    append(st.tokens, body);
+    append(st.tokens, body.tokens);
     st.tokens.push(")");
   }
+  if (message) st.messages.push({ ...message, next: st.tokens.length });
   st.redirects = [];
   st.bodies = [];
+  st.own = [];
 }
 
 /** Follows `case WORD in PATTERN) ... esac` through the words of a substitution. */
@@ -276,9 +312,14 @@ function readDouble(st: ReadState, from: number): Reading {
       if (next === "\n") { i += 1; continue; }
       if (next !== undefined && "\"\\$`".includes(next)) { text += next; i += 1; continue; }
     }
+    const known = st.bodies.length;
     const found = readExpansion(st, i, true);
     text += found ? found.text : c;
     if (found) i = found.end;
+    // Only here does the output of a substitution stay text: not in arithmetic or inside ${...}.
+    if (found && found.text === "$()" && st.ctx.depth === 0) {
+      for (const body of st.bodies.slice(known)) body.heredoc = printedHeredoc(body.tokens);
+    }
   }
   throw new Unterminated();
 }
@@ -316,7 +357,7 @@ function readExpansion(st: ReadState, i: number, quoted: boolean): Reading | nul
 function readSubstitution(st: ReadState, from: number): number {
   const inner = newState(st.ctx, st.command, new Set(), true);
   const end = readCommands(inner, from);
-  st.bodies.push(inner.tokens);
+  st.bodies.push({ tokens: inner.tokens, heredoc: null });
   return end;
 }
 
@@ -327,7 +368,7 @@ function readBackticks(st: ReadState, from: number, quoted: boolean): Reading {
   while (end < command.length && command[end] !== "`") end += command[end] === "\\" ? 2 : 1;
   if (end >= command.length) throw new Unterminated();
   const script = command.slice(from, end).replace(quoted ? /\\([`\\$"])/g : /\\([`\\$])/g, "$1");
-  st.bodies.push(readScript(st.ctx, script));
+  st.bodies.push({ tokens: readScript(st.ctx, script).tokens, heredoc: null });
   return { text: script === "" ? "" : "$()", end };
 }
 
@@ -387,14 +428,16 @@ function readParameter(st: ReadState, start: number, from: number, quoted: boole
   // `${ command; }` and `${|command; }` run commands (bash 5.3, ksh).
   if (/[\s|]/.test(command[from] ?? "")) {
     const end = readPair({ ...st, bodies: [] }, from, "{", "}", quoted, false);
-    st.bodies.push(readScript(ctx, command.slice(from, end).replace(/^\|/, "")));
+    st.bodies.push({ tokens: readScript(ctx, command.slice(from, end).replace(/^\|/, "")).tokens, heredoc: null });
     return { text: "$()", end };
   }
   PARAMETER_WORD.lastIndex = from;
   const word = PARAMETER_WORD.test(command) ? PARAMETER_WORD.lastIndex : -1;
   const end = readPair(st, from, null, "}", quoted, quoted && word >= 0);
   // Unquoted, the words of `${x:-gh pr merge 1}` become words of the command line.
-  if (!quoted && word >= 0 && /\s/.test(command.slice(word, end))) st.bodies.push(readScript(ctx, command.slice(word, end)));
+  if (!quoted && word >= 0 && /\s/.test(command.slice(word, end))) {
+    st.bodies.push({ tokens: readScript(ctx, command.slice(word, end)).tokens, heredoc: null });
+  }
   return { text: command.slice(start, end + 1), end };
 }
 
@@ -465,15 +508,66 @@ function readHeredocStart(st: ReadState, op: string, from: number): number {
   // bash takes an expansion in the delimiter as text, and a delimiter with a newline never matches.
   if (/[\n`]|\$\{/.test(delim) || (delim.endsWith("$") && command[j] === "(")) throw new Unreadable(UNSURE);
   st.redirects.push(REDIRECT + op + REDIRECT + delim);
-  if (j > start) st.heredocs.push({ delim, strip: op === "<<-" });
+  if (j > start) {
+    const word = command.slice(start, j);
+    const id = st.ctx.heredocs.push({ commands: [], data: null }) - 1;
+    st.heredocs.push({ delim, strip: op === "<<-", quoted: word !== delim, plain: PLAIN_DELIMITER.test(word), id });
+    st.own.push(id);
+  }
   return j - 1;
 }
 
-/** The bodies of the pending heredocs, read as scripts of their own; returns the last index used. */
+// The delimiters every shell reads the same way; a body after any other one is always read as commands.
+const PLAIN_DELIMITER = /^(\w+|'\w+'|"\w+"|\\\w+)$/;
+
+/** The commands of a heredoc body, read as a script of its own. Prose that cannot be read is one mark. */
+function heredocCommands(ctx: ReadContext, text: string): string[] {
+  try {
+    return ["(", ...readScript(ctx, text).tokens, ")"];
+  } catch (error) {
+    if (error instanceof Unreadable) return [error.mark];
+    throw error;
+  }
+}
+
+/** The substitutions that the shell runs in the body of an unquoted heredoc, or null when that is unsure. */
+function heredocSubstitutions(ctx: ReadContext, text: string): string[] | null {
+  const inner = newState(ctx, text, new Set<number>(), false);
+  try {
+    for (let i = 0; i < text.length; i++) {
+      tick(ctx);
+      if (text[i] === "\\") { i += 1; continue; }
+      const found = readExpansion(inner, i, true);
+      if (!found) continue;
+      if (text[i] === "`" && text.slice(i, found.end).includes("\\")) return null;
+      i = found.end;
+    }
+  } catch (error) {
+    if (error instanceof Unterminated || error instanceof Unreadable) return null;
+    throw error;
+  }
+  return inner.bodies.flatMap((body) => ["\n", "(", ...body.tokens, ")"]);
+}
+
+/**
+ * What a heredoc body can run: `commands` when something may run its text, `data` when it is only text.
+ * An unquoted body runs its substitutions either way, also after a `#`, which is no comment there.
+ */
+function heredocBody(ctx: ReadContext, text: string, start: HeredocStart): HeredocBody {
+  const commands = heredocCommands(ctx, text);
+  if (start.quoted) return { commands, data: start.plain ? [] : null };
+  const run = heredocSubstitutions(ctx, text);
+  // A continued line can move the end of the body, and shells read quotes in `${...}` differently.
+  const unsure = !start.plain || /\\\n|\$\{(?!\w+\})/.test(text);
+  return { commands: [...commands, ...(run ?? [])], data: unsure ? null : run };
+}
+
+/** The bodies of the pending heredocs, one HEREDOC token each; returns the last index used. */
 function readHeredocBodies(st: ReadState, from: number): number {
   const { command } = st;
   let pos = from;
-  for (const { delim, strip } of st.heredocs) {
+  for (const start of st.heredocs) {
+    const { delim, strip, id } = start;
     const lines: string[] = [];
     while (pos < command.length) {
       const nl = command.indexOf("\n", pos);
@@ -489,9 +583,9 @@ function readHeredocBodies(st: ReadState, from: number): number {
       if (line === delim) break;
       lines.push(raw);
     }
-    st.tokens.push("(");
-    append(st.tokens, readScript(st.ctx, lines.join("\n")));
-    st.tokens.push(")", "\n");
+    const text = lines.join("\n");
+    st.ctx.heredocs[id] = heredocBody(st.ctx, text, start);
+    st.tokens.push(HEREDOC + id, "\n");
   }
   st.heredocs = [];
   return pos - 1;
@@ -577,6 +671,7 @@ function consume(st: ReadState, i: number): number {
     const [op, last] = readOperator(command, i);
     endCommand(st, i);
     if (st.nest && noteOperator(st, st.nest, op, i)) return -1;
+    if (op === "(" || op === ")") st.grouped = true;
     st.tokens.push(op);
     return c === "\n" && st.heredocs.length ? readHeredocBodies(st, i + 1) : last;
   }
@@ -604,17 +699,17 @@ function readCommands(st: ReadState, from: number): number {
 }
 
 /**
- * The tokens of a whole script. bash rejects a script with an unterminated quote, but the text may be
- * prose (a heredoc body, an argument): the opening character is then read as text, so that it cannot
- * hide what follows it.
+ * The state after a whole script, its tokens in `tokens`. bash rejects a script with an unterminated
+ * quote, but the text may be prose (a heredoc body, an argument): the opening character is then read
+ * as text, so that it cannot hide what follows it.
  */
-function readScript(ctx: ReadContext, command: string): string[] {
+function readScript(ctx: ReadContext, command: string): ReadState {
   const literal = new Set<number>();
   for (;;) {
     const st = newState(ctx, command, literal, false);
     try {
       readCommands(st, 0);
-      return st.tokens;
+      return st;
     } catch (error) {
       if (!(error instanceof Unterminated) || literal.has(st.at)) throw error;
       literal.add(st.at);
@@ -627,10 +722,13 @@ function readScript(ctx: ReadContext, command: string): string[] {
  * when glued to a word, so `git status;git push -f` is two commands. Redirects follow the words of
  * their command; substitutions and heredoc bodies follow as commands in parentheses, so a `cd` in
  * them stays there. A command that cannot be read with certainty is one TOO_DEEP or UNSURE token.
+ * With `messages`, a heredoc body that is only message text (see messageCommand) is left out.
  */
-export function tokenizeArgs(command: string): string[] {
+export function tokenizeArgs(command: string, messages = false): string[] {
   try {
-    return readScript({ steps: 0, limit: 2e6 + 50 * command.length, depth: 0 }, command);
+    const ctx: ReadContext = { steps: 0, limit: 2e6 + 50 * command.length, depth: 0, heredocs: [] };
+    const st = readScript(ctx, command);
+    return withHeredocs(st.tokens, ctx.heredocs, new Set(messages ? messageBodies(st) : []));
   } catch (error) {
     if (error instanceof Unreadable) return [error.mark];
     throw error;
@@ -640,9 +738,159 @@ export function tokenizeArgs(command: string): string[] {
 // A word can only spell an operator through quotes or escapes (`';'`, `\|`): it is data, so it is
 // marked and never splits a command. Real operators are pushed by consume() and are never marked.
 const DATA_MARK = "\u0001";
-const asData = (word: string): string => (SEPARATORS.has(word) || isRedirect(word) ? DATA_MARK + word : word);
+const asData = (word: string): string => (SEPARATORS.has(word) || isRedirect(word) || word[0] === HEREDOC ? DATA_MARK + word : word);
 // The argv of a command ends at an operator or at the first of its redirects.
 const endsArgv = (token: string): boolean => SEPARATORS.has(token) || isRedirect(token);
+
+// --- Heredocs that are message text ------------------------------------------------------------
+// A heredoc body is read as commands, unless its text can only become the message of one of the
+// commands below: as its standard input (`-F -`) or as a quoted `"$(cat <<EOF ...)"` argument. Every
+// check here is a list of what is known to be safe; anything else is read as commands.
+
+// Stands for a heredoc body in the tokens of a script, with its number; withHeredocs() replaces it.
+const HEREDOC = "\u0003";
+
+/** What the options of a message command are; an option in no list makes the command unknown. */
+interface MessageOptions {
+  values: Set<string>;
+  flags: Set<string>;
+  files: Set<string>; // options that read a file, where `-` is the standard input
+}
+
+const words = (text: string): Set<string> => new Set(text.split(" "));
+const GIT_MESSAGE: MessageOptions = {
+  values: words("--message --file --author --date"),
+  flags: words("--all --amend --no-edit --signoff --quiet --allow-empty --no-verify --annotate --sign --no-gpg-sign"),
+  files: words("-F --file"),
+};
+const GH_MESSAGE: MessageOptions = {
+  values: words("-t --title -b --body -F --body-file -B --base -H --head -l --label -a --assignee -r --reviewer "
+    + "-R --repo -m --milestone -p --project --add-label --remove-label --add-assignee --add-reviewer"),
+  flags: words("-d --draft -f --fill --edit-last"),
+  files: words("-F --body-file"),
+};
+const GH_REVIEW: MessageOptions = {
+  values: words("-b --body -F --body-file -R --repo"),
+  flags: words("-a --approve -r --request-changes -c --comment"),
+  files: words("-F --body-file"),
+};
+const GH_MESSAGE_COMMANDS = new Set(["pr create", "pr edit", "pr comment", "issue create", "issue edit", "issue comment"]);
+
+/** The options of the message command in `argv` and the index of its first argument, or null. */
+function messageOptions(argv: string[]): { options: MessageOptions; from: number } | null {
+  if (argv[0] === "gh") {
+    const name = argv.slice(1, 3).join(" ");
+    if (name === "pr review") return { options: GH_REVIEW, from: 3 };
+    return GH_MESSAGE_COMMANDS.has(name) ? { options: GH_MESSAGE, from: 3 } : null;
+  }
+  if (argv[0] !== "git") return null;
+  let j = 1;
+  while (argv[j] === "-C") j += 2;
+  return argv[j] === "commit" || argv[j] === "tag" ? { options: GIT_MESSAGE, from: j + 1 } : null;
+}
+
+/** The option and the glued value of an argument: `--file=-`, and for git `-am` and `-F-`. */
+function splitOption(arg: string, options: MessageOptions): { name: string; value: string | null } {
+  const long = /^(--[\w-]+)=([\s\S]*)$/.exec(arg);
+  if (long) return { name: long[1], value: long[2] };
+  const short = options === GIT_MESSAGE ? /^-[aqsn]*([mF])([\s\S]*)$/.exec(arg) : null;
+  return short ? { name: `-${short[1]}`, value: short[2] || null } : { name: arg, value: null };
+}
+
+/** Whether a message command reads its message from standard input; null when some argument is not known. */
+function readsMessage(args: string[], options: MessageOptions): boolean | null {
+  let stdin = false;
+  for (let j = 0; j < args.length; j++) {
+    const { name, value } = splitOption(args[j], options);
+    if (options.values.has(name) || (options === GIT_MESSAGE && /^-[mF]$/.test(name))) {
+      if (value === null) j += 1;
+      const text = value ?? args[j];
+      if (text === undefined) return null;
+      if (options.files.has(name) && (text === "-" || text === "/dev/stdin")) stdin = true;
+    } else if (name.startsWith("-") ? !(options.flags.has(name) || (options === GIT_MESSAGE && /^-[aqsn]+$/.test(name)))
+      // The output of a substitution in any other place can be an option (`--edit`).
+      : /[$<>]\(/.test(name)) return null;
+  }
+  return stdin;
+}
+
+/** True for a redirect that keeps the output of a command away from files and programs. */
+function keepsOutput(redirect: string): boolean {
+  const op = redirectOp(redirect);
+  const target = redirectTarget(redirect);
+  return op === "<<" || op === "<<-" || op === ">&-" || (op.includes(">") && target === "/dev/null")
+    || (op === ">&" && /^\d$/.test(target));
+}
+
+/** The number of the heredoc whose body is all that a substitution prints (`cat <<EOF`), or null. */
+function printedHeredoc(tokens: string[]): number | null {
+  const [program, from, body, ...rest] = tokens.filter((t) => t !== "\n");
+  const prints = program === "cat" && isRedirect(from) && /^<<-?$/.test(redirectOp(from))
+    && body !== undefined && body[0] === HEREDOC && rest.length === 0;
+  return prints ? Number(body.slice(1)) : null;
+}
+
+/** The current command, when it takes a heredoc as message text: where it starts, and the bodies it takes. */
+function messageCommand(st: ReadState): { at: number; bodies: number[] } | null {
+  if (st.nest || !(st.own.length || st.bodies.some((b) => b.heredoc !== null))) return null;
+  let at = st.tokens.length;
+  while (at > 0 && !SEPARATORS.has(st.tokens[at - 1])) at -= 1;
+  const argv = st.tokens.slice(at);
+  const known = messageOptions(argv);
+  const stdin = known && readsMessage(argv.slice(known.from), known.options);
+  if (stdin === null || !st.redirects.every(keepsOutput)) return null;
+  const printed = st.bodies.map((b) => b.heredoc).filter((id): id is number => id !== null);
+  return { at, bodies: stdin ? [...printed, ...st.own] : printed };
+}
+
+// Programs that only filter the output of a message command.
+const FILTERS = new Set(["tail", "head", "grep", "cat", "wc"]);
+// Words that can give `git`, `gh` or `cat` another meaning, capture their output, or run stored text.
+const REDEFINES = new Set([...BEFORE_COMMAND, "for", "case", "select", "function", "coproc", "alias", "hash",
+  "enable", "exec", "eval", "source", ".", "trap"]);
+const REDEFINING_VALUE = /^(PATH|EDITOR|VISUAL|(BASH|GIT|GH)_\w*|\w*aliases|functions|commands)(\[[^\]]*\])?\+?=/;
+
+/** True when the pipeline of a message command ends in filters whose output goes nowhere else. */
+function staysText(tokens: string[], next: number): boolean {
+  let i = next;
+  while (tokens[i] === "|") {
+    if (!FILTERS.has(tokens[i + 1])) return false;
+    for (i += 1; i < tokens.length && !SEPARATORS.has(tokens[i]); i++) {
+      if (isRedirect(tokens[i]) ? !keepsOutput(tokens[i]) : /[$<>]\(|`/.test(tokens[i])) return false;
+    }
+  }
+  return true;
+}
+
+/** The numbers of the heredocs that are message text and nothing else in a whole script. */
+function messageBodies(st: ReadState): number[] {
+  const { tokens, command } = st;
+  if (!st.messages.length || st.grouped) return [];
+  // The message stays in reach: `$_` is the last argument of the previous command, and git keeps a file.
+  if (/\$_(?!\w)|\$\{[!#]?_(?!\w)|COMMIT_EDITMSG/.test(command)) return [];
+  const seg = segments(tokens);
+  const unsafe = tokens.some((t, i) => {
+    if (REDEFINING_VALUE.test(t) || (seg.starts[i] === i && REDEFINES.has(t))) return true;
+    // A program or a payload built at run time can print the message again (`$(git log -1 --format=%b)`).
+    if (seg.starts[i] === i && i < seg.ends[i] && tokens[programIndex(tokens, i, seg.ends[i])][0] === "$") return true;
+    const found = payloadOf(tokens, i, seg);
+    return Boolean(found && (found.stdin || found.payloads.some((p) => /[$`]/.test(p))));
+  });
+  if (unsafe || gitInvocations(tokens).some(({ sub }) => sub === "config")) return [];
+  return st.messages.filter(({ at, next }) => tokens[at - 1] !== "|" && staysText(tokens, next)).flatMap((m) => m.bodies);
+}
+
+/** The tokens of a script with every HEREDOC token replaced by the commands of its body. */
+function withHeredocs(tokens: string[], heredocs: HeredocBody[], text: Set<number>): string[] {
+  const out: string[] = [];
+  for (const token of tokens) {
+    if (token[0] !== HEREDOC) { out.push(token); continue; }
+    const id = Number(token.slice(1));
+    const { commands, data } = heredocs[id];
+    append(out, withHeredocs(text.has(id) && data ? data : commands, heredocs, text));
+  }
+  return out;
+}
 
 const MAX_BRACE_WORDS = 256;
 
@@ -823,7 +1071,7 @@ function payloadOf(tokens: string[], i: number, seg: Segments): PayloadHit | nul
  */
 function assignedText(token: string): string | null {
   const m = /^[A-Za-z_][\w.-]*=([\s\S]*\s[\s\S]*)$/.exec(token);
-  return m ? m[1] : null;
+  return m ? commandText(m[1]) : null;
 }
 
 /** True when some token starts a payload that was not read. */
@@ -934,18 +1182,31 @@ export function gitInvocations(tokens: string[]): GitInvocation[] {
   return found;
 }
 
-/** Commands git itself runs from its arguments: `rebase --exec`, `submodule foreach`, `bisect run`. */
+/** The values of an option: `--exec cmd`, `--exec=cmd`, `-x cmd`, `-xcmd`, or last in a group (`-yx cmd`). */
+function optionValues(args: string[], letter: string, long: string): string[] {
+  const out: string[] = [];
+  const short = new RegExp(`^-[A-Za-z]*?${letter}([\\s\\S]*)$`);
+  args.forEach((a, j) => {
+    const glued = a.startsWith("--") ? null : short.exec(a);
+    if (glued) out.push(glued[1] || (args[j + 1] ?? ""));
+    else if (longOpt(a, long)) out.push(a.includes("=") ? a.slice(a.indexOf("=") + 1) : args[j + 1] ?? "");
+  });
+  return out;
+}
+
+/** The text git runs for a value that names a command: a leading `!` only says that it is one. */
+const commandText = (value: string): string => value.replace(/^\s*!/, "");
+
+/**
+ * Commands git itself runs from its arguments: `rebase --exec`, `difftool --extcmd`, the filters of
+ * `filter-branch`, `submodule foreach`, `bisect run`, and the values that `config` stores.
+ */
 function gitPayloads(sub: string, args: string[]): string[] {
-  if (sub === "rebase") {
-    const out: string[] = [];
-    for (let j = 0; j < args.length; j++) {
-      const a = args[j];
-      if (a === "-x" || a === "--exec") out.push(args[j + 1] ?? "");
-      else if (a.startsWith("--exec=")) out.push(a.slice("--exec=".length));
-      else if (/^-x./.test(a)) out.push(a.slice(2));
-    }
-    return out;
-  }
+  if (sub === "rebase") return optionValues(args, "x", "--exec");
+  if (sub === "difftool") return optionValues(args, "x", "--extcmd");
+  if (sub === "filter-branch") return args.filter((_, j) => j > 0 && /^--(\w+-filter|setup)$/.test(args[j - 1]));
+  // Any key can name a command (core.pager, credential.helper, diff.*.command): read every value of words.
+  if (sub === "config") return args.filter(multiWord).map(commandText);
   const at = sub === "submodule" ? args.indexOf("foreach") : sub === "bisect" && args[0] === "run" ? 0 : -1;
   if (at < 0) return [];
   const rest = args.slice(at + 1);
@@ -958,7 +1219,7 @@ function shortFlagHas(args: string[], letter: string): boolean {
 }
 
 const GIT_PROTECTED = new Set(["main", "master"]);
-const PUSH_VALUE_FLAGS = new Set(["-o", "--push-option", "--repo", "--receive-pack", "--exec"]);
+const PUSH_VALUE_FLAGS = new Set(["-o", "--push-option", "--repo", "--receive-pack", "--exec", "--remote"]);
 // Config keys that decide what a push sends, or define a command.
 const PUSH_CONFIG = /^remote\..+\.(push|mirror)$/;
 const ALIAS_CONFIG = /^alias\./;
@@ -1014,13 +1275,14 @@ export function classifyGitInvocation(sub: string, args: string[]): string | nul
   if (sub === "config" && riskyConfigWrite(args)) {
     return "git config alias.*, include.path, remote.*.push or push.default changes what a git command runs";
   }
-  if (sub === "push") {
+  const push = pushArgs(sub, args);
+  if (push) {
     // A + refspec forces the update (`+main`, `HEAD:+main`); a bare -f, --force or + overrides a lease.
-    const forcedRefspec = args.some((a) => !a.startsWith("-") && /(^|:)\+[^+]/.test(a));
-    if (shortFlagHas(args, "f") || hasLong(args, "--force") || forcedRefspec) {
+    const forcedRefspec = push.some((a) => !a.startsWith("-") && /(^|:)\+[^+]/.test(a));
+    if (shortFlagHas(push, "f") || hasLong(push, "--force") || forcedRefspec) {
       return "force push rewrites remote history";
     }
-    if (hasLong(args, "--mirror")) return "git push --mirror overwrites and deletes remote refs";
+    if (hasLong(push, "--mirror")) return "git push --mirror overwrites and deletes remote refs";
   }
   return null;
 }
@@ -1033,6 +1295,19 @@ function pushRefspecs(args: string[]): string[] {
     else if (!args[j].startsWith("-")) positional.push(args[j]);
   }
   return positional.slice(1);
+}
+
+/** The arguments of a command that pushes, as `git push` takes them; null for any other command. */
+function pushArgs(sub: string, args: string[]): string[] | null {
+  if (sub === "push") return args;
+  // Without refs, or with refs from standard input, send-pack updates every branch both sides have.
+  if (sub === "send-pack") return args.includes("--stdin") || !pushRefspecs(args).length ? [...args, "--all"] : args;
+  if (sub !== "subtree") return null;
+  const takesNext = (a: string): boolean => /^-[Pbm]$/.test(a)
+    || (!a.includes("=") && ["--prefix", "--branch", "--message", "--annotate", "--onto"].some((full) => longOpt(a, full)));
+  const rest = args.filter((_, j) => j === 0 || !takesNext(args[j - 1])).filter((a) => !a.startsWith("-"));
+  const at = rest.indexOf("push");
+  return at < 0 ? null : rest.slice(at + 1);
 }
 
 /** The branch a refspec updates on the remote, as git resolves it (`HEAD` and `@` are `branch`). */
@@ -1076,7 +1351,8 @@ function envConfigReason(tokens: string[]): string | null {
 
 /** Block reason for a push to, or a commit on, a protected branch (outside land mode). */
 function protectedReason(sub: string, args: string[], branch: string): string | null {
-  if (sub === "push") return protectedPush(args, branch);
+  const push = pushArgs(sub, args);
+  if (push) return protectedPush(push, branch);
   return sub === "commit" && GIT_PROTECTED.has(branch) ? `direct commit to the protected branch ${branch}; use a feature branch` : null;
 }
 
@@ -1151,6 +1427,8 @@ const MAX_STATES = 64;
 const MAX_VISITED = 2000;
 const MAX_WALK_STEPS = 1e6;
 const TOO_MANY = "too many branch switches and directory changes to follow";
+// Subcommands the protected rules judge.
+const PROTECTED_SUBS = new Set(["commit", "push", "send-pack", "subtree"]);
 const CHAINS = new Set(["&&", "||", "|"]);
 const OPENERS = new Set(["{", "if", "while", "until", "for", "select", "case"]);
 const MIDDLES = new Set(["then", "else", "elif", "do"]);
@@ -1793,7 +2071,7 @@ class Walk {
     for (const found of gitInvocations(this.tokens.slice(k, end))) {
       const words = this.tokens.slice(k, k + found.at);
       const inv = { ...found, gitDir: found.gitDir ?? assignedGitDir(words) };
-      if (inv.sub === "commit" || inv.sub === "push") this.tracker.judge(input, inv);
+      if (PROTECTED_SUBS.has(inv.sub)) this.tracker.judge(input, inv);
       for (const script of gitPayloads(inv.sub, inv.args)) {
         const ran = this.payload(script, input, true);
         // `submodule foreach` runs in other repositories.
@@ -1818,11 +2096,11 @@ function assignedGitDir(words: string[]): string | null {
 /** Block reason for a commit or push that reaches a protected branch where it runs. */
 function protectedCommandReason(command: string, tokens: string[], branch: string, repos: Repos | undefined): string | null {
   const invocations = gitInvocations(tokens);
-  if (!invocations.some((inv) => ["commit", "push"].includes(inv.sub) || gitPayloads(inv.sub, inv.args).length)) return null;
+  if (!invocations.some((inv) => PROTECTED_SUBS.has(inv.sub) || gitPayloads(inv.sub, inv.args).length)) return null;
   const tracker = new BranchTracker(branch, repos);
   const start: ShellState = { dirs: [], prev: null, stack: [], gitDir: null, heads: {}, made: [], saved: [] };
   tracker.visit([start]);
-  new Walk(tracker, tokenizeArgs(command), [start], MAX_PAYLOAD_DEPTH).run();
+  new Walk(tracker, tokenizeArgs(command, true), [start], MAX_PAYLOAD_DEPTH).run();
   // A commit or push the walk did not reach is judged in every state it saw.
   for (const inv of invocations) {
     if (tracker.judged.has(JSON.stringify([inv.sub, inv.args]))) continue;
@@ -1834,6 +2112,9 @@ function protectedCommandReason(command: string, tokens: string[], branch: strin
 const GH_VALUE_FLAGS = new Set(["-R", "--repo", "--hostname"]);
 const MERGE_ENDPOINT = /(^|\/)(pulls\/[^/\s]+\/merge|repos\/[^/\s]+\/[^/\s]+\/merges)$/;
 const GRAPHQL_MERGE = /\b(mergePullRequest|mergeBranch|enablePullRequestAutoMerge|enqueuePullRequest)\b/;
+/** True when some text holds a merge mutation, also behind the `\u` escapes of a JSON string. */
+const mergesByGraphql = (texts: string[]): boolean => texts.some((text) => GRAPHQL_MERGE.test(
+  text.replace(/\\+u([0-9a-fA-F]{4})/g, (_, hex) => String.fromCharCode(parseInt(hex, 16)))));
 const MERGE_HINT = "run: bash scripts/merge-pr.sh <pr-number>";
 
 /** An API path as the server reads it: decoded, lower case, no query or fragment, no empty or dot segments. */
@@ -1906,7 +2187,7 @@ export function classifyGhInvocation(args: string[]): string | null {
     if (flags.includes("--help") || flags.includes("--disable-auto")) return null;
     return `gh pr merge skips the risk tier and the CI lock; ${MERGE_HINT}`;
   }
-  if (group === "api" && args.some((a) => MERGE_ENDPOINT.test(apiPath(a)) || GRAPHQL_MERGE.test(a))) {
+  if (group === "api" && (args.some((a) => MERGE_ENDPOINT.test(apiPath(a))) || mergesByGraphql(args))) {
     return `merging through the GitHub API skips the risk tier and the CI lock; ${MERGE_HINT}`;
   }
   return null;
@@ -1925,7 +2206,7 @@ export interface GuardOptions {
  * or null. `land` allows the protected rules; `branch` is the current branch they judge.
  */
 export function dangerousCommand(command: string, opts: GuardOptions = {}, depth = MAX_PAYLOAD_DEPTH): string | null {
-  const tokens = expandPayloads(tokenizeArgs(command));
+  const tokens = expandPayloads(tokenizeArgs(command, depth === MAX_PAYLOAD_DEPTH));
   if (tokens.includes(TOO_DEEP) || depth === 0) return "shell payloads nested too deep to read";
   if (tokens.includes(UNSURE)) return "quotes that shells read differently; write the command without nested quotes";
   const envReason = envConfigReason(tokens);
@@ -1947,7 +2228,7 @@ export function dangerousCommand(command: string, opts: GuardOptions = {}, depth
     if (reason) return reason;
   }
   // A GraphQL document can reach gh api on standard input (`-F query=@-`, a heredoc, a pipe).
-  if (gh.some((args) => ghPositionals(args)[0] === "api") && GRAPHQL_MERGE.test(command)) {
+  if (gh.some((args) => ghPositionals(args)[0] === "api") && mergesByGraphql([command, ...tokens])) {
     return `merging through the GitHub API skips the risk tier and the CI lock; ${MERGE_HINT}`;
   }
   return null;
@@ -2203,6 +2484,14 @@ export function evaluateBashCall(command: string, opts: BashCallOptions): string
 }
 
 function extractCommitMessage(command: string): string | null {
+  const message = quotedMessage(command);
+  // `-m "$(cat <<'EOF'`: the message is the heredoc body, and git drops the blank lines before it.
+  if (!message || !/^\$\(\s*cat\s+<</.test(message)) return message;
+  const body = /-m\s+"\$\(\s*cat\s+<<-?[ \t]*[^\s|;&<>()]+[ \t]*\n([\s\S]*)/.exec(command);
+  return body ? body[1].replace(/^\s+/, "") : message;
+}
+
+function quotedMessage(command: string): string | null {
   const dq = command.match(/-m\s+"([^"]+)"/);
   if (dq) return dq[1];
   const sq = command.match(/-m\s+'([^']+)'/);
