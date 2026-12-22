@@ -133,6 +133,10 @@ try {
   adjacent('conventional commit allowed', 0, 'git commit -m "fix(scope): subject"');
   adjacent('feature push allowed', 0, 'git push origin feature/x');
   adjacent('non-conventional commit blocked', 2, 'git commit -m "bad message"');
+  const heredoc = (subject) => `git commit -m "$(cat <<'EOF'\n${subject}\n\nbody\nEOF\n)"`;
+  adjacent('heredoc commit subject allowed', 0, heredoc('fix(scope): subject'));
+  adjacent('non-conventional heredoc subject blocked', 2, heredoc('bad message'));
+  adjacent('heredoc subject over 72 characters blocked', 2, heredoc(`fix: ${'x'.repeat(80)}`));
   adjacent('attribution footer in second -m blocked', 2, `git commit -m "fix(scope): subject" -m "${FOOTER}"`);
   adjacent('attribution mention in prose still allowed', 0, 'git commit -m "fix(scope): see the Co-authored-by policy"');
 
