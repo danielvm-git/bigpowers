@@ -1207,3 +1207,13 @@ bugs:
     approach: "Fail the no-ai-coauthors gate on the branch when any commit's author or committer is an AI identity, so the trailer can't be produced at merge time"
     risk_level: "low"
     commit_message: "fix(tests): fail on AI-authored commits before squash merge"
+  - id: BUG-2026-12-22-guard-normalize-probe-serial
+    status: fixed
+    severity: medium
+    scope: verification gates
+    title: "story-verify fails on macOS because the git guard fixture test runs past the 120 s limit"
+    file: bugs/BUG-2026-12-22-guard-normalize-probe-serial.md
+    files_changed: "scripts/test-guard-git-normalize.js, scripts/run-story-verify.sh"
+    approach: "Deal the TS probe's rows out to one probe per CPU, raise the verify limit to 300 s, and report a timeout as a timeout"
+    risk_level: "low"
+    commit_message: "fix(gates): run the guard fixture probe in parallel and name verify timeouts"
