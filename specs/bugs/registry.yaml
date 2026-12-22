@@ -1018,13 +1018,13 @@ bugs:
     risk_level: "low"
     commit_message: "fix(scripts): run-benchmark writes its report (was a NameError); port to Node"
   - id: BUG-2026-12-20-done-stories-missing-verify-evidence
-    status: open
+    status: fixed
     severity: medium
     scope: verify-work / evidence
     title: "331 done stories have no specs/verifications/<id>-verify.yaml, which verify-work's HARD GATE requires; gate-trace now blocks on them"
     file: bugs/BUG-2026-12-20-done-stories-missing-verify-evidence.md
-    files_changed: "(none yet)"
-    approach: "Backfill evidence for the 54 live-capsule stories by re-running their verify commands; baseline the 277 archived stories in one dated file that blind-spots reads, so only new gaps fire"
+    files_changed: "scripts/lib/blind-spots.js, scripts/check-blind-spots.sh, scripts/lib/golden-suite-gates.sh, scripts/test-classify-pr-risk.sh, specs/risk-paths.yaml, specs/blind-spots.json, tests/test-blind-spots-status.sh, specs/verifications/verify-gap-baseline.yaml, 55 specs/verifications/<id>-verify.yaml"
+    approach: "Re-ran the verify commands of the 59 live-capsule stories without evidence (54 plus e94s01-e94s05) and recorded the 55 that proved something; verify-gap-baseline.yaml lists the 277 archived stories and the 4 not verifiable, so only new gaps fire"
     risk_level: "low"
     commit_message: "fix(verify): backfill or baseline verify evidence for done stories"
   - id: BUG-2026-12-20-gemini-agy-install-path-clash
@@ -1058,13 +1058,13 @@ bugs:
     title: "wait-for-ci.sh reports success when every run was cancelled or timed out"
     file: bugs/BUG-2026-12-20-wait-for-ci-fail-open.md
   - id: BUG-2026-12-20-website-docs-drift-unchecked
-    status: open
+    status: fixed
     severity: low
     scope: ci / website
     title: "CI's generated-artifact diff covers website/src/content/docs, but sync-skills never regenerates it, so stale website pages pass"
     file: bugs/BUG-2026-12-20-website-docs-drift-unchecked.md
-    files_changed: "(none yet)"
-    approach: "Either run website/scripts/prebuild.mjs before the CI diff (and in sync-skills), or untrack website/src/content/ to match .gitignore and drop it from the diff list"
+    files_changed: "website/src/content/docs (untracked), .github/workflows/test-build-release.yml, tests/test-website-pages-untracked.sh, scripts/lib/golden-suite-gates.sh, scripts/validate-docs-base-path.sh, scripts/test-classify-pr-risk.sh, AGENTS.md, CONVENTIONS.md, website/README.md"
+    approach: "Untrack website/src/content/docs to match .gitignore and drop it from the CI diff list; every site build runs prebuild.mjs, and a gate fails if a page is tracked again"
     risk_level: "low"
     commit_message: "fix(ci): make the website docs drift check real"
   - id: BUG-2026-12-21-guard-branch-switch-in-command

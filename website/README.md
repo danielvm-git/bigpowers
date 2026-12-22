@@ -27,6 +27,8 @@ Inside of your Astro + Starlight project, you'll see the following folders and f
 
 Starlight looks for `.md` or `.mdx` files in the `src/content/docs/` directory. Each file is exposed as a route based on its file name.
 
+Those pages are generated and not committed. `scripts/prebuild.mjs` writes them from `skills/`, `docs/`, `specs/adr/` and the root README each time you run `npm run dev` or `npm run build`; `npm run generate` writes them alone.
+
 Images can be added to `src/assets/` and embedded in Markdown with a relative link.
 
 Static assets, like favicons, can be placed in the `public/` directory.

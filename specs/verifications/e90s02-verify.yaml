@@ -1,0 +1,15 @@
+story_id: e90s02
+epic_id: e90
+verified_at: '2026-12-22T10:50:17Z'
+mode: capsule
+note: 'Backfill: the verify command was re-run after the story was done. stdout holds the last lines.'
+terminal_verdict:
+  command: bash tests/test-render-targets-not-discoverable.sh
+  exit_code: 0
+  stdout: |-
+    ok   T1 targets.yaml agy output is .bigpowers/rendered/antigravity/skills
+    ok   T2 agy.sh renders to .bigpowers/rendered/antigravity/skills, not .agents/skills
+    ok   T3 install-targets-b.sh reads .bigpowers/rendered/antigravity/skills
+    ok   T4 install-helpers.js renders from the relocated path
+    ok   T5 no render output is the .agents/skills discovery root
+    PASS: 5/5 render-target checks

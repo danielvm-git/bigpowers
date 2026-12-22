@@ -1,0 +1,15 @@
+story_id: e68s01
+epic_id: e68
+verified_at: '2026-12-22T10:45:00Z'
+mode: capsule
+note: 'Backfill: the verify command was re-run after the story was done. stdout holds the last lines.'
+terminal_verdict:
+  command: bash scripts/test-adapter-render.sh && bash scripts/test-adapters.sh qwen && echo OK
+  exit_code: 0
+  stdout: |2-
+      PASS qwen: sourceable
+      PASS qwen: render_skill defined
+      PASS qwen: wire_context defined
+      PASS qwen: idempotent wire_context
+    test-adapters: 5 passed, 0 failed
+    OK

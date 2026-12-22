@@ -150,6 +150,8 @@ GOLDEN_GATES=(
   # Story done-ness must agree between epic.yaml and execution-status.yaml; 79 stories
   # in 16 done epics had drifted (BUG-001 class, story level).
   "story-status-drift:bash tests/test-story-status-drift.sh:false"
+  # verify-gap fires for a new done story; the baseline hides only the stories it lists.
+  "blind-spots-status:bash tests/test-blind-spots-status.sh:false"
   # One owner and one path per host in distribution-targets.yaml, matching what installGlobal()
   # writes (e90s03, GH #214).
   "distribution-targets:bash tests/test-validate-distribution-targets.sh:false"
@@ -169,6 +171,8 @@ GOLDEN_GATES=(
   # One pipeline, release needs: every gate, pinned runner and actions.
   "ci-pipeline-contract-selftest:bash scripts/test-ci-pipeline-contract.sh --self-test:false"
   "ci-pipeline-contract:bash scripts/test-ci-pipeline-contract.sh:false"
+  # Website pages are built by prebuild.mjs, never committed, so nothing can go stale.
+  "website-pages-untracked:bash tests/test-website-pages-untracked.sh:false"
   # Release audit gate must fail-closed on missing or stale audited_range
   # (BUG-2026-11-07-assert-epic-gate-fail-open).
   "assert-epic-gate:bash tests/test-assert-epic-gate.sh:false"

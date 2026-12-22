@@ -9,7 +9,9 @@ tasks:
   risk: P1
   status: done
 - id: 2
-  description: Add website/src/content/docs to the CI drift diff
-  verify: grep -q 'website/src/content/docs' .github/workflows/test-build-release.yml
+  description: >-
+    Keep stale website pages out of main. First done as a CI drift diff on website/src/content/docs;
+    replaced by untracking the pages (BUG-2026-12-20-website-docs-drift-unchecked)
+  verify: bash tests/test-website-pages-untracked.sh
   risk: P1
   status: done

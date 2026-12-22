@@ -1,0 +1,12 @@
+story_id: e84s01
+epic_id: e84
+verified_at: '2026-12-22T10:47:27Z'
+risk: P2
+mode: capsule
+note: 'Backfill: the verify command was re-run after the story was done. stdout holds the last lines.'
+terminal_verdict:
+  command: >-
+    test -f AGENTS.md && [ "$(readlink CLAUDE.md)" = AGENTS.md ] && [ $(wc -l < AGENTS.md) -le 150 ] && [ $(wc -l <
+    CONVENTIONS.md) -le 150 ]
+  exit_code: 0
+  stdout: ''

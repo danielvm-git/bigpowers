@@ -47,7 +47,7 @@ expect_reason() {
 drift_list_test() {
   echo "=== Ignore list stays inside what CI verifies (e94s01) ==="
   local wf="$REPO_ROOT/.github/workflows/test-build-release.yml" drift globs g prefix covered d
-  drift="$(awk '/git diff --exit-code/{f=1;next} f&&/\|\| \{/{exit} f{gsub(/[ \\]/,""); if($0!="")print}' "$wf")"
+  drift="$(awk '/git diff --exit-code/{f=1;next} f{last=/\|\| \{/; gsub(/\|\| \{|[ \\]/,""); if($0!="")print; if(last)exit}' "$wf")"
   [ -n "$drift" ] || { bad "read the drift paths from the workflow" "empty"; return; }
   globs="$(node -e "const y=require('$REPO_ROOT/node_modules/js-yaml');console.log(y.load(require('fs').readFileSync('$CONFIG','utf8')).ignore.join('\n'))")"
   while IFS= read -r g; do
@@ -130,7 +130,7 @@ for f in docs/CLAUDE.md specs/AGENTS.md website/CLAUDE.md .gemini/extensions/big
   expect_tier "an agent instruction or supply-chain file is high: $f" high "$f"$'\n'
 done
 # Review round 3: a gate's waiver list, more instruction files, and the pi and agents trees.
-for f in specs/verifications/waivers.yaml CLAUDE.local.md docs/CLAUDE.local.md .pi/SYSTEM.md .pi/APPEND_SYSTEM.md \
+for f in specs/verifications/waivers.yaml specs/verifications/verify-gap-baseline.yaml CLAUDE.local.md docs/CLAUDE.local.md .pi/SYSTEM.md .pi/APPEND_SYSTEM.md \
   .agents/skills/x/SKILL.md .pi/skills/evil.md; do
   expect_tier "a gate input or agent instruction file is high: $f" high "$f"$'\n'
 done
