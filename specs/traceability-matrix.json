@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T19:37:36.560000+00:00",
+  "generated_at": "2026-12-21T21:30:21.579000+00:00",
   "matrix_version": "1.0",
   "stories": [
     {
@@ -14382,6 +14382,12 @@
           "method": "file_heuristic"
         },
         {
+          "file": "tests/test-install-from-manifest.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "tests/test-install-manifest.sh",
           "line": 0,
           "confidence": "medium",
@@ -14400,7 +14406,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 35
+      "link_count": 36
     },
     {
       "id": "e48s12",
@@ -15648,6 +15654,12 @@
           "method": "file_heuristic"
         },
         {
+          "file": "tests/test-install-from-manifest.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "tests/test-install-manifest.sh",
           "line": 0,
           "confidence": "medium",
@@ -15660,7 +15672,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 11
+      "link_count": 12
     },
     {
       "id": "e50s03",
@@ -18828,6 +18840,12 @@
           "method": "file_heuristic"
         },
         {
+          "file": "tests/test-install-from-manifest.sh",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "tests/test-install-manifest.sh",
           "line": 0,
           "confidence": "medium",
@@ -18840,7 +18858,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 16
+      "link_count": 17
     },
     {
       "id": "e53s01",
@@ -21655,13 +21673,13 @@
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 378,
+          "line": 381,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 724,
+          "line": 727,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -22009,7 +22027,7 @@
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 678,
+          "line": 681,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -22117,13 +22135,13 @@
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 305,
+          "line": 308,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 691,
+          "line": 694,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -22231,13 +22249,13 @@
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 325,
+          "line": 328,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 702,
+          "line": 705,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -22351,13 +22369,13 @@
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 285,
+          "line": 288,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 683,
+          "line": 686,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -22597,13 +22615,13 @@
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 342,
+          "line": 345,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 708,
+          "line": 711,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -22705,13 +22723,13 @@
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 387,
+          "line": 390,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 728,
+          "line": 731,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -22819,13 +22837,13 @@
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 302,
+          "line": 305,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 688,
+          "line": 691,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -22933,13 +22951,13 @@
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 369,
+          "line": 372,
           "confidence": "high",
           "method": "explicit_tag"
         },
         {
           "file": "scripts/lib/install-helpers.js",
-          "line": 719,
+          "line": 722,
           "confidence": "high",
           "method": "explicit_tag"
         },
@@ -24318,6 +24336,18 @@
           "method": "file_heuristic"
         },
         {
+          "file": "specs/verifications/e90s04-verify.yaml",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
+          "file": "specs/verifications/e90s05-verify.yaml",
+          "line": 0,
+          "confidence": "medium",
+          "method": "file_heuristic"
+        },
+        {
           "file": "specs/verifications/e91s02-verify.yaml",
           "line": 0,
           "confidence": "medium",
@@ -24384,7 +24414,7 @@
           "method": "task_reference"
         }
       ],
-      "link_count": 106
+      "link_count": 108
     },
     {
       "id": "e80s02",
@@ -27999,8 +28029,38 @@
       "epic_title": "Single-channel distribution driven by one target manifest",
       "bcp": 0,
       "wsjf": 8.0,
-      "status": "backlog",
+      "status": "done",
       "links": [
+        {
+          "file": "bin/setup.js",
+          "line": 12,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "scripts/install.sh",
+          "line": 16,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "scripts/lib/distribution-targets.js",
+          "line": 3,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "scripts/lib/setup-catalogue.js",
+          "line": 1,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "scripts/sync-skills.sh",
+          "line": 15,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
         {
           "file": "specs/epics/e90-single-channel-distribution/epic.yaml",
           "line": 70,
@@ -28008,10 +28068,10 @@
           "method": "explicit_tag"
         },
         {
-          "file": "scripts/sync-skills.sh",
-          "line": 0,
-          "confidence": "medium",
-          "method": "file_heuristic"
+          "file": "tests/test-install-from-manifest.sh",
+          "line": 2,
+          "confidence": "high",
+          "method": "explicit_tag"
         },
         {
           "file": "specs/epics/archive/e12-pi-support/e12s04-sync-skills-pi-target.md",
@@ -28026,7 +28086,7 @@
           "method": "file_heuristic"
         }
       ],
-      "link_count": 4
+      "link_count": 9
     },
     {
       "id": "e90s05",
@@ -28035,16 +28095,52 @@
       "epic_title": "Single-channel distribution driven by one target manifest",
       "bcp": 0,
       "wsjf": 8.0,
-      "status": "backlog",
+      "status": "done",
       "links": [
+        {
+          "file": "bin/setup.js",
+          "line": 13,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "scripts/install.sh",
+          "line": 17,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "scripts/lib/distribution-targets.js",
+          "line": 4,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "scripts/lib/install-targets-a.sh",
+          "line": 176,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
+        {
+          "file": "scripts/lib/setup-catalogue.js",
+          "line": 2,
+          "confidence": "high",
+          "method": "explicit_tag"
+        },
         {
           "file": "specs/epics/e90-single-channel-distribution/epic.yaml",
           "line": 82,
           "confidence": "high",
           "method": "explicit_tag"
+        },
+        {
+          "file": "tests/test-install-from-manifest.sh",
+          "line": 3,
+          "confidence": "high",
+          "method": "explicit_tag"
         }
       ],
-      "link_count": 1
+      "link_count": 7
     },
     {
       "id": "e91s01",
@@ -28470,13 +28566,15 @@
       "e90s01",
       "e90s02",
       "e90s03",
+      "e90s04",
+      "e90s05",
       "e91s01",
       "e91s02"
     ],
-    "stale_count": 159,
+    "stale_count": 161,
     "oracle_stats": {
-      "high": 1006,
-      "medium": 3180,
+      "high": 1018,
+      "medium": 3184,
       "low": 118
     }
   }

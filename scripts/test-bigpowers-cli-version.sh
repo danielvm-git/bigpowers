@@ -61,6 +61,7 @@ FAKE_PKG="$TA_TMPDIR/fakepkg"
 mkdir -p "$FAKE_PKG"
 cp -R "$REPO_ROOT/bin" "$FAKE_PKG/bin"
 cp -R "$REPO_ROOT/scripts" "$FAKE_PKG/scripts"
+cp "$REPO_ROOT/distribution-targets.yaml" "$FAKE_PKG/"   # setup reads its hosts from it (e90s04)
 ln -sfn "$REPO_ROOT/node_modules" "$FAKE_PKG/node_modules"
 printf '{"name":"bigpowers-fake","version":"2.88.5"}\n' > "$FAKE_PKG/package.json"
 cat > "$FAKE_PKG/driver.js" <<'DRIVER'

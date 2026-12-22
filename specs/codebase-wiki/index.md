@@ -1,6 +1,6 @@
 ---
 type: Index
-generated_at: 2026-12-21T19:37:36.589000+00:00
+generated_at: 2026-12-21T21:30:21.606000+00:00
 total_concepts: 194
 ---
 
@@ -77,7 +77,7 @@ Auto-generated OKF bundle from trace-stories.sh.
 | [e48s08](./e48s08.md) | Add GitHub Action Template for publish-wiki.yml [HARD GATE] | high | 8 |
 | [e48s09](./e48s09.md) | Create Wiki Scaffold Templates and provenance header injecti | medium | 2 |
 | [e48s10](./e48s10.md) | Extend bigspec init with --with-wiki flag | medium | 15 |
-| [e48s11](./e48s11.md) | BCP Plus counter integration — install and smoke-test big-co | medium | 35 |
+| [e48s11](./e48s11.md) | BCP Plus counter integration — install and smoke-test big-co | medium | 36 |
 | [e48s12](./e48s12.md) | BCP Plus template — 13-dimension breakdown in story specs | high | 9 |
 | [e48s13](./e48s13.md) | NFR Gate integration — security-review and wire-observabilit | high | 19 |
 | [e48s14](./e48s14.md) | Build-epic integration — BCP Plus in story sizing workflow | high | 14 |
@@ -93,7 +93,7 @@ Auto-generated OKF bundle from trace-stories.sh.
 | [e49s09](./e49s09.md) | Roadmap view from value_rank and coverage points | medium | 4 |
 | [e49s10](./e49s10.md) | dashboard/ TUI and web reuse the same cockpit model | medium | 30 |
 | [e50s01](./e50s01.md) | install-channel check | high | 3 |
-| [e50s02](./e50s02.md) | render-target and install-manifest checks | high | 11 |
+| [e50s02](./e50s02.md) | render-target and install-manifest checks | high | 12 |
 | [e50s03](./e50s03.md) | doctor CLI skeleton + registry of checks | high | 5 |
 | [e50s04](./e50s04.md) | frontmatter + MCP placement checks in doctor | high | 3 |
 | [e51s01](./e51s01.md) | CONVENTIONS — Always Green, Shift Left, Discovered Defects,  | high | 8 |
@@ -104,7 +104,7 @@ Auto-generated OKF bundle from trace-stories.sh.
 | [e52s01](./e52s01.md) | document MCP config ownership + approval path | high | 6 |
 | [e52s02](./e52s02.md) | ADR — MCP config ownership | high | 6 |
 | [e52s03](./e52s03.md) | profile file + per-host projection | high | 8 |
-| [e52s04](./e52s04.md) | dual-install smoke test | high | 16 |
+| [e52s04](./e52s04.md) | dual-install smoke test | high | 17 |
 | [e53s01](./e53s01.md) | Commit the untracked GOLDEN baseline | high | 13 |
 | [e53s02](./e53s02.md) | Build the tombstone-alias mechanism | high | 8 |
 | [e53s03](./e53s03.md) | Gate-trace the compliance-to-GOLDEN hard-gate coupling | high | 66 |
@@ -159,7 +159,7 @@ Auto-generated OKF bundle from trace-stories.sh.
 | [e79s02](./e79s02.md) | Validator script + craft-skill HARD GATE | high | 21 |
 | [e79s03](./e79s03.md) | seed-conventions applies ruleset | high | 20 |
 | [e79s04](./e79s04.md) | stocktake-skills violation scanner | high | 20 |
-| [e80s01](./e80s01.md) | Core verify skills → verify directives | high | 106 |
+| [e80s01](./e80s01.md) | Core verify skills → verify directives | high | 108 |
 | [e80s02](./e80s02.md) | smoke-test and validate-contracts real bodies | high | 34 |
 | [e80s03](./e80s03.md) | develop-tdd RED commit isolation check | high | 12 |
 | [e80s04](./e80s04.md) | generalize-fix phase in validate-fix | high | 33 |
@@ -198,8 +198,8 @@ Auto-generated OKF bundle from trace-stories.sh.
 | [e90s01](./e90s01.md) | duplicate-channel detection + pi channel matrix doc | high | 3 |
 | [e90s02](./e90s02.md) | Antigravity render relocated out of pi discovery | high | 1 |
 | [e90s03](./e90s03.md) | distribution-targets.yaml schema + validation | high | 5 |
-| [e90s04](./e90s04.md) | route sync-skills / install.sh / bin/setup.js through the ma | high | 4 |
-| [e90s05](./e90s05.md) | exclusive-per-host setup with conflict refusal | high | 1 |
+| [e90s04](./e90s04.md) | route sync-skills / install.sh / bin/setup.js through the ma | high | 9 |
+| [e90s05](./e90s05.md) | exclusive-per-host setup with conflict refusal | high | 7 |
 | [e91s01](./e91s01.md) | frontmatter tags restored to YAML comments | high | 3 |
 | [e91s02](./e91s02.md) | ADR — metadata: block vs sidecar | high | 2 |
 | [e91s03](./e91s03.md) | migrate sources + readers to the metadata carrier | high | 1 |

@@ -173,6 +173,14 @@ PI_SKILLS_DIR="$PI_CONFIG_DIR/agent/skills"
 install_pi() {
   echo ""
   echo "pi → $PI_SKILLS_DIR/"
+  # story: e90s05 — one channel per host: pi's package setting already loads bigpowers.
+  local why
+  why="$(node -e 'const r=require(process.argv[1]).otherChannel("pi",process.argv[2]);if(r)console.log(r)' \
+    "$REPO_ROOT/scripts/lib/distribution-targets.js" "$HOME")"
+  if [[ -n "$why" ]]; then
+    echo "  pi: refused — $why"
+    return 0
+  fi
   local count=0
   for skill_dir in "$SKILLS_ROOT"/*/; do
     [[ -f "$skill_dir/SKILL.md" ]] || continue
