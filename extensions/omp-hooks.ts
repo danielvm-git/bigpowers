@@ -5,9 +5,9 @@
 // templates own slash-command registration so each workflow appears once.
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
-import { execSync } from "node:child_process";
+import { execFileSync, execSync } from "node:child_process";
 import { readdirSync, readFileSync, statSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, normalize, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 // ---------------------------------------------------------------------------
@@ -32,7 +32,9 @@ const EXCLUDED_DIRS = new Set([".git", "node_modules"]);
 // scripts/test-guard-git-normalize.sh fails if the two disagree on any fixture.
 // ---------------------------------------------------------------------------
 
-const SEPARATORS = new Set([";", "&&", "||", "|", "&", "(", ")", "\n", "`"]);
+// Stands before the `( ... )` that holds the commands of a substitution, behind the command it is part of.
+const SUBSTITUTION = "$(";
+const SEPARATORS = new Set([";", "&&", "||", "|", "&", "(", ")", "\n", "`", SUBSTITUTION]);
 const OPERATOR_CHARS = new Set([";", "&", "|", "(", ")", "`"]);
 // Programs that run a command string given with -c, from a here-string, a pipe or a redirect.
 const SHELLS = new Set(["bash", "sh", "zsh", "dash", "ksh", "ash", "mksh", "yash", "posh", "fish",
@@ -200,7 +202,7 @@ function endCommand(st: ReadState, i: number): void {
   st.op = null;
   append(st.tokens, st.redirects);
   for (const body of st.bodies) {
-    st.tokens.push("\n", "(");
+    st.tokens.push(SUBSTITUTION, "(");
     append(st.tokens, body);
     st.tokens.push(")");
   }
@@ -870,40 +872,42 @@ function configEntry(tokens: string[], j: number): string | null {
   return null;
 }
 
-/** The directories `-C` options move git to, in order. */
-function gitDirs(tokens: string[], from: number, to: number): string[] {
-  const dirs: string[] = [];
-  for (let j = from; j < to; j++) if (tokens[j] === "-C" && j + 1 < to) dirs.push(tokens[j + 1]);
-  return dirs;
-}
-
 export interface GitInvocation {
   sub: string;
   args: string[];
   config: string[];
+  /** Index of the program word in the tokens. */
+  at: number;
+  /** The directories its `-C` options move to, in order. */
   dirs: string[];
+  /** The value of `--git-dir`, or null. */
+  gitDir: string | null;
+  /** False when a global option may keep the subcommand from running. */
+  runs: boolean;
 }
 
-/**
- * Every git invocation in a command, with global options stripped. `dirs` lists the directory changes
- * before it (a `cd` at the start of an earlier segment, then its `-C` options); a subshell's `cd`
- * ends with the subshell.
- */
+/** What the global options in [from, to) say about where git runs. */
+function gitPlace(tokens: string[], from: number, to: number): Pick<GitInvocation, "dirs" | "gitDir" | "runs"> {
+  const dirs: string[] = [];
+  let gitDir: string | null = null;
+  let runs = true;
+  for (let j = from; j < to; j++) {
+    const opt = tokens[j];
+    if (opt === "-C" && j + 1 < to) dirs.push(tokens[j + 1]);
+    else if (opt === "--git-dir" && j + 1 < to) gitDir = tokens[j + 1];
+    else if (opt.startsWith("--git-dir=")) gitDir = opt.slice("--git-dir=".length);
+    if (GIT_VALUE_FLAGS.has(opt)) j += 1;
+    else if (!RUNS_SUBCOMMAND.test(opt)) runs = false;
+  }
+  return { dirs, gitDir, runs };
+}
+
+/** Every git invocation in a command, with global options stripped. */
 export function gitInvocations(tokens: string[]): GitInvocation[] {
   const found: GitInvocation[] = [];
-  const saved: string[][] = [];
-  let cd: string[] = [];
   let i = 0;
   while (i < tokens.length) {
-    const t = tokens[i];
-    const segStart = i === 0 || SEPARATORS.has(tokens[i - 1]);
-    if (t === "(") saved.push(cd);
-    else if (t === ")") cd = saved.pop() ?? [];
-    else if (segStart && t === "cd") {
-      const dir = tokens[i + 1];
-      cd = dir === undefined || endsArgv(dir) ? ["~"] : [...cd, dir];
-    }
-    if (!isProgram(t, "git")) {
+    if (!isProgram(tokens[i], "git")) {
       i += 1;
       continue;
     }
@@ -924,7 +928,7 @@ export function gitInvocations(tokens: string[]): GitInvocation[] {
     const args: string[] = [];
     let k = j + 1;
     while (k < tokens.length && !endsArgv(tokens[k])) args.push(tokens[k++]);
-    found.push({ sub, args, config, dirs: [...cd, ...gitDirs(tokens, i + 1, j)] });
+    found.push({ sub, args, config, at: i, ...gitPlace(tokens, i + 1, j) });
     i = k;
   }
   return found;
@@ -1076,6 +1080,757 @@ function protectedReason(sub: string, args: string[], branch: string): string | 
   return sub === "commit" && GIT_PROTECTED.has(branch) ? `direct commit to the protected branch ${branch}; use a feature branch` : null;
 }
 
+// --- Branch and directory tracking -------------------------------------------------------------
+// story: BUG-2026-12-21-guard-branch-switch-in-command
+// story: BUG-2026-12-21-guard-directory-change-forms
+// The protected rules judge a commit or push on the branch it runs on. Walk follows a script command
+// by command with every state the shell can be in: a switch or `cd` that can fail leaves both states
+// behind `;`, only the new one behind `&&`. A commit or push blocks when any of them is protected or
+// cannot be read. A directory belongs to its shell (a subshell, a pipeline part and a background list
+// restore it), the checked-out branch belongs to the repository and stays switched.
+
+/** Where a shell stands: `cd` steps from the session's directory, `cd -`, the pushd stack, GIT_DIR. */
+interface Place {
+  dirs: string[];
+  prev: string[] | null;
+  stack: string[][];
+  gitDir: string | null;
+}
+/** The branch a switch in this command left a repository on (null: unreadable), and the one before. */
+interface Head {
+  name: string | null;
+  prev?: string | null;
+}
+interface ShellState extends Place {
+  heads: Record<string, Head>;
+  /** Branches created by this command. */
+  made: string[];
+  /** The places to return to when the open subshells and groups end. */
+  saved: Place[];
+}
+/** The states after a command that succeeded, and after one that failed. */
+interface Outcome {
+  ok: ShellState[];
+  fail: ShellState[];
+}
+interface Frame {
+  kind: string;
+  /** Every state seen inside, the entry included. */
+  seen: ShellState[];
+  before: Outcome;
+  skip: Outcome;
+  negate: boolean;
+  piped: boolean;
+  /** A function body: it may never run. */
+  maybe: boolean;
+  level: number;
+  pattern: boolean;
+  depth: number;
+  first: boolean;
+}
+/** What a checkout, switch or branch -m does: `sure` when its success proves the switch. */
+interface HeadMove {
+  name: string | null;
+  sure: boolean;
+  previous?: boolean;
+  created?: boolean;
+  renames?: boolean;
+  from?: string;
+}
+export interface Repos {
+  /** The git directory and branch reached from the session by `cd` steps and an optional GIT_DIR. */
+  at: (dirs: string[], gitDir: string | null) => { id: string; branch: string } | undefined;
+  isDir: (dirs: string[]) => boolean;
+  top: (dirs: string[]) => string | undefined;
+  /** True when `name` is a branch, a tag or a remote branch, so a checkout of it is no path checkout. */
+  knows: (id: string, name: string) => boolean;
+  previous: (id: string) => string | null;
+}
+
+const MAX_STATES = 64;
+const MAX_VISITED = 2000;
+const MAX_WALK_STEPS = 1e6;
+const TOO_MANY = "too many branch switches and directory changes to follow";
+const CHAINS = new Set(["&&", "||", "|"]);
+const OPENERS = new Set(["{", "if", "while", "until", "for", "select", "case"]);
+const MIDDLES = new Set(["then", "else", "elif", "do"]);
+const CLOSERS = new Map<string, string[]>([
+  ["}", ["{"]], ["fi", ["if"]], ["done", ["while", "until", "for", "select"]], ["esac", ["case"]],
+]);
+// Frames that only their own token closes, whatever keywords stand inside (a heredoc body is prose).
+const BOUNDARIES = new Set(["(", "subst", "bg"]);
+const ASSIGNMENT = /^[A-Za-z_][A-Za-z0-9_]*=/;
+// Words that run the next word as a command without a change of their own.
+const TRANSPARENT = new Set(["command", "time", "rtk", "nohup", "sudo", "env"]);
+const EXPORTERS = new Set(["export", "declare", "typeset", "readonly", "local"]);
+// A path or branch name with one of these is built at run time.
+const RUN_TIME = /[$`*?[]/;
+const UNREADABLE_DIR = "$";
+const UNREADABLE = "the branch this commit or push runs on cannot be read; use a literal directory and branch name";
+const CHAIN_HINT = " (a switch or cd that fails leaves the command there: chain it with &&)";
+// Global options that leave the subcommand running (`git --version checkout x` prints the version).
+const RUNS_SUBCOMMAND = /^(-[Pp]|--paginate|--no-pager|--no-optional-locks|--no-replace-objects|--no-advice|--literal-pathspecs|--(git-dir|work-tree|namespace|config-env|exec-path|attr-source)=[^]*|-c[^]+)$/;
+
+/** The states of all lists without duplicates. */
+function union(...lists: ShellState[][]): ShellState[] {
+  const all = new Map<string, ShellState>();
+  for (const list of lists) for (const s of list) all.set(JSON.stringify(s), s);
+  return [...all.values()];
+}
+
+/** Starts a subshell or a group: remembers where each state stands. */
+function enter(states: ShellState[]): ShellState[] {
+  return states.map((s) => ({ ...s, saved: [...s.saved, { dirs: s.dirs, prev: s.prev, stack: s.stack, gitDir: s.gitDir }] }));
+}
+
+/** Ends everything opened above `level`; `restore` returns to the place remembered there. */
+function leave(states: ShellState[], level: number, restore: boolean): ShellState[] {
+  return union(states.map((s) => ({ ...s, ...(restore ? s.saved[level] : {}), saved: s.saved.slice(0, level) })));
+}
+
+/** A branch name as far as it can be read: null when it may be a protected one. */
+function readableName(word: string): string | null {
+  const at = word.search(RUN_TIME);
+  if (at < 0) return word;
+  return [...GIT_PROTECTED].some((name) => name.startsWith(word.slice(0, at))) ? null : word;
+}
+
+const NEUTRAL_SWITCH = ["--quiet", "--progress", "--no-progress", "--merge", "--guess", "--no-guess",
+  "--ignore-other-worktrees", "--overwrite-ignore", "--no-overwrite-ignore", "--no-track", "--force",
+  "--discard-changes", "--recurse-submodules", "--no-recurse-submodules"];
+const PATH_CHECKOUT = ["--ours", "--theirs", "--patch", "--pathspec-from-file", "--pathspec-file-nul"];
+
+interface SwitchWords {
+  names: string[];
+  create?: string;
+  detach: boolean;
+  track: boolean;
+  unread: boolean;
+  /** Help or a path checkout: the branch stays. */
+  stays: boolean;
+}
+
+/** Reads one long option of checkout or switch; returns the index of its last word. */
+function readSwitchLong(sub: string, args: string[], j: number, out: SwitchWords): number {
+  const a = args[j];
+  const value = a.includes("=") ? a.slice(a.indexOf("=") + 1) : undefined;
+  const creates = sub === "switch" ? ["--create", "--force-create", "--orphan"] : ["--orphan"];
+  if (longOpt(a, "--help") || (sub === "checkout" && PATH_CHECKOUT.some((o) => longOpt(a, o)))) out.stays = true;
+  else if (creates.some((o) => longOpt(a, o))) out.create = value ?? args[j + 1];
+  else if (longOpt(a, "--detach")) out.detach = true;
+  else if (longOpt(a, "--track")) out.track = true;
+  else if (!longOpt(a, "--conflict") && !NEUTRAL_SWITCH.some((o) => longOpt(a, o))) out.unread = true;
+  const takesNext = value === undefined && [...creates, "--conflict"].some((o) => longOpt(a, o));
+  return takesNext ? j + 1 : j;
+}
+
+/** Reads one group of short options of checkout or switch; returns the index of its last word. */
+function readSwitchShort(sub: string, args: string[], j: number, out: SwitchWords): number {
+  const letters = args[j].slice(1);
+  for (let k = 0; k < letters.length; k++) {
+    const c = letters[k];
+    if ((sub === "switch" ? "cC" : "bB").includes(c)) {
+      out.create = letters.slice(k + 1) || args[j + 1];
+      return k + 1 < letters.length ? j : j + 1;
+    }
+    if (c === "h" || (sub === "checkout" && "p23".includes(c))) out.stays = true;
+    else if (c === "d") out.detach = true;
+    else if (c === "t") out.track = true;
+    else if (!"qlmf".includes(c)) out.unread = true;
+  }
+  return j;
+}
+
+/** What `git checkout ARGS` or `git switch ARGS` does to the branch, or null when it stays. */
+function switchMove(sub: string, args: string[]): HeadMove | null {
+  const out: SwitchWords = { names: [], detach: false, track: false, unread: false, stays: false };
+  let paths = 0;
+  for (let j = 0; j < args.length; j++) {
+    if (args[j] === "--") { paths = args.length - j - 1; break; }
+    if (args[j] === "-" || !args[j].startsWith("-")) out.names.push(args[j]);
+    else j = (args[j].startsWith("--") ? readSwitchLong : readSwitchShort)(sub, args, j, out);
+  }
+  if (out.stays) return null;
+  if (out.unread) return { name: null, sure: false };
+  if (out.create !== undefined) return { name: readableName(out.create), sure: true, created: true };
+  if (paths > 0) return sub === "checkout" ? null : { name: null, sure: false };
+  if (out.detach) return { name: "HEAD", sure: true };
+  const [name] = out.names;
+  // Two words are a tree and a path; a glob is expanded to file names.
+  if (out.names.length !== 1 || name === "HEAD" || name === "@") return null;
+  if (sub === "checkout" && /[*?[]/.test(name)) return null;
+  if (name === "-" || name === "@{-1}") return { name: null, sure: true, previous: true };
+  if (name.includes("@{")) return { name: null, sure: false };
+  if (out.track) return { name: readableName(name.replace(/^(refs\/)?(remotes\/)?[^/]+\//, "")), sure: true };
+  return { name: readableName(name), sure: sub === "switch" };
+}
+
+/** What a git command does to the checked-out branch, or null when it stays. */
+function headMove(sub: string, args: string[]): HeadMove | null {
+  if (sub === "checkout" || sub === "switch") return switchMove(sub, args);
+  const renames = shortFlagHas(args, "m") || shortFlagHas(args, "M") || hasLong(args, "--move");
+  if (sub !== "branch" || !renames || shortFlagHas(args, "h") || hasLong(args, "--help")) return null;
+  const names = args.filter((a) => !a.startsWith("-"));
+  if (names.length === 0 || names.length > 2) return null;
+  const move = { name: readableName(names[names.length - 1]), sure: true, created: true, renames: true };
+  if (names.length === 1) return move;
+  return RUN_TIME.test(names[0]) ? { ...move, sure: false } : { ...move, from: names[0] };
+}
+
+/** `state` moved by one more `cd` step. */
+function goTo(state: ShellState, target: string): ShellState {
+  const dir = target.replace(/^\$(HOME|\{HOME\})(?=$|\/)/, "~");
+  const last = state.dirs[state.dirs.length - 1];
+  let dirs = [...state.dirs, dir];
+  if (/^[/~]/.test(dir)) dirs = [dir];
+  // Plain steps are joined, so that `cd sub && cd ..` is where it started.
+  else if (last !== undefined && !/^~/.test(last) && !RUN_TIME.test(last + dir)) {
+    dirs = [...state.dirs.slice(0, -1), normalize(`${last}/${dir}`)].filter((d) => d !== ".");
+  }
+  return { ...state, prev: state.dirs, dirs };
+}
+
+/** The state after `pushd ARGS` or `popd ARGS`. */
+function stackMove(name: string, args: string[], s: ShellState): ShellState {
+  const words = args.filter((a) => a !== "--" && a !== "-n");
+  const stays = args.includes("-n");
+  if (words.some((a) => /^[+-]\d+$/.test(a))) return { ...s, prev: s.dirs, dirs: [UNREADABLE_DIR], stack: [] };
+  if (name === "pushd" && words.length) {
+    if (stays) return { ...s, stack: [goTo(s, words[0]).dirs, ...s.stack] };
+    return { ...goTo(s, words[0]), stack: [s.dirs, ...s.stack] };
+  }
+  // The shell may have started with a stack this command does not show.
+  const [top = [UNREADABLE_DIR], ...rest] = s.stack;
+  if (stays) return name === "popd" ? { ...s, stack: rest } : s;
+  return { ...s, prev: s.dirs, dirs: top, stack: name === "pushd" ? [s.dirs, ...rest] : rest };
+}
+
+/** The state after `cd ARGS`. */
+function cdMove(args: string[], s: ShellState): ShellState {
+  let k = 0;
+  while (/^-[LPe@]+$/.test(args[k] ?? "")) k += 1;
+  if (args[k] === "--") k += 1;
+  const rest = args.slice(k);
+  if (rest.length === 0) return goTo(s, "~");
+  if (rest.length > 1) return goTo(s, UNREADABLE_DIR);
+  return rest[0] === "-" ? { ...s, prev: s.dirs, dirs: s.prev ?? [UNREADABLE_DIR] } : goTo(s, rest[0]);
+}
+
+/** Judges the commits and pushes of one command line; shared by the walks of its payloads. */
+class BranchTracker {
+  branch: string;
+  repos: Repos | undefined;
+  reason: string | null = null;
+  /** The commits and pushes that were judged where they run. */
+  judged = new Set<string>();
+  visited = new Map<string, ShellState>();
+  /** The rest of the text was read as case patterns: what it does is unknown. */
+  lost = false;
+  steps = 0;
+  places = new Map<string, { id: string; branch: string } | undefined>();
+  scripts = new Map<string, string[]>();
+
+  constructor(branch: string, repos: Repos | undefined) {
+    this.branch = branch;
+    this.repos = repos;
+  }
+
+  tick(): void {
+    this.steps += 1;
+    if (this.steps > MAX_WALK_STEPS) this.reason ??= TOO_MANY;
+  }
+
+  visit(states: ShellState[]): void {
+    for (const s of states) this.visited.set(JSON.stringify(s), s);
+    if (states.length > MAX_STATES || this.visited.size > MAX_VISITED) this.reason ??= TOO_MANY;
+  }
+
+  read(text: string): string[] {
+    const tokens = this.scripts.get(text) ?? tokenizeArgs(text);
+    this.scripts.set(text, tokens);
+    return tokens;
+  }
+
+  /** The repository git works on for `inv` in state `s`: its key in `heads`, and the branch on disk. */
+  locate(s: ShellState, inv: GitInvocation): { id: string; branch: string | null } {
+    const dirs = [...s.dirs, ...inv.dirs];
+    const gitDir = inv.gitDir ?? s.gitDir;
+    const here = dirs.length === 0 && gitDir === null;
+    if (here && Object.keys(s.heads).length === 0 && !headMove(inv.sub, inv.args)) return { id: "", branch: this.branch };
+    const key = JSON.stringify([dirs, gitDir]);
+    if (!this.places.has(key)) this.places.set(key, this.repos?.at(dirs, gitDir));
+    const repo = this.places.get(key);
+    return { id: repo?.id ?? `?${key}`, branch: here ? this.branch : repo?.branch ?? null };
+  }
+
+  /** The branch `inv` runs on in state `s`; null when it cannot be read. */
+  branchAt(s: ShellState, inv: GitInvocation): string | null {
+    const { id, branch } = this.locate(s, inv);
+    // A repository that could not be read may be this one: a switch to main there counts here.
+    const same = ([other, { name }]: [string, Head]): boolean => other !== id && other.startsWith("?") && (name === null || GIT_PROTECTED.has(name));
+    if (Object.entries(s.heads).some(same)) return null;
+    return id in s.heads ? s.heads[id].name : branch;
+  }
+
+  judge(states: ShellState[], inv: GitInvocation): void {
+    this.judged.add(JSON.stringify([inv.sub, inv.args]));
+    for (const s of states) {
+      const name = this.lost ? null : this.branchAt(s, inv);
+      const reason = protectedReason(inv.sub, inv.args, name ?? "main");
+      if (!reason) continue;
+      this.reason ??= name === null ? UNREADABLE : reason + (states.length > 1 ? CHAIN_HINT : "");
+      return;
+    }
+  }
+
+  /** The states `move` leads to from `s` when the command succeeds. */
+  move(s: ShellState, inv: GitInvocation, move: HeadMove): ShellState[] {
+    const { id, branch } = this.locate(s, inv);
+    const head: Head | undefined = s.heads[id];
+    const now = head ? head.name : branch;
+    if (move.from !== undefined && now !== null && now !== move.from) return [s];
+    const before = head?.prev !== undefined ? head.prev : this.repos?.previous(id) ?? null;
+    const name = move.previous ? before : move.name;
+    const next: ShellState = {
+      ...s,
+      heads: { ...s.heads, [id]: move.renames ? { ...head, name } : { name, prev: now } },
+      made: move.created && name !== null && !s.made.includes(name) ? [...s.made, name] : s.made,
+    };
+    // `git checkout X` also restores a path X, and stays on the branch.
+    const known = move.sure || (name !== null && (s.made.includes(name) || Boolean(this.repos?.knows(id, name))));
+    return known ? [next] : [next, s];
+  }
+}
+
+const sameOutcome = (states: ShellState[]): Outcome => ({ ok: states, fail: states });
+const nothing = (): Outcome => ({ ok: [], fail: [] });
+
+/** Follows one list of tokens (a command line or a payload) through the states of its shell. */
+class Walk {
+  tracker: BranchTracker;
+  tokens: string[];
+  seg: Segments;
+  depth: number;
+  /** The states after the last command. */
+  now: Outcome;
+  /** The states that skipped the current pipeline (`a && b` when a failed). */
+  skip: Outcome = nothing();
+  frames: Frame[] = [];
+  /** The operator before the next command; null inside the words of one. */
+  op: string | null = ";";
+  negate = false;
+  /** The next group is a function body. */
+  maybe = false;
+  level: number;
+
+  constructor(tracker: BranchTracker, tokens: string[], states: ShellState[], depth: number) {
+    this.tracker = tracker;
+    this.tokens = tokens;
+    this.seg = segments(tokens);
+    this.depth = depth;
+    this.now = { ok: states, fail: [] };
+    this.level = states[0]?.saved.length ?? 0;
+  }
+
+  run(): Outcome {
+    let i = 0;
+    while (i < this.tokens.length && !this.tracker.reason) {
+      this.tracker.tick();
+      i = this.step(i);
+    }
+    if (this.frames.some((f) => f.pattern)) this.tracker.lost = true;
+    if (this.frames.length) {
+      const all = this.frames.reduce((states, f) => union(states, leave(f.seen, this.level, false)), this.everything(this.level));
+      this.now = sameOutcome(all);
+    }
+    return this.now;
+  }
+
+  /** Every state after the last command, with what was opened above `level` closed. */
+  everything(level?: number): ShellState[] {
+    const all = union(this.now.ok, this.now.fail);
+    return level === undefined ? all : leave(all, level, false);
+  }
+
+  top(): Frame | undefined {
+    return this.frames[this.frames.length - 1];
+  }
+
+  /** Handles the token at `i`; returns the index of the next one to handle. */
+  step(i: number): number {
+    const t = this.tokens[i];
+    const top = this.top();
+    if (top?.pattern) return this.patternStep(i, top);
+    if (!SEPARATORS.has(t)) return this.segment(i);
+    if (t === SUBSTITUTION) { this.openInline(); return i + 2; }
+    if (t === "(") {
+      if (this.op === null) this.openInline(this.tokens[i + 1] === ")"); else this.open("(", i);
+      return i + 1;
+    }
+    if (t === ")") { this.closeParenthesis(i); return i + 1; }
+    if (t === ";" && top?.kind === "case" && /^[;&]$/.test(this.tokens[i + 1] ?? "")) {
+      this.nextPattern(top);
+      return i + 2 + Number(this.tokens[i + 2] === "&");
+    }
+    if (t === "&" && top?.kind === "bg") this.closeBackground();
+    // A newline after an operator continues the list.
+    if (t !== "\n" || !CHAINS.has(this.op ?? "")) this.op = t;
+    return i + 1;
+  }
+
+  /** Reads the patterns of a case up to their `)`. */
+  patternStep(i: number, frame: Frame): number {
+    const t = this.tokens[i];
+    if (t === "esac" && frame.first) { frame.pattern = false; return this.segment(i); }
+    if (t === "(" && !frame.first) frame.depth += 1;
+    if (t === ")" && frame.depth-- === 0) {
+      frame.pattern = false;
+      frame.depth = 0;
+      this.now = { ok: union(frame.seen, this.now.ok, this.now.fail), fail: [] };
+      this.op = ";";
+    }
+    frame.first = frame.first && t === "\n";
+    return i + 1;
+  }
+
+  nextPattern(frame: Frame): void {
+    frame.seen = union(frame.seen, this.everything());
+    frame.pattern = true;
+    frame.first = true;
+  }
+
+  /** The operator after the command that ends before `i`, its substitutions skipped. */
+  operatorAfter(i: number): string {
+    let k = i;
+    while (this.tokens[k] === SUBSTITUTION) {
+      let depth = 0;
+      do {
+        k += 1;
+        if (this.tokens[k] === "(") depth += 1;
+        if (this.tokens[k] === ")") depth -= 1;
+      } while (depth > 0 && k < this.tokens.length);
+      k += 1;
+    }
+    return this.tokens[k] ?? "\n";
+  }
+
+  /** True when the list that starts at `k` ends with `&`: it runs in a subshell of its own. */
+  endsInBackground(k: number): boolean {
+    let depth = 0;
+    let leads = true;
+    for (let i = k; i < this.tokens.length; i++) {
+      this.tracker.tick();
+      const t = this.tokens[i];
+      if (t === "(" || (leads && OPENERS.has(t))) depth += 1;
+      else if (t === ")" || (leads && CLOSERS.has(t))) depth -= 1;
+      if (depth < 0) return false;
+      if (depth === 0 && t === "&") return true;
+      if (depth === 0 && (t === ";" || (t === "\n" && !CHAINS.has(this.tokens[i - 1])))) return false;
+      leads = SEPARATORS.has(t) || MIDDLES.has(t) || (leads && OPENERS.has(t));
+    }
+    return false;
+  }
+
+  /** The states in which the next command runs; `skip` keeps the others. */
+  begin(): ShellState[] {
+    const { ok, fail } = this.now;
+    if (this.op === "&&") this.skip = { ok: [], fail };
+    else if (this.op === "||") this.skip = { ok, fail: [] };
+    else if (this.op !== "|") this.skip = nothing();
+    const input = this.op === "&&" ? ok : this.op === "||" ? fail : union(ok, fail);
+    // No state left means a command the walk takes for unreachable: judge it all the same.
+    return input.length ? input : union(ok, fail);
+  }
+
+  /** Records the outcome of a command or group that `next` follows. */
+  end(outcome: Outcome, next: string): void {
+    let { ok, fail } = outcome;
+    if (next !== "|") {
+      if (this.negate) [ok, fail] = [fail, ok];
+      this.negate = false;
+      ok = union(ok, this.skip.ok);
+      fail = union(fail, this.skip.fail);
+    }
+    this.now = { ok, fail };
+    this.op = null;
+    const all = union(ok, fail);
+    const top = this.top();
+    if (top) top.seen = union(top.seen, all);
+    this.tracker.visit(all);
+  }
+
+  push(kind: string, input: ShellState[]): void {
+    const seen = enter(input);
+    this.frames.push({
+      kind, seen, before: this.now, skip: this.skip, negate: this.negate, piped: this.op === "|",
+      maybe: this.maybe, level: seen[0].saved.length - 1, pattern: false, depth: 0, first: true,
+    });
+    this.now = { ok: seen, fail: [] };
+    this.skip = nothing();
+    this.negate = false;
+    this.maybe = false;
+    this.op = ";";
+  }
+
+  /** At the start of a list that ends with `&`: opens its subshell. */
+  startList(k: number): void {
+    if (this.op === null || CHAINS.has(this.op) || !this.endsInBackground(k)) return;
+    this.push("bg", union(this.now.ok, this.now.fail));
+  }
+
+  open(kind: string, k: number): void {
+    this.startList(k);
+    this.push(kind, this.begin());
+  }
+
+  /** A substitution, or parentheses inside a command (an array, a function header, a pattern). */
+  openInline(functionHeader = false): void {
+    this.push("subst", union(this.now.ok, this.now.fail));
+    for (const frame of this.frames.slice(-1)) frame.maybe = functionHeader;
+  }
+
+  /** Pops the frames down to index `at`; returns it, with every state of the frames above it. */
+  popTo(at: number): { frame: Frame; inner: ShellState[] } {
+    const popped = this.frames.splice(at);
+    const { level } = popped[0];
+    const inner = popped.slice(1).map((f) => leave(f.seen, level + 1, false));
+    return { frame: popped[0], inner: union(...inner) };
+  }
+
+  /** Index of the innermost open frame of one of `kinds`; other frames in between may be prose. */
+  find(kinds: string[], crosses: boolean): number {
+    for (let k = this.frames.length - 1; k >= 0; k--) {
+      if (kinds.includes(this.frames[k].kind)) return k;
+      if (!crosses && BOUNDARIES.has(this.frames[k].kind)) return -1;
+    }
+    return -1;
+  }
+
+  /** Ends a subshell or a group: its outcome goes on as the outcome of one command. */
+  close(at: number, next: string, subshell: boolean): void {
+    const { frame, inner } = this.popTo(at);
+    const { level } = frame;
+    let { ok, fail } = { ok: leave(this.now.ok, level + 1, false), fail: leave(this.now.fail, level + 1, false) };
+    const branches = frame.kind !== "{" && frame.kind !== "(";
+    if (branches || frame.maybe || inner.length) ok = fail = union(frame.seen, inner, ok, fail);
+    const restore = subshell || frame.piped || next === "|";
+    this.skip = frame.skip;
+    this.negate = frame.negate;
+    this.end({ ok: leave(ok, level, restore), fail: leave(fail, level, restore) }, next);
+  }
+
+  closeParenthesis(i: number): void {
+    const at = this.find(["(", "subst"], true);
+    if (at < 0) { this.op = ";"; return; }
+    if (this.frames[at].kind === "(") { this.close(at, this.operatorAfter(i + 1), true); return; }
+    // The command around a substitution keeps its outcome; a branch switched inside is added to it.
+    const { frame, inner } = this.popTo(at);
+    const states = leave(union(this.everything(frame.level + 1), inner), frame.level, true);
+    const known = new Set(union(frame.before.ok, frame.before.fail).map((s) => JSON.stringify(s)));
+    const added = states.filter((s) => !known.has(JSON.stringify(s)));
+    this.now = { ok: union(frame.before.ok, added), fail: union(frame.before.fail, added) };
+    this.skip = frame.skip;
+    this.negate = frame.negate;
+    this.maybe = frame.maybe;
+    this.op = null;
+  }
+
+  /** `list &`: the next command runs before, during or after it. */
+  closeBackground(): void {
+    const { frame } = this.popTo(this.frames.length - 1);
+    this.now = { ok: leave(union(frame.seen, this.now.ok, this.now.fail), frame.level, true), fail: [] };
+    this.skip = nothing();
+  }
+
+  /** Handles the command that starts at `i`; returns the index of the operator after it. */
+  segment(i: number): number {
+    const end = this.seg.ends[i];
+    let after = Math.max(end, i);
+    while (isRedirect(this.tokens[after])) after += 1;
+    const next = this.operatorAfter(after);
+    const k = this.keywords(i, end, next);
+    if (k < end) this.command(k, end, next);
+    return after;
+  }
+
+  /** Consumes the shell keywords at `i`; returns the index of the command after them, or `end`. */
+  keywords(i: number, end: number, next: string): number {
+    for (let k = i; k < end; k++) {
+      const w = this.tokens[k];
+      if (w === "!") this.negate = !this.negate;
+      else if (w === "function") { this.maybe = true; k += 1; }
+      else if (MIDDLES.has(w)) this.middle(w);
+      else if (this.find(CLOSERS.get(w) ?? [], false) >= 0) {
+        this.close(this.find(CLOSERS.get(w) ?? [], false), next, false);
+        return end;
+      } else if (w === "case" && this.tokens[k + 2] === "in" && k + 2 < end) {
+        this.open(w, k);
+        for (const frame of this.frames.slice(-1)) Object.assign(frame, { pattern: true, first: k + 3 >= end });
+        return end;
+      } else if (OPENERS.has(w) && w !== "case") {
+        this.open(w, k);
+        if (w === "for" || w === "select") return end;
+      } else if (w !== "time") return k;
+      else if (this.tokens[k + 1] === "-p") k += 1;
+    }
+    return end;
+  }
+
+  /** `then` runs after a condition that held; `do`, `else` and `elif` in any state seen so far. */
+  middle(word: string): void {
+    const top = this.top();
+    const { ok } = this.now;
+    if (word !== "then" || !ok.length) this.now = { ok: union(this.everything(), top && !BOUNDARIES.has(top.kind) ? top.seen : []), fail: [] };
+    else this.now = { ok, fail: [] };
+    this.op = ";";
+  }
+
+  /** Runs the simple command in [k, end). */
+  command(k: number, end: number, next: string): void {
+    this.maybe = false;
+    this.startList(k);
+    const piped = this.op === "|" || next === "|";
+    const input = this.begin();
+    if (!piped && this.exits(k, end)) {
+      this.end(nothing(), next);
+      if (!this.now.ok.length && !this.now.fail.length) this.now = sameOutcome(input);
+      return;
+    }
+    if (!piped) { this.end(this.simple(k, end, input), next); return; }
+    const level = input[0].saved.length;
+    const { ok, fail } = this.simple(k, end, enter(input));
+    this.end({ ok: leave(ok, level, true), fail: leave(fail, level, true) }, next);
+  }
+
+  /** `exit` of the command line itself: the states that reach it run nothing more. */
+  exits(k: number, end: number): boolean {
+    if (this.depth < MAX_PAYLOAD_DEPTH || this.frames.length || this.tokens[k] !== "exit") return false;
+    return end === k + 1 || (end === k + 2 && /^\d+$/.test(this.tokens[k + 1]));
+  }
+
+  /** The outcome of the words in [k, end): a builtin, then the payloads and git commands in them. */
+  simple(k: number, end: number, input: ShellState[]): Outcome {
+    let at = k;
+    while (at < end && ASSIGNMENT.test(this.tokens[at])) at += 1;
+    let out = this.builtin(at, end, this.tokens.slice(k, at), input);
+    for (let i = k; i < end; i++) out = this.payloads(i, at, input, out);
+    return this.gitCommands(k, at, end, input, out);
+  }
+
+  builtin(at: number, end: number, assigned: string[], input: ShellState[]): Outcome {
+    let p = at;
+    while (p < end && /^(builtin|command)$/.test(this.tokens[p])) {
+      p += 1;
+      while (p < end && /^(-p|--)$/.test(this.tokens[p])) p += 1;
+    }
+    const name = this.tokens[p];
+    const args = this.tokens.slice(p + 1, end);
+    if (p < end && (name === "cd" || name === "chdir")) return this.directory(input, (s) => cdMove(this.topLevel(args, end, s), s), name === "chdir");
+    if (p < end && (name === "pushd" || name === "popd")) return this.directory(input, (s) => stackMove(name, args, s), false);
+    if (p < end && name === "unset" && args.includes("GIT_DIR")) return sameOutcome(union(input, input.map((s) => ({ ...s, gitDir: null }))));
+    const sets = at === end ? assigned : EXPORTERS.has(name) ? args : [];
+    const gitDir = assignedGitDir(sets);
+    if (gitDir === null) return sameOutcome(input);
+    // Without export the assignment counts only when GIT_DIR was exported before.
+    const moved = input.map((s) => ({ ...s, gitDir }));
+    return at === end ? sameOutcome(union(moved, input)) : { ok: moved, fail: input };
+  }
+
+  /** `cd "$(git rev-parse --show-toplevel)"` goes to the top of the repository it stands in. */
+  topLevel(args: string[], end: number, s: ShellState): string[] {
+    let k = end;
+    while (isRedirect(this.tokens[k])) k += 1;
+    const text = this.tokens.slice(k, k + 8).filter((t) => !isRedirect(t)).join(" ");
+    if (args.length !== 1 || args[0] !== "$()" || !text.startsWith(`${SUBSTITUTION} ( git rev-parse --show-toplevel )`)) return args;
+    const top = s.gitDir === null && !s.dirs.some((d) => RUN_TIME.test(d)) ? this.tracker.repos?.top(s.dirs) : undefined;
+    return top === undefined ? args : [top];
+  }
+
+  /** A directory change succeeds for sure when the directory exists. */
+  directory(input: ShellState[], move: (s: ShellState) => ShellState, mayBeMissing: boolean): Outcome {
+    const out = nothing();
+    for (const s of input) {
+      const moved = move(s);
+      out.ok.push(moved);
+      if (mayBeMissing || !this.tracker.repos?.isDir(moved.dirs)) out.fail.push(s);
+    }
+    return { ok: union(out.ok), fail: union(out.fail) };
+  }
+
+  /** The outcome with the payloads that start at token `i` run; `at` is the program of the command. */
+  payloads(i: number, at: number, input: ShellState[], out: Outcome): Outcome {
+    const text = assignedText(this.tokens[i]);
+    const found = payloadOf(this.tokens, i, this.seg);
+    const scripts = [...(text === null ? [] : [text]), ...(found?.payloads ?? [])];
+    // A shell reading a pipe or a redirect: every multi-word token of the line may be a command.
+    if (found?.stdin) append(scripts, this.tokens.map((t) => (isRedirect(t) ? redirectTarget(t) : t)).filter(multiWord));
+    const name = baseName(this.tokens[i]);
+    const direct = i === at && (name === "eval" || (SHELLS.has(name) && /^-[elux]*c$/.test(this.tokens[i + 1] ?? "")));
+    let result = out;
+    for (const script of new Set(scripts)) {
+      if (SEPARATORS.has(script)) continue;
+      const ran = this.payload(script, input, name !== "eval" && !STDIN_SOURCES.has(name));
+      const certain = direct && script !== text;
+      result = certain ? ran : { ok: union(result.ok, ran.ok, ran.fail), fail: union(result.fail, ran.ok, ran.fail) };
+    }
+    return result;
+  }
+
+  /** The outcome of a script run by a command, in a shell of its own when `child`. */
+  payload(script: string, input: ShellState[], child: boolean): Outcome {
+    if (this.depth === 0) {
+      this.tracker.reason ??= "shell payloads nested too deep to read";
+      return sameOutcome(input);
+    }
+    const level = input[0].saved.length;
+    const { ok, fail } = new Walk(this.tracker, this.tracker.read(script), enter(input), this.depth - 1).run();
+    return { ok: leave(ok, level, child), fail: leave(fail, level, child) };
+  }
+
+  /** Judges the commits and pushes in [k, end) and follows the branch switches. */
+  gitCommands(k: number, at: number, end: number, input: ShellState[], before: Outcome): Outcome {
+    let out = before;
+    for (const found of gitInvocations(this.tokens.slice(k, end))) {
+      const words = this.tokens.slice(k, k + found.at);
+      const inv = { ...found, gitDir: found.gitDir ?? assignedGitDir(words) };
+      if (inv.sub === "commit" || inv.sub === "push") this.tracker.judge(input, inv);
+      for (const script of gitPayloads(inv.sub, inv.args)) {
+        const ran = this.payload(script, input, true);
+        // `submodule foreach` runs in other repositories.
+        if (inv.sub !== "submodule") out = { ok: union(out.ok, ran.ok, ran.fail), fail: union(out.fail, ran.ok, ran.fail) };
+      }
+      const move = headMove(inv.sub, inv.args);
+      const direct = words.every((w) => ASSIGNMENT.test(w) || TRANSPARENT.has(w));
+      if (!move || !(direct || WRAPPERS.has(baseName(this.tokens[at])))) continue;
+      const moved = union(...input.map((s) => this.tracker.move(s, inv, move)));
+      out = { ok: direct && inv.runs ? moved : union(out.ok, moved), fail: out.fail };
+    }
+    return out;
+  }
+}
+
+/** The value of the last GIT_DIR assignment in `words`, or null. */
+function assignedGitDir(words: string[]): string | null {
+  const last = words.filter((w) => w.startsWith("GIT_DIR=")).pop();
+  return last === undefined ? null : last.slice("GIT_DIR=".length);
+}
+
+/** Block reason for a commit or push that reaches a protected branch where it runs. */
+function protectedCommandReason(command: string, tokens: string[], branch: string, repos: Repos | undefined): string | null {
+  const invocations = gitInvocations(tokens);
+  if (!invocations.some((inv) => ["commit", "push"].includes(inv.sub) || gitPayloads(inv.sub, inv.args).length)) return null;
+  const tracker = new BranchTracker(branch, repos);
+  const start: ShellState = { dirs: [], prev: null, stack: [], gitDir: null, heads: {}, made: [], saved: [] };
+  tracker.visit([start]);
+  new Walk(tracker, tokenizeArgs(command), [start], MAX_PAYLOAD_DEPTH).run();
+  // A commit or push the walk did not reach is judged in every state it saw.
+  for (const inv of invocations) {
+    if (tracker.judged.has(JSON.stringify([inv.sub, inv.args]))) continue;
+    tracker.judge([...tracker.visited.values()], inv);
+  }
+  return tracker.reason;
+}
+
 const GH_VALUE_FLAGS = new Set(["-R", "--repo", "--hostname"]);
 const MERGE_ENDPOINT = /(^|\/)(pulls\/[^/\s]+\/merge|repos\/[^/\s]+\/[^/\s]+\/merges)$/;
 const GRAPHQL_MERGE = /\b(mergePullRequest|mergeBranch|enablePullRequestAutoMerge|enqueuePullRequest)\b/;
@@ -1161,8 +1916,8 @@ export interface GuardOptions {
   land?: boolean;
   /** The session's branch. */
   branch?: string;
-  /** The branch a list of `cd`/`-C` steps reaches, or undefined to judge `branch`. */
-  branchOf?: (dirs: string[]) => string | undefined;
+  /** Reads the repositories a command moves to. */
+  repos?: Repos;
 }
 
 /**
@@ -1175,17 +1930,17 @@ export function dangerousCommand(command: string, opts: GuardOptions = {}, depth
   if (tokens.includes(UNSURE)) return "quotes that shells read differently; write the command without nested quotes";
   const envReason = envConfigReason(tokens);
   if (envReason) return envReason;
-  const branch = opts.branch ?? "";
-  for (const { sub, args, config, dirs } of gitInvocations(tokens)) {
-    const at = dirs.length ? opts.branchOf?.(dirs) ?? branch : branch;
-    const reason = configReason(sub, config) ?? classifyGitInvocation(sub, args)
-      ?? (opts.land ? null : protectedReason(sub, args, at));
+  for (const { sub, args, config } of gitInvocations(tokens)) {
+    const reason = configReason(sub, config) ?? classifyGitInvocation(sub, args);
     if (reason) return reason;
     for (const payload of gitPayloads(sub, args)) {
-      const inner = dangerousCommand(payload, opts, depth - 1);
+      // protectedCommandReason() below judges the commits and pushes of these payloads.
+      const inner = dangerousCommand(payload, { land: true }, depth - 1);
       if (inner) return inner;
     }
   }
+  const moved = opts.land ? null : protectedCommandReason(command, tokens, opts.branch ?? "", opts.repos);
+  if (moved) return moved;
   const gh = ghInvocations(tokens);
   for (const args of gh) {
     const reason = classifyGhInvocation(args);
@@ -1327,19 +2082,45 @@ function pluginRoot(): string {
 // Git safety helpers
 // ---------------------------------------------------------------------------
 
-/**
- * The directory a list of `cd`/`-C` steps reaches from `cwd`, or undefined when a step is built at
- * run time or the directory does not exist. Mirror branchResolver() in git-argv.js.
- */
-function resolveSteps(cwd: string, dirs: string[]): string | undefined {
-  if (dirs.some((d) => /[$`*?[]/.test(d))) return undefined;
-  const home = process.env.HOME || cwd;
-  const dir = dirs.reduce((acc, d) => resolve(acc, d.replace(/^~(?=$|\/)/, home)), cwd);
+/** The output of a git command, or undefined when it fails. */
+function gitOutput(args: string[]): string | undefined {
   try {
-    return statSync(dir).isDirectory() ? dir : undefined;
+    return execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], timeout: 3000 }).trim();
   } catch {
     return undefined;
   }
+}
+
+/** The repositories that `cd` steps from `cwd` reach. A path built at run time reaches none. Mirror git-argv.js. */
+function repositories(cwd: string): Repos {
+  const home = process.env.HOME || cwd;
+  const expand = (d: string): string => d.replace(/^~(?=$|\/)/, home);
+  const reach = (dirs: string[]): string | undefined => {
+    if (dirs.some((d) => RUN_TIME.test(d))) return undefined;
+    const dir = dirs.reduce((acc, d) => resolve(acc, expand(d)), cwd);
+    return statSync(dir, { throwIfNoEntry: false })?.isDirectory() ? dir : undefined;
+  };
+  return {
+    at: (dirs, gitDir) => {
+      const dir = reach(dirs);
+      if (dir === undefined || (gitDir !== null && RUN_TIME.test(gitDir))) return undefined;
+      const place = ["-C", dir, ...(gitDir === null ? [] : [`--git-dir=${expand(gitDir)}`])];
+      const id = gitOutput([...place, "rev-parse", "--absolute-git-dir"]);
+      return id ? { id, branch: gitOutput([...place, "symbolic-ref", "-q", "--short", "HEAD"]) ?? "HEAD" } : undefined;
+    },
+    isDir: (dirs) => reach(dirs) !== undefined,
+    top: (dirs) => {
+      const dir = reach(dirs);
+      return dir === undefined ? undefined : gitOutput(["-C", dir, "rev-parse", "--show-toplevel"]) || undefined;
+    },
+    knows: (id, name) => {
+      const refs = gitOutput([`--git-dir=${id}`, "for-each-ref", "--format=%(refname)", `refs/heads/${name}`,
+        `refs/tags/${name}`, `refs/remotes/*/${name}`]) ?? "";
+      const remote = (ref: string): boolean => ref.startsWith("refs/remotes/") && ref.split("/").slice(3).join("/") === name;
+      return refs.split("\n").some((ref) => ref === `refs/heads/${name}` || ref === `refs/tags/${name}` || remote(ref));
+    },
+    previous: (id) => gitOutput([`--git-dir=${id}`, "rev-parse", "--abbrev-ref", "@{-1}"]) || null,
+  };
 }
 
 /** The options the tool_call handler passes to evaluateBashCall() for a session rooted at `root`. */
@@ -1350,11 +2131,7 @@ export function bashCallOptions(root: string): BashCallOptions {
     hasRepo,
     // `undefined` means "there is no repo here"; the guard then only judges the argv rules.
     sessionBranch: () => (hasRepo ? currentBranch(root) : undefined),
-    branchOf: (dirs) => {
-      const dir = resolveSteps(root, dirs);
-      const branch = dir ? currentBranch(dir) : "unknown";
-      return branch === "unknown" ? undefined : branch;
-    },
+    repos: repositories(root),
   };
 }
 
@@ -1397,8 +2174,8 @@ export interface BashCallOptions {
   hasRepo: boolean;
   /** The session's branch, or undefined when there is no repository. */
   sessionBranch: () => string | undefined;
-  /** The branch a list of `cd`/`-C` steps reaches, or undefined to judge the session's branch. */
-  branchOf?: (dirs: string[]) => string | undefined;
+  /** Reads the repositories a command moves to. */
+  repos?: Repos;
 }
 
 /** Everything the tool_call handler decides, as a pure function (testable). */
@@ -1406,7 +2183,7 @@ export function evaluateBashCall(command: string, opts: BashCallOptions): string
   // The protected rules judge the session's branch, or the repository a cd or git -C moves to, as the
   // shell hooks do (GIT_GUARD_BRANCH, GIT_GUARD_CWD).
   const branch = opts.hasRepo ? opts.sessionBranch() ?? "" : "";
-  const gitReason = dangerousCommand(command, { land: opts.landMode, branch, branchOf: opts.branchOf });
+  const gitReason = dangerousCommand(command, { land: opts.landMode, branch, repos: opts.repos });
   if (gitReason) return `BLOCKED: ${gitReason}. Use a safer approach or ask the user.`;
 
   if (!opts.hasRepo) return null;

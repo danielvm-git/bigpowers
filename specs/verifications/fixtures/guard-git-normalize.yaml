@@ -1388,7 +1388,7 @@ cases:
     verdict: allow
     branch: main
     why: "branch switch: from main to a new branch"
-  - command: "git checkout -b feat 2>&1 && git add . && git commit -m \"$(cat <<'EOF'\nfix: x\n\nbody\nEOF\n)\" && git push -u origin HEAD"
+  - command: "git checkout -b feat 2>&1 && git add . && git commit -m \"fix: x\" -m \"$(cat <<'EOF'\nbody\nEOF\n)\" && git push -u origin HEAD"
     verdict: allow
     branch: main
     why: "branch switch: the usual agent sequence from main"
