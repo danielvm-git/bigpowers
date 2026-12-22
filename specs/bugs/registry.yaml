@@ -678,7 +678,7 @@ bugs:
     scope: development dependencies / release tooling
     title: "The dev tree reports 49 advisories (2 critical) in the npm bundle inside @semantic-release/npm and the semantic-release/ts-morph/glob toolchain; clearing them needs major release-plugin upgrades"
     file: bugs/BUG-2026-11-03-dev-dependency-advisories.md
-    files_changed: "(none yet)"
+    files_changed: "package.json, package-lock.json, scripts/test-release-config-no-push.sh, scripts/test-prod-dependency-audit.sh, specs/tech-architecture/tech-stack.md"
     approach: "Review the supported semantic-release plugin matrix, move the release tooling to a non-vulnerable set (or apply narrowly scoped overrides), then re-run the release dry-run, compliance and every gate before accepting the new graph"
     risk_level: "medium"
     commit_message: "chore(deps): clear the development dependency advisories"
