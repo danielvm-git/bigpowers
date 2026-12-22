@@ -48,6 +48,13 @@ blocks() { # <label> <text wanted in the reason>
   bad "$1"
 }
 allows() { if [ "$CODE" -eq 0 ] && [ -z "$OUT" ]; then ok "$1"; else bad "$1"; fi; }
+# scan <command>: the secret gate alone, for commands the protected-branch guard in front of it already
+# blocks (it cannot read their folder). CODE is 2 on a block, as from the hook.
+scan() {
+  CODE=0; OUT="$(printf '%s' "$1" | HOOK_CWD="$REPO" node "$SCRIPT_DIR/lib/secret-scan.js" 2>&1)" || CODE=$?
+  case "$OUT" in *"$SECRET"*|*"$BODY"*) LEAKS=$((LEAKS + 1)) ;; esac
+  case "$OUT" in allow) OUT="" ;; block:*) CODE=2 ;; esac
+}
 
 echo "=== secrets are blocked before commit (e86s03) ==="
 if node "$SCRIPT_DIR/test-secret-scan.js"; then ok "pattern table"; else CODE=1 OUT=""; bad "pattern table"; fi
@@ -92,7 +99,7 @@ run "git commit -m 'feat: use $SECRET'"; blocks "a secret in the commit message 
 HEREDOC_COMMIT="$(printf "git commit -F - <<'EOF'\nfeat: x\n\nkeep --git-dir, then\ngit add .\ncd \$X && git commit\nEOF")"
 run "$HEREDOC_COMMIT"; allows "commands quoted in a heredoc message run nothing"
 leak_in app.js; git -C "$REPO" add app.js; run "$HEREDOC_COMMIT"; blocks "a heredoc message does not hide the commit" "app.js:1"
-run "$(printf 'cat > notes.md <<EOF\ncd "$X" && git commit\nEOF')"; allows "a document that mentions a commit is not one"
+scan "$(printf 'cat > notes.md <<EOF\ncd "$X" && git commit\nEOF')"; allows "a document that mentions a commit is not one"
 run "$(printf "bash <<'EOF'\ngit commit -m 'feat: x'\nEOF")"; blocks "a commit in a shell's heredoc is one" "app.js:1"
 run "git commit -m 'fix: read --git-dir=x'"; blocks "an option named in the message changes nothing" "app.js:1"
 
@@ -130,9 +137,9 @@ printf 'path:**\nsha256:12\n*\n' > "$ALLOW"; run "$COMMIT"; blocks "entries that
 
 echo "-- the scan cannot run: the commit is blocked, and the reason says why"
 new_repo; git -C "$REPO" add -A
-run "cd \"\$SOMEWHERE\" && $COMMIT"; blocks "a folder known only at run time" "secret scan could not run"
-run "cd ../not-there && $COMMIT"; blocks "a folder that does not exist yet" "secret scan could not run"
-run "git --git-dir=/elsewhere/.git commit -m 'feat: x'"; blocks "another git dir" "secret scan could not run"
+scan "cd \"\$SOMEWHERE\" && $COMMIT"; blocks "a folder known only at run time" "secret scan could not run"
+scan "cd ../not-there && $COMMIT"; blocks "a folder that does not exist yet" "secret scan could not run"
+scan "git --git-dir=/elsewhere/.git commit -m 'feat: x'"; blocks "another git dir" "secret scan could not run"
 cp "$REPO/.git/index" "$TMP/index"; echo garbage > "$REPO/.git/index"
 run "$COMMIT"; blocks "a git diff that fails" "secret scan could not run"
 cp "$TMP/index" "$REPO/.git/index"
@@ -146,6 +153,11 @@ ln -s "$HOOK" "$TMP/linked.sh"; USE_HOOK="$TMP/linked.sh" run "$COMMIT"; allows 
 REPO="$TMP/plain"; mkdir -p "$REPO"
 run "$COMMIT"; allows "outside a repository there is nothing to commit"
 run "git init . && git add . && $COMMIT"; blocks "a repository made by the same command" "secret scan could not run"
+
+new_repo; git -C "$REPO" add -A
+run "cd sub && git status && cd - && $COMMIT"; allows "cd - goes back to the folder before"
+leak_in app.js; git -C "$REPO" add app.js
+run "cd sub && cd - && $COMMIT"; blocks "the commit after cd - is scanned" "app.js:1"
 
 echo "-- the other harnesses"
 new_repo; leak_in app.js; git -C "$REPO" add -A
@@ -165,7 +177,9 @@ omp() {
 }
 omp "$COMMIT"; blocks "the pi / OMP extension blocks" "app.js:1 github-token"
 omp "git status"; allows "the extension leaves other commands alone"
-omp "cd \"\$SOMEWHERE\" && $COMMIT"; blocks "the extension blocks when the scan cannot run" "secret scan could not run"
+cp "$REPO/.git/index" "$TMP/index"; echo garbage > "$REPO/.git/index"
+omp "$COMMIT"; blocks "the extension blocks when the scan cannot run" "secret scan could not run"
+cp "$TMP/index" "$REPO/.git/index"
 
 echo "-- as a git pre-commit step (skills/hook-commits)"
 CODE=0; OUT="$(cd "$REPO/sub" && node "$SCRIPT_DIR/lib/secret-scan.js" --staged 2>&1)" || CODE=$?

@@ -72,6 +72,10 @@ function runHook(hook, command, cwd, extraEnv = {}) {
   });
 }
 
+// The secret gate runs behind the guard in the same hook, and blocks a commit whose folder it cannot
+// read (test-secret-hook.sh covers that). The rows judge the guard, so that block is not its verdict.
+const SECRET_GATE_ONLY = /secret scan could not run/;
+
 console.log('=== test-guard-git-normalize.js ===');
 if (!fs.existsSync(FIXTURE)) {
   bad(`fixture missing: ${FIXTURE}`);
@@ -103,7 +107,8 @@ try {
     let shellFails = 0, tsFails = 0, disagree = 0, piFails = 0, piRows = 0;
     cases.forEach((c, i) => {
       const { command, branch } = rows[i];
-      const shell = runHook(HOOK, command, repos[branch]).status === 2 ? 'block' : 'allow';
+      const run = runHook(HOOK, command, repos[branch]);
+      const shell = run.status === 2 && !SECRET_GATE_ONLY.test(run.stdout + run.stderr) ? 'block' : 'allow';
       if (shell !== c.verdict) { shellFails++; console.log(`  SHELL_FAIL expected=${c.verdict} got=${shell} :: ${command}`); }
       if (ts[i] !== c.verdict) { tsFails++; console.log(`  TS_FAIL expected=${c.verdict} got=${ts[i]} :: ${command}`); }
       if (shell !== ts[i]) { disagree++; console.log(`  PARITY_FAIL shell=${shell} ts=${ts[i]} :: ${command}`); }
@@ -111,7 +116,7 @@ try {
       if (branch === DEFAULT_BRANCH) {
         piRows++;
         const out = runHook(PI_HOOK, command, repos[branch]).stdout;
-        const pi = /"decision":"block"/.test(out) ? 'block' : 'allow';
+        const pi = /"decision":"block"/.test(out) && !SECRET_GATE_ONLY.test(out) ? 'block' : 'allow';
         if (pi !== c.verdict) { piFails++; console.log(`  PI_FAIL expected=${c.verdict} got=${pi} :: ${command}`); }
       }
     });

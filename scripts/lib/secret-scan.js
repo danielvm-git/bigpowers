@@ -20,7 +20,7 @@ const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
 const { tokenize, expandPayloads, gitInvocations } = require('./git-argv.js');
-const { commandsOf, withoutHeredocText } = require('./shell-commands.js');
+const { commandsOf, followCd, withoutHeredocText } = require('./shell-commands.js');
 const { findSecrets, RULE_IDS } = require('./secret-patterns.js');
 
 const ALLOWLIST = '.bigpowers/secret-allowlist';
@@ -262,7 +262,8 @@ const COMMAND_TEXT = '(the command itself)';
 /** The reason to block a shell command that commits a secret, or null. */
 function commandReason(command, cwd) {
   const line = withoutHeredocText(command);
-  const calls = gitInvocations(expandPayloads(tokenize(line)));
+  const tokens = expandPayloads(tokenize(line));
+  const calls = followCd(tokens, gitInvocations(tokens));
   const commits = calls.filter(({ sub }) => sub === 'commit');
   if (!commits.length) return null;
   try {

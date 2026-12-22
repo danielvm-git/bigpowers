@@ -8,7 +8,7 @@
 const { tokenize, expandPayloads } = require('./git-argv.js');
 
 // Operators are tokens of their own in the reader's output; a quoted one carries a data mark.
-const OPERATORS = new Set([';', '&&', '||', '|', '&', '(', ')', '\n', '`']);
+const OPERATORS = new Set([';', '&&', '||', '|', '&', '(', ')', '\n', '`', '$(']);
 const REDIRECT_MARK = '\u0002';
 const DATA_MARK = '\u0001';
 // A line the reader gives up on is one marker token (too deep, or read differently by shells).
@@ -48,4 +48,27 @@ function commandsOf(line) {
   return commands;
 }
 
-module.exports = { commandsOf, withoutHeredocText };
+/**
+ * The `gitInvocations` of `tokens` with the `cd` steps before each one in front of its `-C` options. The
+ * reader reports only `-C`; a subshell's `cd` ends with the subshell.
+ */
+function followCd(tokens, calls) {
+  const saved = [];
+  let cd = [];
+  let i = 0;
+  return calls.map((call) => {
+    for (; i < call.at; i += 1) {
+      if (tokens[i] === '(') saved.push(cd);
+      else if (tokens[i] === ')') cd = saved.pop() ?? [];
+      else if (tokens[i] === 'cd' && (i === 0 || OPERATORS.has(tokens[i - 1]))) {
+        const dir = tokens[i + 1];
+        // `cd -` goes back over the step before it.
+        if (dir === '-' && cd.length) cd = cd.slice(0, -1);
+        else cd = dir === undefined || OPERATORS.has(dir) ? ['~'] : [...cd, dir];
+      }
+    }
+    return { ...call, dirs: [...cd, ...call.dirs] };
+  });
+}
+
+module.exports = { commandsOf, followCd, withoutHeredocText };
