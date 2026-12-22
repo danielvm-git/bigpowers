@@ -1,12 +1,13 @@
-// story: e82s03
+// story: e82s03 e86s03 e86s04
 // extensions/omp-hooks.ts
 // bigpowers — Single OMP extension entry exposing source skills through the
 // bigpowers_skill LLM tool and enforcing safety policy guards. Pi prompt
 // templates own slash-command registration so each workflow appears once.
-import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
 import { execFileSync, execSync } from "node:child_process";
 import { readdirSync, readFileSync, statSync } from "node:fs";
+import { createRequire } from "node:module";
 import { dirname, join, normalize, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -2499,6 +2500,26 @@ function quotedMessage(command: string): string | null {
 }
 
 // ---------------------------------------------------------------------------
+// Command gates (scripts/lib): the shell hooks run the same files, so there is no second rule table.
+// ---------------------------------------------------------------------------
+
+const packageRequire = createRequire(import.meta.url);
+
+/** e86s04: a production deploy needs the user's yes. Without a dialog it is blocked with the approval route. */
+async function deployBlock(command: string, ctx?: ExtensionContext): Promise<string | null> {
+  const { deployRule, approvedByUser, denyReason, logDecision } = packageRequire("../scripts/lib/deploy-gate.js");
+  const rule: string | null = deployRule(command);
+  if (!rule) return null;
+  let decision = approvedByUser() ? "approved" : "deny";
+  if (decision === "deny" && ctx?.hasUI) {
+    const yes = await ctx.ui.confirm("Production deploy", `${rule}: run it now?`);
+    decision = yes ? "approved" : "declined";
+  }
+  logDecision({ rule, decision, harness: "omp", cwd: process.cwd() });
+  return decision === "approved" ? null : denyReason(rule);
+}
+
+// ---------------------------------------------------------------------------
 // Prompt builder
 // ---------------------------------------------------------------------------
 
@@ -2667,7 +2688,7 @@ export default function bigpowers(pi: ExtensionAPI) {
     ctx.ui.notify(`bigpowers: ${count} skills loaded`, "info");
   });
 
-  pi.on("tool_call", (event) => {
+  pi.on("tool_call", async (event, ctx) => {
     if (event.toolName !== "bash") return;
     const { command } = event.input as { command?: unknown };
     if (!command) return;
@@ -2677,7 +2698,8 @@ export default function bigpowers(pi: ExtensionAPI) {
     try {
       if (typeof command !== "string") throw new TypeError("the command is not text");
       const verdict = evaluateBashCall(command, bashCallOptions(process.cwd()));
-      if (verdict) return { block: true, reason: verdict };
+      const reason = verdict ?? (await deployBlock(command, ctx));
+      if (reason) return { block: true, reason };
     } catch {
       return { block: true, reason: "BLOCKED: the git guard gave no verdict on this command. Use a simpler command or ask the user." };
     }
