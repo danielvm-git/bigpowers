@@ -5,7 +5,7 @@ wsjf: 4.2
 bcps: 83
 capsule_dir: epics/e86-hooks-enforce
 mode: capsule
-status: in_progress
+status: done
 sliced: '2026-10-30'
 wsjf_rationale: BV 8 + TC 5 + RR 8 / Job 5 ≈ 4.2
 source: >-
@@ -94,7 +94,7 @@ stories:
   verify: bash scripts/test-test-lock-hook.sh
 - id: e86s03
   title: Secrets are blocked before commit
-  status: todo
+  status: done
   bcps: 22
   bcp_13d:
     dimensions:
@@ -122,6 +122,11 @@ stories:
     false positives.
   files:
   - hooks/pre-tool-use.sh
+  - hooks/pre/bash.sh
+  - extensions/omp-hooks.ts
+  - scripts/lib/secret-scan.js
+  - scripts/lib/secret-patterns.js
+  - scripts/lib/command-gates.sh
   - .bigpowers/secret-allowlist
   - skills/hook-commits/SKILL.md
   tasks: e86s03-tasks.yaml
@@ -130,7 +135,7 @@ stories:
     && grep -q 'secret-allowlist' skills/hook-commits/SKILL.md
 - id: e86s04
   title: Production deploys ask before running
-  status: todo
+  status: done
   bcps: 21
   bcp_13d:
     dimensions:
@@ -157,6 +162,10 @@ stories:
     get a deny that names the approval route. The decision is logged.
   files:
   - hooks/pre-tool-use.sh
+  - hooks/pre/bash.sh
+  - extensions/omp-hooks.ts
+  - scripts/lib/deploy-gate.js
+  - scripts/lib/command-gates.sh
   - skills/deploy/SKILL.md
   tasks: e86s04-tasks.yaml
   verify: >-

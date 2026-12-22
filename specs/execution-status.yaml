@@ -440,11 +440,11 @@ development_status:
   e85: deferred
   e85s01: backlog
   e85s02: backlog
-  e86: in_progress
+  e86: done
   e86s01: done
   e86s02: done
-  e86s03: backlog
-  e86s04: backlog
+  e86s03: done
+  e86s04: done
   e87: backlog
   e87s01: backlog
   e87s02: backlog
@@ -864,7 +864,7 @@ epics:
     wsjf: 4.3
     total_bcps: 42
   e86:
-    status: in_progress
+    status: done
     title: Hooks Enforce — Turn Prose Nevers into Checks
     wsjf: 4.2
     total_bcps: 83
@@ -3899,21 +3899,21 @@ stories:
     tasks_failing: 0
     risk_max: P1
   e86s03:
-    status: backlog
+    status: done
     title: Secrets are blocked before commit
     bcps: 22
     epic: e86
     tasks_total: 2
-    tasks_passing: 0
+    tasks_passing: 2
     tasks_failing: 0
     risk_max: P1
   e86s04:
-    status: backlog
+    status: done
     title: Production deploys ask before running
     bcps: 21
     epic: e86
     tasks_total: 2
-    tasks_passing: 0
+    tasks_passing: 2
     tasks_failing: 0
     risk_max: P1
   e87s01:
