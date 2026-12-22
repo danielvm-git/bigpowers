@@ -1,10 +1,10 @@
 ---
 bug_id: BUG-2026-12-21-guard-redirect-ampersand-splits
-status: open
+status: fixed
 severity: high
 scope: guard-git hook
 title: "The & or | inside a redirect (2>&1, >&2, &>, >|) is read as a command separator"
-files_changed: "(none yet)"
+files_changed: "scripts/lib/git-argv.js, extensions/omp-hooks.ts, specs/verifications/fixtures/guard-git-normalize.yaml"
 approach: "Recognize the redirect operators in readOperator/consume in both engines; add parity rows"
 risk_level: medium
 commit_message: "fix(hooks): read redirect operators that contain & or |"
@@ -24,5 +24,11 @@ commit_message: "fix(hooks): read redirect operators that contain & or |"
 
 ## Acceptance Criteria
 
-- [ ] Each reproduction above has a row in `specs/verifications/fixtures/guard-git-normalize.yaml` (or a test) that fails before the fix
-- [ ] The shell hook, the pi fallback hook and the TS guard agree on the new rows
+- [x] Each reproduction above has a row in `specs/verifications/fixtures/guard-git-normalize.yaml` (or a test) that fails before the fix
+- [x] The shell hook, the pi fallback hook and the TS guard agree on the new rows
+
+## Fix
+
+`>&`, `<&`, `>&-`, `<&-`, `&>`, `&>>`, `>|` and `<>` are read as redirect operators before `&` and `|` are looked at; `|&` is read as a pipe.
+
+Both engines were compared with bash 5.2 on generated commands (argv logged by a stub `git` and `gh`); the drifts found that way have rows of their own (`round 5: found by the comparison with bash`).

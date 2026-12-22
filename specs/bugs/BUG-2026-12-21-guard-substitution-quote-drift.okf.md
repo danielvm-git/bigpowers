@@ -7,7 +7,7 @@ title: "A quote or ) nested inside a double-quoted `$(...)` puts the guard out o
 category: bug
 tier: extended
 severity: high
-status: open
+status: fixed
 generator: scripts/sync-bugs-registry.sh
 references:
     - specs/bugs/BUG-2026-12-21-guard-substitution-quote-drift.md
@@ -15,7 +15,7 @@ references:
 
 # A quote or ) nested inside a double-quoted `$(...)` puts the guard out of step with bash
 
-**Bug:** BUG-2026-12-21-guard-substitution-quote-drift | **Severity:** high | **Status:** open | **Scope:** guard-git hook
+**Bug:** BUG-2026-12-21-guard-substitution-quote-drift | **Severity:** high | **Status:** fixed | **Scope:** guard-git hook
 **Tier:** extended
 
 See `specs/bugs/BUG-2026-12-21-guard-substitution-quote-drift.md` for full investigation and fix details.

@@ -1,10 +1,10 @@
 ---
 bug_id: BUG-2026-12-21-omp-guard-handler-throws
-status: open
+status: fixed
 severity: medium
 scope: guard-git hook
 title: "The TS tool_call handler does not catch an engine error"
-files_changed: "(none yet)"
+files_changed: "extensions/omp-hooks.ts, scripts/omp-smoke.ts, scripts/validate-omp-extension.sh"
 approach: "Wrap evaluateBashCall in the tool_call handler in try/catch returning block"
 risk_level: medium
 commit_message: "fix(hooks): block when the TS guard engine throws"
@@ -24,5 +24,9 @@ commit_message: "fix(hooks): block when the TS guard engine throws"
 
 ## Acceptance Criteria
 
-- [ ] Each reproduction above has a row in `specs/verifications/fixtures/guard-git-normalize.yaml` (or a test) that fails before the fix
-- [ ] The shell hook, the pi fallback hook and the TS guard agree on the new rows
+- [x] Each reproduction above has a row in `specs/verifications/fixtures/guard-git-normalize.yaml` (or a test) that fails before the fix
+- [x] The shell hook, the pi fallback hook and the TS guard agree on the new rows
+
+## Fix
+
+The tool_call handler catches any error and blocks. Nesting over 64 levels and an exhausted work budget are blocked by the engine itself, so the 20,000-level command no longer reaches a RangeError.

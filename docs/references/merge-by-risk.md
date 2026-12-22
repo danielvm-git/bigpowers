@@ -125,11 +125,6 @@ only deletion and non-fast-forward pushes. Add **Require status checks to pass**
 ## Known limits
 
 - Bypass classes found in the last review round, open as follow-ups (`specs/bugs/`):
-  - a redirect word before the subcommand (`gh 2>/dev/null pr merge 1`) and the `&` or `|` inside a
-    redirect (`git push 2>&1 --force`): `BUG-2026-12-21-guard-redirect-word-hides-subcommand`,
-    `BUG-2026-12-21-guard-redirect-ampersand-splits`;
-  - quotes nested inside `"$(...)"` or `"${...}"`: `BUG-2026-12-21-guard-substitution-quote-drift`,
-    `BUG-2026-12-21-guard-parameter-expansion-quotes`;
   - a branch switch earlier in the command (`git checkout main && git commit`):
     `BUG-2026-12-21-guard-branch-switch-in-command`;
   - directory changes other than a plain `cd` or `git -C` (`pushd`, `cd -P`, `GIT_DIR=`, `--git-dir`):
@@ -137,16 +132,18 @@ only deletion and non-fast-forward pushes. Add **Require status checks to pass**
   - command values of `git config` writes, `difftool -x`, `filter-branch`, `send-pack`, `subtree push`, a
     JSON `\u` escape in a GraphQL body: `BUG-2026-12-21-guard-config-command-values`,
     `BUG-2026-12-21-guard-git-runner-commands`, `BUG-2026-12-21-guard-graphql-json-escape`;
-  - the TS handler does not catch an engine error: `BUG-2026-12-21-omp-guard-handler-throws`;
   - a quoted heredoc that only feeds a commit message is judged as commands (a false positive):
     `BUG-2026-12-21-guard-heredoc-body-false-positive`.
 - The hook reads command text. It cannot see a word built at run time (`bash -c "$VAR"`, `g${x}h`,
-  `$(printf ...)`, `base64 -d | bash`, arguments that `xargs` reads from a pipe, a glob that matches only
-  through the file system, a `cd "$DIR"`), a GraphQL query read from a file, a `gh alias`, a script file
-  piped into a shell, a script that calls `gh pr merge` inside, another interpreter (`python -c`,
-  `node -e`, `perl -e`), or config set earlier in a file (a `push.default` or an alias written by an
-  editor). It also does not cover another CLI (`hub pr merge`) or a direct ref update through
+  `git push ${x:---force}`, `$(printf ...)`, `base64 -d | bash`, arguments that `xargs` reads from a pipe, a
+  glob that matches only through the file system, a `cd "$DIR"`), a GraphQL query read from a file, a
+  `gh alias`, a script file piped into a shell, a script that calls `gh pr merge` inside, another interpreter
+  (`python -c`, `node -e`, `perl -e`), or config set earlier in a file (a `push.default` or an alias written
+  by an editor). It also does not cover another CLI (`hub pr merge`) or a direct ref update through
   `gh api repos/.../git/refs/...`.
+- It reads quotes, expansions and redirects as bash does. A command whose quotes other shells read differently
+  (`"${x:-'"'}"`), or with substitutions nested more than 64 deep, is blocked: write it in a simpler form. A
+  command that bash rejects for an unterminated quote is still judged, with that quote read as text.
 - It cannot tell a command from data: `echo gh pr merge docs` and a heredoc line that spells a merge are
   blocked (a false positive, the safe direction). Quote the text.
 - `land-branch.sh` asks for a terminal and the branch name. A process that opens a pseudo-terminal can supply

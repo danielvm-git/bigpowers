@@ -960,3 +960,324 @@ cases:
   - command: "git push -u origin HEAD"
     verdict: allow
     why: "round 4: ordinary command"
+  - command: "gh 2>/dev/null pr merge 1"
+    verdict: block
+    why: "round 5: a redirect word before the subcommand or a flag"
+  - command: "gh >/dev/null pr merge 1"
+    verdict: block
+    why: "round 5: a redirect word before the subcommand or a flag"
+  - command: "gh pr 2>/dev/null merge 1"
+    verdict: block
+    why: "round 5: a redirect word before the subcommand or a flag"
+  - command: "git 2>/dev/null push --force origin feat"
+    verdict: block
+    why: "round 5: a redirect word before the subcommand or a flag"
+  - command: "git >/dev/null reset --hard"
+    verdict: block
+    why: "round 5: a redirect word before the subcommand or a flag"
+  - command: "gh > /dev/null pr merge 1"
+    verdict: block
+    why: "round 5: a redirect word before the subcommand or a flag"
+  - command: "gh pr < /dev/null merge 1"
+    verdict: block
+    why: "round 5: a redirect word before the subcommand or a flag"
+  - command: "gh {fd}>/dev/null pr merge 1"
+    verdict: block
+    why: "round 5: a redirect word before the subcommand or a flag"
+  - command: "git -C /tmp >>out reset --hard"
+    verdict: block
+    why: "round 5: a redirect word before the subcommand or a flag"
+  - command: "git 2\\\n>/dev/null reset --hard"
+    verdict: block
+    why: "round 5: a redirect word before the subcommand or a flag"
+  - command: "git <<<x reset --hard"
+    verdict: block
+    why: "round 5: a redirect word before the subcommand or a flag"
+  - command: "gh >\"$(date +%F).txt\" pr merge 1"
+    verdict: block
+    why: "round 5: a redirect word before the subcommand or a flag"
+  - command: "gh >$(echo a b) pr merge 1"
+    verdict: block
+    why: "round 5: a redirect word before the subcommand or a flag"
+  - command: "git push >out origin HEAD:main"
+    verdict: block
+    why: "round 5: a redirect word before the subcommand or a flag"
+  - command: "cat f |& bash <<<\"gh pr merge 1\""
+    verdict: block
+    why: "round 5: a redirect word before the subcommand or a flag"
+  - command: "echo 'gh pr merge 1' |& bash"
+    verdict: block
+    why: "round 5: a redirect word before the subcommand or a flag"
+  - command: "echo 'gh pr merge 1' >f; bash <f 2>&1"
+    verdict: block
+    why: "round 5: a redirect word before the subcommand or a flag"
+  - command: "git push 2>&1 --force origin feat"
+    verdict: block
+    why: "round 5: & or | inside a redirect is no separator"
+  - command: "git reset >&2 --hard"
+    verdict: block
+    why: "round 5: & or | inside a redirect is no separator"
+  - command: "git reset &>/dev/null --hard"
+    verdict: block
+    why: "round 5: & or | inside a redirect is no separator"
+  - command: "git reset >| out --hard"
+    verdict: block
+    why: "round 5: & or | inside a redirect is no separator"
+  - command: "gh >&2 pr merge 1"
+    verdict: block
+    why: "round 5: & or | inside a redirect is no separator"
+  - command: "git reset &>>out --hard"
+    verdict: block
+    why: "round 5: & or | inside a redirect is no separator"
+  - command: "git reset <&0 --hard"
+    verdict: block
+    why: "round 5: & or | inside a redirect is no separator"
+  - command: "git reset <>f --hard"
+    verdict: block
+    why: "round 5: & or | inside a redirect is no separator"
+  - command: "git reset 2>&- --hard"
+    verdict: block
+    why: "round 5: & or | inside a redirect is no separator"
+  - command: "git reset 2>\\\n&1 --hard"
+    verdict: block
+    why: "round 5: & or | inside a redirect is no separator"
+  - command: "git status &>/dev/null; git reset --hard"
+    verdict: block
+    why: "round 5: & or | inside a redirect is no separator"
+  - command: "git status 2>&1 & git reset --hard"
+    verdict: block
+    why: "round 5: & or | inside a redirect is no separator"
+  - command: "echo \"$(echo \")\")\" ; gh pr merge 1"
+    verdict: block
+    why: "round 5: the end of a quoted substitution"
+  - command: "x=\"$(echo \")\")\"; git push --force origin feat"
+    verdict: block
+    why: "round 5: the end of a quoted substitution"
+  - command: "echo \"$(echo $'\\'')\"; gh pr merge 1"
+    verdict: block
+    why: "round 5: the end of a quoted substitution"
+  - command: "echo \"$(echo a # )\"\n)\"; gh pr merge 1"
+    verdict: block
+    why: "round 5: the end of a quoted substitution"
+  - command: "echo \"$(case x in x) echo \"\\\"\";; esac)\"; gh pr merge 1"
+    verdict: block
+    why: "round 5: the end of a quoted substitution"
+  - command: "echo \"$(cat <<'E'\nit's ) \"\nE\n)\"; gh pr merge 1"
+    verdict: block
+    why: "round 5: the end of a quoted substitution"
+  - command: "echo \"$(cat <<E\nit's\nE)\"; gh pr merge 1"
+    verdict: block
+    why: "round 5: the end of a quoted substitution"
+  - command: "echo \"`echo \\\"a\\\"`\"; gh pr merge 1"
+    verdict: block
+    why: "round 5: the end of a quoted substitution"
+  - command: "echo \"`echo \\`gh pr merge 1\\``\""
+    verdict: block
+    why: "round 5: the end of a quoted substitution"
+  - command: "echo $((1<<2))\necho \"\n2\n\"; gh pr merge 1; echo \"x\""
+    verdict: block
+    why: "round 5: the end of a quoted substitution"
+  - command: "echo \"$((1+$(gh pr merge 1)))\""
+    verdict: block
+    why: "round 5: the end of a quoted substitution"
+  - command: "echo $((echo a); gh pr merge 1)"
+    verdict: block
+    why: "round 5: the end of a quoted substitution"
+  - command: "git push $(echo origin feat) --force"
+    verdict: block
+    why: "round 5: the end of a quoted substitution"
+  - command: "git reset `echo -q` --hard"
+    verdict: block
+    why: "round 5: the end of a quoted substitution"
+  - command: "x=$(gh pr merge 1)"
+    verdict: block
+    why: "round 5: the end of a quoted substitution"
+  - command: "diff <(gh pr merge 1) f"
+    verdict: block
+    why: "round 5: the end of a quoted substitution"
+  - command: "echo \"$(echo \"unclosed\" ; gh pr merge 1"
+    verdict: block
+    why: "round 5: the end of a quoted substitution"
+  - command: "echo \"${x:-'\"'}\" ; gh pr merge 1"
+    verdict: block
+    why: "round 5: quotes inside a parameter expansion"
+  - command: "echo \"${x:-\"}\"}\" ; gh pr merge 1"
+    verdict: block
+    why: "round 5: quotes inside a parameter expansion"
+  - command: "echo \"${x:-'}'}\" ; gh pr merge 1"
+    verdict: block
+    why: "round 5: quotes inside a parameter expansion"
+  - command: "echo \"${x//'\"'/y}\" ; gh pr merge 1"
+    verdict: block
+    why: "round 5: quotes inside a parameter expansion"
+  - command: "echo ${x:-'}'} ; gh pr merge 1"
+    verdict: block
+    why: "round 5: quotes inside a parameter expansion"
+  - command: "echo \"${x:-'$(gh pr merge 1)'}\""
+    verdict: block
+    why: "round 5: quotes inside a parameter expansion"
+  - command: "echo \"${x:-$(gh pr merge 1)}\""
+    verdict: block
+    why: "round 5: quotes inside a parameter expansion"
+  - command: "${x:-gh pr merge 1}"
+    verdict: block
+    why: "round 5: quotes inside a parameter expansion"
+  - command: "echo \"${ gh pr merge 1; }\""
+    verdict: block
+    why: "round 5: quotes inside a parameter expansion"
+  - command: "echo \"${x//$'\\''/y}\" ; gh pr merge 1"
+    verdict: block
+    why: "round 5: quotes inside a parameter expansion"
+  - command: "git push 2>&1 | tail"
+    verdict: allow
+    why: "round 5: ordinary command with a redirect"
+  - command: "npm test &> out.log"
+    verdict: allow
+    why: "round 5: ordinary command with a redirect"
+  - command: "git log > \"$(date +%F).txt\""
+    verdict: allow
+    why: "round 5: ordinary command with a redirect"
+  - command: "git log >$(date +%F).txt 2>&1"
+    verdict: allow
+    why: "round 5: ordinary command with a redirect"
+  - command: "git status 2>/dev/null || true"
+    verdict: allow
+    why: "round 5: ordinary command with a redirect"
+  - command: "git diff >| out.patch"
+    verdict: allow
+    why: "round 5: ordinary command with a redirect"
+  - command: "git fetch origin >/dev/null 2>&1 && git status"
+    verdict: allow
+    why: "round 5: ordinary command with a redirect"
+  - command: "git apply <fix.patch"
+    verdict: allow
+    why: "round 5: ordinary command with a redirect"
+  - command: "git push origin feat &>> push.log"
+    verdict: allow
+    why: "round 5: ordinary command with a redirect"
+  - command: "gh pr view 1 --json state 2>/dev/null | jq ."
+    verdict: allow
+    why: "round 5: ordinary command with a redirect"
+  - command: "git log 2>&1 >out & wait"
+    verdict: allow
+    why: "round 5: ordinary command with a redirect"
+  - command: "git push origin feat >main"
+    verdict: allow
+    why: "round 5: ordinary command with a redirect"
+  - command: "exec 3>&1; git status >&3"
+    verdict: allow
+    why: "round 5: ordinary command with a redirect"
+  - command: "while read -r l; do echo \"$l\"; done < <(git log --oneline)"
+    verdict: allow
+    why: "round 5: ordinary command with a redirect"
+  - command: "git reset -q >out -- --hard-notes.md"
+    verdict: allow
+    why: "round 5: ordinary command with a redirect"
+  - command: "echo \"${x:-'a'}\""
+    verdict: allow
+    why: "round 5: ordinary command with a nested quote"
+  - command: "echo \"${x:-\"a b\"}\""
+    verdict: allow
+    why: "round 5: ordinary command with a nested quote"
+  - command: "echo \"${x//$'\\n'/ }\""
+    verdict: allow
+    why: "round 5: ordinary command with a nested quote"
+  - command: "echo \"${x//'\"'/}\""
+    verdict: allow
+    why: "round 5: ordinary command with a nested quote"
+  - command: "gh pr create --title x --body \"$(cat <<'EOF'\nfix(x): don't stop at a ) or a \"\nEOF\n)\""
+    verdict: allow
+    why: "round 5: ordinary command with a nested quote"
+  - command: "echo \"$(git log -1 --format=\"%h %s\")\""
+    verdict: allow
+    why: "round 5: ordinary command with a nested quote"
+  - command: "x=$(git rev-parse --abbrev-ref HEAD); echo \"${x#feat/}\""
+    verdict: allow
+    why: "round 5: ordinary command with a nested quote"
+  - command: "echo $((1<<2)) $(( (1+2)*3 ))"
+    verdict: allow
+    why: "round 5: ordinary command with a nested quote"
+  - command: "for ((i=0;i<3;i++)); do git status; done"
+    verdict: allow
+    why: "round 5: ordinary command with a nested quote"
+  - command: "x=$(y=$(z=$(w=$(echo a b))))"
+    verdict: allow
+    why: "round 5: ordinary command with a nested quote"
+  - command: "case \"$1\" in push) git push origin feat;; esac"
+    verdict: allow
+    why: "round 5: ordinary command with a nested quote"
+  - command: "echo \"$(case x in x) echo \"a)\";; esac)\""
+    verdict: allow
+    why: "round 5: ordinary command with a nested quote"
+  - command: "echo it\\'s \"$(basename \"$(pwd)\")\""
+    verdict: allow
+    why: "round 5: ordinary command with a nested quote"
+  - command: "git log --since=\"$(date -d \"1 day ago\" +%F)\" | awk '{print $1}' > \"${OUT:-/tmp/log}\""
+    verdict: allow
+    why: "round 5: ordinary command with a nested quote"
+  - command: "((n>3)) && echo big"
+    verdict: allow
+    why: "round 5: ordinary command with a nested quote"
+  - command: "3>&-git push --force origin feat"
+    verdict: block
+    why: "round 5: found by the comparison with bash: >&- takes no target"
+  - command: "git 2>&-reset --hard"
+    verdict: block
+    why: "round 5: found by the comparison with bash: >&- takes no target"
+  - command: "echo $((1<<2)${u:-) ; git reset --hard; : }"
+    verdict: block
+    why: "round 5: found by the comparison with bash: arithmetic ends by counting"
+  - command: "echo \"$(( ${u:-)} ))\" ; gh pr merge 1"
+    verdict: block
+    why: "round 5: found by the comparison with bash: arithmetic ends by counting"
+  - command: "echo $(( $(date +%s) - ${START:-0} )); git status"
+    verdict: allow
+    why: "round 5: ordinary arithmetic"
+  - command: "git reset >&2>out --hard"
+    verdict: block
+    why: "round 5: found by the comparison with bash: digits after >& are its target"
+  - command: "git reset >&2<<E --hard\nx\nE"
+    verdict: block
+    why: "round 5: found by the comparison with bash: digits after >& are its target"
+  - command: "git reset $((1)${v//) --hard"
+    verdict: block
+    why: "round 5: found by the comparison with bash: a substitution bash ends earlier"
+  - command: "git reset $((1)#) --hard"
+    verdict: block
+    why: "round 5: found by the comparison with bash: a substitution bash ends earlier"
+  - command: "git reset <<\"q\\\"r\" --hard\nx\nq\"r"
+    verdict: block
+    why: "round 5: found by the comparison with bash: an escaped quote in a heredoc delimiter"
+  - command: "echo \"$$(\" ; gh pr merge 1 ; echo \")\""
+    verdict: block
+    why: "round 5: found by the comparison with bash: $$ is the process id, not the start of $("
+  - command: "echo \"$${x:-\" ; gh pr merge 1 ; echo \"}\""
+    verdict: block
+    why: "round 5: found by the comparison with bash: $$ is the process id, not the start of $("
+  - command: "git log > \"/tmp/log.$$\" 2>&1"
+    verdict: allow
+    why: "round 5: ordinary command with the process id"
+  - command: "git reset <<E$'it\\'s' --hard\nx\nEit's"
+    verdict: block
+    why: "round 5: found by the comparison with bash: quotes in a heredoc delimiter"
+  - command: "git reset <<$(E) --hard\nx\n$(E)"
+    verdict: block
+    why: "round 5: found by the comparison with bash: quotes in a heredoc delimiter"
+  - command: "echo <<\"never ends ; gh pr merge 1"
+    verdict: block
+    why: "round 5: found by the comparison with bash: quotes in a heredoc delimiter"
+  - command: "cat > f.cpp <<'EOF'\ncout << \"it's\" << f(x) << endl; // don't\nconst s = `a ${b ? 'x' : \"y\"}`;\nEOF\ngit add f.cpp"
+    verdict: allow
+    why: "round 5: ordinary heredoc"
+  - command: "g$()it push --force origin feat"
+    verdict: block
+    why: "round 5: found by the comparison with bash: an empty substitution or delimiter"
+  - command: "cat <<''\nit's\n\ngh pr merge 1 # '"
+    verdict: block
+    why: "round 5: found by the comparison with bash: an empty substitution or delimiter"
+  - command: "python3 - <<'EOF'\nrows.append((title, '\\n'.join(body)))\nprint(\"it's done\")\nEOF"
+    verdict: allow
+    why: "round 5: Python text in a heredoc"
+  - command: "git reset $(c\\\nase x in x) echo HEAD;; esac) --hard"
+    verdict: block
+    why: "round 5: found by the comparison with bash: a line continuation inside a keyword"

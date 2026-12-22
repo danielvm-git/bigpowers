@@ -1128,52 +1128,52 @@ bugs:
     risk_level: "medium"
     commit_message: "fix(hooks): read a quoted heredoc body as data when nothing runs it"
   - id: BUG-2026-12-21-guard-parameter-expansion-quotes
-    status: open
+    status: fixed
     severity: high
     scope: guard-git hook
     title: "Quotes inside a double-quoted `${...}` put the guard out of step with bash"
     file: bugs/BUG-2026-12-21-guard-parameter-expansion-quotes.md
-    files_changed: "(none yet)"
+    files_changed: "scripts/lib/git-argv.js, extensions/omp-hooks.ts, specs/verifications/fixtures/guard-git-normalize.yaml"
     approach: "Model ${...} in consumeQuoted of both engines; add parity rows"
     risk_level: "medium"
     commit_message: "fix(hooks): read parameter expansions inside double quotes"
   - id: BUG-2026-12-21-guard-redirect-ampersand-splits
-    status: open
+    status: fixed
     severity: high
     scope: guard-git hook
     title: "The & or | inside a redirect (2>&1, >&2, &>, >|) is read as a command separator"
     file: bugs/BUG-2026-12-21-guard-redirect-ampersand-splits.md
-    files_changed: "(none yet)"
+    files_changed: "scripts/lib/git-argv.js, extensions/omp-hooks.ts, specs/verifications/fixtures/guard-git-normalize.yaml"
     approach: "Recognize the redirect operators in readOperator/consume in both engines; add parity rows"
     risk_level: "medium"
     commit_message: "fix(hooks): read redirect operators that contain & or |"
   - id: BUG-2026-12-21-guard-redirect-word-hides-subcommand
-    status: open
+    status: fixed
     severity: high
     scope: guard-git hook
     title: "A redirect word before the subcommand hides a gh or git subcommand from the guard"
     file: bugs/BUG-2026-12-21-guard-redirect-word-hides-subcommand.md
-    files_changed: "(none yet)"
+    files_changed: "scripts/lib/git-argv.js, extensions/omp-hooks.ts, specs/verifications/fixtures/guard-git-normalize.yaml"
     approach: "Strip redirect words in gitInvocations/ghInvocations in scripts/lib/git-argv.js and extensions/omp-hooks.ts; add parity rows"
     risk_level: "medium"
     commit_message: "fix(hooks): read argv after removing redirect words"
   - id: BUG-2026-12-21-guard-substitution-quote-drift
-    status: open
+    status: fixed
     severity: high
     scope: guard-git hook
     title: "A quote or ) nested inside a double-quoted `$(...)` puts the guard out of step with bash"
     file: bugs/BUG-2026-12-21-guard-substitution-quote-drift.md
-    files_changed: "(none yet)"
+    files_changed: "scripts/lib/git-argv.js, extensions/omp-hooks.ts, specs/verifications/fixtures/guard-git-normalize.yaml"
     approach: "Reuse the tokenizer state to find the closing parenthesis; add parity rows"
     risk_level: "medium"
     commit_message: "fix(hooks): end a quoted substitution where bash ends it"
   - id: BUG-2026-12-21-omp-guard-handler-throws
-    status: open
+    status: fixed
     severity: medium
     scope: guard-git hook
     title: "The TS tool_call handler does not catch an engine error"
     file: bugs/BUG-2026-12-21-omp-guard-handler-throws.md
-    files_changed: "(none yet)"
+    files_changed: "extensions/omp-hooks.ts, scripts/omp-smoke.ts, scripts/validate-omp-extension.sh"
     approach: "Wrap evaluateBashCall in the tool_call handler in try/catch returning block"
     risk_level: "medium"
     commit_message: "fix(hooks): block when the TS guard engine throws"
