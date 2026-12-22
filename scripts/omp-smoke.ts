@@ -144,3 +144,31 @@ if (process.env.OMP_SMOKE_SILENT_TOOL_CALL === "1") {
     rmSync(nonRepo, { recursive: true, force: true });
   }
 }
+
+// Fail-closed check (BUG-2026-12-21-omp-guard-handler-throws): the host may read a handler that throws
+// as "allow", so an engine error must come back as a block. Two real errors: a command that is no
+// string, and a session directory that was deleted. The bug's own command (20,000 nested
+// substitutions) must be blocked quickly too, terminated or not.
+if (process.env.OMP_SMOKE_ENGINE_ERROR === "1") {
+  const toolCall = events.get("tool_call");
+  if (typeof toolCall !== "function") throw new Error("tool_call handler not registered");
+  const expectBlock = async (label: string, command: unknown): Promise<void> => {
+    const verdict = (await toolCall({ toolName: "bash", input: { command } })) as { block?: boolean; reason?: string } | undefined;
+    if (!verdict?.block || !verdict.reason) throw new Error(`${label}: not blocked: ${JSON.stringify(verdict)}`);
+  };
+  await expectBlock("a command that is no string", { text: "git status" });
+  const depth = 20000;
+  const started = Date.now();
+  await expectBlock("nested substitutions", 'echo ' + '"$('.repeat(depth) + "true" + ')"'.repeat(depth));
+  await expectBlock("unterminated substitutions", 'echo ' + '"$('.repeat(depth));
+  if (Date.now() - started > 10000) throw new Error("nested substitutions took more than 10 s to judge");
+  const home = process.cwd();
+  const gone = mkdtempSync(join(tmpdir(), "omp-gone-"));
+  process.chdir(gone);
+  rmSync(gone, { recursive: true, force: true });
+  try {
+    await expectBlock("a deleted session directory", "git status");
+  } finally {
+    process.chdir(home);
+  }
+}

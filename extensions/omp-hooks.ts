@@ -1603,10 +1603,17 @@ export default function bigpowers(pi: ExtensionAPI) {
 
   pi.on("tool_call", (event) => {
     if (event.toolName !== "bash") return;
-    const { command } = event.input as { command?: string };
+    const { command } = event.input as { command?: unknown };
     if (!command) return;
 
-    const verdict = evaluateBashCall(command, bashCallOptions(process.cwd()));
-    if (verdict) return { block: true, reason: verdict };
+    // The host may read a handler that throws as "allow": a command the guard cannot judge is blocked,
+    // as the shell hooks block when their helper gives no verdict.
+    try {
+      if (typeof command !== "string") throw new TypeError("the command is not text");
+      const verdict = evaluateBashCall(command, bashCallOptions(process.cwd()));
+      if (verdict) return { block: true, reason: verdict };
+    } catch {
+      return { block: true, reason: "BLOCKED: the git guard gave no verdict on this command. Use a simpler command or ask the user." };
+    }
   });
 }

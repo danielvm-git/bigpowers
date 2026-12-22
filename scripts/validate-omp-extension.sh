@@ -143,6 +143,20 @@ else
   rm -f "$SILENT_ERR"
 fi
 
+# ── 8. tool_call blocks when the guard engine throws (BUG-2026-12-21) ─────────
+echo "--- [OMP] tool_call blocks when the guard engine throws ---"
+if [[ ! -f "$SMOKE" ]] || ! command -v node >/dev/null 2>&1; then
+  echo "warn: node or $SMOKE unavailable — skipping the engine-error check"
+else
+  THROW_ERR=$(mktemp)
+  if OMP_SMOKE_ENGINE_ERROR=1 node "$SMOKE" >/dev/null 2>"$THROW_ERR"; then
+    ta_ok "an engine error blocks the command"
+  else
+    ta_err "tool_call did not fail closed — $(grep -m1 '^[A-Za-z]*Error:' "$THROW_ERR" 2>/dev/null || true)"
+  fi
+  rm -f "$THROW_ERR"
+fi
+
 # ── Summary ────────────────────────────────────────────────────────────────
 echo "---"
 if [[ "$ERRORS" -eq 0 ]]; then
