@@ -1,0 +1,13 @@
+story_id: e80s05
+epic_id: e80
+verified_at: '2026-12-22T10:47:26Z'
+risk: P1
+mode: capsule
+note: 'Backfill: the verify command was re-run after the story was done. stdout holds the last lines.'
+terminal_verdict:
+  command: >-
+    test -f skills/security-review/fixtures/CWE-fail-open-verify-positive.sh && test -f
+    skills/security-review/fixtures/CWE-fail-open-verify-negative.sh && grep -q fail-open-verify
+    skills/security-review/SKILL.md
+  exit_code: 0
+  stdout: ''

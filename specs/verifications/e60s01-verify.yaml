@@ -1,0 +1,13 @@
+story_id: e60s01
+epic_id: e60
+verified_at: '2026-12-22T10:42:28Z'
+mode: capsule
+note: 'Backfill: the verify command was re-run after the story was done. stdout holds the last lines.'
+terminal_verdict:
+  command: >-
+    bash scripts/test-install-helpers.sh && node -e "require('./scripts/lib/install-helpers.js')" && grep -q
+    '@clack/prompts' bin/setup.js
+  exit_code: 0
+  stdout: |-
+    test-install-helpers: ALL PASS
+    test-install-helpers: prerendered install PASS
