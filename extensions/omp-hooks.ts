@@ -48,32 +48,9 @@ const STDIN_SOURCES = new Set([".", "source"]);
 const MAX_PAYLOAD_DEPTH = 3;
 // Marks a payload left unread at the depth limit: the command is blocked, not allowed.
 const TOO_DEEP = "\u0000too-deep";
+// Marks a command whose quotes different shells read differently: blocked too.
+const UNSURE = "\u0000unsure";
 const multiWord = (t: string): boolean => /\s/.test(t);
-
-interface SplitState {
-  tokens: string[];
-  word: string | null; // null: no word in progress
-  quote: '"' | "'" | "$'" | null;
-  heredocs: Array<{ delim: string; strip: boolean }>;
-  bodies: string[];
-}
-
-// A word can only spell an operator through quotes or escapes (`';'`, `\|`): it is data, so it is
-// marked and never splits a command. Real operators are pushed by consumeChar() and are never marked.
-const DATA_MARK = "\u0001";
-const asData = (word: string): string =>
-  SEPARATORS.has(word) || word === "<<" || word === "<<<" ? DATA_MARK + word : word;
-
-function flushWord(st: SplitState): void {
-  if (st.word !== null) st.tokens.push(...braceWords(st.word).map(asData));
-  st.word = null;
-}
-
-/** The operator starting at `i`: `&&` and `||` are two characters, everything else one. */
-function readOperator(command: string, i: number): string {
-  const pair = command.slice(i, i + 2);
-  return pair === "&&" || pair === "||" ? pair : command[i];
-}
 
 const ANSI_ESCAPES: Record<string, string> = {
   n: "\n", t: "\t", r: "\r", a: "\x07", b: "\b", e: "\x1b", E: "\x1b", f: "\f", v: "\v",
@@ -97,173 +74,573 @@ function ansiEscape(command: string, i: number): [string, number] {
   return c === undefined ? ["", i] : [c, i + 1];
 }
 
-/** Index of the backtick that closes one opened before `from` (or the command length). */
-function closingBacktick(command: string, from: number): number {
-  for (let j = from; j < command.length; j++) {
-    if (command[j] === "\\") j += 1;
-    else if (command[j] === "`") return j;
+// --- Reader ------------------------------------------------------------------------------------
+// One reader decides where every quote, expansion and command ends. A `$(...)` is read by the same
+// readCommands() that reads the command line, so its end cannot drift from its content.
+
+// More nesting than this is not read: the command is blocked, not allowed.
+const MAX_NESTING = 64;
+// A redirect is one token, `REDIRECT op REDIRECT target`, moved behind the words of its command: the
+// words alone are the argv, whatever stood between them.
+const REDIRECT = "\u0002";
+const REDIRECT_OP = /^(?:&>>|&>|<<<|<<-|<<|<>|<&-|<&|<|>>|>&-|>&|>\||>)/;
+const isRedirect = (token: string | undefined): boolean => token !== undefined && token[0] === REDIRECT;
+const redirectOp = (token: string): string => token.split(REDIRECT)[1];
+const redirectTarget = (token: string): string => token.slice(token.indexOf(REDIRECT, 1) + 1);
+// The file descriptor glued to a redirect (`2>`, `{fd}>`) belongs to the operator, not to argv.
+const REDIRECT_FD = /^(\d+|\{[A-Za-z_]\w*(\[[^\]]*\])?\})$/;
+// `${name:-word}` and its siblings: the operators whose word is text, not a pattern.
+const PARAMETER_WORD = /[!#]?(?:\w+|[@*#?$!-])(?:\[[^\]]*\])?:?[-=+?]/y;
+// Words after which bash still expects a command, so `case` after them opens a case statement.
+const BEFORE_COMMAND = new Set(["if", "then", "else", "elif", "while", "until", "do", "{", "!", "time"]);
+
+/** A quote or an expansion that never ends: bash runs nothing from it, readScript() reads it as text. */
+class Unterminated extends Error {}
+/** The command cannot be read with certainty; `mark` is the token that makes classify() block. */
+class Unreadable extends Error {
+  mark: string;
+  constructor(mark: string) {
+    super("unreadable command");
+    this.mark = mark;
   }
-  return command.length;
 }
 
-/** Index of the parenthesis that closes a `$(` opened before `from` (or the command length). */
-function closingParen(command: string, from: number): number {
+interface ReadContext {
+  steps: number;
+  limit: number;
+  depth: number;
+}
+
+interface Reading {
+  text: string;
+  end: number;
+}
+
+interface Nest {
+  open: string[];
+  expect: "command" | "argument" | "subject" | "in" | "pattern";
+}
+
+interface ReadState {
+  ctx: ReadContext;
+  command: string;
+  literal: Set<number>;
+  at: number; // index of the construct being read
+  tokens: string[];
+  word: string | null; // null: no word in progress
+  from: number; // index where the word starts
+  op: string | null; // redirect operator waiting for its target
+  redirects: string[]; // redirects of the current command
+  bodies: string[][]; // token lists of the substitutions in the current command
+  heredocs: Array<{ delim: string; strip: boolean }>; // their bodies start after the next newline
+  // Inside `$(...)`: what is open, and what the next word is, to tell a case pattern's `)` from the end.
+  nest: Nest | null;
+}
+
+/** Counts work, so that nested unterminated quotes cannot make the reader run for minutes. */
+function tick(ctx: ReadContext): void {
+  ctx.steps += 1;
+  if (ctx.steps > ctx.limit) throw new Unreadable(TOO_DEEP);
+}
+
+function append(list: string[], items: string[]): void {
+  for (const item of items) list.push(item);
+}
+
+/** Up to three characters from `i` without line continuations; next[k] is the index after character k. */
+function ahead(command: string, i: number): { text: string; next: number[] } {
+  let text = "";
+  const next: number[] = [];
+  for (let j = i; text.length < 3 && j < command.length;) {
+    if (text && command.startsWith("\\\n", j)) { j += 2; continue; }
+    text += command[j];
+    j += 1;
+    next.push(j);
+  }
+  return { text, next };
+}
+
+function newState(ctx: ReadContext, command: string, literal: Set<number>, nested: boolean): ReadState {
+  return {
+    ctx, command, literal,
+    at: 0,
+    tokens: [],
+    word: null,
+    from: 0,
+    op: null,
+    redirects: [],
+    bodies: [],
+    heredocs: [],
+    nest: nested ? { open: [], expect: "command" } : null,
+  };
+}
+
+/** Adds text to the word in progress; `i` is where the text starts in the command. */
+function addText(st: ReadState, i: number, text: string): void {
+  if (st.word === null) { st.word = ""; st.from = i; }
+  st.word += text;
+}
+
+/** Ends the word in progress before index `i`: a redirect target, or a word of argv. */
+function endWord(st: ReadState, i: number): void {
+  if (st.word === null) return;
+  if (st.op !== null) {
+    st.redirects.push(REDIRECT + st.op + REDIRECT + st.word);
+    st.op = null;
+  } else {
+    if (st.nest) noteWord(st.nest, st.command.slice(st.from, i).replace(/\\\n/g, ""));
+    append(st.tokens, braceWords(st.word).map(asData));
+  }
+  st.word = null;
+}
+
+/** Ends the command before index `i`: its redirects, then its substitutions as commands in a subshell. */
+function endCommand(st: ReadState, i: number): void {
+  endWord(st, i);
+  st.op = null;
+  append(st.tokens, st.redirects);
+  for (const body of st.bodies) {
+    st.tokens.push("\n", "(");
+    append(st.tokens, body);
+    st.tokens.push(")");
+  }
+  st.redirects = [];
+  st.bodies = [];
+}
+
+/** Follows `case WORD in PATTERN) ... esac` through the words of a substitution. */
+function noteWord(nest: Nest, word: string): void {
+  const inCase = nest.open[nest.open.length - 1] === "case";
+  if (nest.expect === "subject") nest.expect = "in";
+  else if (nest.expect === "in") nest.expect = word === "in" ? "pattern" : "argument";
+  else if (word === "esac" && inCase && nest.expect !== "argument") { nest.open.pop(); nest.expect = "argument"; }
+  else if (nest.expect !== "command") return;
+  else if (word === "case") { nest.open.push("case"); nest.expect = "subject"; }
+  else if (!BEFORE_COMMAND.has(word)) nest.expect = "argument";
+}
+
+/** Follows the operator at `i` through a substitution. Returns true for the `)` that ends it. */
+function noteOperator(st: ReadState, nest: Nest, op: string, i: number): boolean {
+  const { command } = st;
+  const top = nest.open[nest.open.length - 1];
+  if (op === "(") {
+    const extglob = i > 0 && "?*+@!".includes(command[i - 1]);
+    if (nest.expect === "pattern" && !extglob) return false; // `(pattern)`
+    nest.open.push(nest.expect === "pattern" ? "pattern" : "(");
+    if (nest.expect !== "pattern") nest.expect = command[i - 1] === "=" ? "argument" : "command";
+  } else if (op === ")") {
+    if (top === undefined) return true;
+    if (top !== "case") { nest.open.pop(); nest.expect = top === "pattern" ? "pattern" : "command"; return false; }
+    if (nest.expect !== "pattern") throw new Unreadable(UNSURE);
+    nest.expect = "command";
+  } else if (top === "case" && op === ";" && /[;&]/.test(ahead(command, i).text[1] ?? "")) {
+    nest.expect = "pattern";
+  } else if (nest.expect === "command" || nest.expect === "argument") {
+    nest.expect = "command";
+  }
+  return false;
+}
+
+/** Index of the single quote that ends a string started before `from`. */
+function singleEnd(command: string, from: number): number {
+  const end = command.indexOf("'", from);
+  if (end < 0) throw new Unterminated();
+  return end;
+}
+
+/** `$'...'` with its text starting at `from`: { text, end }. */
+function readAnsi(command: string, from: number): Reading {
+  let text = "";
+  for (let i = from; i < command.length; i++) {
+    if (command[i] === "'") return { text, end: i };
+    if (command[i] !== "\\") { text += command[i]; continue; }
+    const [escaped, last] = ansiEscape(command, i);
+    text += escaped;
+    i = last;
+  }
+  throw new Unterminated();
+}
+
+/** `"..."` with its text starting at `from`: { text, end }. Its substitutions are added to st.bodies. */
+function readDouble(st: ReadState, from: number): Reading {
+  const { command } = st;
+  let text = "";
+  for (let i = from; i < command.length; i++) {
+    tick(st.ctx);
+    const c = command[i];
+    if (c === '"') return { text, end: i };
+    if (c === "\\") {
+      const next = command[i + 1];
+      if (next === "\n") { i += 1; continue; }
+      if (next !== undefined && "\"\\$`".includes(next)) { text += next; i += 1; continue; }
+    }
+    const found = readExpansion(st, i, true);
+    text += found ? found.text : c;
+    if (found) i = found.end;
+  }
+  throw new Unterminated();
+}
+
+/**
+ * The expansion that starts at `i`: { text, end }, or null when none does. The commands of a
+ * substitution go to st.bodies and `$()` stands for its output in the word. `quoted`: inside "...".
+ */
+function readExpansion(st: ReadState, i: number, quoted: boolean): Reading | null {
+  const { ctx, command } = st;
+  const c = command[i];
+  if (c !== "$" && c !== "`" && c !== "<" && c !== ">") return null;
+  if (ctx.depth >= MAX_NESTING) throw new Unreadable(TOO_DEEP);
+  ctx.depth += 1;
+  try {
+    if (c === "`") return readBackticks(st, i + 1, quoted);
+    const { text, next } = ahead(command, i);
+    // `$$` is the process id: the character after it starts nothing with that `$`.
+    if (text.startsWith("$$")) return { text: "$$", end: next[1] - 1 };
+    if (text === "$((") return readArithmetic(st, next[2]) ?? readSubshell(st, next[1], next[2]);
+    if (text.startsWith("$(") || (!quoted && /^[<>]\(/.test(text))) {
+      const end = readSubstitution(st, next[1]);
+      // An empty substitution leaves nothing: `g$()it` is `git`.
+      return { text: end === next[1] ? "" : `${c}()`, end };
+    }
+    if (text.startsWith("$[")) return { text: "$(())", end: readCounted(st, next[1], "[", "]") };
+    if (text.startsWith("${")) return readParameter(st, i, next[1], quoted);
+    return null;
+  } finally {
+    ctx.depth -= 1;
+  }
+}
+
+/** Reads the commands of a `$(` or `<(` that start at `from`; returns the index of its `)`. */
+function readSubstitution(st: ReadState, from: number): number {
+  const inner = newState(st.ctx, st.command, new Set(), true);
+  const end = readCommands(inner, from);
+  st.bodies.push(inner.tokens);
+  return end;
+}
+
+/** `` `...` `` with its text starting at `from`: only a backslash hides the closing backtick. */
+function readBackticks(st: ReadState, from: number, quoted: boolean): Reading {
+  const { command } = st;
+  let end = from;
+  while (end < command.length && command[end] !== "`") end += command[end] === "\\" ? 2 : 1;
+  if (end >= command.length) throw new Unterminated();
+  const script = command.slice(from, end).replace(quoted ? /\\([`\\$"])/g : /\\([`\\$])/g, "$1");
+  st.bodies.push(readScript(st.ctx, script));
+  return { text: script === "" ? "" : "$()", end };
+}
+
+/**
+ * `((...))` with its text starting at `from`, or null when the parentheses are nested subshells. bash
+ * decides by counting parentheses, so this does too.
+ */
+function readArithmetic(st: ReadState, from: number): Reading | null {
+  const { text } = ahead(st.command, countedEnd(st, from, "(", ")"));
+  if (text[1] !== ")") return null;
+  return { text: "$(())", end: ahead(st.command, readCounted(st, from, "(", ")")).next[1] - 1 };
+}
+
+/** `$((a); b)`: a substitution that starts with a subshell; its commands start at `from`. */
+function readSubshell(st: ReadState, from: number, inner: number): Reading {
+  const counted = countedEnd(st, countedEnd(st, inner, "(", ")") + 1, "(", ")");
+  return { text: "$()", end: sameEnd(counted, () => readSubstitution(st, from)) };
+}
+
+/** The end of an arithmetic expression, with the substitutions in it. */
+function readCounted(st: ReadState, from: number, open: string, close: string): number {
+  return sameEnd(countedEnd(st, from, open, close), () => readPair(st, from, open, close, true, true));
+}
+
+/** The end that `read` finds, when it is the one bash finds by counting. Unsure otherwise. */
+function sameEnd(counted: number, read: () => number): number {
+  let end = -1;
+  try {
+    end = read();
+  } catch (error) {
+    if (!(error instanceof Unterminated)) throw error;
+  }
+  if (end !== counted) throw new Unreadable(UNSURE);
+  return end;
+}
+
+/** Index of the `close` that balances the `open` before `from`: only quotes hide a bracket. */
+function countedEnd(st: ReadState, from: number, open: string, close: string): number {
+  const { command } = st;
   let depth = 1;
-  for (let j = from; j < command.length; j++) {
-    const c = command[j];
-    if (c === "\\") j += 1;
-    else if (c === "'") {
-      const k = command.indexOf("'", j + 1);
-      j = k < 0 ? command.length : k;
-    } else if (c === "(") depth += 1;
-    else if (c === ")" && --depth === 0) return j;
+  for (let i = from; i < command.length; i++) {
+    tick(st.ctx);
+    const c = command[i];
+    if (c === "\\") i += 1;
+    else if (c === "'") i = singleEnd(command, i + 1);
+    else if (c === '"') i = readDouble({ ...st, bodies: [] }, i + 1).end;
+    else if (c === open) depth += 1;
+    else if (c === close) depth -= 1;
+    if (depth === 0) return i;
   }
-  return command.length;
+  throw new Unterminated();
 }
 
-/** Inside a quote. Returns the index of the last character consumed. */
-function consumeQuoted(st: SplitState, command: string, i: number): number {
-  const ch = command[i];
-  const next = command[i + 1];
-  if (ch === st.quote || (st.quote === "$'" && ch === "'")) {
-    st.quote = null;
-    return i;
+/** `${...}` at `start` with its text at `from`. */
+function readParameter(st: ReadState, start: number, from: number, quoted: boolean): Reading {
+  const { ctx, command } = st;
+  // `${ command; }` and `${|command; }` run commands (bash 5.3, ksh).
+  if (/[\s|]/.test(command[from] ?? "")) {
+    const end = readPair({ ...st, bodies: [] }, from, "{", "}", quoted, false);
+    st.bodies.push(readScript(ctx, command.slice(from, end).replace(/^\|/, "")));
+    return { text: "$()", end };
   }
-  // Inside double quotes, $(...) and `...` still run: their text is read as commands too.
-  if (st.quote === '"' && (ch === "`" || (ch === "$" && next === "("))) {
-    const from = ch === "`" ? i + 1 : i + 2;
-    const end = ch === "`" ? closingBacktick(command, from) : closingParen(command, from);
-    st.bodies.push(command.slice(from, end));
-    st.word = (st.word ?? "") + command.slice(i, end + 1);
-    return end;
-  }
-  if (ch !== "\\" || st.quote === "'") {
-    st.word = (st.word ?? "") + ch;
-    return i;
-  }
-  if (st.quote === "$'") {
-    const [text, last] = ansiEscape(command, i);
-    st.word = (st.word ?? "") + text;
-    return last;
-  }
-  if (next !== undefined && '"\\$`'.includes(next)) {
-    st.word = (st.word ?? "") + next;
-    return i + 1;
-  }
-  if (next === "\n") return i + 1;
-  st.word = (st.word ?? "") + ch;
-  return i;
+  PARAMETER_WORD.lastIndex = from;
+  const word = PARAMETER_WORD.test(command) ? PARAMETER_WORD.lastIndex : -1;
+  const end = readPair(st, from, null, "}", quoted, quoted && word >= 0);
+  // Unquoted, the words of `${x:-gh pr merge 1}` become words of the command line.
+  if (!quoted && word >= 0 && /\s/.test(command.slice(word, end))) st.bodies.push(readScript(ctx, command.slice(word, end)));
+  return { text: command.slice(start, end + 1), end };
 }
 
-/** `<<WORD`, `<<-WORD`, `<<'WORD'` at `i`: records the delimiter and returns the last index used. */
-function readHeredocStart(st: SplitState, command: string, i: number): number {
-  let j = i + 2;
-  const strip = command[j] === "-";
-  if (strip) j += 1;
-  while (command[j] === " " || command[j] === "\t") j += 1;
+/**
+ * Index of the `close` that ends text started before `from`; `open` (or null) nests. `quoted`: inside
+ * "...". `expands`: single quotes do not stop expansions there, and shells disagree on whether they quote.
+ */
+function readPair(
+  st: ReadState, from: number, open: string | null, close: string, quoted: boolean, expands: boolean,
+): number {
+  const { command } = st;
+  let depth = 0;
+  for (let i = from; i < command.length; i++) {
+    tick(st.ctx);
+    const c = command[i];
+    if (c === "\\") i += 1;
+    else if (c === close) { if (depth === 0) return i; depth -= 1; }
+    else if (c === open) depth += 1;
+    else if (c === '"') i = readDouble(st, i + 1).end;
+    else if (c === "'") i = expands ? readExpandingSingle(st, i + 1, close) : singleEnd(command, i + 1);
+    else if (!expands && c === "$" && command[i + 1] === "'") i = readAnsi(command, i + 2).end;
+    else i = readExpansion(st, i, quoted)?.end ?? i;
+  }
+  throw new Unterminated();
+}
+
+/** A single-quoted part where expansions still run. Unsure when dropping the quotes would move the end. */
+function readExpandingSingle(st: ReadState, from: number, close: string): number {
+  const end = singleEnd(st.command, from);
+  for (let i = from; i < end; i++) {
+    const c = st.command[i];
+    if (c === close || c === '"' || c === "\\") throw new Unreadable(UNSURE);
+    i = readExpansion(st, i, true)?.end ?? i;
+    if (i >= end) throw new Unreadable(UNSURE);
+  }
+  return end;
+}
+
+/** The delimiter of the heredoc `op` whose word starts at or after `from`; returns the last index used. */
+function readHeredocStart(st: ReadState, op: string, from: number): number {
+  const { command } = st;
+  let j = from;
+  while (command[j] === " " || command[j] === "\t" || command.startsWith("\\\n", j)) j += command[j] === "\\" ? 2 : 1;
+  const start = j;
   let delim = "";
   while (j < command.length && !/[\s;&|()<>]/.test(command[j])) {
     const c = command[j];
     if (c === '"' || c === "'") {
       // A quoted part of the delimiter may hold spaces and operators (`<<'E O F'`).
-      const close = command.indexOf(c, j + 1);
-      const stop = close < 0 ? command.length : close;
-      delim += command.slice(j + 1, stop);
+      let stop = j + 1;
+      while (stop < command.length && command[stop] !== c) stop += c === '"' && command[stop] === "\\" ? 2 : 1;
+      if (stop >= command.length) throw new Unterminated();
+      const part = command.slice(j + 1, stop);
+      delim += c === '"' ? part.replace(/\\\n/g, "").replace(/\\(["\\$`])/g, "$1") : part;
       j = stop + 1;
+    } else if (command.startsWith("$'", j)) {
+      const { text, end } = readAnsi(command, j + 2);
+      delim += text;
+      j = end + 1;
     } else if (c === "\\") {
-      delim += command[j + 1] ?? "";
+      if (command[j + 1] !== "\n") delim += command[j + 1] ?? "";
       j += 2;
     } else {
       delim += c;
       j += 1;
     }
   }
-  flushWord(st);
-  st.tokens.push("<<");
-  if (delim) st.heredocs.push({ delim, strip });
+  // bash takes an expansion in the delimiter as text, and a delimiter with a newline never matches.
+  if (/[\n`]|\$\{/.test(delim) || (delim.endsWith("$") && command[j] === "(")) throw new Unreadable(UNSURE);
+  st.redirects.push(REDIRECT + op + REDIRECT + delim);
+  if (j > start) st.heredocs.push({ delim, strip: op === "<<-" });
   return j - 1;
 }
 
-/** After the newline at `i`, the bodies of pending heredocs: kept apart, returns the last index used. */
-function readHeredocBodies(st: SplitState, command: string, i: number): number {
-  let pos = i + 1;
+/** The bodies of the pending heredocs, read as scripts of their own; returns the last index used. */
+function readHeredocBodies(st: ReadState, from: number): number {
+  const { command } = st;
+  let pos = from;
   for (const { delim, strip } of st.heredocs) {
     const lines: string[] = [];
     while (pos < command.length) {
-      const end = command.indexOf("\n", pos);
-      const line = command.slice(pos, end < 0 ? command.length : end);
-      pos = end < 0 ? command.length : end + 1;
-      if ((strip ? line.replace(/^\t+/, "") : line) === delim) break;
-      lines.push(line);
+      const nl = command.indexOf("\n", pos);
+      const end = nl < 0 ? command.length : nl;
+      const raw = command.slice(pos, end);
+      const line = strip ? raw.replace(/^\t+/, "") : raw;
+      // Inside `$(...)` bash also ends the body at `EOF)` and reads the rest of that line.
+      if (st.nest && line !== delim && line.startsWith(delim) && line.includes(")", delim.length)) {
+        pos = end - (line.length - delim.length);
+        break;
+      }
+      pos = Math.min(end + 1, command.length);
+      if (line === delim) break;
+      lines.push(raw);
     }
-    st.bodies.push(lines.join("\n"));
+    st.tokens.push("(");
+    append(st.tokens, readScript(st.ctx, lines.join("\n")));
+    st.tokens.push(")", "\n");
   }
   st.heredocs = [];
   return pos - 1;
 }
 
-/** Consume the character at `i`; returns the index of the last character consumed. */
-function consumeChar(st: SplitState, command: string, i: number): number {
-  const ch = command[i];
-  if (st.quote) return consumeQuoted(st, command, i);
-  if (ch === "\\") {
+/** True when the next word starts a command: only there is `((` arithmetic (in Python text it is not). */
+function startsCommand(st: ReadState): boolean {
+  const last = st.tokens[st.tokens.length - 1];
+  return st.word === null && st.op === null
+    && (last === undefined || SEPARATORS.has(last) || BEFORE_COMMAND.has(last) || last === "for");
+}
+
+/** A quoted string, an expansion or `((...))` at `i`: adds it to the word; returns its last index, or -1. */
+function readQuoted(st: ReadState, i: number): number {
+  const { command } = st;
+  const c = command[i];
+  if (c === "'") {
+    const end = singleEnd(command, i + 1);
+    addText(st, i, command.slice(i + 1, end));
+    return end;
+  }
+  let found: Reading | null = null;
+  if (c === '"') found = readDouble(st, i + 1);
+  else if (c === "$" || c === "(") {
+    const { text, next } = ahead(command, i);
+    if (text.startsWith("$'")) found = readAnsi(command, next[1]);
+    // $"..." is a locale string: bash reads it as a double-quoted string.
+    else if (text.startsWith("$\"")) found = readDouble(st, next[1]);
+    else if (text.startsWith("((") && startsCommand(st)) found = readArithmetic(st, next[1]);
+  }
+  found = found ?? readExpansion(st, i, false);
+  if (!found) return -1;
+  addText(st, i, found.text);
+  return found.end;
+}
+
+/** A redirect operator at `i`: returns its last index (for a heredoc, the end of the delimiter), or -1. */
+function readRedirect(st: ReadState, i: number): number {
+  const { text, next } = ahead(st.command, i);
+  // A heredoc whose delimiter never ends is read as a plain redirect.
+  const op = st.literal.has(i) && text.startsWith("<<") ? "<" : REDIRECT_OP.exec(text)?.[0];
+  if (!op) return -1;
+  const fd = st.word !== null && st.op === null && op[0] !== "&" && REDIRECT_FD.test(st.command.slice(st.from, i).replace(/\\\n/g, ""));
+  if (fd) st.word = null; else endWord(st, i);
+  if (op === "<<" || op === "<<-") return readHeredocStart(st, op, next[op.length - 1]);
+  // `>&-` closes a descriptor and takes no target: in `>&-git push` the next word is the program.
+  if (op.endsWith("-")) st.redirects.push(REDIRECT + op + REDIRECT);
+  else st.op = op;
+  return next[op.length - 1] - 1;
+}
+
+/** The operator at `i`: [token, last index]. `&&` and `||` are two characters; `|&` is a pipe. */
+function readOperator(command: string, i: number): [string, number] {
+  const { text, next } = ahead(command, i);
+  const pair = text.slice(0, 2);
+  if (pair === "&&" || pair === "||") return [pair, next[1] - 1];
+  return pair === "|&" ? ["|", next[1] - 1] : [command[i], i];
+}
+
+/** Consumes the construct at `i`; returns the index of its last character, or -1 at the closing `)`. */
+function consume(st: ReadState, i: number): number {
+  const { command } = st;
+  const c = command[i];
+  if (c === "\\") {
     const next = command[i + 1];
-    if (next !== undefined && next !== "\n") st.word = (st.word ?? "") + next;
+    if (next !== undefined && next !== "\n") addText(st, i, next);
     return next === undefined ? i : i + 1;
   }
   // A comment runs to the end of the line; a quote inside it opens nothing.
-  if (ch === "#" && st.word === null) {
+  if (c === "#" && st.word === null) {
     const nl = command.indexOf("\n", i);
     return nl < 0 ? command.length - 1 : nl - 1;
   }
-  if (ch === "$" && command[i + 1] === "'") {
-    st.quote = "$'";
-    st.word = st.word ?? "";
-    return i + 1;
+  if (!st.literal.has(i)) {
+    const end = readQuoted(st, i);
+    if (end >= 0) return end;
+  } else if (c === '"' || c === "'") return i;
+  if (c === "<" || c === ">" || c === "&") {
+    const end = readRedirect(st, i);
+    if (end >= 0) return end;
   }
-  // $"..." is a locale string: bash reads it as a double-quoted string.
-  if (ch === "$" && command[i + 1] === '"') {
-    st.quote = '"';
-    st.word = st.word ?? "";
-    return i + 1;
-  }
-  // A here-string operator is a token of its own, also when glued (`bash<<<'...'`).
-  if (command.startsWith("<<<", i)) {
-    flushWord(st);
-    st.tokens.push("<<<");
-    return i + 2;
-  }
-  if (command.startsWith("<<", i)) return readHeredocStart(st, command, i);
-  if (ch === '"' || ch === "'") {
-    st.quote = ch;
-    st.word = st.word ?? "";
-    return i;
-  }
-  if (ch === "\n" || OPERATOR_CHARS.has(ch)) {
-    flushWord(st);
-    const op = readOperator(command, i);
+  if (c === "\n" || OPERATOR_CHARS.has(c)) {
+    const [op, last] = readOperator(command, i);
+    endCommand(st, i);
+    if (st.nest && noteOperator(st, st.nest, op, i)) return -1;
     st.tokens.push(op);
-    return ch === "\n" && st.heredocs.length ? readHeredocBodies(st, command, i) : i + op.length - 1;
+    return c === "\n" && st.heredocs.length ? readHeredocBodies(st, i + 1) : last;
   }
-  if (/\s/.test(ch)) flushWord(st);
-  else st.word = (st.word ?? "") + ch;
+  if (/\s/.test(c)) endWord(st, i); else addText(st, i, c);
   return i;
 }
 
+/** Reads commands into st.tokens. Inside `$(...)` it returns the index of the closing parenthesis. */
+function readCommands(st: ReadState, from: number): number {
+  const { command } = st;
+  for (let i = from; i < command.length; i++) {
+    tick(st.ctx);
+    st.at = i;
+    const last = consume(st, i);
+    if (last < 0) {
+      // Shells disagree on where the body of a heredoc that is still open here starts.
+      if (st.heredocs.length) throw new Unreadable(UNSURE);
+      return i;
+    }
+    i = last;
+  }
+  if (st.nest) throw new Unterminated();
+  endCommand(st, command.length);
+  return command.length;
+}
+
 /**
- * Quote-aware split. Unquoted operators and newlines are tokens of their own even when glued to a
- * word, so `git status;git push -f` is two commands (BUG-2026-12-20-guard-argv-bypass-separators).
- * A heredoc body is tokenized on its own after the command, so its quotes cannot hide later lines.
- * A quoting error degrades to whitespace splitting, never to eval.
+ * The tokens of a whole script. bash rejects a script with an unterminated quote, but the text may be
+ * prose (a heredoc body, an argument): the opening character is then read as text, so that it cannot
+ * hide what follows it.
+ */
+function readScript(ctx: ReadContext, command: string): string[] {
+  const literal = new Set<number>();
+  for (;;) {
+    const st = newState(ctx, command, literal, false);
+    try {
+      readCommands(st, 0);
+      return st.tokens;
+    } catch (error) {
+      if (!(error instanceof Unterminated) || literal.has(st.at)) throw error;
+      literal.add(st.at);
+    }
+  }
+}
+
+/**
+ * The words and operators of a command. Unquoted operators and newlines are tokens of their own even
+ * when glued to a word, so `git status;git push -f` is two commands. Redirects follow the words of
+ * their command; substitutions and heredoc bodies follow as commands in parentheses, so a `cd` in
+ * them stays there. A command that cannot be read with certainty is one TOO_DEEP or UNSURE token.
  */
 export function tokenizeArgs(command: string): string[] {
-  const st: SplitState = { tokens: [], word: null, quote: null, heredocs: [], bodies: [] };
-  for (let i = 0; i < command.length; i++) i = consumeChar(st, command, i);
-  flushWord(st);
-  const tokens = st.tokens;
-  for (const body of st.bodies) tokens.push("\n", ...tokenizeArgs(body));
-  return tokens;
+  try {
+    return readScript({ steps: 0, limit: 2e6 + 50 * command.length, depth: 0 }, command);
+  } catch (error) {
+    if (error instanceof Unreadable) return [error.mark];
+    throw error;
+  }
 }
+
+// A word can only spell an operator through quotes or escapes (`';'`, `\|`): it is data, so it is
+// marked and never splits a command. Real operators are pushed by consume() and are never marked.
+const DATA_MARK = "\u0001";
+const asData = (word: string): string => (SEPARATORS.has(word) || isRedirect(word) ? DATA_MARK + word : word);
+// The argv of a command ends at an operator or at the first of its redirects.
+const endsArgv = (token: string): boolean => SEPARATORS.has(token) || isRedirect(token);
 
 const MAX_BRACE_WORDS = 256;
 
@@ -330,6 +707,7 @@ function globMatches(glob: string, name: string): boolean {
 
 /** True when the token runs `name` (`git`, `/usr/bin/git`, `GIT`, `g[i]t`). */
 function isProgram(token: string, name: string): boolean {
+  if (isRedirect(token)) return false;
   const base = baseName(token);
   return base === name || (/[*?[]/.test(base) && globMatches(base, name));
 }
@@ -346,7 +724,7 @@ interface Segments {
   ends: number[];
 }
 
-/** Start and end (exclusive) of the command segment of every token, in one pass. */
+/** Start and end of argv (exclusive) of the command segment of every token, in one pass. */
 function segments(tokens: string[]): Segments {
   const starts: number[] = new Array(tokens.length);
   const ends: number[] = new Array(tokens.length);
@@ -356,7 +734,9 @@ function segments(tokens: string[]): Segments {
       starts[i] = start;
       continue;
     }
-    for (let k = start; k < i; k++) ends[k] = i;
+    let end = i;
+    while (end > start && isRedirect(tokens[end - 1])) end -= 1;
+    for (let k = start; k < i; k++) ends[k] = end;
     if (i < tokens.length) {
       starts[i] = i;
       ends[i] = i;
@@ -406,6 +786,7 @@ interface PayloadHit {
  * redirect or a process substitution (its commands are other words of the line).
  */
 function payloadOf(tokens: string[], i: number, seg: Segments): PayloadHit | null {
+  if (isRedirect(tokens[i])) return null;
   const name = baseName(tokens[i]);
   const source = STDIN_SOURCES.has(tokens[i]);
   if (name !== "eval" && name !== "env" && !RUNNERS.has(name) && !SHELLS.has(name) && !source) return null;
@@ -421,13 +802,15 @@ function payloadOf(tokens: string[], i: number, seg: Segments): PayloadHit | nul
   if (!SHELLS.has(name) && !source) return null;
   const at = source ? -1 : shellPayloadIndex(tokens, i, end);
   if (at >= 0) return { payloads: [tokens[at]], stdin: false };
-  const here = rest.indexOf("<<<");
-  if (here >= 0 && here + 1 < rest.length) return { payloads: [rest[here + 1]], stdin: false };
+  const redirects: string[] = [];
+  for (let k = end; isRedirect(tokens[k]); k++) redirects.push(tokens[k]);
+  const here = redirects.filter((t) => redirectOp(t) === "<<<");
+  if (here.length) return { payloads: here.map(redirectTarget), stdin: false };
   // A shell reads its standard input when it is the program of its segment (or follows wrappers
   // such as sudo or timeout) and that segment reads a pipe, a redirect or a process substitution.
   const program = programIndex(tokens, start, end);
   const leads = i === program || WRAPPERS.has(baseName(tokens[program]));
-  const redirected = rest.some((t) => /^<(?!<)/.test(t));
+  const redirected = redirects.some((t) => ["<", "<>", "<&"].includes(redirectOp(t))) || rest.some((t) => t.startsWith("<("));
   const piped = tokens[start - 1] === "|" && (!source || tokens[i + 1] === "/dev/stdin");
   return { payloads: [], stdin: leads && (piped || redirected) };
 }
@@ -462,10 +845,10 @@ export function expandPayloads(tokens: string[], depth = MAX_PAYLOAD_DEPTH): str
     if (!found) continue;
     payloads.push(...found.payloads);
     // A shell reading a pipe or a redirect: every multi-word token of the line may be a command.
-    if (found.stdin) payloads.push(...tokens.filter(multiWord));
+    if (found.stdin) append(payloads, tokens.map((t) => (isRedirect(t) ? redirectTarget(t) : t)).filter(multiWord));
   }
   for (const payload of new Set(payloads)) {
-    if (!SEPARATORS.has(payload)) out.push("\n", ...expandPayloads(tokenizeArgs(payload), depth - 1));
+    if (!SEPARATORS.has(payload)) append(out, ["\n", ...expandPayloads(tokenizeArgs(payload), depth - 1)]);
   }
   return out;
 }
@@ -481,7 +864,7 @@ const GIT_VALUE_FLAGS = new Set([
 /** The config entry a global option sets (`-c key=value`, `-ckey=value`, `--config-env=key=ENV`), or null. */
 function configEntry(tokens: string[], j: number): string | null {
   const opt = tokens[j];
-  if (opt === "-c" || opt === "--config-env") return SEPARATORS.has(tokens[j + 1]) ? "" : tokens[j + 1] ?? "";
+  if (opt === "-c" || opt === "--config-env") return endsArgv(tokens[j + 1]) ? "" : tokens[j + 1] ?? "";
   if (opt.startsWith("--config-env=")) return opt.slice("--config-env=".length);
   if (opt.startsWith("-c")) return opt.slice(2);
   return null;
@@ -518,7 +901,7 @@ export function gitInvocations(tokens: string[]): GitInvocation[] {
     else if (t === ")") cd = saved.pop() ?? [];
     else if (segStart && t === "cd") {
       const dir = tokens[i + 1];
-      cd = dir === undefined || SEPARATORS.has(dir) ? ["~"] : [...cd, dir];
+      cd = dir === undefined || endsArgv(dir) ? ["~"] : [...cd, dir];
     }
     if (!isProgram(t, "git")) {
       i += 1;
@@ -528,19 +911,19 @@ export function gitInvocations(tokens: string[]): GitInvocation[] {
     const config: string[] = [];
     while (j < tokens.length) {
       const opt = tokens[j];
-      if (SEPARATORS.has(opt) || !opt.startsWith("-")) break;
+      if (endsArgv(opt) || !opt.startsWith("-")) break;
       const entry = configEntry(tokens, j);
       if (entry !== null) config.push(entry);
-      j += GIT_VALUE_FLAGS.has(opt) && j + 1 < tokens.length && !SEPARATORS.has(tokens[j + 1]) ? 2 : 1;
+      j += GIT_VALUE_FLAGS.has(opt) && j + 1 < tokens.length && !endsArgv(tokens[j + 1]) ? 2 : 1;
     }
-    if (j >= tokens.length || SEPARATORS.has(tokens[j])) {
+    if (j >= tokens.length || endsArgv(tokens[j])) {
       i = j + 1;
       continue;
     }
     const sub = tokens[j];
     const args: string[] = [];
     let k = j + 1;
-    while (k < tokens.length && !SEPARATORS.has(tokens[k])) args.push(tokens[k++]);
+    while (k < tokens.length && !endsArgv(tokens[k])) args.push(tokens[k++]);
     found.push({ sub, args, config, dirs: [...cd, ...gitDirs(tokens, i + 1, j)] });
     i = k;
   }
@@ -725,7 +1108,7 @@ export function ghInvocations(tokens: string[]): string[][] {
     }
     const args: string[] = [];
     let k = i + 1;
-    while (k < tokens.length && !SEPARATORS.has(tokens[k])) args.push(tokens[k++]);
+    while (k < tokens.length && !endsArgv(tokens[k])) args.push(tokens[k++]);
     found.push(args);
     i = k;
   }
@@ -789,6 +1172,7 @@ export interface GuardOptions {
 export function dangerousCommand(command: string, opts: GuardOptions = {}, depth = MAX_PAYLOAD_DEPTH): string | null {
   const tokens = expandPayloads(tokenizeArgs(command));
   if (tokens.includes(TOO_DEEP) || depth === 0) return "shell payloads nested too deep to read";
+  if (tokens.includes(UNSURE)) return "quotes that shells read differently; write the command without nested quotes";
   const envReason = envConfigReason(tokens);
   if (envReason) return envReason;
   const branch = opts.branch ?? "";
