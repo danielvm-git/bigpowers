@@ -1,6 +1,6 @@
 # e56 cut list: from 80 skills to 29
 
-**Date:** 2026-12-22 · **Catalog read:** main at `f2bf3525` (v2.99.3) · **Status:** waiting for the owner's approval
+**Date:** 2026-12-22 · **Catalog read:** main at `f2bf3525` (v2.99.3) · **Status:** approved by the owner on 2026-12-22, on condition that the A/B run in section 4 comes first
 
 Analysis only. No skill has changed. The names to keep are in [`proposed-skills.txt`](proposed-skills.txt).
 
@@ -242,7 +242,7 @@ I tested the cut in a scratch clone in two ways: (A) turn all 51 names into stub
 
 ### The A/B test before shipping
 
-The `claude/ab-harness` branch adds the arm. This run costs about $2.20 and 6 hours, by that branch's own past figures:
+The A/B harness on `main` has the arm. This run costs about $2.20 and 6 hours, by that branch's own past figures:
 
 ```bash
 bash scripts/run-ab-eval.sh --arms vanilla,bigpowers,bp-subset \
