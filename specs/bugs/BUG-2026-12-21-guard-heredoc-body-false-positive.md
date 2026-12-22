@@ -1,10 +1,10 @@
 ---
 bug_id: BUG-2026-12-21-guard-heredoc-body-false-positive
-status: open
+status: fixed
 severity: low
 scope: guard-git hook
 title: "A quoted heredoc body is judged as commands even when it only feeds a commit or PR message"
-files_changed: "(none yet)"
+files_changed: "scripts/lib/git-argv.js, extensions/omp-hooks.ts, specs/verifications/fixtures/guard-git-normalize.yaml, hooks/pre-tool-use.sh, hooks/pre/bash.sh, scripts/test-guard-git-normalize.js"
 approach: "Read a heredoc body as commands only when its consumer runs it"
 risk_level: medium
 commit_message: "fix(hooks): read a quoted heredoc body as data when nothing runs it"
@@ -24,5 +24,11 @@ commit_message: "fix(hooks): read a quoted heredoc body as data when nothing run
 
 ## Acceptance Criteria
 
-- [ ] Each reproduction above has a row in `specs/verifications/fixtures/guard-git-normalize.yaml` (or a test) that fails before the fix
-- [ ] The shell hook, the pi fallback hook and the TS guard agree on the new rows
+- [x] Each reproduction above has a row in `specs/verifications/fixtures/guard-git-normalize.yaml` (or a test) that fails before the fix
+- [x] The shell hook, the pi fallback hook and the TS guard agree on the new rows
+
+## Fix
+
+A heredoc body is text only when a known command takes it as a message: `git commit`, `git tag`, `gh pr create/edit/comment/review`, `gh issue create/edit/comment`, with known options, as `-F -` or as a quoted `"$(cat <<EOF)"`. The command must not be in a group or a substitution, its output may only go to `/dev/null` or to `tail`, `head`, `grep`, `cat`, `wc`, and nothing else in the script may redefine a program or run stored text. Everything else is judged as before. The substitutions of an unquoted body are always judged, also after a `#` in it (they were missed there before).
+
+The commit-subject check of the three hooks reads the first line of the heredoc instead of `$(cat <<'EOF'`.

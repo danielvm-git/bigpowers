@@ -891,6 +891,322 @@ cases:
   - command: "git rebase -x 'npm test' HEAD~3"
     verdict: allow
     why: "round 4: ordinary command"
+  # --- hidden commands: config values, runners, JSON escapes, heredocs (BUG-2026-12-21) ---
+  - command: "git config core.pager 'gh pr merge 1' && git log"
+    verdict: block
+    why: "BUG-2026-12-21: a command value of git config"
+  - command: "git config --global core.sshCommand 'git push --force origin x'"
+    verdict: block
+    why: "BUG-2026-12-21: a command value of git config"
+  - command: "git config set diff.external 'gh pr merge 1'"
+    verdict: block
+    why: "BUG-2026-12-21: a command value of git config"
+  - command: "git config sequence.editor \"bash -c 'gh pr merge 1'\""
+    verdict: block
+    why: "BUG-2026-12-21: a command value of git config"
+  - command: "git config credential.helper '!gh pr merge 1'"
+    verdict: block
+    why: "BUG-2026-12-21: a command value of git config"
+  - command: "git -c credential.helper='!gh pr merge 1' fetch"
+    verdict: block
+    why: "BUG-2026-12-21: a command value of git config"
+  - command: "git config --comment --get core.fsmonitor 'gh pr merge 1'"
+    verdict: block
+    why: "BUG-2026-12-21: a command value of git config"
+  - command: "git config user.name 'A B'"
+    verdict: allow
+    why: "BUG-2026-12-21: a command value of git config"
+  - command: "git config user.name \"Miles O'Brien\""
+    verdict: allow
+    why: "BUG-2026-12-21: a command value of git config"
+  - command: "git config core.editor 'code --wait'"
+    verdict: allow
+    why: "BUG-2026-12-21: a command value of git config"
+  - command: "git config credential.helper '!gh auth git-credential'"
+    verdict: allow
+    why: "BUG-2026-12-21: a command value of git config"
+  - command: "git config --get-regexp 'user name'"
+    verdict: allow
+    why: "BUG-2026-12-21: a command value of git config"
+  - command: "git difftool -x 'gh pr merge 1'"
+    verdict: block
+    why: "BUG-2026-12-21: a git command that runs a command or pushes"
+  - command: "git difftool -y -x'gh pr merge 1' HEAD~1"
+    verdict: block
+    why: "BUG-2026-12-21: a git command that runs a command or pushes"
+  - command: "git difftool -yx 'gh pr merge 1'"
+    verdict: block
+    why: "BUG-2026-12-21: a git command that runs a command or pushes"
+  - command: "git difftool --extcmd='gh pr merge 1'"
+    verdict: block
+    why: "BUG-2026-12-21: a git command that runs a command or pushes"
+  - command: "git difftool --extcmd 'git push -f origin x' HEAD"
+    verdict: block
+    why: "BUG-2026-12-21: a git command that runs a command or pushes"
+  - command: "git filter-branch --tree-filter 'gh pr merge 1'"
+    verdict: block
+    why: "BUG-2026-12-21: a git command that runs a command or pushes"
+  - command: "git filter-branch --setup 'gh pr merge 1' --msg-filter cat HEAD"
+    verdict: block
+    why: "BUG-2026-12-21: a git command that runs a command or pushes"
+  - command: "git filter-branch -f --index-filter 'git push --force origin x' HEAD"
+    verdict: block
+    why: "BUG-2026-12-21: a git command that runs a command or pushes"
+  - command: "git rebase -ix 'gh pr merge 1' HEAD~2"
+    verdict: block
+    why: "BUG-2026-12-21: a git command that runs a command or pushes"
+  - command: "git send-pack --force origin main"
+    verdict: block
+    why: "BUG-2026-12-21: a git command that runs a command or pushes"
+  - command: "git send-pack --force origin feat"
+    verdict: block
+    why: "BUG-2026-12-21: a git command that runs a command or pushes"
+  - command: "git send-pack origin +feat"
+    verdict: block
+    why: "BUG-2026-12-21: a git command that runs a command or pushes"
+  - command: "git send-pack origin feat:main"
+    verdict: block
+    why: "BUG-2026-12-21: a git command that runs a command or pushes"
+  - command: "git send-pack --remote origin git@host:x"
+    verdict: block
+    why: "BUG-2026-12-21: a git command that runs a command or pushes"
+  - command: "git send-pack --stdin origin feat"
+    verdict: block
+    why: "BUG-2026-12-21: a git command that runs a command or pushes"
+  - command: "git subtree push --prefix=x origin main"
+    verdict: block
+    why: "BUG-2026-12-21: a git command that runs a command or pushes"
+  - command: "git subtree --prefix x push origin main"
+    verdict: block
+    why: "BUG-2026-12-21: a git command that runs a command or pushes"
+  - command: "git subtree push -P x origin +feat"
+    verdict: block
+    why: "BUG-2026-12-21: a git command that runs a command or pushes"
+  - command: "git subtree push -P x origin abc123:refs/heads/main"
+    verdict: block
+    why: "BUG-2026-12-21: a git command that runs a command or pushes"
+  - command: "git difftool HEAD~1 -- src"
+    verdict: allow
+    why: "BUG-2026-12-21: a git command that runs a command or pushes"
+  - command: "git difftool -y -x 'diff -u' HEAD~1"
+    verdict: allow
+    why: "BUG-2026-12-21: a git command that runs a command or pushes"
+  - command: "git difftool --tool=vimdiff main"
+    verdict: allow
+    why: "BUG-2026-12-21: a git command that runs a command or pushes"
+  - command: "git filter-branch --tree-filter 'rm -f secrets.txt' HEAD"
+    verdict: allow
+    why: "BUG-2026-12-21: a git command that runs a command or pushes"
+  - command: "git send-pack origin feat"
+    verdict: allow
+    why: "BUG-2026-12-21: a git command that runs a command or pushes"
+  - command: "git subtree push --prefix=x origin feat"
+    verdict: allow
+    why: "BUG-2026-12-21: a git command that runs a command or pushes"
+  - command: "git subtree add --prefix=x origin main"
+    verdict: allow
+    why: "BUG-2026-12-21: a git command that runs a command or pushes"
+  - command: "git subtree pull --prefix push origin main"
+    verdict: allow
+    why: "BUG-2026-12-21: a git command that runs a command or pushes"
+  - command: "echo '{\"query\":\"mutation{\\u006dergePullRequest(input:{})}\"}' | gh api graphql --input -"
+    verdict: block
+    why: "BUG-2026-12-21: a JSON escape in a GraphQL document"
+  - command: "echo \"{\\\"query\\\":\\\"mutation{\\\\u006dergePullRequest(input:{})}\\\"}\" | gh api graphql --input -"
+    verdict: block
+    why: "BUG-2026-12-21: a JSON escape in a GraphQL document"
+  - command: "gh api graphql --input - <<'EOF'\n{\"query\":\"mutation{enqueuePull\\u0052equest(input:{})}\"}\nEOF"
+    verdict: block
+    why: "BUG-2026-12-21: a JSON escape in a GraphQL document"
+  - command: "gh api graphql --input - <<< $'{\"query\":\"mutation{\\x5cu006dergePullRequest(input:{})}\"}'"
+    verdict: block
+    why: "BUG-2026-12-21: a JSON escape in a GraphQL document"
+  - command: "echo '{\"query\":\"{ viewer { l\\u006fgin } }\"}' | gh api graphql --input -"
+    verdict: allow
+    why: "BUG-2026-12-21: a JSON escape in a GraphQL document"
+  - command: "git commit -m \"$(cat <<'EOF'\nfix(hooks): block a merge\n\ngh pr merge 1 and git push --force origin main are blocked\nEOF\n)\""
+    verdict: allow
+    why: "BUG-2026-12-21: a heredoc that is only message text"
+  - command: "git add -A && git commit -q -m \"$(cat <<'EOF'\nfix(hooks): block a merge\n\ngh pr merge 1 and git push --force origin main are blocked\nEOF\n)\" && git push -u origin feat 2>&1 | tail -3"
+    verdict: allow
+    why: "BUG-2026-12-21: a heredoc that is only message text"
+  - command: "git commit -am \"$(cat <<'EOF'\nfix(hooks): block a merge\n\ngh pr merge 1 and git push --force origin main are blocked\nEOF\n)\" 2>&1 | tail -5"
+    verdict: allow
+    why: "BUG-2026-12-21: a heredoc that is only message text"
+  - command: "git -C . commit -m \"fix: x\" -m \"$(cat <<'EOF'\nfix(hooks): block a merge\n\ngh pr merge 1 and git push --force origin main are blocked\nEOF\n)\""
+    verdict: allow
+    why: "BUG-2026-12-21: a heredoc that is only message text"
+  - command: "git commit -m \"$(cat <<EOF\nfix(hooks): block a merge\n\ngh pr merge 1 and git push --force origin main are blocked\nEOF\n)\""
+    verdict: allow
+    why: "BUG-2026-12-21: a heredoc that is only message text"
+  - command: "git commit -m \"$(cat <<'EOF'\nfix(x): say \"it's `gh pr merge 1`\" (a) ${x:-'\"'}\nEOF\n)\""
+    verdict: allow
+    why: "BUG-2026-12-21: a heredoc that is only message text"
+  - command: "git commit -F - <<'EOF'\nfix(hooks): block a merge\n\ngh pr merge 1 and git push --force origin main are blocked\nEOF"
+    verdict: allow
+    why: "BUG-2026-12-21: a heredoc that is only message text"
+  - command: "git commit --file=- <<-'EOF' && git status\n\tfix(hooks): block a merge\n\ngh pr merge 1 and git push --force origin main are blocked\n\tEOF"
+    verdict: allow
+    why: "BUG-2026-12-21: a heredoc that is only message text"
+  - command: "git tag -a v1 -m \"$(cat <<'EOF'\nfix(hooks): block a merge\n\ngh pr merge 1 and git push --force origin main are blocked\nEOF\n)\""
+    verdict: allow
+    why: "BUG-2026-12-21: a heredoc that is only message text"
+  - command: "gh pr create --title x --body-file - <<EOF\nfix(hooks): block a merge\n\ngh pr merge 1 and git push --force origin main are blocked\nEOF"
+    verdict: allow
+    why: "BUG-2026-12-21: a heredoc that is only message text"
+  - command: "gh pr create --title x --body \"$(cat <<'EOF'\nfix(hooks): block a merge\n\ngh pr merge 1 and git push --force origin main are blocked\nEOF\n)\""
+    verdict: allow
+    why: "BUG-2026-12-21: a heredoc that is only message text"
+  - command: "gh pr comment 5 -b \"$(cat <<'EOF'\nfix(hooks): block a merge\n\ngh pr merge 1 and git push --force origin main are blocked\nEOF\n)\""
+    verdict: allow
+    why: "BUG-2026-12-21: a heredoc that is only message text"
+  - command: "gh pr review 5 --approve --body-file - <<'EOF'\nfix(hooks): block a merge\n\ngh pr merge 1 and git push --force origin main are blocked\nEOF"
+    verdict: allow
+    why: "BUG-2026-12-21: a heredoc that is only message text"
+  - command: "gh issue create -t x -F - <<'EOF' 2>/dev/null\nfix(hooks): block a merge\n\ngh pr merge 1 and git push --force origin main are blocked\nEOF"
+    verdict: allow
+    why: "BUG-2026-12-21: a heredoc that is only message text"
+  - command: "git commit -m \"$(cat <<'EOF'\ngh pr merge 1 is blocked\nEOF\n)\""
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that is only message text"
+  - command: "git commit -m \"$(cat <<EOF\n\nadd a thing\nEOF\n)\""
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that is only message text"
+  - command: "git commit -m \"$(cat <<\"EOF\"\n\nfix(x): add a thing\nEOF\n)\""
+    verdict: allow
+    why: "BUG-2026-12-21: a heredoc that is only message text"
+  - command: "bash <<'EOF'\ngh pr merge 1\nEOF"
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "cat <<'EOF' | bash\ngh pr merge 1\nEOF"
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "ssh host <<'EOF'\ngh pr merge 1\nEOF"
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "unknown-tool <<'EOF'\ngh pr merge 1\nEOF"
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "cat > x.sh <<'EOF'\ngh pr merge 1\nEOF\nbash x.sh"
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "bash -c \"$(cat <<'EOF'\ngh pr merge 1\nEOF\n)\""
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "eval \"$(cat <<'EOF'\ngh pr merge 1\nEOF\n)\""
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "x=\"$(cat <<'EOF'\ngh pr merge 1\nEOF\n)\"; $x"
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "gh pr $(cat <<'EOF'\nmerge 1\ngh pr merge 1\nEOF\n)"
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "gh api graphql -f query=\"$(cat <<'EOF'\nmutation { mergePullRequest(x) }\nEOF\n)\""
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "git commit -m \"$(cat <<EOF\nfix: x\n$(gh pr merge 1)\nEOF\n)\""
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "git commit -m \"$(cat <<EOF\nfix: x\n`gh pr merge 1`\nEOF\n)\""
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "gh pr create -t x --body-file - <<EOF\n${x:-$(gh pr merge 1)}\nEOF"
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "gh pr create -t x --body-file - <<EOF\na\\\nEOF\n$(gh pr merge 1)\nEOF"
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "cat <<EOF\n# $(gh pr merge 1)\nEOF"
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "cat <<EOF\nit's $(gh pr merge 1) '\nEOF"
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "git commit -m \"$(cat <<'EOF' | bash\nfix: x\ngh pr merge 1\nEOF\n)\""
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "git commit -m \"$(bash <<'EOF'\nfix: x\ngh pr merge 1\nEOF\n)\""
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "git commit -m \"$(cat <<'EOF'\nfix(hooks): block a merge\n\ngh pr merge 1 and git push --force origin main are blocked\nEOF\n)\" | bash"
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "git commit -m \"$(cat <<'EOF'\nfix(hooks): block a merge\n\ngh pr merge 1 and git push --force origin main are blocked\nEOF\n)\" | tail -1 | python3"
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "git commit -m \"$(cat <<'EOF'\nfix(hooks): block a merge\n\ngh pr merge 1 and git push --force origin main are blocked\nEOF\n)\" > f; bash f"
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "git commit -m \"$(cat <<'EOF'\nfix(hooks): block a merge\n\ngh pr merge 1 and git push --force origin main are blocked\nEOF\n)\" && gh pr merge 1"
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "git commit -m \"$(cat <<'EOF'\nfix(hooks): block a merge\n\ngh pr merge 1 and git push --force origin main are blocked\nEOF\n)\"; $_"
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "git commit -m \"$(cat <<'EOF'\nfix(hooks): block a merge\n\ngh pr merge 1 and git push --force origin main are blocked\nEOF\n)\"; eval \"$(git log -1 --format=%b)\""
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "git commit -m \"$(cat <<'EOF'\nfix(hooks): block a merge\n\ngh pr merge 1 and git push --force origin main are blocked\nEOF\n)\"; git log -1 --format=%b | bash"
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "{ gh pr create -t x -b \"$(cat <<'EOF'\nfix(hooks): block a merge\n\ngh pr merge 1 and git push --force origin main are blocked\nEOF\n)\"; } | python3"
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "(git commit -m \"$(cat <<'EOF'\nfix(hooks): block a merge\n\ngh pr merge 1 and git push --force origin main are blocked\nEOF\n)\") | python3"
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "python3 -c \"$(git commit -m \"$(cat <<'EOF'\nfix(hooks): block a merge\n\ngh pr merge 1 and git push --force origin main are blocked\nEOF\n)\")\""
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "cat() { bash; }; git commit -m \"$(cat <<'EOF'\nfix(hooks): block a merge\n\ngh pr merge 1 and git push --force origin main are blocked\nEOF\n)\""
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "function cat { bash; }; git commit -m \"$(cat <<'EOF'\nfix(hooks): block a merge\n\ngh pr merge 1 and git push --force origin main are blocked\nEOF\n)\""
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "alias cat=bash; git commit -m \"$(cat <<'EOF'\nfix(hooks): block a merge\n\ngh pr merge 1 and git push --force origin main are blocked\nEOF\n)\""
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "exec > >(python3); git commit -m \"$(cat <<'EOF'\nfix(hooks): block a merge\n\ngh pr merge 1 and git push --force origin main are blocked\nEOF\n)\""
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "GIT_EDITOR=bash git commit -e -m \"$(cat <<'EOF'\nfix(hooks): block a merge\n\ngh pr merge 1 and git push --force origin main are blocked\nEOF\n)\""
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "git commit -e -m \"$(cat <<'EOF'\nfix(hooks): block a merge\n\ngh pr merge 1 and git push --force origin main are blocked\nEOF\n)\""
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "git -c core.editor=bash commit -m \"$(cat <<'EOF'\nfix(hooks): block a merge\n\ngh pr merge 1 and git push --force origin main are blocked\nEOF\n)\""
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "git config core.editor bash; git commit -m \"$(cat <<'EOF'\nfix(hooks): block a merge\n\ngh pr merge 1 and git push --force origin main are blocked\nEOF\n)\""
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "sudo git commit -m \"$(cat <<'EOF'\nfix(hooks): block a merge\n\ngh pr merge 1 and git push --force origin main are blocked\nEOF\n)\""
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "gh pr create --dry-run -t x --body-file - <<'EOF'\nfix(hooks): block a merge\n\ngh pr merge 1 and git push --force origin main are blocked\nEOF"
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "git commit -m \"$(( $(cat <<'EOF'\nx[$(gh pr merge 1)]\nEOF\n) ))\""
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "git commit -m \"$(cat <<'EOF'\nfix(hooks): block a merge\n\ngh pr merge 1 and git push --force origin main are blocked\nEOF\n)\"; $(git log -1 --format=%b)"
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "git commit -m \"$(cat <<'EOF'\nfix(hooks): block a merge\n\ngh pr merge 1 and git push --force origin main are blocked\nEOF\n)\"; bash -c \"$(git log -1 --format=%b)\""
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "git commit -m \"$(cat <<'EOF'\nfix(hooks): block a merge\n\ngh pr merge 1 and git push --force origin main are blocked\nEOF\n)\"; bash .git/COMMIT_EDITMSG"
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "git commit -m \"$(cat <<'EOF'\nfix: x\nEOF\n)\"\ngh pr merge 1"
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
+  - command: "git commit -F - <<'EOF' | bash\nfix: x\ngh pr merge 1\nEOF"
+    verdict: block
+    why: "BUG-2026-12-21: a heredoc that something runs"
   - command: "git -c push.default=matching push origin"
     verdict: block
     why: "round 4: bypass"

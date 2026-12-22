@@ -7,7 +7,7 @@ title: "git config writes that define a command (core.pager, core.sshCommand, cr
 category: bug
 tier: extended
 severity: medium
-status: open
+status: fixed
 generator: scripts/sync-bugs-registry.sh
 references:
     - specs/bugs/BUG-2026-12-21-guard-config-command-values.md
@@ -15,7 +15,7 @@ references:
 
 # git config writes that define a command (core.pager, core.sshCommand, credential.helper) are allowed
 
-**Bug:** BUG-2026-12-21-guard-config-command-values | **Severity:** medium | **Status:** open | **Scope:** guard-git hook
+**Bug:** BUG-2026-12-21-guard-config-command-values | **Severity:** medium | **Status:** fixed | **Scope:** guard-git hook
 **Tier:** extended
 
 See `specs/bugs/BUG-2026-12-21-guard-config-command-values.md` for full investigation and fix details.

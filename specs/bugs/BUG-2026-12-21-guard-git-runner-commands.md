@@ -1,10 +1,10 @@
 ---
 bug_id: BUG-2026-12-21-guard-git-runner-commands
-status: open
+status: fixed
 severity: medium
 scope: guard-git hook
 title: "Other git commands that run or push are not judged (difftool -x, filter-branch, send-pack, subtree push)"
-files_changed: "(none yet)"
+files_changed: "scripts/lib/git-argv.js, extensions/omp-hooks.ts, specs/verifications/fixtures/guard-git-normalize.yaml"
 approach: "Extend gitPayloads and the push rules in both engines"
 risk_level: medium
 commit_message: "fix(hooks): judge the commands of difftool, filter-branch and send-pack"
@@ -24,5 +24,9 @@ commit_message: "fix(hooks): judge the commands of difftool, filter-branch and s
 
 ## Acceptance Criteria
 
-- [ ] Each reproduction above has a row in `specs/verifications/fixtures/guard-git-normalize.yaml` (or a test) that fails before the fix
-- [ ] The shell hook, the pi fallback hook and the TS guard agree on the new rows
+- [x] Each reproduction above has a row in `specs/verifications/fixtures/guard-git-normalize.yaml` (or a test) that fails before the fix
+- [x] The shell hook, the pi fallback hook and the TS guard agree on the new rows
+
+## Fix
+
+`difftool -x/--extcmd` (glued, grouped and abbreviated forms), the `--*-filter` and `--setup` options of `filter-branch` and `rebase -ix` are payloads. `send-pack` and `subtree push` follow the push rules; `send-pack` without refs or with `--stdin` counts as a push of all branches.

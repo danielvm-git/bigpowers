@@ -7,7 +7,7 @@ title: "A quoted heredoc body is judged as commands even when it only feeds a co
 category: bug
 tier: extended
 severity: low
-status: open
+status: fixed
 generator: scripts/sync-bugs-registry.sh
 references:
     - specs/bugs/BUG-2026-12-21-guard-heredoc-body-false-positive.md
@@ -15,7 +15,7 @@ references:
 
 # A quoted heredoc body is judged as commands even when it only feeds a commit or PR message
 
-**Bug:** BUG-2026-12-21-guard-heredoc-body-false-positive | **Severity:** low | **Status:** open | **Scope:** guard-git hook
+**Bug:** BUG-2026-12-21-guard-heredoc-body-false-positive | **Severity:** low | **Status:** fixed | **Scope:** guard-git hook
 **Tier:** extended
 
 See `specs/bugs/BUG-2026-12-21-guard-heredoc-body-false-positive.md` for full investigation and fix details.
