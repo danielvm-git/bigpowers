@@ -29,7 +29,7 @@
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { spawnSync } = require('child_process');
+const { spawn, spawnSync } = require('child_process');
 const { loadYaml } = require('./lib/py-compat.js');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -76,6 +76,29 @@ function runHook(hook, command, cwd, extraEnv = {}) {
 // read (test-secret-hook.sh covers that). The rows judge the guard, so that block is not its verdict.
 const SECRET_GATE_ONLY = /secret scan could not run/;
 
+/** runHook without blocking, so the rows can run side by side: the hooks only read the repository. */
+function runHookAsync(hook, command, cwd) {
+  return new Promise((resolve, reject) => {
+    const child = spawn('bash', [hook], { env: ENV, cwd });
+    let stdout = '', stderr = '';
+    child.stdout.on('data', (d) => { stdout += d; });
+    child.stderr.on('data', (d) => { stderr += d; });
+    child.stdin.on('error', () => {});
+    child.on('error', reject);
+    child.on('close', (status) => resolve({ status, stdout, stderr }));
+    child.stdin.end(JSON.stringify({ command }));
+  });
+}
+
+/** `items.map(fn)` for an async `fn`, with one call running per CPU. */
+async function pool(items, fn) {
+  const out = new Array(items.length);
+  let next = 0;
+  const worker = async () => { while (next < items.length) { const i = next++; out[i] = await fn(items[i], i); } };
+  await Promise.all(Array.from({ length: Math.max(2, os.cpus().length) }, worker));
+  return out;
+}
+
 console.log('=== test-guard-git-normalize.js ===');
 if (!fs.existsSync(FIXTURE)) {
   bad(`fixture missing: ${FIXTURE}`);
@@ -84,6 +107,7 @@ if (!fs.existsSync(FIXTURE)) {
 }
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'guard-norm-'));
+async function main() {
 try {
   const cases = loadYaml(FIXTURE).cases;
   // Two neighbours every row can reach with a relative path: one on main, one on a feature branch.
@@ -105,17 +129,19 @@ try {
     const lines = probe.stdout.trim().split('\n');
     const ts = JSON.parse(lines[lines.length - 1]);
     let shellFails = 0, tsFails = 0, disagree = 0, piFails = 0, piRows = 0;
+    const shellRuns = await pool(rows, ({ command, branch }) => runHookAsync(HOOK, command, repos[branch]));
+    // The pi/OMP fallback has no commit-subject or footer rules; it must match every feature-branch row.
+    const piRuns = await pool(rows, ({ command, branch }) => (branch === DEFAULT_BRANCH ? runHookAsync(PI_HOOK, command, repos[branch]) : null));
     cases.forEach((c, i) => {
       const { command, branch } = rows[i];
-      const run = runHook(HOOK, command, repos[branch]);
+      const run = shellRuns[i];
       const shell = run.status === 2 && !SECRET_GATE_ONLY.test(run.stdout + run.stderr) ? 'block' : 'allow';
       if (shell !== c.verdict) { shellFails++; console.log(`  SHELL_FAIL expected=${c.verdict} got=${shell} :: ${command}`); }
       if (ts[i] !== c.verdict) { tsFails++; console.log(`  TS_FAIL expected=${c.verdict} got=${ts[i]} :: ${command}`); }
       if (shell !== ts[i]) { disagree++; console.log(`  PARITY_FAIL shell=${shell} ts=${ts[i]} :: ${command}`); }
-      // The pi/OMP fallback has no commit-subject or footer rules; it must match every feature-branch row.
       if (branch === DEFAULT_BRANCH) {
         piRows++;
-        const out = runHook(PI_HOOK, command, repos[branch]).stdout;
+        const out = piRuns[i].stdout;
         const pi = /"decision":"block"/.test(out) && !SECRET_GATE_ONLY.test(out) ? 'block' : 'allow';
         if (pi !== c.verdict) { piFails++; console.log(`  PI_FAIL expected=${c.verdict} got=${pi} :: ${command}`); }
       }
@@ -164,3 +190,6 @@ try {
 
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail === 0 ? 0 : 1);
+}
+
+main().catch((error) => { console.error(error); process.exit(1); });
