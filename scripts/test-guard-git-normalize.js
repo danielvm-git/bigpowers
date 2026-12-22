@@ -20,7 +20,8 @@
 //
 // Both sides also run in a throwaway repo checked out on the row's `branch:`
 // (default: a feature branch): protected-branch rules answer differently on
-// `main` (BUG-2026-11-03-guard-normalize-branch-context).
+// `main` (BUG-2026-11-03-guard-normalize-branch-context). Every repo has a `sub/` folder and a
+// `feat/known` branch, and reaches `../main-repo` (on main) and `../feat-repo` (on a feature branch).
 //
 // Usage: node scripts/test-guard-git-normalize.js
 
@@ -52,12 +53,14 @@ function git(repo, ...args) {
 }
 
 /** A throwaway repo on `branch`, so the hook resolves that branch as HEAD. */
-function makeRepo(root, branch) {
-  const repo = path.join(root, `repo-${fs.readdirSync(root).length}`);
+function makeRepo(root, branch, name = `repo-${fs.readdirSync(root).length}`) {
+  const repo = path.join(root, name);
   spawnSync('git', ['init', '-q', '-b', 'main', repo], { encoding: 'utf8' });
   git(repo, 'config', 'user.email', 'fixture@example.com');
   git(repo, 'config', 'user.name', 'fixture');
   git(repo, 'commit', '-q', '--allow-empty', '-m', 'init');
+  git(repo, 'branch', 'feat/known');
+  fs.mkdirSync(path.join(repo, 'sub'));
   if (branch !== 'main') git(repo, 'checkout', '-q', '-b', branch);
   return repo;
 }
@@ -79,21 +82,27 @@ if (!fs.existsSync(FIXTURE)) {
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'guard-norm-'));
 try {
   const cases = loadYaml(FIXTURE).cases;
-  const rows = cases.map((c) => ({ command: c.command, branch: c.branch || DEFAULT_BRANCH }));
+  // Two neighbours every row can reach with a relative path: one on main, one on a feature branch.
+  makeRepo(tmp, 'main', 'main-repo');
+  makeRepo(tmp, 'feat/other', 'feat-repo');
+  const repos = {};
+  const rows = cases.map((c) => {
+    const branch = c.branch || DEFAULT_BRANCH;
+    repos[branch] = repos[branch] || makeRepo(tmp, branch);
+    return { command: c.command, branch, cwd: repos[branch] };
+  });
 
   // (b) one node start for every row.
-  const probe = spawnSync('node', ['scripts/omp-guard-probe.ts'], { input: JSON.stringify(rows), encoding: 'utf8' });
+  const probe = spawnSync('node', ['scripts/omp-guard-probe.ts'], { input: JSON.stringify(rows), encoding: 'utf8', env: ENV });
   if (probe.status !== 0) {
     const last = probe.stderr.trim().split('\n').pop().slice(0, 300);
     bad(`TS probe failed: ${last || 'no stderr'}`);
   } else {
     const lines = probe.stdout.trim().split('\n');
     const ts = JSON.parse(lines[lines.length - 1]);
-    const repos = {};
     let shellFails = 0, tsFails = 0, disagree = 0, piFails = 0, piRows = 0;
     cases.forEach((c, i) => {
       const { command, branch } = rows[i];
-      repos[branch] = repos[branch] || makeRepo(tmp, branch);
       const shell = runHook(HOOK, command, repos[branch]).status === 2 ? 'block' : 'allow';
       if (shell !== c.verdict) { shellFails++; console.log(`  SHELL_FAIL expected=${c.verdict} got=${shell} :: ${command}`); }
       if (ts[i] !== c.verdict) { tsFails++; console.log(`  TS_FAIL expected=${c.verdict} got=${ts[i]} :: ${command}`); }
