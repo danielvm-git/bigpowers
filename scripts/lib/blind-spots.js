@@ -3,6 +3,7 @@
 // story: e38s04
 // story: BUG-2026-12-08-tier1-scripts-need-python
 // story: BUG-2026-12-08-blind-spots-status-parser-vacuous
+// story: BUG-2026-12-20-done-stories-missing-verify-evidence
 'use strict';
 /*
  * TEA-inspired heuristic blind-spot detector (Node port of blind-spots.py).
@@ -41,6 +42,28 @@ function parseExecStatus(file) {
   return status;
 }
 const devStatus = parseExecStatus(EXEC_STATUS);
+
+/**
+ * Story ids in verify-gap-baseline.yaml: done before evidence was enforced, or not verifiable where
+ * the backfill ran. Exact ids only. A malformed file stops the check instead of hiding a gap.
+ */
+function loadBaseline(file) {
+  if (!fs.existsSync(file)) return new Set();
+  const reject = (why) => {
+    console.error(`check-blind-spots.sh: verify-gap-baseline.yaml: ${why}`);
+    process.exit(1);
+  };
+  const doc = loadYaml(file) || {};
+  if (!doc.baselined_on) reject('baselined_on is missing');
+  const unverifiable = doc.unverifiable || [];
+  const unexplained = unverifiable.find((e) => !e.reason);
+  if (unexplained) reject(`${unexplained.id} has no reason`);
+  const ids = [...Object.values(doc.archived || {}).flat(), ...unverifiable.map((e) => e.id)];
+  const bad = ids.find((id) => !/^e\d+s\d+$/.test(id));
+  if (bad !== undefined) reject(`'${bad}' is not a story id`);
+  return new Set(ids);
+}
+const baseline = loadBaseline(path.join(VERIFICATIONS_DIR, 'verify-gap-baseline.yaml'));
 
 const matrix = fs.existsSync(MATRIX_JSON) ? JSON.parse(fs.readFileSync(MATRIX_JSON, 'utf8')) : null;
 const taggedFiles = new Map();
@@ -95,7 +118,7 @@ const add = (finding) => findings.push(finding);
 
 // Check A: verify-gap
 for (const [sid, status] of Object.entries(devStatus)) {
-  if (status === 'done' && !fs.existsSync(path.join(VERIFICATIONS_DIR, `${sid}-verify.yaml`))) {
+  if (status === 'done' && !baseline.has(sid) && !fs.existsSync(path.join(VERIFICATIONS_DIR, `${sid}-verify.yaml`))) {
     add({ check: 'verify-gap', story_id: sid, severity: 'HIGH',
       description: `Story ${sid} is marked done but no verification evidence exists at specs/verifications/${sid}-verify.yaml`,
       remediation: `Run verify-work for ${sid} or create the verification evidence file` });

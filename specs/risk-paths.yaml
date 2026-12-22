@@ -99,6 +99,8 @@ rules:
       - specs/verifications/fixtures/**
       # A waiver takes a compliance step out of the score (scripts/lib/audit-compliance-runner.sh).
       - specs/verifications/waivers.yaml
+      # A baseline entry silences the verify-gap finding of scripts/check-blind-spots.sh.
+      - specs/verifications/verify-gap-baseline.yaml
       # The allowlist of scripts/check-import-boundaries.sh and the list scripts/validate-tombstones.sh trusts.
       - specs/import-boundaries.json
       - specs/tombstones.yaml

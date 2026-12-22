@@ -1,11 +1,11 @@
 ---
 bug_id: BUG-2026-12-20-done-stories-missing-verify-evidence
-status: open
+status: fixed
 severity: medium
 scope: verify-work / evidence
 title: "331 done stories have no specs/verifications/<id>-verify.yaml, which verify-work's HARD GATE requires; gate-trace now blocks on them"
-files_changed: "(none yet)"
-approach: "Backfill evidence for the 54 live-capsule stories by re-running their verify commands; baseline the 277 archived stories in one dated file that blind-spots reads, so only new gaps fire"
+files_changed: "scripts/lib/blind-spots.js, scripts/check-blind-spots.sh, scripts/lib/golden-suite-gates.sh, scripts/test-classify-pr-risk.sh, specs/risk-paths.yaml, specs/blind-spots.json, tests/test-blind-spots-status.sh, specs/verifications/verify-gap-baseline.yaml, 55 specs/verifications/<id>-verify.yaml"
+approach: "Re-ran the verify commands of the 59 live-capsule stories without evidence (54 plus e94s01-e94s05) and recorded the 55 that proved something; verify-gap-baseline.yaml lists the 277 archived stories and the 4 not verifiable, so only new gaps fire"
 risk_level: low
 commit_message: "fix(verify): backfill or baseline verify evidence for done stories"
 ---
@@ -38,3 +38,11 @@ status, its verify-gap check fired for the first time.
 
 - `bash scripts/check-blind-spots.sh` reports 0 HIGH.
 - `bash tests/test-blind-spots-status.sh` still passes.
+
+## Resolution (2026-12-22)
+
+- 55 live-capsule stories have evidence from a real re-run, including e94s01 to e94s05, which are `done` under
+  `development_status:` but missing from `stories:`.
+- 4 are in the baseline with a reason: e50s01 and e90s01 (no pi install to inspect in the container), e64s02 and
+  e69s02 (task t4 greps a host list that e90s05 moved out of `bin/setup.js`, so it exits 1).
+- 277 archived stories are in `specs/verifications/verify-gap-baseline.yaml`, by exact id.

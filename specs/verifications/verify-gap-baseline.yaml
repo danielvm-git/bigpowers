@@ -1,0 +1,78 @@
+# story: BUG-2026-12-20-done-stories-missing-verify-evidence
+# Done stories without specs/verifications/<id>-verify.yaml on the day below. check-blind-spots.sh
+# skips the exact ids listed here, so verify-gap fires for every story finished later.
+# Do not add new stories: run verify-work and write the evidence. Remove an entry once it has evidence.
+baselined_on: '2026-12-22'
+
+# Done before the evidence gate (e45s13) was checked; the epics are archived (277 stories).
+archived:
+  e01: [e01s01, e01s02, e01s03, e01s04]
+  e02: [e02s01, e02s02, e02s03, e02s04]
+  e03: [e03s01, e03s02, e03s03]
+  e04: [e04s01, e04s02, e04s03]
+  e05: [e05s01, e05s02, e05s03]
+  e06: [e06s01, e06s02, e06s03]
+  e07: [e07s01, e07s02, e07s03]
+  e08: [e08s01]
+  e09: [e09s01, e09s02, e09s03, e09s04, e09s05, e09s06]
+  e10: [e10s01, e10s02]
+  e11: [e11s01, e11s02, e11s03, e11s04, e11s05]
+  e12: [e12s01, e12s02, e12s03, e12s04, e12s05, e12s06]
+  e14: [e14s01, e14s02, e14s03]
+  e16: [e16s01, e16s02]
+  e17: [e17s01]
+  e18: [e18s04, e18s05]
+  e19: [e19s01]
+  e20: [e20s03, e20s04, e20s05, e20s06]
+  e21: [e21s01, e21s02, e21s03, e21s04]
+  e22: [e22s01, e22s02]
+  e23: [e23s01, e23s02, e23s03]
+  e24: [e24s01, e24s02, e24s03]
+  e25: [e25s02, e25s04, e25s05, e25s06]
+  e26: [e26s01, e26s02, e26s03, e26s04, e26s05, e26s06, e26s07]
+  e27: [e27s01]
+  e28: [e28s01, e28s02, e28s03, e28s04]
+  e29: [e29s01, e29s02, e29s03]
+  e30: [e30s01, e30s02, e30s03, e30s04]
+  e31: [e31s01, e31s02, e31s03, e31s04, e31s05, e31s06, e31s07]
+  e32: [e32s01, e32s02, e32s03, e32s04, e32s05, e32s06, e32s07]
+  e33: [e33s01, e33s02, e33s03, e33s04, e33s05]
+  e34: [e34s01, e34s02, e34s03, e34s04]
+  e35: [e35s01, e35s02, e35s03, e35s04, e35s05, e35s06, e35s07, e35s08, e35s09, e35s10]
+  e36: [e36s01, e36s02, e36s03, e36s04, e36s05]
+  e37: [e37s01, e37s02, e37s03, e37s04, e37s05, e37s06, e37s07, e37s08, e37s09, e37s10, e37s11, e37s12,
+    e37s13, e37s14, e37s15, e37s16]
+  e38: [e38s01, e38s02, e38s03, e38s04, e38s05, e38s06, e38s07, e38s08, e38s09]
+  e39: [e39s01, e39s02, e39s03, e39s04, e39s05, e39s06, e39s07, e39s08, e39s09, e39s10]
+  e40: [e40s01, e40s02, e40s03, e40s04, e40s05, e40s06, e40s07, e40s08]
+  e41: [e41s01, e41s02, e41s03, e41s04, e41s05]
+  e42: [e42s01, e42s02, e42s03, e42s04]
+  e43: [e43s01, e43s02, e43s03, e43s04, e43s05]
+  e44: [e44s01, e44s02, e44s03, e44s04, e44s05, e44s06]
+  e45: [e45s01, e45s02, e45s03, e45s04, e45s05, e45s06, e45s07, e45s08, e45s09, e45s10, e45s11, e45s12,
+    e45s13, e45s14, e45s15, e45s16, e45s17, e45s18, e45s19, e45s20, e45s21, e45s22, e45s23, e45s24, e45s25,
+    e45s26, e45s27, e45s28, e45s29, e45s30, e45s31, e45s32, e45s33, e45s34, e45s35, e45s36, e45s37, e45s38,
+    e45s39, e45s40, e45s41]
+  e46: [e46s01, e46s02, e46s03, e46s04]
+  e47: [e47s01, e47s02, e47s03, e47s04]
+  e48: [e48s01, e48s02, e48s03, e48s04, e48s05, e48s06, e48s07, e48s08, e48s09, e48s10, e48s11, e48s12,
+    e48s13, e48s14]
+  e51: [e51s01, e51s02, e51s03, e51s04, e51s05]
+  e58: [e58s01, e58s02, e58s03, e58s04, e58s05, e58s06, e58s07, e58s08, e58s09, e58s10, e58s11]
+  e81: [e81s01]
+  e83: [e83s01, e83s02, e83s03, e83s04, e83s05]
+
+# Live capsules whose verify command proves nothing or fails where the backfill ran.
+unverifiable:
+  - id: e50s01
+    reason: >-
+      verify-distribution.sh --strict exits 0 here only because this container has no pi install to inspect ("pi has no bigpowers channel detected")
+  - id: e90s01
+    reason: >-
+      verify-distribution.sh --strict exits 0 here only because this container has no pi install to inspect ("pi has no bigpowers channel detected")
+  - id: e64s02
+    reason: >-
+      task t4 greps 'gemini' in bin/setup.js and exits 1: e90s05 moved the host list to scripts/lib/setup-catalogue.js, so the verify command is stale; the other tasks pass
+  - id: e69s02
+    reason: >-
+      task t4 greps 'mimo' in bin/setup.js and exits 1: e90s05 moved the host list to scripts/lib/setup-catalogue.js, so the verify command is stale; the other tasks pass

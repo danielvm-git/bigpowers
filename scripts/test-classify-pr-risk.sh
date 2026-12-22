@@ -130,7 +130,7 @@ for f in docs/CLAUDE.md specs/AGENTS.md website/CLAUDE.md .gemini/extensions/big
   expect_tier "an agent instruction or supply-chain file is high: $f" high "$f"$'\n'
 done
 # Review round 3: a gate's waiver list, more instruction files, and the pi and agents trees.
-for f in specs/verifications/waivers.yaml CLAUDE.local.md docs/CLAUDE.local.md .pi/SYSTEM.md .pi/APPEND_SYSTEM.md \
+for f in specs/verifications/waivers.yaml specs/verifications/verify-gap-baseline.yaml CLAUDE.local.md docs/CLAUDE.local.md .pi/SYSTEM.md .pi/APPEND_SYSTEM.md \
   .agents/skills/x/SKILL.md .pi/skills/evil.md; do
   expect_tier "a gate input or agent instruction file is high: $f" high "$f"$'\n'
 done

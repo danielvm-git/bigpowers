@@ -1,2330 +1,13 @@
 {
-  "generated_at": "2026-12-20T23:28:30.527000+00:00",
+  "generated_at": "2026-12-22T10:53:07.263000+00:00",
   "version": "1.0",
   "summary": {
-    "total_findings": 1487,
-    "high": 331,
-    "medium": 1005,
-    "low": 151
+    "total_findings": 1231,
+    "high": 0,
+    "medium": 1070,
+    "low": 161
   },
   "findings": [
-    {
-      "check": "verify-gap",
-      "story_id": "e01s01",
-      "severity": "HIGH",
-      "description": "Story e01s01 is marked done but no verification evidence exists at specs/verifications/e01s01-verify.yaml",
-      "remediation": "Run verify-work for e01s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e01s02",
-      "severity": "HIGH",
-      "description": "Story e01s02 is marked done but no verification evidence exists at specs/verifications/e01s02-verify.yaml",
-      "remediation": "Run verify-work for e01s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e01s03",
-      "severity": "HIGH",
-      "description": "Story e01s03 is marked done but no verification evidence exists at specs/verifications/e01s03-verify.yaml",
-      "remediation": "Run verify-work for e01s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e01s04",
-      "severity": "HIGH",
-      "description": "Story e01s04 is marked done but no verification evidence exists at specs/verifications/e01s04-verify.yaml",
-      "remediation": "Run verify-work for e01s04 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e02s01",
-      "severity": "HIGH",
-      "description": "Story e02s01 is marked done but no verification evidence exists at specs/verifications/e02s01-verify.yaml",
-      "remediation": "Run verify-work for e02s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e02s02",
-      "severity": "HIGH",
-      "description": "Story e02s02 is marked done but no verification evidence exists at specs/verifications/e02s02-verify.yaml",
-      "remediation": "Run verify-work for e02s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e02s03",
-      "severity": "HIGH",
-      "description": "Story e02s03 is marked done but no verification evidence exists at specs/verifications/e02s03-verify.yaml",
-      "remediation": "Run verify-work for e02s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e02s04",
-      "severity": "HIGH",
-      "description": "Story e02s04 is marked done but no verification evidence exists at specs/verifications/e02s04-verify.yaml",
-      "remediation": "Run verify-work for e02s04 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e03s01",
-      "severity": "HIGH",
-      "description": "Story e03s01 is marked done but no verification evidence exists at specs/verifications/e03s01-verify.yaml",
-      "remediation": "Run verify-work for e03s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e03s02",
-      "severity": "HIGH",
-      "description": "Story e03s02 is marked done but no verification evidence exists at specs/verifications/e03s02-verify.yaml",
-      "remediation": "Run verify-work for e03s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e03s03",
-      "severity": "HIGH",
-      "description": "Story e03s03 is marked done but no verification evidence exists at specs/verifications/e03s03-verify.yaml",
-      "remediation": "Run verify-work for e03s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e04s01",
-      "severity": "HIGH",
-      "description": "Story e04s01 is marked done but no verification evidence exists at specs/verifications/e04s01-verify.yaml",
-      "remediation": "Run verify-work for e04s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e04s02",
-      "severity": "HIGH",
-      "description": "Story e04s02 is marked done but no verification evidence exists at specs/verifications/e04s02-verify.yaml",
-      "remediation": "Run verify-work for e04s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e04s03",
-      "severity": "HIGH",
-      "description": "Story e04s03 is marked done but no verification evidence exists at specs/verifications/e04s03-verify.yaml",
-      "remediation": "Run verify-work for e04s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e05s01",
-      "severity": "HIGH",
-      "description": "Story e05s01 is marked done but no verification evidence exists at specs/verifications/e05s01-verify.yaml",
-      "remediation": "Run verify-work for e05s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e05s02",
-      "severity": "HIGH",
-      "description": "Story e05s02 is marked done but no verification evidence exists at specs/verifications/e05s02-verify.yaml",
-      "remediation": "Run verify-work for e05s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e05s03",
-      "severity": "HIGH",
-      "description": "Story e05s03 is marked done but no verification evidence exists at specs/verifications/e05s03-verify.yaml",
-      "remediation": "Run verify-work for e05s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e06s01",
-      "severity": "HIGH",
-      "description": "Story e06s01 is marked done but no verification evidence exists at specs/verifications/e06s01-verify.yaml",
-      "remediation": "Run verify-work for e06s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e06s02",
-      "severity": "HIGH",
-      "description": "Story e06s02 is marked done but no verification evidence exists at specs/verifications/e06s02-verify.yaml",
-      "remediation": "Run verify-work for e06s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e06s03",
-      "severity": "HIGH",
-      "description": "Story e06s03 is marked done but no verification evidence exists at specs/verifications/e06s03-verify.yaml",
-      "remediation": "Run verify-work for e06s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e07s01",
-      "severity": "HIGH",
-      "description": "Story e07s01 is marked done but no verification evidence exists at specs/verifications/e07s01-verify.yaml",
-      "remediation": "Run verify-work for e07s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e07s02",
-      "severity": "HIGH",
-      "description": "Story e07s02 is marked done but no verification evidence exists at specs/verifications/e07s02-verify.yaml",
-      "remediation": "Run verify-work for e07s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e07s03",
-      "severity": "HIGH",
-      "description": "Story e07s03 is marked done but no verification evidence exists at specs/verifications/e07s03-verify.yaml",
-      "remediation": "Run verify-work for e07s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e08s01",
-      "severity": "HIGH",
-      "description": "Story e08s01 is marked done but no verification evidence exists at specs/verifications/e08s01-verify.yaml",
-      "remediation": "Run verify-work for e08s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e09s01",
-      "severity": "HIGH",
-      "description": "Story e09s01 is marked done but no verification evidence exists at specs/verifications/e09s01-verify.yaml",
-      "remediation": "Run verify-work for e09s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e09s02",
-      "severity": "HIGH",
-      "description": "Story e09s02 is marked done but no verification evidence exists at specs/verifications/e09s02-verify.yaml",
-      "remediation": "Run verify-work for e09s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e09s03",
-      "severity": "HIGH",
-      "description": "Story e09s03 is marked done but no verification evidence exists at specs/verifications/e09s03-verify.yaml",
-      "remediation": "Run verify-work for e09s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e09s04",
-      "severity": "HIGH",
-      "description": "Story e09s04 is marked done but no verification evidence exists at specs/verifications/e09s04-verify.yaml",
-      "remediation": "Run verify-work for e09s04 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e09s05",
-      "severity": "HIGH",
-      "description": "Story e09s05 is marked done but no verification evidence exists at specs/verifications/e09s05-verify.yaml",
-      "remediation": "Run verify-work for e09s05 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e09s06",
-      "severity": "HIGH",
-      "description": "Story e09s06 is marked done but no verification evidence exists at specs/verifications/e09s06-verify.yaml",
-      "remediation": "Run verify-work for e09s06 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e10s01",
-      "severity": "HIGH",
-      "description": "Story e10s01 is marked done but no verification evidence exists at specs/verifications/e10s01-verify.yaml",
-      "remediation": "Run verify-work for e10s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e10s02",
-      "severity": "HIGH",
-      "description": "Story e10s02 is marked done but no verification evidence exists at specs/verifications/e10s02-verify.yaml",
-      "remediation": "Run verify-work for e10s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e11s01",
-      "severity": "HIGH",
-      "description": "Story e11s01 is marked done but no verification evidence exists at specs/verifications/e11s01-verify.yaml",
-      "remediation": "Run verify-work for e11s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e11s02",
-      "severity": "HIGH",
-      "description": "Story e11s02 is marked done but no verification evidence exists at specs/verifications/e11s02-verify.yaml",
-      "remediation": "Run verify-work for e11s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e11s03",
-      "severity": "HIGH",
-      "description": "Story e11s03 is marked done but no verification evidence exists at specs/verifications/e11s03-verify.yaml",
-      "remediation": "Run verify-work for e11s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e11s04",
-      "severity": "HIGH",
-      "description": "Story e11s04 is marked done but no verification evidence exists at specs/verifications/e11s04-verify.yaml",
-      "remediation": "Run verify-work for e11s04 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e11s05",
-      "severity": "HIGH",
-      "description": "Story e11s05 is marked done but no verification evidence exists at specs/verifications/e11s05-verify.yaml",
-      "remediation": "Run verify-work for e11s05 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e12s01",
-      "severity": "HIGH",
-      "description": "Story e12s01 is marked done but no verification evidence exists at specs/verifications/e12s01-verify.yaml",
-      "remediation": "Run verify-work for e12s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e12s02",
-      "severity": "HIGH",
-      "description": "Story e12s02 is marked done but no verification evidence exists at specs/verifications/e12s02-verify.yaml",
-      "remediation": "Run verify-work for e12s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e12s03",
-      "severity": "HIGH",
-      "description": "Story e12s03 is marked done but no verification evidence exists at specs/verifications/e12s03-verify.yaml",
-      "remediation": "Run verify-work for e12s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e12s04",
-      "severity": "HIGH",
-      "description": "Story e12s04 is marked done but no verification evidence exists at specs/verifications/e12s04-verify.yaml",
-      "remediation": "Run verify-work for e12s04 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e12s05",
-      "severity": "HIGH",
-      "description": "Story e12s05 is marked done but no verification evidence exists at specs/verifications/e12s05-verify.yaml",
-      "remediation": "Run verify-work for e12s05 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e12s06",
-      "severity": "HIGH",
-      "description": "Story e12s06 is marked done but no verification evidence exists at specs/verifications/e12s06-verify.yaml",
-      "remediation": "Run verify-work for e12s06 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e14s01",
-      "severity": "HIGH",
-      "description": "Story e14s01 is marked done but no verification evidence exists at specs/verifications/e14s01-verify.yaml",
-      "remediation": "Run verify-work for e14s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e14s02",
-      "severity": "HIGH",
-      "description": "Story e14s02 is marked done but no verification evidence exists at specs/verifications/e14s02-verify.yaml",
-      "remediation": "Run verify-work for e14s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e14s03",
-      "severity": "HIGH",
-      "description": "Story e14s03 is marked done but no verification evidence exists at specs/verifications/e14s03-verify.yaml",
-      "remediation": "Run verify-work for e14s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e16s01",
-      "severity": "HIGH",
-      "description": "Story e16s01 is marked done but no verification evidence exists at specs/verifications/e16s01-verify.yaml",
-      "remediation": "Run verify-work for e16s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e16s02",
-      "severity": "HIGH",
-      "description": "Story e16s02 is marked done but no verification evidence exists at specs/verifications/e16s02-verify.yaml",
-      "remediation": "Run verify-work for e16s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e17s01",
-      "severity": "HIGH",
-      "description": "Story e17s01 is marked done but no verification evidence exists at specs/verifications/e17s01-verify.yaml",
-      "remediation": "Run verify-work for e17s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e18s04",
-      "severity": "HIGH",
-      "description": "Story e18s04 is marked done but no verification evidence exists at specs/verifications/e18s04-verify.yaml",
-      "remediation": "Run verify-work for e18s04 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e18s05",
-      "severity": "HIGH",
-      "description": "Story e18s05 is marked done but no verification evidence exists at specs/verifications/e18s05-verify.yaml",
-      "remediation": "Run verify-work for e18s05 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e19s01",
-      "severity": "HIGH",
-      "description": "Story e19s01 is marked done but no verification evidence exists at specs/verifications/e19s01-verify.yaml",
-      "remediation": "Run verify-work for e19s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e20s03",
-      "severity": "HIGH",
-      "description": "Story e20s03 is marked done but no verification evidence exists at specs/verifications/e20s03-verify.yaml",
-      "remediation": "Run verify-work for e20s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e20s04",
-      "severity": "HIGH",
-      "description": "Story e20s04 is marked done but no verification evidence exists at specs/verifications/e20s04-verify.yaml",
-      "remediation": "Run verify-work for e20s04 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e20s05",
-      "severity": "HIGH",
-      "description": "Story e20s05 is marked done but no verification evidence exists at specs/verifications/e20s05-verify.yaml",
-      "remediation": "Run verify-work for e20s05 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e20s06",
-      "severity": "HIGH",
-      "description": "Story e20s06 is marked done but no verification evidence exists at specs/verifications/e20s06-verify.yaml",
-      "remediation": "Run verify-work for e20s06 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e21s01",
-      "severity": "HIGH",
-      "description": "Story e21s01 is marked done but no verification evidence exists at specs/verifications/e21s01-verify.yaml",
-      "remediation": "Run verify-work for e21s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e21s02",
-      "severity": "HIGH",
-      "description": "Story e21s02 is marked done but no verification evidence exists at specs/verifications/e21s02-verify.yaml",
-      "remediation": "Run verify-work for e21s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e21s03",
-      "severity": "HIGH",
-      "description": "Story e21s03 is marked done but no verification evidence exists at specs/verifications/e21s03-verify.yaml",
-      "remediation": "Run verify-work for e21s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e21s04",
-      "severity": "HIGH",
-      "description": "Story e21s04 is marked done but no verification evidence exists at specs/verifications/e21s04-verify.yaml",
-      "remediation": "Run verify-work for e21s04 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e22s01",
-      "severity": "HIGH",
-      "description": "Story e22s01 is marked done but no verification evidence exists at specs/verifications/e22s01-verify.yaml",
-      "remediation": "Run verify-work for e22s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e22s02",
-      "severity": "HIGH",
-      "description": "Story e22s02 is marked done but no verification evidence exists at specs/verifications/e22s02-verify.yaml",
-      "remediation": "Run verify-work for e22s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e23s01",
-      "severity": "HIGH",
-      "description": "Story e23s01 is marked done but no verification evidence exists at specs/verifications/e23s01-verify.yaml",
-      "remediation": "Run verify-work for e23s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e23s02",
-      "severity": "HIGH",
-      "description": "Story e23s02 is marked done but no verification evidence exists at specs/verifications/e23s02-verify.yaml",
-      "remediation": "Run verify-work for e23s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e23s03",
-      "severity": "HIGH",
-      "description": "Story e23s03 is marked done but no verification evidence exists at specs/verifications/e23s03-verify.yaml",
-      "remediation": "Run verify-work for e23s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e24s01",
-      "severity": "HIGH",
-      "description": "Story e24s01 is marked done but no verification evidence exists at specs/verifications/e24s01-verify.yaml",
-      "remediation": "Run verify-work for e24s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e24s02",
-      "severity": "HIGH",
-      "description": "Story e24s02 is marked done but no verification evidence exists at specs/verifications/e24s02-verify.yaml",
-      "remediation": "Run verify-work for e24s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e24s03",
-      "severity": "HIGH",
-      "description": "Story e24s03 is marked done but no verification evidence exists at specs/verifications/e24s03-verify.yaml",
-      "remediation": "Run verify-work for e24s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e25s02",
-      "severity": "HIGH",
-      "description": "Story e25s02 is marked done but no verification evidence exists at specs/verifications/e25s02-verify.yaml",
-      "remediation": "Run verify-work for e25s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e25s04",
-      "severity": "HIGH",
-      "description": "Story e25s04 is marked done but no verification evidence exists at specs/verifications/e25s04-verify.yaml",
-      "remediation": "Run verify-work for e25s04 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e25s05",
-      "severity": "HIGH",
-      "description": "Story e25s05 is marked done but no verification evidence exists at specs/verifications/e25s05-verify.yaml",
-      "remediation": "Run verify-work for e25s05 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e25s06",
-      "severity": "HIGH",
-      "description": "Story e25s06 is marked done but no verification evidence exists at specs/verifications/e25s06-verify.yaml",
-      "remediation": "Run verify-work for e25s06 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e26s01",
-      "severity": "HIGH",
-      "description": "Story e26s01 is marked done but no verification evidence exists at specs/verifications/e26s01-verify.yaml",
-      "remediation": "Run verify-work for e26s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e26s02",
-      "severity": "HIGH",
-      "description": "Story e26s02 is marked done but no verification evidence exists at specs/verifications/e26s02-verify.yaml",
-      "remediation": "Run verify-work for e26s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e26s03",
-      "severity": "HIGH",
-      "description": "Story e26s03 is marked done but no verification evidence exists at specs/verifications/e26s03-verify.yaml",
-      "remediation": "Run verify-work for e26s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e26s04",
-      "severity": "HIGH",
-      "description": "Story e26s04 is marked done but no verification evidence exists at specs/verifications/e26s04-verify.yaml",
-      "remediation": "Run verify-work for e26s04 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e26s05",
-      "severity": "HIGH",
-      "description": "Story e26s05 is marked done but no verification evidence exists at specs/verifications/e26s05-verify.yaml",
-      "remediation": "Run verify-work for e26s05 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e26s06",
-      "severity": "HIGH",
-      "description": "Story e26s06 is marked done but no verification evidence exists at specs/verifications/e26s06-verify.yaml",
-      "remediation": "Run verify-work for e26s06 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e26s07",
-      "severity": "HIGH",
-      "description": "Story e26s07 is marked done but no verification evidence exists at specs/verifications/e26s07-verify.yaml",
-      "remediation": "Run verify-work for e26s07 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e27s01",
-      "severity": "HIGH",
-      "description": "Story e27s01 is marked done but no verification evidence exists at specs/verifications/e27s01-verify.yaml",
-      "remediation": "Run verify-work for e27s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e28s01",
-      "severity": "HIGH",
-      "description": "Story e28s01 is marked done but no verification evidence exists at specs/verifications/e28s01-verify.yaml",
-      "remediation": "Run verify-work for e28s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e28s02",
-      "severity": "HIGH",
-      "description": "Story e28s02 is marked done but no verification evidence exists at specs/verifications/e28s02-verify.yaml",
-      "remediation": "Run verify-work for e28s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e28s03",
-      "severity": "HIGH",
-      "description": "Story e28s03 is marked done but no verification evidence exists at specs/verifications/e28s03-verify.yaml",
-      "remediation": "Run verify-work for e28s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e28s04",
-      "severity": "HIGH",
-      "description": "Story e28s04 is marked done but no verification evidence exists at specs/verifications/e28s04-verify.yaml",
-      "remediation": "Run verify-work for e28s04 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e29s01",
-      "severity": "HIGH",
-      "description": "Story e29s01 is marked done but no verification evidence exists at specs/verifications/e29s01-verify.yaml",
-      "remediation": "Run verify-work for e29s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e29s02",
-      "severity": "HIGH",
-      "description": "Story e29s02 is marked done but no verification evidence exists at specs/verifications/e29s02-verify.yaml",
-      "remediation": "Run verify-work for e29s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e29s03",
-      "severity": "HIGH",
-      "description": "Story e29s03 is marked done but no verification evidence exists at specs/verifications/e29s03-verify.yaml",
-      "remediation": "Run verify-work for e29s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e30s01",
-      "severity": "HIGH",
-      "description": "Story e30s01 is marked done but no verification evidence exists at specs/verifications/e30s01-verify.yaml",
-      "remediation": "Run verify-work for e30s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e30s02",
-      "severity": "HIGH",
-      "description": "Story e30s02 is marked done but no verification evidence exists at specs/verifications/e30s02-verify.yaml",
-      "remediation": "Run verify-work for e30s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e30s03",
-      "severity": "HIGH",
-      "description": "Story e30s03 is marked done but no verification evidence exists at specs/verifications/e30s03-verify.yaml",
-      "remediation": "Run verify-work for e30s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e30s04",
-      "severity": "HIGH",
-      "description": "Story e30s04 is marked done but no verification evidence exists at specs/verifications/e30s04-verify.yaml",
-      "remediation": "Run verify-work for e30s04 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e31s01",
-      "severity": "HIGH",
-      "description": "Story e31s01 is marked done but no verification evidence exists at specs/verifications/e31s01-verify.yaml",
-      "remediation": "Run verify-work for e31s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e31s02",
-      "severity": "HIGH",
-      "description": "Story e31s02 is marked done but no verification evidence exists at specs/verifications/e31s02-verify.yaml",
-      "remediation": "Run verify-work for e31s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e31s03",
-      "severity": "HIGH",
-      "description": "Story e31s03 is marked done but no verification evidence exists at specs/verifications/e31s03-verify.yaml",
-      "remediation": "Run verify-work for e31s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e31s04",
-      "severity": "HIGH",
-      "description": "Story e31s04 is marked done but no verification evidence exists at specs/verifications/e31s04-verify.yaml",
-      "remediation": "Run verify-work for e31s04 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e31s05",
-      "severity": "HIGH",
-      "description": "Story e31s05 is marked done but no verification evidence exists at specs/verifications/e31s05-verify.yaml",
-      "remediation": "Run verify-work for e31s05 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e31s06",
-      "severity": "HIGH",
-      "description": "Story e31s06 is marked done but no verification evidence exists at specs/verifications/e31s06-verify.yaml",
-      "remediation": "Run verify-work for e31s06 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e31s07",
-      "severity": "HIGH",
-      "description": "Story e31s07 is marked done but no verification evidence exists at specs/verifications/e31s07-verify.yaml",
-      "remediation": "Run verify-work for e31s07 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e32s01",
-      "severity": "HIGH",
-      "description": "Story e32s01 is marked done but no verification evidence exists at specs/verifications/e32s01-verify.yaml",
-      "remediation": "Run verify-work for e32s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e32s02",
-      "severity": "HIGH",
-      "description": "Story e32s02 is marked done but no verification evidence exists at specs/verifications/e32s02-verify.yaml",
-      "remediation": "Run verify-work for e32s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e32s03",
-      "severity": "HIGH",
-      "description": "Story e32s03 is marked done but no verification evidence exists at specs/verifications/e32s03-verify.yaml",
-      "remediation": "Run verify-work for e32s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e32s04",
-      "severity": "HIGH",
-      "description": "Story e32s04 is marked done but no verification evidence exists at specs/verifications/e32s04-verify.yaml",
-      "remediation": "Run verify-work for e32s04 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e32s05",
-      "severity": "HIGH",
-      "description": "Story e32s05 is marked done but no verification evidence exists at specs/verifications/e32s05-verify.yaml",
-      "remediation": "Run verify-work for e32s05 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e32s06",
-      "severity": "HIGH",
-      "description": "Story e32s06 is marked done but no verification evidence exists at specs/verifications/e32s06-verify.yaml",
-      "remediation": "Run verify-work for e32s06 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e32s07",
-      "severity": "HIGH",
-      "description": "Story e32s07 is marked done but no verification evidence exists at specs/verifications/e32s07-verify.yaml",
-      "remediation": "Run verify-work for e32s07 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e33s01",
-      "severity": "HIGH",
-      "description": "Story e33s01 is marked done but no verification evidence exists at specs/verifications/e33s01-verify.yaml",
-      "remediation": "Run verify-work for e33s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e33s02",
-      "severity": "HIGH",
-      "description": "Story e33s02 is marked done but no verification evidence exists at specs/verifications/e33s02-verify.yaml",
-      "remediation": "Run verify-work for e33s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e33s03",
-      "severity": "HIGH",
-      "description": "Story e33s03 is marked done but no verification evidence exists at specs/verifications/e33s03-verify.yaml",
-      "remediation": "Run verify-work for e33s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e33s04",
-      "severity": "HIGH",
-      "description": "Story e33s04 is marked done but no verification evidence exists at specs/verifications/e33s04-verify.yaml",
-      "remediation": "Run verify-work for e33s04 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e33s05",
-      "severity": "HIGH",
-      "description": "Story e33s05 is marked done but no verification evidence exists at specs/verifications/e33s05-verify.yaml",
-      "remediation": "Run verify-work for e33s05 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e34s01",
-      "severity": "HIGH",
-      "description": "Story e34s01 is marked done but no verification evidence exists at specs/verifications/e34s01-verify.yaml",
-      "remediation": "Run verify-work for e34s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e34s02",
-      "severity": "HIGH",
-      "description": "Story e34s02 is marked done but no verification evidence exists at specs/verifications/e34s02-verify.yaml",
-      "remediation": "Run verify-work for e34s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e34s03",
-      "severity": "HIGH",
-      "description": "Story e34s03 is marked done but no verification evidence exists at specs/verifications/e34s03-verify.yaml",
-      "remediation": "Run verify-work for e34s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e34s04",
-      "severity": "HIGH",
-      "description": "Story e34s04 is marked done but no verification evidence exists at specs/verifications/e34s04-verify.yaml",
-      "remediation": "Run verify-work for e34s04 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e35s01",
-      "severity": "HIGH",
-      "description": "Story e35s01 is marked done but no verification evidence exists at specs/verifications/e35s01-verify.yaml",
-      "remediation": "Run verify-work for e35s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e35s02",
-      "severity": "HIGH",
-      "description": "Story e35s02 is marked done but no verification evidence exists at specs/verifications/e35s02-verify.yaml",
-      "remediation": "Run verify-work for e35s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e35s03",
-      "severity": "HIGH",
-      "description": "Story e35s03 is marked done but no verification evidence exists at specs/verifications/e35s03-verify.yaml",
-      "remediation": "Run verify-work for e35s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e35s04",
-      "severity": "HIGH",
-      "description": "Story e35s04 is marked done but no verification evidence exists at specs/verifications/e35s04-verify.yaml",
-      "remediation": "Run verify-work for e35s04 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e35s05",
-      "severity": "HIGH",
-      "description": "Story e35s05 is marked done but no verification evidence exists at specs/verifications/e35s05-verify.yaml",
-      "remediation": "Run verify-work for e35s05 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e35s06",
-      "severity": "HIGH",
-      "description": "Story e35s06 is marked done but no verification evidence exists at specs/verifications/e35s06-verify.yaml",
-      "remediation": "Run verify-work for e35s06 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e35s07",
-      "severity": "HIGH",
-      "description": "Story e35s07 is marked done but no verification evidence exists at specs/verifications/e35s07-verify.yaml",
-      "remediation": "Run verify-work for e35s07 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e35s08",
-      "severity": "HIGH",
-      "description": "Story e35s08 is marked done but no verification evidence exists at specs/verifications/e35s08-verify.yaml",
-      "remediation": "Run verify-work for e35s08 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e35s09",
-      "severity": "HIGH",
-      "description": "Story e35s09 is marked done but no verification evidence exists at specs/verifications/e35s09-verify.yaml",
-      "remediation": "Run verify-work for e35s09 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e35s10",
-      "severity": "HIGH",
-      "description": "Story e35s10 is marked done but no verification evidence exists at specs/verifications/e35s10-verify.yaml",
-      "remediation": "Run verify-work for e35s10 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e36s01",
-      "severity": "HIGH",
-      "description": "Story e36s01 is marked done but no verification evidence exists at specs/verifications/e36s01-verify.yaml",
-      "remediation": "Run verify-work for e36s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e36s02",
-      "severity": "HIGH",
-      "description": "Story e36s02 is marked done but no verification evidence exists at specs/verifications/e36s02-verify.yaml",
-      "remediation": "Run verify-work for e36s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e36s03",
-      "severity": "HIGH",
-      "description": "Story e36s03 is marked done but no verification evidence exists at specs/verifications/e36s03-verify.yaml",
-      "remediation": "Run verify-work for e36s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e36s04",
-      "severity": "HIGH",
-      "description": "Story e36s04 is marked done but no verification evidence exists at specs/verifications/e36s04-verify.yaml",
-      "remediation": "Run verify-work for e36s04 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e36s05",
-      "severity": "HIGH",
-      "description": "Story e36s05 is marked done but no verification evidence exists at specs/verifications/e36s05-verify.yaml",
-      "remediation": "Run verify-work for e36s05 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e37s01",
-      "severity": "HIGH",
-      "description": "Story e37s01 is marked done but no verification evidence exists at specs/verifications/e37s01-verify.yaml",
-      "remediation": "Run verify-work for e37s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e37s02",
-      "severity": "HIGH",
-      "description": "Story e37s02 is marked done but no verification evidence exists at specs/verifications/e37s02-verify.yaml",
-      "remediation": "Run verify-work for e37s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e37s03",
-      "severity": "HIGH",
-      "description": "Story e37s03 is marked done but no verification evidence exists at specs/verifications/e37s03-verify.yaml",
-      "remediation": "Run verify-work for e37s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e37s04",
-      "severity": "HIGH",
-      "description": "Story e37s04 is marked done but no verification evidence exists at specs/verifications/e37s04-verify.yaml",
-      "remediation": "Run verify-work for e37s04 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e37s05",
-      "severity": "HIGH",
-      "description": "Story e37s05 is marked done but no verification evidence exists at specs/verifications/e37s05-verify.yaml",
-      "remediation": "Run verify-work for e37s05 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e37s06",
-      "severity": "HIGH",
-      "description": "Story e37s06 is marked done but no verification evidence exists at specs/verifications/e37s06-verify.yaml",
-      "remediation": "Run verify-work for e37s06 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e37s07",
-      "severity": "HIGH",
-      "description": "Story e37s07 is marked done but no verification evidence exists at specs/verifications/e37s07-verify.yaml",
-      "remediation": "Run verify-work for e37s07 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e37s08",
-      "severity": "HIGH",
-      "description": "Story e37s08 is marked done but no verification evidence exists at specs/verifications/e37s08-verify.yaml",
-      "remediation": "Run verify-work for e37s08 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e37s09",
-      "severity": "HIGH",
-      "description": "Story e37s09 is marked done but no verification evidence exists at specs/verifications/e37s09-verify.yaml",
-      "remediation": "Run verify-work for e37s09 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e37s10",
-      "severity": "HIGH",
-      "description": "Story e37s10 is marked done but no verification evidence exists at specs/verifications/e37s10-verify.yaml",
-      "remediation": "Run verify-work for e37s10 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e37s11",
-      "severity": "HIGH",
-      "description": "Story e37s11 is marked done but no verification evidence exists at specs/verifications/e37s11-verify.yaml",
-      "remediation": "Run verify-work for e37s11 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e37s12",
-      "severity": "HIGH",
-      "description": "Story e37s12 is marked done but no verification evidence exists at specs/verifications/e37s12-verify.yaml",
-      "remediation": "Run verify-work for e37s12 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e37s13",
-      "severity": "HIGH",
-      "description": "Story e37s13 is marked done but no verification evidence exists at specs/verifications/e37s13-verify.yaml",
-      "remediation": "Run verify-work for e37s13 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e37s14",
-      "severity": "HIGH",
-      "description": "Story e37s14 is marked done but no verification evidence exists at specs/verifications/e37s14-verify.yaml",
-      "remediation": "Run verify-work for e37s14 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e37s15",
-      "severity": "HIGH",
-      "description": "Story e37s15 is marked done but no verification evidence exists at specs/verifications/e37s15-verify.yaml",
-      "remediation": "Run verify-work for e37s15 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e37s16",
-      "severity": "HIGH",
-      "description": "Story e37s16 is marked done but no verification evidence exists at specs/verifications/e37s16-verify.yaml",
-      "remediation": "Run verify-work for e37s16 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e38s01",
-      "severity": "HIGH",
-      "description": "Story e38s01 is marked done but no verification evidence exists at specs/verifications/e38s01-verify.yaml",
-      "remediation": "Run verify-work for e38s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e38s02",
-      "severity": "HIGH",
-      "description": "Story e38s02 is marked done but no verification evidence exists at specs/verifications/e38s02-verify.yaml",
-      "remediation": "Run verify-work for e38s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e38s03",
-      "severity": "HIGH",
-      "description": "Story e38s03 is marked done but no verification evidence exists at specs/verifications/e38s03-verify.yaml",
-      "remediation": "Run verify-work for e38s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e38s04",
-      "severity": "HIGH",
-      "description": "Story e38s04 is marked done but no verification evidence exists at specs/verifications/e38s04-verify.yaml",
-      "remediation": "Run verify-work for e38s04 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e38s05",
-      "severity": "HIGH",
-      "description": "Story e38s05 is marked done but no verification evidence exists at specs/verifications/e38s05-verify.yaml",
-      "remediation": "Run verify-work for e38s05 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e38s06",
-      "severity": "HIGH",
-      "description": "Story e38s06 is marked done but no verification evidence exists at specs/verifications/e38s06-verify.yaml",
-      "remediation": "Run verify-work for e38s06 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e38s07",
-      "severity": "HIGH",
-      "description": "Story e38s07 is marked done but no verification evidence exists at specs/verifications/e38s07-verify.yaml",
-      "remediation": "Run verify-work for e38s07 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e38s08",
-      "severity": "HIGH",
-      "description": "Story e38s08 is marked done but no verification evidence exists at specs/verifications/e38s08-verify.yaml",
-      "remediation": "Run verify-work for e38s08 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e38s09",
-      "severity": "HIGH",
-      "description": "Story e38s09 is marked done but no verification evidence exists at specs/verifications/e38s09-verify.yaml",
-      "remediation": "Run verify-work for e38s09 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e39s01",
-      "severity": "HIGH",
-      "description": "Story e39s01 is marked done but no verification evidence exists at specs/verifications/e39s01-verify.yaml",
-      "remediation": "Run verify-work for e39s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e39s02",
-      "severity": "HIGH",
-      "description": "Story e39s02 is marked done but no verification evidence exists at specs/verifications/e39s02-verify.yaml",
-      "remediation": "Run verify-work for e39s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e39s03",
-      "severity": "HIGH",
-      "description": "Story e39s03 is marked done but no verification evidence exists at specs/verifications/e39s03-verify.yaml",
-      "remediation": "Run verify-work for e39s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e39s04",
-      "severity": "HIGH",
-      "description": "Story e39s04 is marked done but no verification evidence exists at specs/verifications/e39s04-verify.yaml",
-      "remediation": "Run verify-work for e39s04 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e39s05",
-      "severity": "HIGH",
-      "description": "Story e39s05 is marked done but no verification evidence exists at specs/verifications/e39s05-verify.yaml",
-      "remediation": "Run verify-work for e39s05 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e39s06",
-      "severity": "HIGH",
-      "description": "Story e39s06 is marked done but no verification evidence exists at specs/verifications/e39s06-verify.yaml",
-      "remediation": "Run verify-work for e39s06 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e39s07",
-      "severity": "HIGH",
-      "description": "Story e39s07 is marked done but no verification evidence exists at specs/verifications/e39s07-verify.yaml",
-      "remediation": "Run verify-work for e39s07 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e39s08",
-      "severity": "HIGH",
-      "description": "Story e39s08 is marked done but no verification evidence exists at specs/verifications/e39s08-verify.yaml",
-      "remediation": "Run verify-work for e39s08 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e39s09",
-      "severity": "HIGH",
-      "description": "Story e39s09 is marked done but no verification evidence exists at specs/verifications/e39s09-verify.yaml",
-      "remediation": "Run verify-work for e39s09 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e39s10",
-      "severity": "HIGH",
-      "description": "Story e39s10 is marked done but no verification evidence exists at specs/verifications/e39s10-verify.yaml",
-      "remediation": "Run verify-work for e39s10 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e40s01",
-      "severity": "HIGH",
-      "description": "Story e40s01 is marked done but no verification evidence exists at specs/verifications/e40s01-verify.yaml",
-      "remediation": "Run verify-work for e40s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e40s02",
-      "severity": "HIGH",
-      "description": "Story e40s02 is marked done but no verification evidence exists at specs/verifications/e40s02-verify.yaml",
-      "remediation": "Run verify-work for e40s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e40s03",
-      "severity": "HIGH",
-      "description": "Story e40s03 is marked done but no verification evidence exists at specs/verifications/e40s03-verify.yaml",
-      "remediation": "Run verify-work for e40s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e40s04",
-      "severity": "HIGH",
-      "description": "Story e40s04 is marked done but no verification evidence exists at specs/verifications/e40s04-verify.yaml",
-      "remediation": "Run verify-work for e40s04 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e40s05",
-      "severity": "HIGH",
-      "description": "Story e40s05 is marked done but no verification evidence exists at specs/verifications/e40s05-verify.yaml",
-      "remediation": "Run verify-work for e40s05 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e40s06",
-      "severity": "HIGH",
-      "description": "Story e40s06 is marked done but no verification evidence exists at specs/verifications/e40s06-verify.yaml",
-      "remediation": "Run verify-work for e40s06 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e40s07",
-      "severity": "HIGH",
-      "description": "Story e40s07 is marked done but no verification evidence exists at specs/verifications/e40s07-verify.yaml",
-      "remediation": "Run verify-work for e40s07 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e40s08",
-      "severity": "HIGH",
-      "description": "Story e40s08 is marked done but no verification evidence exists at specs/verifications/e40s08-verify.yaml",
-      "remediation": "Run verify-work for e40s08 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e41s01",
-      "severity": "HIGH",
-      "description": "Story e41s01 is marked done but no verification evidence exists at specs/verifications/e41s01-verify.yaml",
-      "remediation": "Run verify-work for e41s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e41s02",
-      "severity": "HIGH",
-      "description": "Story e41s02 is marked done but no verification evidence exists at specs/verifications/e41s02-verify.yaml",
-      "remediation": "Run verify-work for e41s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e41s03",
-      "severity": "HIGH",
-      "description": "Story e41s03 is marked done but no verification evidence exists at specs/verifications/e41s03-verify.yaml",
-      "remediation": "Run verify-work for e41s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e41s04",
-      "severity": "HIGH",
-      "description": "Story e41s04 is marked done but no verification evidence exists at specs/verifications/e41s04-verify.yaml",
-      "remediation": "Run verify-work for e41s04 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e41s05",
-      "severity": "HIGH",
-      "description": "Story e41s05 is marked done but no verification evidence exists at specs/verifications/e41s05-verify.yaml",
-      "remediation": "Run verify-work for e41s05 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e42s01",
-      "severity": "HIGH",
-      "description": "Story e42s01 is marked done but no verification evidence exists at specs/verifications/e42s01-verify.yaml",
-      "remediation": "Run verify-work for e42s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e42s02",
-      "severity": "HIGH",
-      "description": "Story e42s02 is marked done but no verification evidence exists at specs/verifications/e42s02-verify.yaml",
-      "remediation": "Run verify-work for e42s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e42s03",
-      "severity": "HIGH",
-      "description": "Story e42s03 is marked done but no verification evidence exists at specs/verifications/e42s03-verify.yaml",
-      "remediation": "Run verify-work for e42s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e42s04",
-      "severity": "HIGH",
-      "description": "Story e42s04 is marked done but no verification evidence exists at specs/verifications/e42s04-verify.yaml",
-      "remediation": "Run verify-work for e42s04 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e43s01",
-      "severity": "HIGH",
-      "description": "Story e43s01 is marked done but no verification evidence exists at specs/verifications/e43s01-verify.yaml",
-      "remediation": "Run verify-work for e43s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e43s02",
-      "severity": "HIGH",
-      "description": "Story e43s02 is marked done but no verification evidence exists at specs/verifications/e43s02-verify.yaml",
-      "remediation": "Run verify-work for e43s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e43s03",
-      "severity": "HIGH",
-      "description": "Story e43s03 is marked done but no verification evidence exists at specs/verifications/e43s03-verify.yaml",
-      "remediation": "Run verify-work for e43s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e43s04",
-      "severity": "HIGH",
-      "description": "Story e43s04 is marked done but no verification evidence exists at specs/verifications/e43s04-verify.yaml",
-      "remediation": "Run verify-work for e43s04 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e43s05",
-      "severity": "HIGH",
-      "description": "Story e43s05 is marked done but no verification evidence exists at specs/verifications/e43s05-verify.yaml",
-      "remediation": "Run verify-work for e43s05 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e44s01",
-      "severity": "HIGH",
-      "description": "Story e44s01 is marked done but no verification evidence exists at specs/verifications/e44s01-verify.yaml",
-      "remediation": "Run verify-work for e44s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e44s02",
-      "severity": "HIGH",
-      "description": "Story e44s02 is marked done but no verification evidence exists at specs/verifications/e44s02-verify.yaml",
-      "remediation": "Run verify-work for e44s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e44s03",
-      "severity": "HIGH",
-      "description": "Story e44s03 is marked done but no verification evidence exists at specs/verifications/e44s03-verify.yaml",
-      "remediation": "Run verify-work for e44s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e44s04",
-      "severity": "HIGH",
-      "description": "Story e44s04 is marked done but no verification evidence exists at specs/verifications/e44s04-verify.yaml",
-      "remediation": "Run verify-work for e44s04 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e44s05",
-      "severity": "HIGH",
-      "description": "Story e44s05 is marked done but no verification evidence exists at specs/verifications/e44s05-verify.yaml",
-      "remediation": "Run verify-work for e44s05 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e44s06",
-      "severity": "HIGH",
-      "description": "Story e44s06 is marked done but no verification evidence exists at specs/verifications/e44s06-verify.yaml",
-      "remediation": "Run verify-work for e44s06 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e45s01",
-      "severity": "HIGH",
-      "description": "Story e45s01 is marked done but no verification evidence exists at specs/verifications/e45s01-verify.yaml",
-      "remediation": "Run verify-work for e45s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e45s02",
-      "severity": "HIGH",
-      "description": "Story e45s02 is marked done but no verification evidence exists at specs/verifications/e45s02-verify.yaml",
-      "remediation": "Run verify-work for e45s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e45s03",
-      "severity": "HIGH",
-      "description": "Story e45s03 is marked done but no verification evidence exists at specs/verifications/e45s03-verify.yaml",
-      "remediation": "Run verify-work for e45s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e45s04",
-      "severity": "HIGH",
-      "description": "Story e45s04 is marked done but no verification evidence exists at specs/verifications/e45s04-verify.yaml",
-      "remediation": "Run verify-work for e45s04 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e45s05",
-      "severity": "HIGH",
-      "description": "Story e45s05 is marked done but no verification evidence exists at specs/verifications/e45s05-verify.yaml",
-      "remediation": "Run verify-work for e45s05 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e45s06",
-      "severity": "HIGH",
-      "description": "Story e45s06 is marked done but no verification evidence exists at specs/verifications/e45s06-verify.yaml",
-      "remediation": "Run verify-work for e45s06 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e45s07",
-      "severity": "HIGH",
-      "description": "Story e45s07 is marked done but no verification evidence exists at specs/verifications/e45s07-verify.yaml",
-      "remediation": "Run verify-work for e45s07 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e45s08",
-      "severity": "HIGH",
-      "description": "Story e45s08 is marked done but no verification evidence exists at specs/verifications/e45s08-verify.yaml",
-      "remediation": "Run verify-work for e45s08 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e45s09",
-      "severity": "HIGH",
-      "description": "Story e45s09 is marked done but no verification evidence exists at specs/verifications/e45s09-verify.yaml",
-      "remediation": "Run verify-work for e45s09 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e45s10",
-      "severity": "HIGH",
-      "description": "Story e45s10 is marked done but no verification evidence exists at specs/verifications/e45s10-verify.yaml",
-      "remediation": "Run verify-work for e45s10 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e45s11",
-      "severity": "HIGH",
-      "description": "Story e45s11 is marked done but no verification evidence exists at specs/verifications/e45s11-verify.yaml",
-      "remediation": "Run verify-work for e45s11 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e45s12",
-      "severity": "HIGH",
-      "description": "Story e45s12 is marked done but no verification evidence exists at specs/verifications/e45s12-verify.yaml",
-      "remediation": "Run verify-work for e45s12 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e45s13",
-      "severity": "HIGH",
-      "description": "Story e45s13 is marked done but no verification evidence exists at specs/verifications/e45s13-verify.yaml",
-      "remediation": "Run verify-work for e45s13 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e45s14",
-      "severity": "HIGH",
-      "description": "Story e45s14 is marked done but no verification evidence exists at specs/verifications/e45s14-verify.yaml",
-      "remediation": "Run verify-work for e45s14 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e45s15",
-      "severity": "HIGH",
-      "description": "Story e45s15 is marked done but no verification evidence exists at specs/verifications/e45s15-verify.yaml",
-      "remediation": "Run verify-work for e45s15 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e45s16",
-      "severity": "HIGH",
-      "description": "Story e45s16 is marked done but no verification evidence exists at specs/verifications/e45s16-verify.yaml",
-      "remediation": "Run verify-work for e45s16 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e45s17",
-      "severity": "HIGH",
-      "description": "Story e45s17 is marked done but no verification evidence exists at specs/verifications/e45s17-verify.yaml",
-      "remediation": "Run verify-work for e45s17 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e45s18",
-      "severity": "HIGH",
-      "description": "Story e45s18 is marked done but no verification evidence exists at specs/verifications/e45s18-verify.yaml",
-      "remediation": "Run verify-work for e45s18 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e45s19",
-      "severity": "HIGH",
-      "description": "Story e45s19 is marked done but no verification evidence exists at specs/verifications/e45s19-verify.yaml",
-      "remediation": "Run verify-work for e45s19 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e45s20",
-      "severity": "HIGH",
-      "description": "Story e45s20 is marked done but no verification evidence exists at specs/verifications/e45s20-verify.yaml",
-      "remediation": "Run verify-work for e45s20 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e45s21",
-      "severity": "HIGH",
-      "description": "Story e45s21 is marked done but no verification evidence exists at specs/verifications/e45s21-verify.yaml",
-      "remediation": "Run verify-work for e45s21 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e45s22",
-      "severity": "HIGH",
-      "description": "Story e45s22 is marked done but no verification evidence exists at specs/verifications/e45s22-verify.yaml",
-      "remediation": "Run verify-work for e45s22 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e45s23",
-      "severity": "HIGH",
-      "description": "Story e45s23 is marked done but no verification evidence exists at specs/verifications/e45s23-verify.yaml",
-      "remediation": "Run verify-work for e45s23 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e45s24",
-      "severity": "HIGH",
-      "description": "Story e45s24 is marked done but no verification evidence exists at specs/verifications/e45s24-verify.yaml",
-      "remediation": "Run verify-work for e45s24 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e45s25",
-      "severity": "HIGH",
-      "description": "Story e45s25 is marked done but no verification evidence exists at specs/verifications/e45s25-verify.yaml",
-      "remediation": "Run verify-work for e45s25 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e45s26",
-      "severity": "HIGH",
-      "description": "Story e45s26 is marked done but no verification evidence exists at specs/verifications/e45s26-verify.yaml",
-      "remediation": "Run verify-work for e45s26 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e45s27",
-      "severity": "HIGH",
-      "description": "Story e45s27 is marked done but no verification evidence exists at specs/verifications/e45s27-verify.yaml",
-      "remediation": "Run verify-work for e45s27 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e45s28",
-      "severity": "HIGH",
-      "description": "Story e45s28 is marked done but no verification evidence exists at specs/verifications/e45s28-verify.yaml",
-      "remediation": "Run verify-work for e45s28 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e45s29",
-      "severity": "HIGH",
-      "description": "Story e45s29 is marked done but no verification evidence exists at specs/verifications/e45s29-verify.yaml",
-      "remediation": "Run verify-work for e45s29 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e45s30",
-      "severity": "HIGH",
-      "description": "Story e45s30 is marked done but no verification evidence exists at specs/verifications/e45s30-verify.yaml",
-      "remediation": "Run verify-work for e45s30 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e45s31",
-      "severity": "HIGH",
-      "description": "Story e45s31 is marked done but no verification evidence exists at specs/verifications/e45s31-verify.yaml",
-      "remediation": "Run verify-work for e45s31 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e45s32",
-      "severity": "HIGH",
-      "description": "Story e45s32 is marked done but no verification evidence exists at specs/verifications/e45s32-verify.yaml",
-      "remediation": "Run verify-work for e45s32 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e45s33",
-      "severity": "HIGH",
-      "description": "Story e45s33 is marked done but no verification evidence exists at specs/verifications/e45s33-verify.yaml",
-      "remediation": "Run verify-work for e45s33 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e45s34",
-      "severity": "HIGH",
-      "description": "Story e45s34 is marked done but no verification evidence exists at specs/verifications/e45s34-verify.yaml",
-      "remediation": "Run verify-work for e45s34 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e45s35",
-      "severity": "HIGH",
-      "description": "Story e45s35 is marked done but no verification evidence exists at specs/verifications/e45s35-verify.yaml",
-      "remediation": "Run verify-work for e45s35 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e45s36",
-      "severity": "HIGH",
-      "description": "Story e45s36 is marked done but no verification evidence exists at specs/verifications/e45s36-verify.yaml",
-      "remediation": "Run verify-work for e45s36 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e45s37",
-      "severity": "HIGH",
-      "description": "Story e45s37 is marked done but no verification evidence exists at specs/verifications/e45s37-verify.yaml",
-      "remediation": "Run verify-work for e45s37 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e45s38",
-      "severity": "HIGH",
-      "description": "Story e45s38 is marked done but no verification evidence exists at specs/verifications/e45s38-verify.yaml",
-      "remediation": "Run verify-work for e45s38 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e45s39",
-      "severity": "HIGH",
-      "description": "Story e45s39 is marked done but no verification evidence exists at specs/verifications/e45s39-verify.yaml",
-      "remediation": "Run verify-work for e45s39 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e45s40",
-      "severity": "HIGH",
-      "description": "Story e45s40 is marked done but no verification evidence exists at specs/verifications/e45s40-verify.yaml",
-      "remediation": "Run verify-work for e45s40 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e45s41",
-      "severity": "HIGH",
-      "description": "Story e45s41 is marked done but no verification evidence exists at specs/verifications/e45s41-verify.yaml",
-      "remediation": "Run verify-work for e45s41 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e46s01",
-      "severity": "HIGH",
-      "description": "Story e46s01 is marked done but no verification evidence exists at specs/verifications/e46s01-verify.yaml",
-      "remediation": "Run verify-work for e46s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e46s02",
-      "severity": "HIGH",
-      "description": "Story e46s02 is marked done but no verification evidence exists at specs/verifications/e46s02-verify.yaml",
-      "remediation": "Run verify-work for e46s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e46s03",
-      "severity": "HIGH",
-      "description": "Story e46s03 is marked done but no verification evidence exists at specs/verifications/e46s03-verify.yaml",
-      "remediation": "Run verify-work for e46s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e46s04",
-      "severity": "HIGH",
-      "description": "Story e46s04 is marked done but no verification evidence exists at specs/verifications/e46s04-verify.yaml",
-      "remediation": "Run verify-work for e46s04 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e47s01",
-      "severity": "HIGH",
-      "description": "Story e47s01 is marked done but no verification evidence exists at specs/verifications/e47s01-verify.yaml",
-      "remediation": "Run verify-work for e47s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e47s02",
-      "severity": "HIGH",
-      "description": "Story e47s02 is marked done but no verification evidence exists at specs/verifications/e47s02-verify.yaml",
-      "remediation": "Run verify-work for e47s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e47s03",
-      "severity": "HIGH",
-      "description": "Story e47s03 is marked done but no verification evidence exists at specs/verifications/e47s03-verify.yaml",
-      "remediation": "Run verify-work for e47s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e47s04",
-      "severity": "HIGH",
-      "description": "Story e47s04 is marked done but no verification evidence exists at specs/verifications/e47s04-verify.yaml",
-      "remediation": "Run verify-work for e47s04 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e48s01",
-      "severity": "HIGH",
-      "description": "Story e48s01 is marked done but no verification evidence exists at specs/verifications/e48s01-verify.yaml",
-      "remediation": "Run verify-work for e48s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e48s02",
-      "severity": "HIGH",
-      "description": "Story e48s02 is marked done but no verification evidence exists at specs/verifications/e48s02-verify.yaml",
-      "remediation": "Run verify-work for e48s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e48s03",
-      "severity": "HIGH",
-      "description": "Story e48s03 is marked done but no verification evidence exists at specs/verifications/e48s03-verify.yaml",
-      "remediation": "Run verify-work for e48s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e48s04",
-      "severity": "HIGH",
-      "description": "Story e48s04 is marked done but no verification evidence exists at specs/verifications/e48s04-verify.yaml",
-      "remediation": "Run verify-work for e48s04 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e48s05",
-      "severity": "HIGH",
-      "description": "Story e48s05 is marked done but no verification evidence exists at specs/verifications/e48s05-verify.yaml",
-      "remediation": "Run verify-work for e48s05 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e48s06",
-      "severity": "HIGH",
-      "description": "Story e48s06 is marked done but no verification evidence exists at specs/verifications/e48s06-verify.yaml",
-      "remediation": "Run verify-work for e48s06 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e48s07",
-      "severity": "HIGH",
-      "description": "Story e48s07 is marked done but no verification evidence exists at specs/verifications/e48s07-verify.yaml",
-      "remediation": "Run verify-work for e48s07 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e48s08",
-      "severity": "HIGH",
-      "description": "Story e48s08 is marked done but no verification evidence exists at specs/verifications/e48s08-verify.yaml",
-      "remediation": "Run verify-work for e48s08 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e48s09",
-      "severity": "HIGH",
-      "description": "Story e48s09 is marked done but no verification evidence exists at specs/verifications/e48s09-verify.yaml",
-      "remediation": "Run verify-work for e48s09 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e48s10",
-      "severity": "HIGH",
-      "description": "Story e48s10 is marked done but no verification evidence exists at specs/verifications/e48s10-verify.yaml",
-      "remediation": "Run verify-work for e48s10 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e48s11",
-      "severity": "HIGH",
-      "description": "Story e48s11 is marked done but no verification evidence exists at specs/verifications/e48s11-verify.yaml",
-      "remediation": "Run verify-work for e48s11 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e48s12",
-      "severity": "HIGH",
-      "description": "Story e48s12 is marked done but no verification evidence exists at specs/verifications/e48s12-verify.yaml",
-      "remediation": "Run verify-work for e48s12 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e48s13",
-      "severity": "HIGH",
-      "description": "Story e48s13 is marked done but no verification evidence exists at specs/verifications/e48s13-verify.yaml",
-      "remediation": "Run verify-work for e48s13 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e48s14",
-      "severity": "HIGH",
-      "description": "Story e48s14 is marked done but no verification evidence exists at specs/verifications/e48s14-verify.yaml",
-      "remediation": "Run verify-work for e48s14 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e51s01",
-      "severity": "HIGH",
-      "description": "Story e51s01 is marked done but no verification evidence exists at specs/verifications/e51s01-verify.yaml",
-      "remediation": "Run verify-work for e51s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e51s02",
-      "severity": "HIGH",
-      "description": "Story e51s02 is marked done but no verification evidence exists at specs/verifications/e51s02-verify.yaml",
-      "remediation": "Run verify-work for e51s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e51s03",
-      "severity": "HIGH",
-      "description": "Story e51s03 is marked done but no verification evidence exists at specs/verifications/e51s03-verify.yaml",
-      "remediation": "Run verify-work for e51s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e51s04",
-      "severity": "HIGH",
-      "description": "Story e51s04 is marked done but no verification evidence exists at specs/verifications/e51s04-verify.yaml",
-      "remediation": "Run verify-work for e51s04 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e51s05",
-      "severity": "HIGH",
-      "description": "Story e51s05 is marked done but no verification evidence exists at specs/verifications/e51s05-verify.yaml",
-      "remediation": "Run verify-work for e51s05 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e58s01",
-      "severity": "HIGH",
-      "description": "Story e58s01 is marked done but no verification evidence exists at specs/verifications/e58s01-verify.yaml",
-      "remediation": "Run verify-work for e58s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e58s02",
-      "severity": "HIGH",
-      "description": "Story e58s02 is marked done but no verification evidence exists at specs/verifications/e58s02-verify.yaml",
-      "remediation": "Run verify-work for e58s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e58s03",
-      "severity": "HIGH",
-      "description": "Story e58s03 is marked done but no verification evidence exists at specs/verifications/e58s03-verify.yaml",
-      "remediation": "Run verify-work for e58s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e58s04",
-      "severity": "HIGH",
-      "description": "Story e58s04 is marked done but no verification evidence exists at specs/verifications/e58s04-verify.yaml",
-      "remediation": "Run verify-work for e58s04 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e58s05",
-      "severity": "HIGH",
-      "description": "Story e58s05 is marked done but no verification evidence exists at specs/verifications/e58s05-verify.yaml",
-      "remediation": "Run verify-work for e58s05 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e58s06",
-      "severity": "HIGH",
-      "description": "Story e58s06 is marked done but no verification evidence exists at specs/verifications/e58s06-verify.yaml",
-      "remediation": "Run verify-work for e58s06 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e58s07",
-      "severity": "HIGH",
-      "description": "Story e58s07 is marked done but no verification evidence exists at specs/verifications/e58s07-verify.yaml",
-      "remediation": "Run verify-work for e58s07 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e58s08",
-      "severity": "HIGH",
-      "description": "Story e58s08 is marked done but no verification evidence exists at specs/verifications/e58s08-verify.yaml",
-      "remediation": "Run verify-work for e58s08 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e58s09",
-      "severity": "HIGH",
-      "description": "Story e58s09 is marked done but no verification evidence exists at specs/verifications/e58s09-verify.yaml",
-      "remediation": "Run verify-work for e58s09 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e58s10",
-      "severity": "HIGH",
-      "description": "Story e58s10 is marked done but no verification evidence exists at specs/verifications/e58s10-verify.yaml",
-      "remediation": "Run verify-work for e58s10 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e58s11",
-      "severity": "HIGH",
-      "description": "Story e58s11 is marked done but no verification evidence exists at specs/verifications/e58s11-verify.yaml",
-      "remediation": "Run verify-work for e58s11 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e60s01",
-      "severity": "HIGH",
-      "description": "Story e60s01 is marked done but no verification evidence exists at specs/verifications/e60s01-verify.yaml",
-      "remediation": "Run verify-work for e60s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e62s01",
-      "severity": "HIGH",
-      "description": "Story e62s01 is marked done but no verification evidence exists at specs/verifications/e62s01-verify.yaml",
-      "remediation": "Run verify-work for e62s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e62s02",
-      "severity": "HIGH",
-      "description": "Story e62s02 is marked done but no verification evidence exists at specs/verifications/e62s02-verify.yaml",
-      "remediation": "Run verify-work for e62s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e64s01",
-      "severity": "HIGH",
-      "description": "Story e64s01 is marked done but no verification evidence exists at specs/verifications/e64s01-verify.yaml",
-      "remediation": "Run verify-work for e64s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e64s02",
-      "severity": "HIGH",
-      "description": "Story e64s02 is marked done but no verification evidence exists at specs/verifications/e64s02-verify.yaml",
-      "remediation": "Run verify-work for e64s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e65s01",
-      "severity": "HIGH",
-      "description": "Story e65s01 is marked done but no verification evidence exists at specs/verifications/e65s01-verify.yaml",
-      "remediation": "Run verify-work for e65s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e65s02",
-      "severity": "HIGH",
-      "description": "Story e65s02 is marked done but no verification evidence exists at specs/verifications/e65s02-verify.yaml",
-      "remediation": "Run verify-work for e65s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e66s01",
-      "severity": "HIGH",
-      "description": "Story e66s01 is marked done but no verification evidence exists at specs/verifications/e66s01-verify.yaml",
-      "remediation": "Run verify-work for e66s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e66s02",
-      "severity": "HIGH",
-      "description": "Story e66s02 is marked done but no verification evidence exists at specs/verifications/e66s02-verify.yaml",
-      "remediation": "Run verify-work for e66s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e67s01",
-      "severity": "HIGH",
-      "description": "Story e67s01 is marked done but no verification evidence exists at specs/verifications/e67s01-verify.yaml",
-      "remediation": "Run verify-work for e67s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e67s02",
-      "severity": "HIGH",
-      "description": "Story e67s02 is marked done but no verification evidence exists at specs/verifications/e67s02-verify.yaml",
-      "remediation": "Run verify-work for e67s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e68s01",
-      "severity": "HIGH",
-      "description": "Story e68s01 is marked done but no verification evidence exists at specs/verifications/e68s01-verify.yaml",
-      "remediation": "Run verify-work for e68s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e68s02",
-      "severity": "HIGH",
-      "description": "Story e68s02 is marked done but no verification evidence exists at specs/verifications/e68s02-verify.yaml",
-      "remediation": "Run verify-work for e68s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e69s01",
-      "severity": "HIGH",
-      "description": "Story e69s01 is marked done but no verification evidence exists at specs/verifications/e69s01-verify.yaml",
-      "remediation": "Run verify-work for e69s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e69s02",
-      "severity": "HIGH",
-      "description": "Story e69s02 is marked done but no verification evidence exists at specs/verifications/e69s02-verify.yaml",
-      "remediation": "Run verify-work for e69s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e70s01",
-      "severity": "HIGH",
-      "description": "Story e70s01 is marked done but no verification evidence exists at specs/verifications/e70s01-verify.yaml",
-      "remediation": "Run verify-work for e70s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e70s02",
-      "severity": "HIGH",
-      "description": "Story e70s02 is marked done but no verification evidence exists at specs/verifications/e70s02-verify.yaml",
-      "remediation": "Run verify-work for e70s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e71s01",
-      "severity": "HIGH",
-      "description": "Story e71s01 is marked done but no verification evidence exists at specs/verifications/e71s01-verify.yaml",
-      "remediation": "Run verify-work for e71s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e71s02",
-      "severity": "HIGH",
-      "description": "Story e71s02 is marked done but no verification evidence exists at specs/verifications/e71s02-verify.yaml",
-      "remediation": "Run verify-work for e71s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e72s01",
-      "severity": "HIGH",
-      "description": "Story e72s01 is marked done but no verification evidence exists at specs/verifications/e72s01-verify.yaml",
-      "remediation": "Run verify-work for e72s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e72s02",
-      "severity": "HIGH",
-      "description": "Story e72s02 is marked done but no verification evidence exists at specs/verifications/e72s02-verify.yaml",
-      "remediation": "Run verify-work for e72s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e73s01",
-      "severity": "HIGH",
-      "description": "Story e73s01 is marked done but no verification evidence exists at specs/verifications/e73s01-verify.yaml",
-      "remediation": "Run verify-work for e73s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e73s02",
-      "severity": "HIGH",
-      "description": "Story e73s02 is marked done but no verification evidence exists at specs/verifications/e73s02-verify.yaml",
-      "remediation": "Run verify-work for e73s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e74s02",
-      "severity": "HIGH",
-      "description": "Story e74s02 is marked done but no verification evidence exists at specs/verifications/e74s02-verify.yaml",
-      "remediation": "Run verify-work for e74s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e76s01",
-      "severity": "HIGH",
-      "description": "Story e76s01 is marked done but no verification evidence exists at specs/verifications/e76s01-verify.yaml",
-      "remediation": "Run verify-work for e76s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e79s01",
-      "severity": "HIGH",
-      "description": "Story e79s01 is marked done but no verification evidence exists at specs/verifications/e79s01-verify.yaml",
-      "remediation": "Run verify-work for e79s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e79s02",
-      "severity": "HIGH",
-      "description": "Story e79s02 is marked done but no verification evidence exists at specs/verifications/e79s02-verify.yaml",
-      "remediation": "Run verify-work for e79s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e79s03",
-      "severity": "HIGH",
-      "description": "Story e79s03 is marked done but no verification evidence exists at specs/verifications/e79s03-verify.yaml",
-      "remediation": "Run verify-work for e79s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e79s04",
-      "severity": "HIGH",
-      "description": "Story e79s04 is marked done but no verification evidence exists at specs/verifications/e79s04-verify.yaml",
-      "remediation": "Run verify-work for e79s04 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e80s01",
-      "severity": "HIGH",
-      "description": "Story e80s01 is marked done but no verification evidence exists at specs/verifications/e80s01-verify.yaml",
-      "remediation": "Run verify-work for e80s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e80s02",
-      "severity": "HIGH",
-      "description": "Story e80s02 is marked done but no verification evidence exists at specs/verifications/e80s02-verify.yaml",
-      "remediation": "Run verify-work for e80s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e80s03",
-      "severity": "HIGH",
-      "description": "Story e80s03 is marked done but no verification evidence exists at specs/verifications/e80s03-verify.yaml",
-      "remediation": "Run verify-work for e80s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e80s04",
-      "severity": "HIGH",
-      "description": "Story e80s04 is marked done but no verification evidence exists at specs/verifications/e80s04-verify.yaml",
-      "remediation": "Run verify-work for e80s04 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e80s05",
-      "severity": "HIGH",
-      "description": "Story e80s05 is marked done but no verification evidence exists at specs/verifications/e80s05-verify.yaml",
-      "remediation": "Run verify-work for e80s05 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e81s01",
-      "severity": "HIGH",
-      "description": "Story e81s01 is marked done but no verification evidence exists at specs/verifications/e81s01-verify.yaml",
-      "remediation": "Run verify-work for e81s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e82s01",
-      "severity": "HIGH",
-      "description": "Story e82s01 is marked done but no verification evidence exists at specs/verifications/e82s01-verify.yaml",
-      "remediation": "Run verify-work for e82s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e82s02",
-      "severity": "HIGH",
-      "description": "Story e82s02 is marked done but no verification evidence exists at specs/verifications/e82s02-verify.yaml",
-      "remediation": "Run verify-work for e82s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e82s03",
-      "severity": "HIGH",
-      "description": "Story e82s03 is marked done but no verification evidence exists at specs/verifications/e82s03-verify.yaml",
-      "remediation": "Run verify-work for e82s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e82s04",
-      "severity": "HIGH",
-      "description": "Story e82s04 is marked done but no verification evidence exists at specs/verifications/e82s04-verify.yaml",
-      "remediation": "Run verify-work for e82s04 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e83s01",
-      "severity": "HIGH",
-      "description": "Story e83s01 is marked done but no verification evidence exists at specs/verifications/e83s01-verify.yaml",
-      "remediation": "Run verify-work for e83s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e83s02",
-      "severity": "HIGH",
-      "description": "Story e83s02 is marked done but no verification evidence exists at specs/verifications/e83s02-verify.yaml",
-      "remediation": "Run verify-work for e83s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e83s03",
-      "severity": "HIGH",
-      "description": "Story e83s03 is marked done but no verification evidence exists at specs/verifications/e83s03-verify.yaml",
-      "remediation": "Run verify-work for e83s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e83s04",
-      "severity": "HIGH",
-      "description": "Story e83s04 is marked done but no verification evidence exists at specs/verifications/e83s04-verify.yaml",
-      "remediation": "Run verify-work for e83s04 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e83s05",
-      "severity": "HIGH",
-      "description": "Story e83s05 is marked done but no verification evidence exists at specs/verifications/e83s05-verify.yaml",
-      "remediation": "Run verify-work for e83s05 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e84s01",
-      "severity": "HIGH",
-      "description": "Story e84s01 is marked done but no verification evidence exists at specs/verifications/e84s01-verify.yaml",
-      "remediation": "Run verify-work for e84s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e86s01",
-      "severity": "HIGH",
-      "description": "Story e86s01 is marked done but no verification evidence exists at specs/verifications/e86s01-verify.yaml",
-      "remediation": "Run verify-work for e86s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e86s02",
-      "severity": "HIGH",
-      "description": "Story e86s02 is marked done but no verification evidence exists at specs/verifications/e86s02-verify.yaml",
-      "remediation": "Run verify-work for e86s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e89s01",
-      "severity": "HIGH",
-      "description": "Story e89s01 is marked done but no verification evidence exists at specs/verifications/e89s01-verify.yaml",
-      "remediation": "Run verify-work for e89s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e89s02",
-      "severity": "HIGH",
-      "description": "Story e89s02 is marked done but no verification evidence exists at specs/verifications/e89s02-verify.yaml",
-      "remediation": "Run verify-work for e89s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e89s03",
-      "severity": "HIGH",
-      "description": "Story e89s03 is marked done but no verification evidence exists at specs/verifications/e89s03-verify.yaml",
-      "remediation": "Run verify-work for e89s03 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e89s04",
-      "severity": "HIGH",
-      "description": "Story e89s04 is marked done but no verification evidence exists at specs/verifications/e89s04-verify.yaml",
-      "remediation": "Run verify-work for e89s04 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e89s05",
-      "severity": "HIGH",
-      "description": "Story e89s05 is marked done but no verification evidence exists at specs/verifications/e89s05-verify.yaml",
-      "remediation": "Run verify-work for e89s05 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e89s06",
-      "severity": "HIGH",
-      "description": "Story e89s06 is marked done but no verification evidence exists at specs/verifications/e89s06-verify.yaml",
-      "remediation": "Run verify-work for e89s06 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e89s07",
-      "severity": "HIGH",
-      "description": "Story e89s07 is marked done but no verification evidence exists at specs/verifications/e89s07-verify.yaml",
-      "remediation": "Run verify-work for e89s07 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e90s01",
-      "severity": "HIGH",
-      "description": "Story e90s01 is marked done but no verification evidence exists at specs/verifications/e90s01-verify.yaml",
-      "remediation": "Run verify-work for e90s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e90s02",
-      "severity": "HIGH",
-      "description": "Story e90s02 is marked done but no verification evidence exists at specs/verifications/e90s02-verify.yaml",
-      "remediation": "Run verify-work for e90s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e91s01",
-      "severity": "HIGH",
-      "description": "Story e91s01 is marked done but no verification evidence exists at specs/verifications/e91s01-verify.yaml",
-      "remediation": "Run verify-work for e91s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e50s01",
-      "severity": "HIGH",
-      "description": "Story e50s01 is marked done but no verification evidence exists at specs/verifications/e50s01-verify.yaml",
-      "remediation": "Run verify-work for e50s01 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e50s02",
-      "severity": "HIGH",
-      "description": "Story e50s02 is marked done but no verification evidence exists at specs/verifications/e50s02-verify.yaml",
-      "remediation": "Run verify-work for e50s02 or create the verification evidence file"
-    },
-    {
-      "check": "verify-gap",
-      "story_id": "e52s01",
-      "severity": "HIGH",
-      "description": "Story e52s01 is marked done but no verification evidence exists at specs/verifications/e52s01-verify.yaml",
-      "remediation": "Run verify-work for e52s01 or create the verification evidence file"
-    },
     {
       "check": "test-gap",
       "story_id": "e37s01",
@@ -2702,13 +385,6 @@
       "severity": "MEDIUM",
       "description": "Story e80s05 has 5 tagged code file(s) with no matching test files",
       "remediation": "Add test coverage for the tagged files: .pi/skills/security-review/fixtures/CWE-fail-open-verify-negative.sh, .pi/skills/security-review/fixtures/CWE-fail-open-verify-positive.sh, scripts/verify-cwe-fixture-sync.sh"
-    },
-    {
-      "check": "test-gap",
-      "story_id": "e82s03",
-      "severity": "MEDIUM",
-      "description": "Story e82s03 has 4 tagged code file(s) with no matching test files",
-      "remediation": "Add test coverage for the tagged files: extensions/omp-hooks.ts, hooks/pre/bash.sh, scripts/omp-smoke.ts"
     },
     {
       "check": "stale-tag",
@@ -3153,6 +829,20 @@
     },
     {
       "check": "stale-tag",
+      "story_id": "e50s03",
+      "severity": "LOW",
+      "description": "Story e50s03 is marked done but still has story tags in code",
+      "remediation": "Remove `// story: e50s03` tags from files or confirm the story should remain done"
+    },
+    {
+      "check": "stale-tag",
+      "story_id": "e50s04",
+      "severity": "LOW",
+      "description": "Story e50s04 is marked done but still has story tags in code",
+      "remediation": "Remove `// story: e50s04` tags from files or confirm the story should remain done"
+    },
+    {
+      "check": "stale-tag",
       "story_id": "e51s01",
       "severity": "LOW",
       "description": "Story e51s01 is marked done but still has story tags in code",
@@ -3192,6 +882,27 @@
       "severity": "LOW",
       "description": "Story e52s01 is marked done but still has story tags in code",
       "remediation": "Remove `// story: e52s01` tags from files or confirm the story should remain done"
+    },
+    {
+      "check": "stale-tag",
+      "story_id": "e52s02",
+      "severity": "LOW",
+      "description": "Story e52s02 is marked done but still has story tags in code",
+      "remediation": "Remove `// story: e52s02` tags from files or confirm the story should remain done"
+    },
+    {
+      "check": "stale-tag",
+      "story_id": "e52s03",
+      "severity": "LOW",
+      "description": "Story e52s03 is marked done but still has story tags in code",
+      "remediation": "Remove `// story: e52s03` tags from files or confirm the story should remain done"
+    },
+    {
+      "check": "stale-tag",
+      "story_id": "e52s04",
+      "severity": "LOW",
+      "description": "Story e52s04 is marked done but still has story tags in code",
+      "remediation": "Remove `// story: e52s04` tags from files or confirm the story should remain done"
     },
     {
       "check": "stale-tag",
@@ -3685,6 +1396,13 @@
     },
     {
       "check": "stale-tag",
+      "story_id": "e84s02",
+      "severity": "LOW",
+      "description": "Story e84s02 is marked done but still has story tags in code",
+      "remediation": "Remove `// story: e84s02` tags from files or confirm the story should remain done"
+    },
+    {
+      "check": "stale-tag",
       "story_id": "e86s01",
       "severity": "LOW",
       "description": "Story e86s01 is marked done but still has story tags in code",
@@ -3762,16 +1480,44 @@
     },
     {
       "check": "stale-tag",
+      "story_id": "e90s03",
+      "severity": "LOW",
+      "description": "Story e90s03 is marked done but still has story tags in code",
+      "remediation": "Remove `// story: e90s03` tags from files or confirm the story should remain done"
+    },
+    {
+      "check": "stale-tag",
+      "story_id": "e90s04",
+      "severity": "LOW",
+      "description": "Story e90s04 is marked done but still has story tags in code",
+      "remediation": "Remove `// story: e90s04` tags from files or confirm the story should remain done"
+    },
+    {
+      "check": "stale-tag",
+      "story_id": "e90s05",
+      "severity": "LOW",
+      "description": "Story e90s05 is marked done but still has story tags in code",
+      "remediation": "Remove `// story: e90s05` tags from files or confirm the story should remain done"
+    },
+    {
+      "check": "stale-tag",
       "story_id": "e91s01",
       "severity": "LOW",
       "description": "Story e91s01 is marked done but still has story tags in code",
       "remediation": "Remove `// story: e91s01` tags from files or confirm the story should remain done"
     },
     {
+      "check": "stale-tag",
+      "story_id": "e91s02",
+      "severity": "LOW",
+      "description": "Story e91s02 is marked done but still has story tags in code",
+      "remediation": "Remove `// story: e91s02` tags from files or confirm the story should remain done"
+    },
+    {
       "check": "double-tag",
       "file": "docs/templates/AGENTS.md",
       "severity": "MEDIUM",
-      "description": "File 'docs/templates/AGENTS.md' is tagged with multiple stories: e37s01, e45s21, e81s01",
+      "description": "File 'docs/templates/AGENTS.md' is tagged with multiple stories: e37s01, e45s21, e81s01, e84s02",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
@@ -4009,7 +1755,7 @@
       "check": "double-tag",
       "file": "scripts/lib/install-targets-a.sh",
       "severity": "MEDIUM",
-      "description": "File 'scripts/lib/install-targets-a.sh' is tagged with multiple stories: e37s05, e45s16, e50s02",
+      "description": "File 'scripts/lib/install-targets-a.sh' is tagged with multiple stories: e37s05, e45s16, e50s02, e90s05",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
@@ -4154,6 +1900,13 @@
     },
     {
       "check": "double-tag",
+      "file": "scripts/adapters/omp.sh",
+      "severity": "MEDIUM",
+      "description": "File 'scripts/adapters/omp.sh' is tagged with multiple stories: e37s10, e82s03",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
       "file": "specs/epics/archive/e37-reach/e37s10-wave-b-skills-dir.md",
       "severity": "MEDIUM",
       "description": "File 'specs/epics/archive/e37-reach/e37s10-wave-b-skills-dir.md' is tagged with multiple stories: e37s10, e45s12, e69s01, e76s01",
@@ -4163,14 +1916,14 @@
       "check": "double-tag",
       "file": "specs/bugs/BUG-2026-07-07-compliance-record-cycle-time-oversized.md",
       "severity": "MEDIUM",
-      "description": "File 'specs/bugs/BUG-2026-07-07-compliance-record-cycle-time-oversized.md' is tagged with multiple stories: e37s10, e48s03, e83s03",
+      "description": "File 'specs/bugs/BUG-2026-07-07-compliance-record-cycle-time-oversized.md' is tagged with multiple stories: e37s10, e48s03, e82s03, e83s03",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
       "check": "double-tag",
       "file": "specs/bugs/BUG-2026-07-07-compliance-record-cycle-time-oversized.okf.md",
       "severity": "MEDIUM",
-      "description": "File 'specs/bugs/BUG-2026-07-07-compliance-record-cycle-time-oversized.okf.md' is tagged with multiple stories: e37s10, e48s03, e48s05, e83s03",
+      "description": "File 'specs/bugs/BUG-2026-07-07-compliance-record-cycle-time-oversized.okf.md' is tagged with multiple stories: e37s10, e48s03, e48s05, e82s03, e83s03",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
@@ -4324,14 +2077,28 @@
       "check": "double-tag",
       "file": "scripts/golden-g15-compliance-runner-selftest.sh",
       "severity": "MEDIUM",
-      "description": "File 'scripts/golden-g15-compliance-runner-selftest.sh' is tagged with multiple stories: e45s02, e48s02, e53s03",
+      "description": "File 'scripts/golden-g15-compliance-runner-selftest.sh' is tagged with multiple stories: e45s02, e48s02, e53s03, e82s03",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "scripts/lib/audit-compliance-judge.sh",
+      "severity": "MEDIUM",
+      "description": "File 'scripts/lib/audit-compliance-judge.sh' is tagged with multiple stories: e45s02, e82s03",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "scripts/lib/audit-compliance-report.sh",
+      "severity": "MEDIUM",
+      "description": "File 'scripts/lib/audit-compliance-report.sh' is tagged with multiple stories: e45s02, e82s03",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
       "check": "double-tag",
       "file": "scripts/lib/audit-compliance-runner.sh",
       "severity": "MEDIUM",
-      "description": "File 'scripts/lib/audit-compliance-runner.sh' is tagged with multiple stories: e45s02, e48s02",
+      "description": "File 'scripts/lib/audit-compliance-runner.sh' is tagged with multiple stories: e45s02, e48s02, e82s03",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
@@ -4352,7 +2119,7 @@
       "check": "double-tag",
       "file": "specs/verifications/compliance-margin-and-orphans-verify.yaml",
       "severity": "MEDIUM",
-      "description": "File 'specs/verifications/compliance-margin-and-orphans-verify.yaml' is tagged with multiple stories: e45s02, e45s09, e51s03, e58s10, e80s01",
+      "description": "File 'specs/verifications/compliance-margin-and-orphans-verify.yaml' is tagged with multiple stories: e45s02, e45s09, e51s03, e58s10, e80s01, e82s03",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
@@ -4609,6 +2376,13 @@
     },
     {
       "check": "double-tag",
+      "file": "scripts/lib/completeness-critic.sh",
+      "severity": "MEDIUM",
+      "description": "File 'scripts/lib/completeness-critic.sh' is tagged with multiple stories: e45s05, e82s03",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
       "file": "skills/gate-trace/SKILL.md",
       "severity": "MEDIUM",
       "description": "File 'skills/gate-trace/SKILL.md' is tagged with multiple stories: e45s05, e45s32, e80s01",
@@ -4667,7 +2441,7 @@
       "check": "double-tag",
       "file": "scripts/test-completeness-critic-scope.sh",
       "severity": "MEDIUM",
-      "description": "File 'scripts/test-completeness-critic-scope.sh' is tagged with multiple stories: e45s05, e53s01",
+      "description": "File 'scripts/test-completeness-critic-scope.sh' is tagged with multiple stories: e45s05, e53s01, e82s03",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
@@ -4730,14 +2504,14 @@
       "check": "double-tag",
       "file": "specs/bugs/BUG-2026-07-23-completeness-critic-code-tags-schema-drift.md",
       "severity": "MEDIUM",
-      "description": "File 'specs/bugs/BUG-2026-07-23-completeness-critic-code-tags-schema-drift.md' is tagged with multiple stories: e45s05, e48s03, e51s04, e53s01",
+      "description": "File 'specs/bugs/BUG-2026-07-23-completeness-critic-code-tags-schema-drift.md' is tagged with multiple stories: e45s05, e48s03, e51s04, e53s01, e82s03",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
       "check": "double-tag",
       "file": "specs/bugs/BUG-2026-07-23-completeness-critic-code-tags-schema-drift.okf.md",
       "severity": "MEDIUM",
-      "description": "File 'specs/bugs/BUG-2026-07-23-completeness-critic-code-tags-schema-drift.okf.md' is tagged with multiple stories: e45s05, e48s03, e48s05, e51s04",
+      "description": "File 'specs/bugs/BUG-2026-07-23-completeness-critic-code-tags-schema-drift.okf.md' is tagged with multiple stories: e45s05, e48s03, e48s05, e51s04, e82s03",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
@@ -4772,7 +2546,7 @@
       "check": "double-tag",
       "file": "specs/epics/archive/e53-establish-migration-baseline/e53s03-gate-trace-compliance-golden.md",
       "severity": "MEDIUM",
-      "description": "File 'specs/epics/archive/e53-establish-migration-baseline/e53s03-gate-trace-compliance-golden.md' is tagged with multiple stories: e45s05, e45s32, e53s03",
+      "description": "File 'specs/epics/archive/e53-establish-migration-baseline/e53s03-gate-trace-compliance-golden.md' is tagged with multiple stories: e45s05, e45s32, e53s03, e82s03",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
@@ -5022,6 +2796,41 @@
     },
     {
       "check": "double-tag",
+      "file": "specs/verifications/REVIEW-e94-round1.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/verifications/REVIEW-e94-round1.md' is tagged with multiple stories: e45s07, e45s17",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "specs/verifications/REVIEW-e94-round2.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/verifications/REVIEW-e94-round2.md' is tagged with multiple stories: e45s07, e45s17",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "specs/verifications/REVIEW-e94-round3.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/verifications/REVIEW-e94-round3.md' is tagged with multiple stories: e45s07, e45s17",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "specs/verifications/REVIEW-e94-round4.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/verifications/REVIEW-e94-round4.md' is tagged with multiple stories: e45s07, e45s17",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "specs/verifications/REVIEW-e94-round5.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/verifications/REVIEW-e94-round5.md' is tagged with multiple stories: e45s07, e45s17",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
       "file": "specs/verifications/steps/and-i-should-enforce-a-two-stage-review-gate.sh",
       "severity": "MEDIUM",
       "description": "File 'specs/verifications/steps/and-i-should-enforce-a-two-stage-review-gate.sh' is tagged with multiple stories: e45s07, e45s17, e45s32, e48s04, e48s05, e48s08, e48s13, e49s03, e49s08, e49s09, e51s03, e53s03, e54s02, e58s07, e58s10, e85s02",
@@ -5176,16 +2985,23 @@
     },
     {
       "check": "double-tag",
+      "file": ".continue/rules/compose-workflow.md",
+      "severity": "MEDIUM",
+      "description": "File '.continue/rules/compose-workflow.md' is tagged with multiple stories: e45s09, e82s03",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
       "file": ".kilocode/rules/compose-workflow.md",
       "severity": "MEDIUM",
-      "description": "File '.kilocode/rules/compose-workflow.md' is tagged with multiple stories: e45s09, e45s27",
+      "description": "File '.kilocode/rules/compose-workflow.md' is tagged with multiple stories: e45s09, e45s27, e82s03",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
       "check": "double-tag",
       "file": ".windsurf/rules/compose-workflow.md",
       "severity": "MEDIUM",
-      "description": "File '.windsurf/rules/compose-workflow.md' is tagged with multiple stories: e45s09, e45s27",
+      "description": "File '.windsurf/rules/compose-workflow.md' is tagged with multiple stories: e45s09, e45s27, e82s03",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
@@ -5274,6 +3090,13 @@
     },
     {
       "check": "double-tag",
+      "file": "specs/epics/archive/e21-mcp-discovery-tools/e21s04-compose-workflow.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/epics/archive/e21-mcp-discovery-tools/e21s04-compose-workflow.md' is tagged with multiple stories: e45s09, e82s03",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
       "file": "specs/epics/archive/e31-quality-guarantee/e31s06-premerge-mandate.md",
       "severity": "MEDIUM",
       "description": "File 'specs/epics/archive/e31-quality-guarantee/e31s06-premerge-mandate.md' is tagged with multiple stories: e45s09, e58s10",
@@ -5284,6 +3107,13 @@
       "file": "specs/epics/archive/e44-migrate-version/e44s04-verify-and-report.md",
       "severity": "MEDIUM",
       "description": "File 'specs/epics/archive/e44-migrate-version/e44s04-verify-and-report.md' is tagged with multiple stories: e45s09, e51s03, e58s10, e80s01",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "specs/skills-wiki/skills/compose-workflow.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/skills-wiki/skills/compose-workflow.md' is tagged with multiple stories: e45s09, e82s03",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
@@ -5375,6 +3205,13 @@
       "file": "specs/verifications/steps/and-the-plan-specifies-test-levels-and-fixture-architectures.sh",
       "severity": "MEDIUM",
       "description": "File 'specs/verifications/steps/and-the-plan-specifies-test-levels-and-fixture-architectures.sh' is tagged with multiple stories: e45s09, e48s11, e49s10, e51s04, e54s03, e58s10, e80s02, e80s04, e83s03, e86s02, e88s01, e91s04",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "website/src/content/docs/skills/compose-workflow.mdx",
+      "severity": "MEDIUM",
+      "description": "File 'website/src/content/docs/skills/compose-workflow.mdx' is tagged with multiple stories: e45s09, e82s03",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
@@ -5680,6 +3517,20 @@
     },
     {
       "check": "double-tag",
+      "file": "specs/bugs/BUG-2026-12-20-done-stories-missing-verify-evidence.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/bugs/BUG-2026-12-20-done-stories-missing-verify-evidence.md' is tagged with multiple stories: e45s13, e48s03, e80s01",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "specs/bugs/BUG-2026-12-20-done-stories-missing-verify-evidence.okf.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/bugs/BUG-2026-12-20-done-stories-missing-verify-evidence.okf.md' is tagged with multiple stories: e45s13, e48s03, e48s05, e80s01",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
       "file": "tests/test-story-verify-recursion.sh",
       "severity": "MEDIUM",
       "description": "File 'tests/test-story-verify-recursion.sh' is tagged with multiple stories: e45s13, e80s01, e83s04",
@@ -5878,7 +3729,7 @@
       "check": "double-tag",
       "file": "scripts/install.sh",
       "severity": "MEDIUM",
-      "description": "File 'scripts/install.sh' is tagged with multiple stories: e45s16, e60s01, e62s02, e64s02, e65s02, e66s02, e67s02, e68s02, e70s02, e71s02, e72s02, e73s02, e74s02",
+      "description": "File 'scripts/install.sh' is tagged with multiple stories: e45s16, e60s01, e62s02, e64s02, e65s02, e66s02, e67s02, e68s02, e70s02, e71s02, e72s02, e73s02, e74s02, e90s04, e90s05",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
@@ -7768,7 +5619,7 @@
       "check": "double-tag",
       "file": "specs/verifications/steps/and-complex-boolean-logic-should-be-encapsulated-in-named-functions-g28.sh",
       "severity": "MEDIUM",
-      "description": "File 'specs/verifications/steps/and-complex-boolean-logic-should-be-encapsulated-in-named-functions-g28.sh' is tagged with multiple stories: e45s19, e58s10",
+      "description": "File 'specs/verifications/steps/and-complex-boolean-logic-should-be-encapsulated-in-named-functions-g28.sh' is tagged with multiple stories: e45s19, e58s10, e82s03",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
@@ -7803,98 +5654,98 @@
       "check": "double-tag",
       "file": ".cline/skills/seed-conventions/SKILL.md",
       "severity": "MEDIUM",
-      "description": "File '.cline/skills/seed-conventions/SKILL.md' is tagged with multiple stories: e45s21, e51s02, e79s03",
+      "description": "File '.cline/skills/seed-conventions/SKILL.md' is tagged with multiple stories: e45s21, e51s02, e79s03, e84s02",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
       "check": "double-tag",
       "file": ".codebuddy/skills/seed-conventions/SKILL.md",
       "severity": "MEDIUM",
-      "description": "File '.codebuddy/skills/seed-conventions/SKILL.md' is tagged with multiple stories: e45s21, e51s02, e79s03",
+      "description": "File '.codebuddy/skills/seed-conventions/SKILL.md' is tagged with multiple stories: e45s21, e51s02, e79s03, e84s02",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
       "check": "double-tag",
       "file": ".codex/skills/seed-conventions/SKILL.md",
       "severity": "MEDIUM",
-      "description": "File '.codex/skills/seed-conventions/SKILL.md' is tagged with multiple stories: e45s21, e51s02, e79s03",
+      "description": "File '.codex/skills/seed-conventions/SKILL.md' is tagged with multiple stories: e45s21, e51s02, e79s03, e84s02",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
       "check": "double-tag",
       "file": ".copilot/skills/seed-conventions/SKILL.md",
       "severity": "MEDIUM",
-      "description": "File '.copilot/skills/seed-conventions/SKILL.md' is tagged with multiple stories: e45s21, e51s02, e79s03",
+      "description": "File '.copilot/skills/seed-conventions/SKILL.md' is tagged with multiple stories: e45s21, e51s02, e79s03, e84s02",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
       "check": "double-tag",
       "file": ".gemini/extensions/bigpowers/commands/prompts/seed-conventions.md",
       "severity": "MEDIUM",
-      "description": "File '.gemini/extensions/bigpowers/commands/prompts/seed-conventions.md' is tagged with multiple stories: e45s21, e51s02, e79s03",
+      "description": "File '.gemini/extensions/bigpowers/commands/prompts/seed-conventions.md' is tagged with multiple stories: e45s21, e51s02, e79s03, e84s02",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
       "check": "double-tag",
       "file": ".gemini/extensions/bigpowers/skills/seed-conventions/SKILL.md",
       "severity": "MEDIUM",
-      "description": "File '.gemini/extensions/bigpowers/skills/seed-conventions/SKILL.md' is tagged with multiple stories: e45s21, e51s02, e79s03",
+      "description": "File '.gemini/extensions/bigpowers/skills/seed-conventions/SKILL.md' is tagged with multiple stories: e45s21, e51s02, e79s03, e84s02",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
       "check": "double-tag",
       "file": ".opencode/skills/seed-conventions/SKILL.md",
       "severity": "MEDIUM",
-      "description": "File '.opencode/skills/seed-conventions/SKILL.md' is tagged with multiple stories: e45s21, e51s02, e79s03",
+      "description": "File '.opencode/skills/seed-conventions/SKILL.md' is tagged with multiple stories: e45s21, e51s02, e79s03, e84s02",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
       "check": "double-tag",
       "file": ".pi/prompts/seed-conventions.md",
       "severity": "MEDIUM",
-      "description": "File '.pi/prompts/seed-conventions.md' is tagged with multiple stories: e45s21, e51s02, e79s03",
+      "description": "File '.pi/prompts/seed-conventions.md' is tagged with multiple stories: e45s21, e51s02, e79s03, e84s02",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
       "check": "double-tag",
       "file": ".pi/skills/seed-conventions/REFERENCE.md",
       "severity": "MEDIUM",
-      "description": "File '.pi/skills/seed-conventions/REFERENCE.md' is tagged with multiple stories: e45s21, e51s02",
+      "description": "File '.pi/skills/seed-conventions/REFERENCE.md' is tagged with multiple stories: e45s21, e51s02, e84s02",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
       "check": "double-tag",
       "file": ".pi/skills/seed-conventions/SKILL.md",
       "severity": "MEDIUM",
-      "description": "File '.pi/skills/seed-conventions/SKILL.md' is tagged with multiple stories: e45s21, e51s02, e79s03",
+      "description": "File '.pi/skills/seed-conventions/SKILL.md' is tagged with multiple stories: e45s21, e51s02, e79s03, e84s02",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
       "check": "double-tag",
       "file": ".qwen/skills/seed-conventions/SKILL.md",
       "severity": "MEDIUM",
-      "description": "File '.qwen/skills/seed-conventions/SKILL.md' is tagged with multiple stories: e45s21, e51s02, e79s03",
+      "description": "File '.qwen/skills/seed-conventions/SKILL.md' is tagged with multiple stories: e45s21, e51s02, e79s03, e84s02",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
       "check": "double-tag",
       "file": ".trae/skills/seed-conventions/SKILL.md",
       "severity": "MEDIUM",
-      "description": "File '.trae/skills/seed-conventions/SKILL.md' is tagged with multiple stories: e45s21, e51s02, e79s03",
+      "description": "File '.trae/skills/seed-conventions/SKILL.md' is tagged with multiple stories: e45s21, e51s02, e79s03, e84s02",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
       "check": "double-tag",
       "file": "skills/seed-conventions/REFERENCE.md",
       "severity": "MEDIUM",
-      "description": "File 'skills/seed-conventions/REFERENCE.md' is tagged with multiple stories: e45s21, e51s02",
+      "description": "File 'skills/seed-conventions/REFERENCE.md' is tagged with multiple stories: e45s21, e51s02, e84s02",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
       "check": "double-tag",
       "file": "skills/seed-conventions/SKILL.md",
       "severity": "MEDIUM",
-      "description": "File 'skills/seed-conventions/SKILL.md' is tagged with multiple stories: e45s21, e51s02, e79s03",
+      "description": "File 'skills/seed-conventions/SKILL.md' is tagged with multiple stories: e45s21, e51s02, e79s03, e84s02",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
@@ -7923,6 +5774,13 @@
       "file": "specs/verifications/steps/and-files-should-remain-under-500-lines-newspaper-metaphor.sh",
       "severity": "MEDIUM",
       "description": "File 'specs/verifications/steps/and-files-should-remain-under-500-lines-newspaper-metaphor.sh' is tagged with multiple stories: e45s24, e49s01, e52s03, e58s10",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "scripts/compile-rule-matrix.sh",
+      "severity": "MEDIUM",
+      "description": "File 'scripts/compile-rule-matrix.sh' is tagged with multiple stories: e45s25, e82s03",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
@@ -8179,6 +6037,48 @@
     },
     {
       "check": "double-tag",
+      "file": "specs/bugs/BUG-2026-12-21-guard-branch-switch-in-command.okf.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/bugs/BUG-2026-12-21-guard-branch-switch-in-command.okf.md' is tagged with multiple stories: e48s01, e48s02, e48s03, e48s05, e49s08, e51s03, e58s10, e82s02",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "specs/bugs/BUG-2026-12-21-guard-config-command-values.okf.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/bugs/BUG-2026-12-21-guard-config-command-values.okf.md' is tagged with multiple stories: e48s01, e48s02, e48s03, e48s05, e49s08, e58s10",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "specs/bugs/BUG-2026-12-21-guard-git-runner-commands.okf.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/bugs/BUG-2026-12-21-guard-git-runner-commands.okf.md' is tagged with multiple stories: e48s01, e48s02, e48s03, e48s05, e49s01, e49s08, e58s10",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "specs/bugs/BUG-2026-12-21-guard-redirect-ampersand-splits.okf.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/bugs/BUG-2026-12-21-guard-redirect-ampersand-splits.okf.md' is tagged with multiple stories: e48s01, e48s02, e48s03, e48s05, e49s01, e49s02, e49s08, e58s10",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "specs/bugs/BUG-2026-12-21-guard-redirect-word-hides-subcommand.okf.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/bugs/BUG-2026-12-21-guard-redirect-word-hides-subcommand.okf.md' is tagged with multiple stories: e48s01, e48s02, e48s03, e48s05, e49s08, e58s10",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "specs/bugs/BUG-2026-12-21-omp-guard-handler-throws.okf.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/bugs/BUG-2026-12-21-omp-guard-handler-throws.okf.md' is tagged with multiple stories: e48s01, e48s02, e48s03, e48s05, e49s08, e58s10, e82s03",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
       "file": "specs/epics/archive/e39-knowledge-graph/e39s05-okf-conventions-wiki.md",
       "severity": "MEDIUM",
       "description": "File 'specs/epics/archive/e39-knowledge-graph/e39s05-okf-conventions-wiki.md' is tagged with multiple stories: e48s01, e48s05, e48s06",
@@ -8188,7 +6088,7 @@
       "check": "double-tag",
       "file": "specs/verifications/steps/and-complex-logic-should-include-provenance-links-adrs-jira-or-commits.sh",
       "severity": "MEDIUM",
-      "description": "File 'specs/verifications/steps/and-complex-logic-should-include-provenance-links-adrs-jira-or-commits.sh' is tagged with multiple stories: e48s01, e48s09, e49s02, e58s10, e85s02",
+      "description": "File 'specs/verifications/steps/and-complex-logic-should-include-provenance-links-adrs-jira-or-commits.sh' is tagged with multiple stories: e48s01, e48s09, e49s02, e58s10, e82s03, e85s02",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
@@ -8280,6 +6180,13 @@
       "file": "specs/bugs/BUG-2026-12-09-okf-rejects-audit-pass-warn.okf.md",
       "severity": "MEDIUM",
       "description": "File 'specs/bugs/BUG-2026-12-09-okf-rejects-audit-pass-warn.okf.md' is tagged with multiple stories: e48s02, e48s03, e48s05, e51s04",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "specs/bugs/BUG-2026-12-21-guard-git-runner-commands.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/bugs/BUG-2026-12-21-guard-git-runner-commands.md' is tagged with multiple stories: e48s02, e48s03, e49s01, e49s08, e58s10",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
@@ -8620,44 +6527,72 @@
     },
     {
       "check": "double-tag",
+      "file": "specs/bugs/BUG-2026-07-07-compliance-boolean-chains-g28.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/bugs/BUG-2026-07-07-compliance-boolean-chains-g28.md' is tagged with multiple stories: e48s03, e82s03",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
       "file": "specs/bugs/BUG-2026-07-07-compliance-boolean-chains-g28.okf.md",
       "severity": "MEDIUM",
-      "description": "File 'specs/bugs/BUG-2026-07-07-compliance-boolean-chains-g28.okf.md' is tagged with multiple stories: e48s03, e48s05",
+      "description": "File 'specs/bugs/BUG-2026-07-07-compliance-boolean-chains-g28.okf.md' is tagged with multiple stories: e48s03, e48s05, e82s03",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "specs/bugs/BUG-2026-07-07-compliance-cross-module-sourcing.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/bugs/BUG-2026-07-07-compliance-cross-module-sourcing.md' is tagged with multiple stories: e48s03, e82s03",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
       "check": "double-tag",
       "file": "specs/bugs/BUG-2026-07-07-compliance-cross-module-sourcing.okf.md",
       "severity": "MEDIUM",
-      "description": "File 'specs/bugs/BUG-2026-07-07-compliance-cross-module-sourcing.okf.md' is tagged with multiple stories: e48s03, e48s05",
+      "description": "File 'specs/bugs/BUG-2026-07-07-compliance-cross-module-sourcing.okf.md' is tagged with multiple stories: e48s03, e48s05, e82s03",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "specs/bugs/BUG-2026-07-07-compliance-duplicate-symbols.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/bugs/BUG-2026-07-07-compliance-duplicate-symbols.md' is tagged with multiple stories: e48s03, e82s03",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
       "check": "double-tag",
       "file": "specs/bugs/BUG-2026-07-07-compliance-duplicate-symbols.okf.md",
       "severity": "MEDIUM",
-      "description": "File 'specs/bugs/BUG-2026-07-07-compliance-duplicate-symbols.okf.md' is tagged with multiple stories: e48s03, e48s05",
+      "description": "File 'specs/bugs/BUG-2026-07-07-compliance-duplicate-symbols.okf.md' is tagged with multiple stories: e48s03, e48s05, e82s03",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "specs/bugs/BUG-2026-07-07-compliance-error-messages.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/bugs/BUG-2026-07-07-compliance-error-messages.md' is tagged with multiple stories: e48s03, e82s03",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
       "check": "double-tag",
       "file": "specs/bugs/BUG-2026-07-07-compliance-error-messages.okf.md",
       "severity": "MEDIUM",
-      "description": "File 'specs/bugs/BUG-2026-07-07-compliance-error-messages.okf.md' is tagged with multiple stories: e48s03, e48s05",
+      "description": "File 'specs/bugs/BUG-2026-07-07-compliance-error-messages.okf.md' is tagged with multiple stories: e48s03, e48s05, e82s03",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
       "check": "double-tag",
       "file": "specs/bugs/BUG-2026-07-07-compliance-skill-catalog-n7.md",
       "severity": "MEDIUM",
-      "description": "File 'specs/bugs/BUG-2026-07-07-compliance-skill-catalog-n7.md' is tagged with multiple stories: e48s03, e51s04, e54s01",
+      "description": "File 'specs/bugs/BUG-2026-07-07-compliance-skill-catalog-n7.md' is tagged with multiple stories: e48s03, e51s04, e54s01, e82s03",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
       "check": "double-tag",
       "file": "specs/bugs/BUG-2026-07-07-compliance-skill-catalog-n7.okf.md",
       "severity": "MEDIUM",
-      "description": "File 'specs/bugs/BUG-2026-07-07-compliance-skill-catalog-n7.okf.md' is tagged with multiple stories: e48s03, e48s05, e51s04, e54s01",
+      "description": "File 'specs/bugs/BUG-2026-07-07-compliance-skill-catalog-n7.okf.md' is tagged with multiple stories: e48s03, e48s05, e51s04, e54s01, e82s03",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
@@ -8846,14 +6781,14 @@
       "check": "double-tag",
       "file": "specs/bugs/BUG-2026-09-10-pi-mcp-omp-startup.md",
       "severity": "MEDIUM",
-      "description": "File 'specs/bugs/BUG-2026-09-10-pi-mcp-omp-startup.md' is tagged with multiple stories: e48s03, e89s06",
+      "description": "File 'specs/bugs/BUG-2026-09-10-pi-mcp-omp-startup.md' is tagged with multiple stories: e48s03, e82s03, e89s06",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
       "check": "double-tag",
       "file": "specs/bugs/BUG-2026-09-10-pi-mcp-omp-startup.okf.md",
       "severity": "MEDIUM",
-      "description": "File 'specs/bugs/BUG-2026-09-10-pi-mcp-omp-startup.okf.md' is tagged with multiple stories: e48s03, e48s05, e89s06",
+      "description": "File 'specs/bugs/BUG-2026-09-10-pi-mcp-omp-startup.okf.md' is tagged with multiple stories: e48s03, e48s05, e82s03, e89s06",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
@@ -8928,9 +6863,16 @@
     },
     {
       "check": "double-tag",
+      "file": "specs/bugs/BUG-2026-10-30-compliance-akita-masked.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/bugs/BUG-2026-10-30-compliance-akita-masked.md' is tagged with multiple stories: e48s03, e82s03",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
       "file": "specs/bugs/BUG-2026-10-30-compliance-akita-masked.okf.md",
       "severity": "MEDIUM",
-      "description": "File 'specs/bugs/BUG-2026-10-30-compliance-akita-masked.okf.md' is tagged with multiple stories: e48s03, e48s05",
+      "description": "File 'specs/bugs/BUG-2026-10-30-compliance-akita-masked.okf.md' is tagged with multiple stories: e48s03, e48s05, e82s03",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
@@ -9040,9 +6982,16 @@
     },
     {
       "check": "double-tag",
+      "file": "specs/bugs/BUG-2026-11-03-omp-hooks-stderr-leak.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/bugs/BUG-2026-11-03-omp-hooks-stderr-leak.md' is tagged with multiple stories: e48s03, e82s03",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
       "file": "specs/bugs/BUG-2026-11-03-omp-hooks-stderr-leak.okf.md",
       "severity": "MEDIUM",
-      "description": "File 'specs/bugs/BUG-2026-11-03-omp-hooks-stderr-leak.okf.md' is tagged with multiple stories: e48s03, e48s05",
+      "description": "File 'specs/bugs/BUG-2026-11-03-omp-hooks-stderr-leak.okf.md' is tagged with multiple stories: e48s03, e48s05, e82s03",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
@@ -9243,9 +7192,149 @@
     },
     {
       "check": "double-tag",
+      "file": "specs/bugs/BUG-2026-12-20-gemini-agy-install-path-clash.okf.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/bugs/BUG-2026-12-20-gemini-agy-install-path-clash.okf.md' is tagged with multiple stories: e48s03, e48s05",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "specs/bugs/BUG-2026-12-20-guard-argv-bypass-separators.okf.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/bugs/BUG-2026-12-20-guard-argv-bypass-separators.okf.md' is tagged with multiple stories: e48s03, e48s05",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
       "file": "specs/bugs/BUG-2026-12-20-okf-printf-locale.md",
       "severity": "MEDIUM",
       "description": "File 'specs/bugs/BUG-2026-12-20-okf-printf-locale.md' is tagged with multiple stories: e48s03, e48s05",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "specs/bugs/BUG-2026-12-20-okf-printf-locale.okf.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/bugs/BUG-2026-12-20-okf-printf-locale.okf.md' is tagged with multiple stories: e48s03, e48s05",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "specs/bugs/BUG-2026-12-20-wait-for-ci-fail-open.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/bugs/BUG-2026-12-20-wait-for-ci-fail-open.md' is tagged with multiple stories: e48s03, e88s01",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "specs/bugs/BUG-2026-12-20-wait-for-ci-fail-open.okf.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/bugs/BUG-2026-12-20-wait-for-ci-fail-open.okf.md' is tagged with multiple stories: e48s03, e48s05, e48s06, e88s01",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "specs/bugs/BUG-2026-12-20-website-docs-drift-unchecked.okf.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/bugs/BUG-2026-12-20-website-docs-drift-unchecked.okf.md' is tagged with multiple stories: e48s03, e48s05",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "specs/bugs/BUG-2026-12-21-guard-branch-switch-in-command.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/bugs/BUG-2026-12-21-guard-branch-switch-in-command.md' is tagged with multiple stories: e48s03, e49s08, e51s03, e58s10, e82s02",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "specs/bugs/BUG-2026-12-21-guard-config-command-values.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/bugs/BUG-2026-12-21-guard-config-command-values.md' is tagged with multiple stories: e48s03, e49s08, e58s10",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "specs/bugs/BUG-2026-12-21-guard-directory-change-forms.okf.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/bugs/BUG-2026-12-21-guard-directory-change-forms.okf.md' is tagged with multiple stories: e48s03, e48s05, e48s06",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "specs/bugs/BUG-2026-12-21-guard-graphql-json-escape.okf.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/bugs/BUG-2026-12-21-guard-graphql-json-escape.okf.md' is tagged with multiple stories: e48s03, e48s05",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "specs/bugs/BUG-2026-12-21-guard-heredoc-body-false-positive.okf.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/bugs/BUG-2026-12-21-guard-heredoc-body-false-positive.okf.md' is tagged with multiple stories: e48s03, e48s05",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "specs/bugs/BUG-2026-12-21-guard-parameter-expansion-quotes.okf.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/bugs/BUG-2026-12-21-guard-parameter-expansion-quotes.okf.md' is tagged with multiple stories: e48s03, e48s05",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "specs/bugs/BUG-2026-12-21-guard-redirect-ampersand-splits.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/bugs/BUG-2026-12-21-guard-redirect-ampersand-splits.md' is tagged with multiple stories: e48s03, e49s01, e49s02, e49s08, e58s10",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "specs/bugs/BUG-2026-12-21-guard-redirect-word-hides-subcommand.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/bugs/BUG-2026-12-21-guard-redirect-word-hides-subcommand.md' is tagged with multiple stories: e48s03, e49s08, e58s10",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "specs/bugs/BUG-2026-12-21-guard-substitution-quote-drift.okf.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/bugs/BUG-2026-12-21-guard-substitution-quote-drift.okf.md' is tagged with multiple stories: e48s03, e48s05",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "specs/bugs/BUG-2026-12-21-omp-guard-handler-throws.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/bugs/BUG-2026-12-21-omp-guard-handler-throws.md' is tagged with multiple stories: e48s03, e49s08, e58s10, e82s03",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "specs/bugs/BUG-2026-12-21-release-commit-blocked-by-required-checks.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/bugs/BUG-2026-12-21-release-commit-blocked-by-required-checks.md' is tagged with multiple stories: e48s03, e80s03, e82s02, e86s02, e86s03",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "specs/bugs/BUG-2026-12-21-release-commit-blocked-by-required-checks.okf.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/bugs/BUG-2026-12-21-release-commit-blocked-by-required-checks.okf.md' is tagged with multiple stories: e48s03, e48s05, e80s03, e82s02, e86s02, e86s03",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "specs/bugs/BUG-2026-12-21-skill-effort-not-host-values.okf.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/bugs/BUG-2026-12-21-skill-effort-not-host-values.okf.md' is tagged with multiple stories: e48s03, e48s05, e48s06",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "specs/bugs/BUG-2026-12-21-squash-adds-ai-coauthor.okf.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/bugs/BUG-2026-12-21-squash-adds-ai-coauthor.okf.md' is tagged with multiple stories: e48s03, e48s05, e48s06",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
@@ -9285,6 +7374,13 @@
     },
     {
       "check": "double-tag",
+      "file": "specs/verifications/generalize-sweep-BUG-2026-12-20-wait-for-ci-fail-open.json",
+      "severity": "MEDIUM",
+      "description": "File 'specs/verifications/generalize-sweep-BUG-2026-12-20-wait-for-ci-fail-open.json' is tagged with multiple stories: e48s03, e88s01",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
       "file": "website/src/content/docs/skills/fix-bug.mdx",
       "severity": "MEDIUM",
       "description": "File 'website/src/content/docs/skills/fix-bug.mdx' is tagged with multiple stories: e48s03, e51s04, e80s04",
@@ -9302,6 +7398,13 @@
       "file": "scripts/okf-add-references.js",
       "severity": "MEDIUM",
       "description": "File 'scripts/okf-add-references.js' is tagged with multiple stories: e48s05, e48s06",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "specs/adr-wiki/0010-mcp-config-ownership.okf.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/adr-wiki/0010-mcp-config-ownership.okf.md' is tagged with multiple stories: e48s05, e52s01, e52s02, e89s06",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
@@ -9357,7 +7460,7 @@
       "check": "double-tag",
       "file": "specs/verifications/steps/and-it-must-mandate-provenance-links-for-complex-logic.sh",
       "severity": "MEDIUM",
-      "description": "File 'specs/verifications/steps/and-it-must-mandate-provenance-links-for-complex-logic.sh' is tagged with multiple stories: e48s09, e49s03, e58s07, e58s10, e85s02",
+      "description": "File 'specs/verifications/steps/and-it-must-mandate-provenance-links-for-complex-logic.sh' is tagged with multiple stories: e48s09, e49s03, e58s07, e58s10, e82s03, e85s02",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
@@ -9435,6 +7538,13 @@
       "file": "scripts/test-install-helpers.sh",
       "severity": "MEDIUM",
       "description": "File 'scripts/test-install-helpers.sh' is tagged with multiple stories: e48s11, e52s04, e60s01",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "scripts/test-land-branch-risk.sh",
+      "severity": "MEDIUM",
+      "description": "File 'scripts/test-land-branch-risk.sh' is tagged with multiple stories: e48s11, e51s03, e58s10, e80s02, e82s02, e87s03",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
@@ -9530,6 +7640,13 @@
     },
     {
       "check": "double-tag",
+      "file": "tests/test-install-from-manifest.sh",
+      "severity": "MEDIUM",
+      "description": "File 'tests/test-install-from-manifest.sh' is tagged with multiple stories: e48s11, e50s02, e52s04, e90s04, e90s05",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
       "file": "tests/test-install-manifest.sh",
       "severity": "MEDIUM",
       "description": "File 'tests/test-install-manifest.sh' is tagged with multiple stories: e48s11, e50s02, e52s04",
@@ -9616,7 +7733,7 @@
       "check": "double-tag",
       "file": "specs/verifications/steps/and-i-should-compact-session-state-for-cold-starts.sh",
       "severity": "MEDIUM",
-      "description": "File 'specs/verifications/steps/and-i-should-compact-session-state-for-cold-starts.sh' is tagged with multiple stories: e49s03, e58s07, e58s10",
+      "description": "File 'specs/verifications/steps/and-i-should-compact-session-state-for-cold-starts.sh' is tagged with multiple stories: e49s03, e58s07, e58s10, e82s03",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
@@ -9729,6 +7846,27 @@
       "file": "specs/epics/e50-bigpowers-doctor/epic.yaml",
       "severity": "MEDIUM",
       "description": "File 'specs/epics/e50-bigpowers-doctor/epic.yaml' is tagged with multiple stories: e50s01, e50s02, e50s03, e50s04",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "bin/bigpowers.js",
+      "severity": "MEDIUM",
+      "description": "File 'bin/bigpowers.js' is tagged with multiple stories: e50s03, e83s02",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "scripts/lib/doctor.js",
+      "severity": "MEDIUM",
+      "description": "File 'scripts/lib/doctor.js' is tagged with multiple stories: e50s03, e50s04",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "tests/test-doctor.sh",
+      "severity": "MEDIUM",
+      "description": "File 'tests/test-doctor.sh' is tagged with multiple stories: e50s03, e50s04",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
@@ -9985,9 +8123,44 @@
     },
     {
       "check": "double-tag",
+      "file": "scripts/generate-mcp-config.sh",
+      "severity": "MEDIUM",
+      "description": "File 'scripts/generate-mcp-config.sh' is tagged with multiple stories: e52s01, e52s02, e52s03, e89s06",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "scripts/lib/generate-mcp-config.js",
+      "severity": "MEDIUM",
+      "description": "File 'scripts/lib/generate-mcp-config.js' is tagged with multiple stories: e52s01, e52s02, e52s03, e89s06",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "specs/adr/0010-mcp-config-ownership.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/adr/0010-mcp-config-ownership.md' is tagged with multiple stories: e52s01, e52s02, e89s06",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "tests/test-generate-mcp-config.sh",
+      "severity": "MEDIUM",
+      "description": "File 'tests/test-generate-mcp-config.sh' is tagged with multiple stories: e52s01, e52s02, e52s03, e89s06",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
       "file": "specs/epics/archive/e81-agents-code-economy/e81s01-tasks.yaml",
       "severity": "MEDIUM",
       "description": "File 'specs/epics/archive/e81-agents-code-economy/e81s01-tasks.yaml' is tagged with multiple stories: e53s02, e81s01",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "specs/tech-architecture/GOLDEN-COMPLIANCE-DEPENDENCY.md",
+      "severity": "MEDIUM",
+      "description": "File 'specs/tech-architecture/GOLDEN-COMPLIANCE-DEPENDENCY.md' is tagged with multiple stories: e53s03, e82s03",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
@@ -10071,7 +8244,7 @@
       "check": "double-tag",
       "file": "specs/verifications/steps/and-i-should-push-back-on-unnecessary-complexity.sh",
       "severity": "MEDIUM",
-      "description": "File 'specs/verifications/steps/and-i-should-push-back-on-unnecessary-complexity.sh' is tagged with multiple stories: e54s03, e58s10",
+      "description": "File 'specs/verifications/steps/and-i-should-push-back-on-unnecessary-complexity.sh' is tagged with multiple stories: e54s03, e58s10, e82s03",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
@@ -10139,6 +8312,13 @@
     },
     {
       "check": "double-tag",
+      "file": "scripts/lib/land-risk-engine.sh",
+      "severity": "MEDIUM",
+      "description": "File 'scripts/lib/land-risk-engine.sh' is tagged with multiple stories: e58s10, e87s03",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
       "file": "specs/conventions-wiki/timestamp-mandate-v2-0-0.md",
       "severity": "MEDIUM",
       "description": "File 'specs/conventions-wiki/timestamp-mandate-v2-0-0.md' is tagged with multiple stories: e58s10, e83s03",
@@ -10155,7 +8335,7 @@
       "check": "double-tag",
       "file": "bin/setup.js",
       "severity": "MEDIUM",
-      "description": "File 'bin/setup.js' is tagged with multiple stories: e60s01, e62s02, e66s02, e67s02, e68s02, e70s02, e71s02, e72s02, e73s02, e74s02",
+      "description": "File 'bin/setup.js' is tagged with multiple stories: e60s01, e62s02, e66s02, e67s02, e68s02, e70s02, e71s02, e72s02, e73s02, e74s02, e90s04, e90s05",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
@@ -10370,6 +8550,13 @@
     },
     {
       "check": "double-tag",
+      "file": "tests/test-validate-distribution-targets.sh",
+      "severity": "MEDIUM",
+      "description": "File 'tests/test-validate-distribution-targets.sh' is tagged with multiple stories: e80s02, e90s03",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
       "file": "specs/epics/e80-verify-arc-hardening/e80s05-tasks.yaml",
       "severity": "MEDIUM",
       "description": "File 'specs/epics/e80-verify-arc-hardening/e80s05-tasks.yaml' is tagged with multiple stories: e80s04, e80s05",
@@ -10398,6 +8585,13 @@
     },
     {
       "check": "double-tag",
+      "file": "specs/verifications/steps/then-modules-should-be-deep-simple-interface-complex-functionality.sh",
+      "severity": "MEDIUM",
+      "description": "File 'specs/verifications/steps/then-modules-should-be-deep-simple-interface-complex-functionality.sh' is tagged with multiple stories: e82s03, e85s01",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
       "file": "specs/epics/e89-host-conformance/epic.yaml",
       "severity": "MEDIUM",
       "description": "File 'specs/epics/e89-host-conformance/epic.yaml' is tagged with multiple stories: e89s01, e89s02, e89s03, e89s04, e89s05, e89s06, e89s07",
@@ -10408,6 +8602,20 @@
       "file": "specs/epics/e90-single-channel-distribution/epic.yaml",
       "severity": "MEDIUM",
       "description": "File 'specs/epics/e90-single-channel-distribution/epic.yaml' is tagged with multiple stories: e90s01, e90s02, e90s03, e90s04, e90s05",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "scripts/lib/distribution-targets.js",
+      "severity": "MEDIUM",
+      "description": "File 'scripts/lib/distribution-targets.js' is tagged with multiple stories: e90s03, e90s04, e90s05",
+      "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
+    },
+    {
+      "check": "double-tag",
+      "file": "scripts/lib/setup-catalogue.js",
+      "severity": "MEDIUM",
+      "description": "File 'scripts/lib/setup-catalogue.js' is tagged with multiple stories: e90s04, e90s05",
       "remediation": "Review whether this file genuinely implements multiple stories. If it's a shared utility, this is acceptable."
     },
     {
