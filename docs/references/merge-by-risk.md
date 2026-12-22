@@ -127,12 +127,6 @@ only deletion and non-fast-forward pushes. Add **Require status checks to pass**
 
 ## Known limits
 
-- Bypass classes found in the last review round, open as follow-ups (`specs/bugs/`):
-  - command values of `git config` writes, `difftool -x`, `filter-branch`, `send-pack`, `subtree push`, a
-    JSON `\u` escape in a GraphQL body: `BUG-2026-12-21-guard-config-command-values`,
-    `BUG-2026-12-21-guard-git-runner-commands`, `BUG-2026-12-21-guard-graphql-json-escape`;
-  - a quoted heredoc that only feeds a commit message is judged as commands (a false positive):
-    `BUG-2026-12-21-guard-heredoc-body-false-positive`.
 - The hook reads command text. It cannot see a word built at run time (`bash -c "$VAR"`, `g${x}h`,
   `git push ${x:---force}`, `$(printf ...)`, `base64 -d | bash`, arguments that `xargs` reads from a pipe, a
   glob that matches only through the file system), a GraphQL query read from a file, a
@@ -149,7 +143,11 @@ only deletion and non-fast-forward pushes. Add **Require status checks to pass**
   (`"${x:-'"'}"`), or with substitutions nested more than 64 deep, is blocked: write it in a simpler form. A
   command that bash rejects for an unterminated quote is still judged, with that quote read as text.
 - It cannot tell a command from data: `echo gh pr merge docs` and a heredoc line that spells a merge are
-  blocked (a false positive, the safe direction). Quote the text.
+  blocked (a false positive, the safe direction). Quote the text. A heredoc that is the message of a
+  `git commit`, `git tag`, `gh pr` or `gh issue` command (`-F -`, `--body-file -`, `"$(cat <<'EOF' ...)"`) is
+  read as text, unless the command sits in a group, uses an option the hook does not know, or sends its output
+  to a file or a program other than `tail`, `head`, `grep`, `cat` and `wc`.
+- It reads the multi-word values of `git config`, not a single word that names a script (`core.hooksPath`).
 - `land-branch.sh` asks for a terminal and the branch name. A process that opens a pseudo-terminal can supply
   both, so this stops a tool-driven shell, not a determined one. The ruleset is the boundary; this limit is
   accepted (owner decision, PR 275).

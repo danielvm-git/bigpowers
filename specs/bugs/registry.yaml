@@ -1078,12 +1078,12 @@ bugs:
     risk_level: "medium"
     commit_message: "fix(hooks): follow a branch switch inside one command"
   - id: BUG-2026-12-21-guard-config-command-values
-    status: open
+    status: fixed
     severity: medium
     scope: guard-git hook
     title: "git config writes that define a command (core.pager, core.sshCommand, credential.helper) are allowed"
     file: bugs/BUG-2026-12-21-guard-config-command-values.md
-    files_changed: "(none yet)"
+    files_changed: "scripts/lib/git-argv.js, extensions/omp-hooks.ts, specs/verifications/fixtures/guard-git-normalize.yaml"
     approach: "In classifyGit config, read value arguments as payloads"
     risk_level: "medium"
     commit_message: "fix(hooks): read the command values of git config writes"
@@ -1098,32 +1098,32 @@ bugs:
     risk_level: "medium"
     commit_message: "fix(hooks): follow every literal directory change of a git command"
   - id: BUG-2026-12-21-guard-git-runner-commands
-    status: open
+    status: fixed
     severity: medium
     scope: guard-git hook
     title: "Other git commands that run or push are not judged (difftool -x, filter-branch, send-pack, subtree push)"
     file: bugs/BUG-2026-12-21-guard-git-runner-commands.md
-    files_changed: "(none yet)"
+    files_changed: "scripts/lib/git-argv.js, extensions/omp-hooks.ts, specs/verifications/fixtures/guard-git-normalize.yaml"
     approach: "Extend gitPayloads and the push rules in both engines"
     risk_level: "medium"
     commit_message: "fix(hooks): judge the commands of difftool, filter-branch and send-pack"
   - id: BUG-2026-12-21-guard-graphql-json-escape
-    status: open
+    status: fixed
     severity: medium
     scope: guard-git hook
     title: "A JSON \\u escape hides a GraphQL merge mutation sent with gh api --input"
     file: bugs/BUG-2026-12-21-guard-graphql-json-escape.md
-    files_changed: "(none yet)"
+    files_changed: "scripts/lib/git-argv.js, extensions/omp-hooks.ts, specs/verifications/fixtures/guard-git-normalize.yaml"
     approach: "Decode JSON escapes of the command text before GRAPHQL_MERGE"
     risk_level: "medium"
     commit_message: "fix(hooks): decode JSON escapes before the GraphQL merge check"
   - id: BUG-2026-12-21-guard-heredoc-body-false-positive
-    status: open
+    status: fixed
     severity: low
     scope: guard-git hook
     title: "A quoted heredoc body is judged as commands even when it only feeds a commit or PR message"
     file: bugs/BUG-2026-12-21-guard-heredoc-body-false-positive.md
-    files_changed: "(none yet)"
+    files_changed: "scripts/lib/git-argv.js, extensions/omp-hooks.ts, specs/verifications/fixtures/guard-git-normalize.yaml, hooks/pre-tool-use.sh, hooks/pre/bash.sh, scripts/test-guard-git-normalize.js"
     approach: "Read a heredoc body as commands only when its consumer runs it"
     risk_level: "medium"
     commit_message: "fix(hooks): read a quoted heredoc body as data when nothing runs it"

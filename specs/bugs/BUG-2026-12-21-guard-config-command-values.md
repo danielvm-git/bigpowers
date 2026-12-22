@@ -1,10 +1,10 @@
 ---
 bug_id: BUG-2026-12-21-guard-config-command-values
-status: open
+status: fixed
 severity: medium
 scope: guard-git hook
 title: "git config writes that define a command (core.pager, core.sshCommand, credential.helper) are allowed"
-files_changed: "(none yet)"
+files_changed: "scripts/lib/git-argv.js, extensions/omp-hooks.ts, specs/verifications/fixtures/guard-git-normalize.yaml"
 approach: "In classifyGit config, read value arguments as payloads"
 risk_level: medium
 commit_message: "fix(hooks): read the command values of git config writes"
@@ -24,5 +24,9 @@ commit_message: "fix(hooks): read the command values of git config writes"
 
 ## Acceptance Criteria
 
-- [ ] Each reproduction above has a row in `specs/verifications/fixtures/guard-git-normalize.yaml` (or a test) that fails before the fix
-- [ ] The shell hook, the pi fallback hook and the TS guard agree on the new rows
+- [x] Each reproduction above has a row in `specs/verifications/fixtures/guard-git-normalize.yaml` (or a test) that fails before the fix
+- [x] The shell hook, the pi fallback hook and the TS guard agree on the new rows
+
+## Fix
+
+Every multi-word argument of `git config` is judged as command text, also after `--get` (which can be the value of another option). A leading `!` (`credential.helper '!cmd'`) is dropped first, here and in `-c key=value`. A single-word value (a script path, `core.hooksPath`) cannot be read.
