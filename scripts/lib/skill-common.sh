@@ -109,7 +109,7 @@ parse_frontmatter_okf() {
 
   _PF_NAME=$(awk '/^---/{f++} f==1 && /^name:/{print; exit}' "$file" | sed 's/^name:[[:space:]]*//')
   _PF_MODEL=$(awk '/^---/{f++} f==1 && /^model:/{print; exit}' "$file" | sed 's/^model:[[:space:]]*//')
-  _PF_EFFORT=$(awk '/^---/{f++} f==1 && /^effort:/{print; exit}' "$file" | sed 's/^effort:[[:space:]]*//')
+  _PF_EFFORT=$(awk '/^---/{f++} f==1 && /bigpowers-effort:/{print; exit}' "$file" | sed -E 's/.*bigpowers-effort:[[:space:]]*([A-Za-z]+).*/\1/')
   _PF_DESCRIPTION=$(awk '/^---/{f++; next} f==1 && /^description:/{p=1; sub(/^description:[[:space:]]*/,""); print; next} f==1 && p && /^[a-z]+:/{exit} f==1 && p && !/^[[:space:]]*#/ && !/^[[:space:]]*<!--/{print}' "$file" \
     | tr -d '\n' \
     | sed -E 's/[[:space:]]+/ /g')

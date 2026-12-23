@@ -1,7 +1,7 @@
 ---
 name: seed-conventions
 model: sonnet
-effort: standard
+metadata: {bigpowers-effort: standard}
 description: Generate AGENTS.md (with CLAUDE.md and GEMINI.md symlinks) and CONVENTIONS.md for a brand-new project through a brief interview, and create the specs/ directory with evolved bigpowers structure (product/, tech-architecture/, verifications/, epics/archive/). Entry point for greenfield projects. Use when starting a new project from scratch, when user asks to set up AI agent conventions, or when there is no AGENTS.md or CLAUDE.md yet.
 ---
 

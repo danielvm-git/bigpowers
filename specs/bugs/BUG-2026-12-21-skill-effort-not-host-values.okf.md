@@ -7,7 +7,7 @@ title: "All 80 skills set effort: standard or light, which are not Claude Code e
 category: bug
 tier: extended
 severity: low
-status: open
+status: fixed
 generator: scripts/sync-bugs-registry.sh
 references:
     - specs/bugs/BUG-2026-12-21-skill-effort-not-host-values.md
@@ -15,7 +15,7 @@ references:
 
 # All 80 skills set effort: standard or light, which are not Claude Code effort values (low, medium, high, xhigh, max), so the field Claude Code acts on carries bigpowers' own tiers
 
-**Bug:** BUG-2026-12-21-skill-effort-not-host-values | **Severity:** low | **Status:** open | **Scope:** skills / frontmatter
+**Bug:** BUG-2026-12-21-skill-effort-not-host-values | **Severity:** low | **Status:** fixed | **Scope:** skills / frontmatter
 **Tier:** extended
 
 See `specs/bugs/BUG-2026-12-21-skill-effort-not-host-values.md` for full investigation and fix details.

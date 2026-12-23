@@ -2,7 +2,7 @@
 # story: e80s01
 name: enforce-first
 model: haiku
-effort: standard
+metadata: {bigpowers-effort: standard}
 description: Apply the F.I.R.S.T test quality rubric (per CONVENTIONS.md §Tests) to a test suite or individual tests. Use when develop-tdd is writing tests, when test quality needs to be checked, or when user mentions F.I.R.S.T or "test quality".
 ---
 

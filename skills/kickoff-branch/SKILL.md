@@ -1,7 +1,7 @@
 ---
 name: kickoff-branch
 model: haiku
-effort: standard
+metadata: {bigpowers-effort: standard}
 description: Create an isolated Git worktree/branch or Jujutsu workspace, then verify a clean test baseline before code. Use when starting a feature or task.
 ---
 

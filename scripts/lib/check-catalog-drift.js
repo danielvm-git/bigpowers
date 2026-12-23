@@ -29,7 +29,8 @@ function parseLive(skillMd) {
   const fields = {};
   if (!fm) return fields;
   for (const line of pySplitlines(fm[1])) {
-    const m = FIELD_RE.exec(line);
+    const tier = /\bbigpowers-effort:\s*([\w-]+)/.exec(line);
+    const m = FIELD_RE.exec(tier ? `effort: ${tier[1]}` : line);
     if (m) fields[m[1]] = pyStrip(m[2]);
   }
   return fields;

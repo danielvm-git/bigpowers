@@ -77,7 +77,7 @@ function parseSkill(skillMdPath) {
   return {
     name: get('name', ''),
     description: get('description', ''),
-    effort: get('effort', 'standard'),
+    effort: get('metadata', null)?.['bigpowers-effort'] ?? get('effort', 'standard'),
     model: get('model', ''),
     body,
   };
