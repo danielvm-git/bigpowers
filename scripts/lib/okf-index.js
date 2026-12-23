@@ -19,6 +19,9 @@ const unquote = (s) => s.replace(/^"+|"+$/g, '');
 /** s[:n] in code points, as Python slices. */
 const head = (s, n) => [...s].slice(0, n).join('');
 
+// ADR-0009: `metadata: {bigpowers-effort: x}`, or the block form of the same map.
+const BIGPOWERS_EFFORT = /\bbigpowers-effort:\s*([\w-]+)/;
+
 /** One concept's index row, from its front matter. Null when the page has none or no name. */
 function parseConcept(text) {
   const fm = FRONTMATTER_RE.exec(text);
@@ -30,6 +33,7 @@ function parseConcept(text) {
     else if (line.startsWith('title:')) c.title = unquote(afterColon(line));
     else if (line.startsWith('phase:')) c.phase = afterColon(line);
     else if (line.startsWith('model:')) c.model = afterColon(line);
+    else if (BIGPOWERS_EFFORT.test(line)) c.effort = BIGPOWERS_EFFORT.exec(line)[1];
     else if (line.startsWith('effort:')) c.effort = afterColon(line);
     else if (line.startsWith('description:')) c.description = unquote(afterColon(line));
   }

@@ -1188,15 +1188,15 @@ bugs:
     risk_level: "high"
     commit_message: "fix(release): publish without committing back to main"
   - id: BUG-2026-12-21-skill-effort-not-host-values
-    status: open
+    status: fixed
     severity: low
     scope: skills / frontmatter
     title: "All 80 skills set effort: standard or light, which are not Claude Code effort values (low, medium, high, xhigh, max), so the field Claude Code acts on carries bigpowers' own tiers"
     file: bugs/BUG-2026-12-21-skill-effort-not-host-values.md
-    files_changed: "(none yet)"
-    approach: "Per ADR-0009: move the tier to metadata.bigpowers-effort and project host values in rendered copies (e91s03)"
+    files_changed: "skills/*/SKILL.md, scripts/validate-skill-yaml.js, scripts/lib/{skill-common.sh,srp-engine.js,okf-index.js,check-catalog-drift.js}, scripts/tombstone-skill.sh, tests/test-skill-frontmatter-strict.sh, docs/references/context-engineering.md"
+    approach: "Per ADR-0009: the tier moved to metadata.bigpowers-effort; R6 rejects a non-host effort value"
     risk_level: "low"
-    commit_message: "fix(skills): project host effort values instead of bigpowers tiers"
+    commit_message: "fix(skills): move the bigpowers tier out of the host effort field"
   - id: BUG-2026-12-21-squash-adds-ai-coauthor
     status: fixed
     severity: medium

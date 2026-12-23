@@ -1,7 +1,7 @@
 ---
 name: migrate-spec
 model: sonnet
-effort: standard
+metadata: {bigpowers-effort: standard}
 description: Detect GSD, spec-kit, or BMAD spec artifacts and transform them into bigpowers YAML layout (state.yaml, release-plan.yaml, epics/, requirements/, plans/, ADRs). Use when migrating foreign spec docs.
 ---
 <!-- story: e25s01 -->

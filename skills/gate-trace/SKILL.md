@@ -6,7 +6,7 @@ description: "Deterministic traceability quality gate — reads coverage matrix 
 # story: e38s06
 # story: e45s32
 model: haiku
-effort: light
+metadata: {bigpowers-effort: light}
 ---
 
 # Gate Trace

@@ -1,7 +1,7 @@
 ---
 name: define-success
 model: haiku
-effort: light
+metadata: {bigpowers-effort: light}
 description: "TOMBSTONE — renamed/merged to plan-work. This stub resolves for one release then is removed."
 ---
 

@@ -1,7 +1,7 @@
 ---
 name: security-review
 model: sonnet
-effort: standard
+metadata: {bigpowers-effort: standard}
 description: >
   AI-powered security analysis of code changes — traces data flow, detects
   injection, auth bypass, secrets exposure, and unsafe deserialization across
