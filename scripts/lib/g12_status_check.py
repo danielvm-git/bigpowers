@@ -191,6 +191,15 @@ for sid, path in sorted(tagged.items()):
         f"story tag — shipped work never recorded"
     )
 
+# --- Check 6: state.yaml does not name a finished epic as active (GH #185) ---
+state_path = specs / "state.yaml"
+if state_path.exists():
+    active = (yaml.safe_load(state_path.read_text(encoding="utf-8")) or {}).get("active_epic")
+    if active and dev.get(active) and epic_norm(dev[active]) == "done":
+        problems.append(
+            f"{active}: state.yaml active_epic names it, but execution-status.yaml says it is done"
+        )
+
 if archived_skipped:
     print(f"  info: {archived_skipped} archived capsule(s) skipped (frozen history)")
 

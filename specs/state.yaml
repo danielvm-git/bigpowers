@@ -1,17 +1,16 @@
-active_flow: build_epic
-active_epic: e86
+active_flow: null
+active_epic: null
 active_story: null
 bug_id: null
 bigpowers_version: 2.99.3
 bug_cycle: null
 handoff:
-  next_skill: fix-bug
+  next_skill: build-epic
   context: >-
-    e94 merged (PR 275) and e90 closed (PR 277). Next: the 11 guard bugs in three PRs (quoting and
-    redirects, then branch and directory tracking, then hidden commands), then e86s04 and e86s03. The
-    evidence and website checks, the release tooling and the A/B harness run in parallel. Order and
-    reasons: build_order_notes in release-plan.yaml.
-  epic: e86
+    The 11 guard bugs and e86 are merged and released, and the registry has no open bug. The A/B run on
+    the 29-skill cut was a go. Next: e56 (redirects for old names first), then e91, e87, e88 and e49
+    (scope review first). Order and reasons: build_order_notes in release-plan.yaml.
+  epic: null
 epic_cycle:
   step: 0
   story_bcps: 0

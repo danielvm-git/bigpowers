@@ -1194,9 +1194,9 @@ bugs:
     title: "All 80 skills set effort: standard or light, which are not Claude Code effort values (low, medium, high, xhigh, max), so the field Claude Code acts on carries bigpowers' own tiers"
     file: bugs/BUG-2026-12-21-skill-effort-not-host-values.md
     files_changed: "skills/*/SKILL.md, scripts/validate-skill-yaml.js, scripts/lib/{skill-common.sh,srp-engine.js,okf-index.js,check-catalog-drift.js}, scripts/tombstone-skill.sh, tests/test-skill-frontmatter-strict.sh, docs/references/context-engineering.md"
-    approach: "Per ADR-0009: the tier moved to metadata.bigpowers-effort; R6 rejects a non-host effort value"
+    approach: "Per ADR-0009: move the tier to metadata.bigpowers-effort and project host values in rendered copies (e91s03)"
     risk_level: "low"
-    commit_message: "fix(skills): move the bigpowers tier out of the host effort field"
+    commit_message: "fix(skills): project host effort values instead of bigpowers tiers"
   - id: BUG-2026-12-21-squash-adds-ai-coauthor
     status: fixed
     severity: medium
@@ -1217,3 +1217,23 @@ bugs:
     approach: "Deal the TS probe's rows out to one probe per CPU, raise the verify limit to 300 s, and report a timeout as a timeout"
     risk_level: "low"
     commit_message: "fix(gates): run the guard fixture probe in parallel and name verify timeouts"
+  - id: BUG-2026-12-23-slice-tasks-assert-pipefail
+    status: fixed
+    severity: medium
+    scope: planning checks
+    title: "The slice-tasks artifact check says no task files exist when there are hundreds"
+    file: bugs/BUG-2026-12-23-slice-tasks-assert-pipefail.md
+    files_changed: "scripts/lib/assert-planning-artifacts.sh, tests/test-artifact-assertions.sh"
+    approach: "Test for the text of `find` without a pipe."
+    risk_level: "low"
+    commit_message: "fix(planning): find task files without a pipe that can fail"
+  - id: BUG-2026-12-23-state-active-epic-unchecked
+    status: fixed
+    severity: low
+    scope: verification gates
+    title: "state.yaml can name a finished epic as active and no gate notices"
+    file: bugs/BUG-2026-12-23-state-active-epic-unchecked.md
+    files_changed: "scripts/lib/g12_status_check.py, scripts/golden-g12-status-consistency.sh, specs/state.yaml"
+    approach: "G-12 check 6 fails when active_epic is done, with a self-test case; state.yaml corrected."
+    risk_level: "low"
+    commit_message: "fix(gates): fail when state.yaml names a done epic as active"
