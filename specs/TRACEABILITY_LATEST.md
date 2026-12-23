@@ -1,6 +1,6 @@
 # Traceability Matrix
 
-**Generated:** 2026-12-21 21:30:21 UTC
+**Generated:** 2026-12-22 10:39:22 UTC
 **Total stories:** 194
 **Tagged stories:** 167
 **Dark stories:** 0
