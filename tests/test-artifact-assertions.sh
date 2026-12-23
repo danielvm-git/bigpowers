@@ -60,6 +60,12 @@ YAML
 assert_true "slice-tasks passes when *-tasks.yaml exists" \
   bash "$REPO_ROOT/scripts/lib/assert-planning-artifacts.sh" slice-tasks
 
+# A large tree: `find | grep -q` under pipefail reported "no files" once find was cut off mid-list.
+mkdir -p specs/epics/e02-many-task-files-for-the-pipe-to-fill-up-and-close-early
+(cd specs/epics/e02-many-task-files-for-the-pipe-to-fill-up-and-close-early && seq -f 'e02s%05g-a-long-enough-task-file-name-tasks.yaml' 1 3000 | xargs touch)
+assert_true "slice-tasks passes with thousands of *-tasks.yaml files" \
+  bash "$REPO_ROOT/scripts/lib/assert-planning-artifacts.sh" slice-tasks
+
 # 3. Test assert-epic-gate.sh (Issue #182)
 assert_false "assert-epic-gate fails when no audit report exists" \
   bash "$REPO_ROOT/scripts/lib/assert-epic-gate.sh" commit

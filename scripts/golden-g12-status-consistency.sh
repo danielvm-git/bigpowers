@@ -118,7 +118,7 @@ PY
   # Checks 4 and 5 (BUG-2026-11-03-epic-status-rollup-drift) each get a fresh
   # copy and must fail with their own message, so one check firing cannot
   # hide the other being vacuous.
-  for case in rollup tagged; do
+  for case in rollup tagged state; do
     CASE_DIR="$TMP/$case"
     mkdir -p "$CASE_DIR/specs"
     cp -R "$REPO_ROOT/specs/epics" "$CASE_DIR/specs/epics"
@@ -139,6 +139,10 @@ for epic_file in sorted((root / "specs" / "epics").glob("*/epic.yaml")):
     stories = [s for s in ed.get("stories") or [] if isinstance(s, dict) and s.get("id")]
     if not stories or any(dev.get(s["id"]) != "done" for s in stories):
         continue
+    if case == "state":
+        (root / "specs" / "state.yaml").write_text(f"active_epic: {eid}\n", encoding="utf-8")
+        print(f"injected: state.yaml active_epic -> {eid} (done)")
+        sys.exit(0)
     if case == "rollup":
         dev[eid] = "backlog"
         print(f"injected: {eid} -> backlog with all stories done")
@@ -159,6 +163,7 @@ sys.exit(2)
 PY
     expect="all [0-9]+ stories are done"
     [[ "$case" == "tagged" ]] && expect="carries its story tag"
+    [[ "$case" == "state" ]] && expect="state.yaml active_epic"
     set +e
     case_out=$(check_tree "$CASE_DIR/specs" 2>&1)
     set -e
