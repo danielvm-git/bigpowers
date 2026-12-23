@@ -1,0 +1,16 @@
+id: e96
+title: 'Collect Delivery Data Without Typing'
+wsjf: 7.0
+bcps: 0
+capsule_dir: epics/e96-collect-delivery-data
+mode: capsule
+status: scoped
+source: 'Owner-approved roadmap order, 2026-12-23. cycle-times.yaml has had no entry since 2026-08-05, so the receipts page and any dashboard read old or backfilled data.'
+note: Not yet sliced. Run plan-work before build-epic.
+stories: []
+planned_stories:
+  - working_title: 'Every story commit carries its Story: trailer without anyone typing it'
+  - working_title: 'Lead time and rework are recorded from git and the PR at merge'
+  - working_title: 'Cost and tokens per story and per skill, from Claude Code telemetry first; other hosts unverified'
+  - working_title: 'Gate failures before green, from CI'
+  - working_title: 'BUG specs gain found_in (moved from e49s08), and receipts leave out backfilled rows'

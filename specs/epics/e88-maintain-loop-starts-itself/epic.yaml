@@ -19,7 +19,7 @@ value_engineering: specs/VALUE-ENGINEERING-playbook-compat.md
 stories:
 - id: e88s01
   title: Control bands on the daily cron open a BUG spec
-  status: todo
+  status: deferred
   bcps: 32
   bcp_13d:
     dimensions:
@@ -87,7 +87,7 @@ stories:
     && bash scripts/test-security-scan-to-bug.sh
 - id: e88s03
   title: Breaches and weekly scans get a read-only agent diagnosis
-  status: todo
+  status: deferred
   bcps: 28
   bcp_13d:
     dimensions:

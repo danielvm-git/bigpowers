@@ -328,12 +328,22 @@ development_status:
   e49s08: backlog
   e49s09: backlog
   e49s10: backlog
+  e50: done
+  e50s01: done
+  e50s02: done
+  e50s03: done
+  e50s04: done
   e51: done
   e51s01: done
   e51s02: done
   e51s03: done
   e51s04: done
   e51s05: done
+  e52: done
+  e52s01: done
+  e52s02: done
+  e52s03: done
+  e52s04: done
   e53: done
   e53s01: done
   e53s02: done
@@ -446,13 +456,13 @@ development_status:
   e86s03: done
   e86s04: done
   e87: backlog
-  e87s01: backlog
-  e87s02: backlog
+  e87s01: deferred
+  e87s02: deferred
   e87s03: backlog
   e88: backlog
-  e88s01: backlog
+  e88s01: deferred
   e88s02: backlog
-  e88s03: backlog
+  e88s03: deferred
   e89: done
   e89s01: done
   e89s02: done
@@ -472,22 +482,16 @@ development_status:
   e91s02: done
   e91s03: backlog
   e91s04: backlog
-  e50: done
-  e50s01: done
-  e50s02: done
-  e50s03: done
-  e50s04: done
-  e52: done
-  e52s01: done
-  e52s02: done
-  e52s03: done
-  e52s04: done
   e94: done
   e94s01: done
   e94s02: done
   e94s03: done
   e94s04: done
   e94s05: done
+  e95: backlog
+  e96: backlog
+  e97: backlog
+  e98: backlog
   generated_at: '2026-07-07T04:00:00Z'
   heuristic_ratio: 0.8
   verdict: PASS
@@ -640,7 +644,7 @@ epics:
   e37:
     status: done
     title: Reach — Universal Agent Portability
-    wsjf: 7.0
+    wsjf: 7
     total_bcps: 45
   e38:
     status: done
@@ -673,7 +677,7 @@ epics:
   e45:
     status: done
     title: 'Quality Core — Skill Hardening & Verification Patterns'
-    wsjf: 5.0
+    wsjf: 5
     total_bcps: 45
   e46:
     status: done
@@ -693,15 +697,25 @@ epics:
     title: 'Cockpit From the Data — Live in Every Project, No Build'
     wsjf: 2.6
     total_bcps: 221
+  e50:
+    status: done
+    title: 'bigpowers doctor — self-diagnose host integration defects'
+    wsjf: 7
+    total_bcps: 8
   e51:
     status: done
     title: 'Always Green — Shift Left, Preflight Hard Block & Fix-or-Log Doctrine'
-    wsjf: 7.0
+    wsjf: 7
     total_bcps: 12
+  e52:
+    status: done
+    title: MCP integration profile — one config source projected per host
+    wsjf: 6
+    total_bcps: 8
   e53:
     status: done
     title: 'Establish Migration Baseline — bigpowers-to-bigspec Readiness'
-    wsjf: 8.0
+    wsjf: 8
     total_bcps: 9
   e54:
     status: done
@@ -711,7 +725,7 @@ epics:
   e55:
     status: done
     title: Extract Constitution — Consolidate Doctrine into One File
-    wsjf: 6.0
+    wsjf: 6
     total_bcps: 0
   e56:
     status: backlog
@@ -721,7 +735,7 @@ epics:
   e57:
     status: deferred
     title: Adopt OKF Envelope — Apply the Wayfinder Templates Across the Live Repo
-    wsjf: 5.0
+    wsjf: 5
     total_bcps: 0
   e58:
     status: done
@@ -736,77 +750,77 @@ epics:
   e60:
     status: done
     title: 'Interactive Installer — BMAD-Polished Setup for bigpowers'
-    wsjf: 9.0
+    wsjf: 9
     total_bcps: 3
   e61:
     status: done
     title: 'Integration: Hermes Agent — Skills + 3 Hook Systems'
-    wsjf: 5.0
+    wsjf: 5
     total_bcps: 0
   e62:
     status: done
     title: 'Integration: OpenCode — Skills + No Hooks'
-    wsjf: 4.0
+    wsjf: 4
     total_bcps: 4
   e63:
     status: done
     title: 'Integration: Claude Code — Skills + Hooks (Primary)'
-    wsjf: 9.0
+    wsjf: 9
     total_bcps: 0
   e64:
     status: done
     title: 'Integration: Gemini CLI — Extensions + Hooks'
-    wsjf: 6.0
+    wsjf: 6
     total_bcps: 0
   e65:
     status: done
     title: 'Integration: Codex CLI — AGENTS.md + Hooks'
-    wsjf: 6.0
+    wsjf: 6
     total_bcps: 5
   e66:
     status: done
     title: 'Integration: Cline — Plugins + Plugin Hooks'
-    wsjf: 5.0
+    wsjf: 5
     total_bcps: 5
   e67:
     status: done
     title: 'Integration: Kilo — Skills + Plugin Hooks'
-    wsjf: 5.0
+    wsjf: 5
     total_bcps: 5
   e68:
     status: done
     title: 'Integration: Qwen Code — Skills + Full Hooks'
-    wsjf: 6.0
+    wsjf: 6
     total_bcps: 5
   e69:
     status: done
     title: 'Integration: MiMo Code — Skills + Plugins (No Hooks)'
-    wsjf: 5.0
+    wsjf: 5
     total_bcps: 0
   e70:
     status: done
     title: 'Integration: Trae — Skills + Hooks'
-    wsjf: 5.0
+    wsjf: 5
     total_bcps: 5
   e71:
     status: done
     title: 'Integration: Copilot — Instructions (No Hooks)'
-    wsjf: 4.0
+    wsjf: 4
     total_bcps: 4
   e72:
     status: done
     title: 'Integration: CodeBuddy — Skills + 27+ Hook Events'
-    wsjf: 6.0
+    wsjf: 6
     total_bcps: 5
   e73:
     status: done
     title: 'Integration: Windsurf — Skills + Cascade Hooks'
-    wsjf: 5.0
+    wsjf: 5
     total_bcps: 5
   e74:
     status: done
     title: 'Integration: Antigravity CLI — Google''s New CLI'
-    wsjf: 4.0
+    wsjf: 4
     total_bcps: 2
   e75:
     status: deferred
@@ -816,22 +830,22 @@ epics:
   e76:
     status: done
     title: 'Integration: ZCode — Skills + Plugin Hooks'
-    wsjf: 5.0
+    wsjf: 5
     total_bcps: 0
   e77:
     status: done
     title: 'Integration: pi — Skills (No Hooks)'
-    wsjf: 8.0
+    wsjf: 8
     total_bcps: 0
   e78:
     status: done
     title: 'Integration: Cursor — Rules (No Hooks)'
-    wsjf: 7.0
+    wsjf: 7
     total_bcps: 0
   e79:
     status: done
     title: 'Agentic Controlled English (STE-style instruction precision)'
-    wsjf: 6.0
+    wsjf: 6
     total_bcps: 8
   e80:
     status: done
@@ -846,12 +860,12 @@ epics:
   e82:
     status: done
     title: Fork Innovations — Jujutsu VCS Support + OMP Plugin + Community Credit
-    wsjf: 6.0
+    wsjf: 6
     total_bcps: 0
   e83:
     status: done
     title: Truth in the Cockpit — Fix the Drift the Red Team Found
-    wsjf: 6.0
+    wsjf: 6
     total_bcps: 47
   e84:
     status: done
@@ -880,29 +894,43 @@ epics:
     total_bcps: 80
   e89:
     status: done
-    title: "Host conformance harness — no host-visible warning may pass CI"
-    wsjf: 9.0
+    title: 'Host conformance harness — no host-visible warning may pass CI'
+    wsjf: 9
     total_bcps: 18
   e90:
     status: done
-    title: "Single-channel distribution driven by one target manifest"
-    wsjf: 8.0
+    title: 'Single-channel distribution driven by one target manifest'
+    wsjf: 8
     total_bcps: 12
   e91:
     status: in_progress
-    title: "Move bigpowers metadata out of the Agent Skills frontmatter contract"
-    wsjf: 7.0
+    title: Move bigpowers metadata out of the Agent Skills frontmatter contract
+    wsjf: 7
     total_bcps: 8
-  e50:
+  e94:
     status: done
-    title: "bigpowers doctor — self-diagnose host integration defects"
+    title: Merge by risk — the agent merges what is safe and hands over what is not
+    total_bcps: 34
+  e95:
+    status: backlog
+    title: Fix What Survives the Cut
+    wsjf: 8.0
+    total_bcps: 0
+  e96:
+    status: backlog
+    title: Collect Delivery Data Without Typing
     wsjf: 7.0
-    total_bcps: 8
-  e52:
-    status: done
-    title: "MCP integration profile — one config source projected per host"
+    total_bcps: 0
+  e97:
+    status: backlog
+    title: Install bigpowers as a Claude Code Plugin
     wsjf: 6.0
-    total_bcps: 8
+    total_bcps: 0
+  e98:
+    status: backlog
+    title: Prove the Gain and Cut the Cost
+    wsjf: 5.0
+    total_bcps: 0
 
 stories:
   e01s01:
@@ -3194,6 +3222,38 @@ stories:
     tasks_passing: 0
     tasks_failing: 0
     risk_max: P2
+  e50s01:
+    status: done
+    title: 'install-channel check'
+    bcps: 2
+    epic: e50
+    tasks_total: 0
+    tasks_passing: 0
+    tasks_failing: 0
+  e50s02:
+    status: done
+    title: 'render-target and install-manifest checks'
+    bcps: 2
+    epic: e50
+    tasks_total: 0
+    tasks_passing: 0
+    tasks_failing: 0
+  e50s03:
+    status: done
+    title: doctor CLI skeleton + registry of checks
+    bcps: 2
+    epic: e50
+    tasks_total: 0
+    tasks_passing: 0
+    tasks_failing: 0
+  e50s04:
+    status: done
+    title: frontmatter + MCP placement checks in doctor
+    bcps: 2
+    epic: e50
+    tasks_total: 0
+    tasks_passing: 0
+    tasks_failing: 0
   e51s01:
     status: done
     title: 'CONVENTIONS — Always Green, Shift Left, Discovered Defects, banned phrases'
@@ -3239,6 +3299,38 @@ stories:
     tasks_passing: 4
     tasks_failing: 0
     risk_max: P1
+  e52s01:
+    status: done
+    title: document MCP config ownership + approval path
+    bcps: 2
+    epic: e52
+    tasks_total: 0
+    tasks_passing: 0
+    tasks_failing: 0
+  e52s02:
+    status: done
+    title: ADR — MCP config ownership
+    bcps: 1
+    epic: e52
+    tasks_total: 0
+    tasks_passing: 0
+    tasks_failing: 0
+  e52s03:
+    status: done
+    title: 'profile file + per-host projection'
+    bcps: 3
+    epic: e52
+    tasks_total: 0
+    tasks_passing: 0
+    tasks_failing: 0
+  e52s04:
+    status: done
+    title: 'dual-install smoke test'
+    bcps: 2
+    epic: e52
+    tasks_total: 0
+    tasks_passing: 0
+    tasks_failing: 0
   e53s01:
     status: done
     title: Commit the untracked GOLDEN baseline
@@ -3917,7 +4009,7 @@ stories:
     tasks_failing: 0
     risk_max: P1
   e87s01:
-    status: backlog
+    status: deferred
     title: 'Opt-in agent review on every PR'
     bcps: 31
     epic: e87
@@ -3926,7 +4018,7 @@ stories:
     tasks_failing: 0
     risk_max: P1
   e87s02:
-    status: backlog
+    status: deferred
     title: Failed CI builds get an agent triage note
     bcps: 18
     epic: e87
@@ -3944,7 +4036,7 @@ stories:
     tasks_failing: 0
     risk_max: P1
   e88s01:
-    status: backlog
+    status: deferred
     title: Control bands on the daily cron open a BUG spec
     bcps: 32
     epic: e88
@@ -3962,7 +4054,7 @@ stories:
     tasks_failing: 0
     risk_max: P2
   e88s03:
-    status: backlog
+    status: deferred
     title: 'Breaches and weekly scans get a read-only agent diagnosis'
     bcps: 28
     epic: e88
@@ -3972,121 +4064,174 @@ stories:
     risk_max: P1
   e89s01:
     status: done
-    title: "pi frontmatter parser conformance (yaml uniqueKeys)"
+    title: pi frontmatter parser conformance (yaml uniqueKeys)
     bcps: 2
     epic: e89
+    tasks_total: 0
+    tasks_passing: 0
+    tasks_failing: 0
   e89s02:
     status: done
-    title: "rendered-payload asset conformance"
+    title: 'rendered-payload asset conformance'
     bcps: 2
     epic: e89
+    tasks_total: 0
+    tasks_passing: 0
+    tasks_failing: 0
   e89s03:
     status: done
-    title: "discovery-root and install-channel conformance"
+    title: 'discovery-root and install-channel conformance'
     bcps: 2
     epic: e89
+    tasks_total: 0
+    tasks_passing: 0
+    tasks_failing: 0
   e89s04:
     status: done
-    title: "single run-host-conformance entrypoint + sandboxed $HOME fixture"
+    title: 'single run-host-conformance entrypoint + sandboxed $HOME fixture'
     bcps: 3
     epic: e89
+    tasks_total: 0
+    tasks_passing: 0
+    tasks_failing: 0
   e89s05:
     status: done
-    title: "Claude Code / Cursor / Gemini CLI / Antigravity artifact conformance"
+    title: Claude Code / Cursor / Gemini CLI / Antigravity artifact conformance
     bcps: 3
     epic: e89
+    tasks_total: 0
+    tasks_passing: 0
+    tasks_failing: 0
   e89s06:
     status: done
-    title: "MCP startup conformance (shipped config, runtime deps, project-server policy)"
+    title: 'MCP startup conformance (shipped config, runtime deps, project-server policy)'
     bcps: 3
     epic: e89
+    tasks_total: 0
+    tasks_passing: 0
+    tasks_failing: 0
   e89s07:
     status: done
-    title: "Historical defects reintroduced as fixtures (#121,"
+    title: 'Historical defects reintroduced as fixtures (#121,'
     bcps: 3
     epic: e89
+    tasks_total: 0
+    tasks_passing: 0
+    tasks_failing: 0
   e90s01:
     status: done
-    title: "duplicate-channel detection + pi channel matrix doc"
+    title: 'duplicate-channel detection + pi channel matrix doc'
     bcps: 2
     epic: e90
+    tasks_total: 0
+    tasks_passing: 0
+    tasks_failing: 0
   e90s02:
     status: done
-    title: "Antigravity render relocated out of pi discovery"
+    title: Antigravity render relocated out of pi discovery
     bcps: 2
     epic: e90
+    tasks_total: 0
+    tasks_passing: 0
+    tasks_failing: 0
   e90s03:
     status: done
-    title: "distribution-targets.yaml schema + validation"
+    title: 'distribution-targets.yaml schema + validation'
     bcps: 2
     epic: e90
+    tasks_total: 0
+    tasks_passing: 0
+    tasks_failing: 0
   e90s04:
     status: done
-    title: "route sync-skills / install.sh / bin/setup.js through the manifest"
+    title: 'route sync-skills / install.sh / bin/setup.js through the manifest'
     bcps: 3
     epic: e90
+    tasks_total: 0
+    tasks_passing: 0
+    tasks_failing: 0
   e90s05:
     status: done
-    title: "exclusive-per-host setup with conflict refusal"
+    title: 'exclusive-per-host setup with conflict refusal'
     bcps: 3
     epic: e90
+    tasks_total: 0
+    tasks_passing: 0
+    tasks_failing: 0
   e91s01:
     status: done
-    title: "frontmatter tags restored to YAML comments"
+    title: frontmatter tags restored to YAML comments
     bcps: 2
     epic: e91
+    tasks_total: 0
+    tasks_passing: 0
+    tasks_failing: 0
   e91s02:
     status: done
-    title: "ADR — metadata: block vs sidecar"
+    title: 'ADR — metadata: block vs sidecar'
     bcps: 2
     epic: e91
+    tasks_total: 0
+    tasks_passing: 0
+    tasks_failing: 0
   e91s03:
     status: backlog
-    title: "migrate sources + readers to the metadata carrier"
+    title: migrate sources + readers to the metadata carrier
     bcps: 3
     epic: e91
+    tasks_total: 0
+    tasks_passing: 0
+    tasks_failing: 0
   e91s04:
     status: backlog
-    title: "enforce \"spec keys + '#' comments only\" in the validator"
+    title: 'enforce "spec keys + ''#'' comments only" in the validator'
     bcps: 1
     epic: e91
-  e50s01:
+    tasks_total: 0
+    tasks_passing: 0
+    tasks_failing: 0
+  e94s01:
     status: done
-    title: "install-channel check"
-    bcps: 2
-    epic: e50
-  e50s02:
+    title: Every PR gets a merge tier from the files it changes
+    bcps: 8
+    epic: e94
+    tasks_total: 6
+    tasks_passing: 6
+    tasks_failing: 0
+    risk_max: P1
+  e94s02:
     status: done
-    title: "render-target and install-manifest checks"
-    bcps: 2
-    epic: e50
-  e50s03:
+    title: The agent merges a low or medium PR with green CI and hands a high one to the human
+    bcps: 8
+    epic: e94
+    tasks_total: 3
+    tasks_passing: 3
+    tasks_failing: 0
+    risk_max: P0
+  e94s03:
     status: done
-    title: "doctor CLI skeleton + registry of checks"
-    bcps: 2
-    epic: e50
-  e50s04:
+    title: 'A merge waits for checks that finished, green, on the exact head commit'
+    bcps: 5
+    epic: e94
+    tasks_total: 4
+    tasks_passing: 4
+    tasks_failing: 0
+    risk_max: P0
+  e94s04:
     status: done
-    title: "frontmatter + MCP placement checks in doctor"
-    bcps: 2
-    epic: e50
-  e52s01:
+    title: 'An agent cannot reach a merge except through merge-pr.sh'
+    bcps: 8
+    epic: e94
+    tasks_total: 6
+    tasks_passing: 6
+    tasks_failing: 0
+    risk_max: P0
+  e94s05:
     status: done
-    title: "document MCP config ownership + approval path"
-    bcps: 2
-    epic: e52
-  e52s02:
-    status: done
-    title: "ADR — MCP config ownership"
-    bcps: 1
-    epic: e52
-  e52s03:
-    status: done
-    title: "profile file + per-host projection"
-    bcps: 3
-    epic: e52
-  e52s04:
-    status: done
-    title: "dual-install smoke test"
-    bcps: 2
-    epic: e52
+    title: 'The doctrine says who merges what, and a golden gate keeps it true'
+    bcps: 5
+    epic: e94
+    tasks_total: 5
+    tasks_passing: 5
+    tasks_failing: 0
+    risk_max: P1
