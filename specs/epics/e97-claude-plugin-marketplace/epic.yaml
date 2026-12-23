@@ -1,0 +1,15 @@
+id: e97
+title: 'Install bigpowers as a Claude Code Plugin'
+wsjf: 6.0
+bcps: 0
+capsule_dir: epics/e97-claude-plugin-marketplace
+mode: capsule
+status: scoped
+github_issue: 266
+source: 'Owner-approved roadmap order, 2026-12-23. GH #266. Claude Code has no first-class install, and cloud sessions on consumer repos get no skills. After e56, so the published plugin is the cut catalog.'
+note: Not yet sliced. Run plan-work before build-epic.
+stories: []
+planned_stories:
+  - working_title: 'marketplace.json and plugin.json expose the skills with no host warnings'
+  - working_title: 'A cloud session on a consumer repo loads the plugin from settings'
+  - working_title: 'CI validates the manifest and its version'

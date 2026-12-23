@@ -5,17 +5,22 @@ bug_id: null
 bigpowers_version: 2.99.3
 bug_cycle: null
 handoff:
-  next_skill: build-epic
+  next_skill: plan-work
   context: >-
-    The 11 guard bugs and e86 are merged and released, and the registry has no open bug. The A/B run on
-    the 29-skill cut was a go. Next: e56 (redirects for old names first), then e91, e87, e88 and e49
-    (scope review first). Order and reasons: build_order_notes in release-plan.yaml.
+    Roadmap order approved by the owner on 2026-12-23: e95 (fix what survives the cut), e96
+    (collect delivery data), e56 with e91, e97 (Claude Code plugin), e49, e98 (prove and cheapen),
+    then e87s03, e88s02 and GH #167. Start by logging and slicing e95. See build_order_notes in
+    release-plan.yaml.
   epic: null
 epic_cycle:
   step: 0
   story_bcps: 0
   audit_result: null
 decisions:
+  - gate: roadmap-review-2026-12-23
+    reason: >-
+      Owner approved: fix before the cut, collect data before the cut, dashboards and process metrics
+      stay. e57, e59, e75 and e87s02 dropped; e85, e87s01, e88s01 and e88s03 deferred.
   - gate: baseline-preflight-2026-11-26
     reason: >-
       fix/agy-plugin-install green: compliance 98%, 65/65 deterministic golden gates, trace --strict

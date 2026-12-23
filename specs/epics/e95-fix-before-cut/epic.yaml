@@ -1,0 +1,15 @@
+id: e95
+title: 'Fix What Survives the Cut'
+wsjf: 8.0
+bcps: 0
+capsule_dir: epics/e95-fix-before-cut
+mode: capsule
+status: scoped
+source: 'Owner-approved roadmap order, 2026-12-23. Defects in hooks, scripts and CI that the catalog cut does not delete. Always Green asks for them before forward work.'
+note: Not yet sliced. Run plan-work before build-epic.
+stories: []
+planned_stories:
+  - working_title: 'Git guards of the other hosts and the shared core judge commands like the Claude guard does (PR 275 known limit, 9 scripts)'
+  - working_title: 'CI fails when a new traceability blind spot appears (PR 280)'
+  - working_title: 'Leftovers of GH #214 and #216: setup --verify or drop it from the text, and the doctor checks worth keeping'
+  - working_title: 'The recorded version matches the last tag'

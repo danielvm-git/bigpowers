@@ -33,65 +33,63 @@ build_order:
   - e84
   - e90
   - e50
-  - e91
   - e52
   - e86
+  - e95
+  - e96
   - e56
+  - e91
+  - e97
+  - e49
+  - e98
   - e87
   - e88
-  - e49
 build_order_notes:
-  date: '2026-12-22'
+  date: '2026-12-23'
   rule: >-
-    WSJF order, except where an epic depends on another or the A/B evidence contradicts the score
-    (TRUE-NORTH_LATEST.md: prove it or delete it). Two old BCP scales are mixed here, so dates are
-    not forecast.
-  e50_before_e91: WSJF tie at 7.0; e50 has less work left.
-  e91_split: >-
-    Build only e91s02 (the ADR) in e91's slot. e91s03 and e91s04 depend on e56, so metadata is not
-    migrated on skills that e56 deletes.
-  e86_e56_promoted: >-
-    Ahead of e57 and e85. The 2026-11-03 A/B run (120 runs, pi-docker, deepseek-v4.1-flash, k=10)
-    had bigpowers at 0.97 pass vs 0.98 vanilla, at 2.0x the cost and 1.7x the lead time
-    (benchmarks/reports/AB-2026-11-03-pi-docker-flash-k10-hard.yaml). e86 adds mechanical checks;
-    e56 cuts the catalog using that data. Tasks were mostly easy, so the result is not final.
-  guard_bugs_before_e86: >-
-    Approved 2026-12-22. The 11 open guard bugs (BUG-2026-12-21-guard-* and
-    BUG-2026-12-21-omp-guard-handler-throws) are fixed before e86s04 and e86s03, because both stories
-    add rules to the same hook and rely on it reading a command as bash does.
-  before_e56: >-
-    Fix BUG-2026-12-20-done-stories-missing-verify-evidence and
-    BUG-2026-12-20-website-docs-drift-unchecked, and restore the A/B harness (deleted in PR 246) with a
-    fresh baseline run. e56 needs that data to choose cuts, and e88s03 needs the runner. The owner
-    approves the skill cut list before anything is deleted.
-  e91_after_e56: >-
-    e91s03 and e91s04 are built right after e56, together with
-    BUG-2026-12-21-skill-effort-not-host-values.
-  e49_last: >-
-    Moved behind e87 and e88. It holds more than half of the sized work left, its stories have no
-    value_rank, and the Project status page covers part of it. Review its scope before building.
-  e86s05_cut: e56 ends the catalog freeze that e86s05 guarded (VALUE-ENGINEERING §9 decision 2).
+    Owner-approved order. Fix what survives the cut, then collect data, then cut. WSJF stays as
+    reference only. Do not fix what lives in a skill that e56 deletes.
+  e95_first: >-
+    The defects are in hooks, scripts and CI, which the cut keeps. None is logged in the bug
+    registry yet; log each one before fixing it.
+  e96_before_e56: So the cut has a before and after measure.
+  e56: >-
+    Cut list approved and A/B run done (PR 287). Add verify lines to the 9 kept skills that have
+    none, not to skills being removed. e91s03 and e91s04 follow in the same slot.
+  e49: >-
+    Dashboards and process metrics stay in scope. Join the three existing dashboards on one model
+    (s10). e49s07 also shows tokens and cost from e96. e49s09 drops playbook coverage points.
+    found_in (part of e49s08) is built in e96.
+  verification_last: >-
+    After e98: e87s03 (rollback), e88s02 (security scan) and GH #167 (reading external test
+    results). e87s01, e88s01 and e88s03 are deferred; e87s02 is dropped.
 parked:
   - id: e57
-    reason: >-
-      Reorganises internals with no user-facing gain until evals show the core helps (TRUE-NORTH
-      §4).
-    resume_when: e56 has cut the catalog and a rerun of the A/B suite shows a positive delta.
-  - id: e85
-    reason: >-
-      Adds sizing ceremony that has never been measured; cycle-times.yaml had 0 story entries when
-      TRUE-NORTH was written. BCP stays optional.
-    resume_when: The cycle-time ledger holds enough measured stories to calibrate against.
+    reason: Dropped 2026-12-23. Internal reorganisation with no gain for users.
+    resume_when: Not planned.
   - id: e59
-    reason: Depends on e57 and fails the maturity check (VALUE-ENGINEERING §6).
-    resume_when: e57 resumes.
+    reason: Dropped 2026-12-23. Depends on e57.
+    resume_when: Not planned.
   - id: e75
     reason: >-
-      The capsule targets aaditmshah/augment, a 2019 JavaScript library, not the Augment Code agent.
-      TRUE-NORTH also stops new per-tool adapters.
-    resume_when: >-
-      Someone confirms the real target (likely augmentcode/auggie) and that it needs more than
-      AGENTS.md.
+      Dropped 2026-12-23. The capsule targets aaditmshah/augment, a 2019 JavaScript library, not the
+      Augment Code agent.
+    resume_when: Not planned.
+  - id: e85
+    reason: Deferred. The sizing procedure has no measured stories to calibrate against.
+    resume_when: e96 has recorded enough measured stories.
+  - id: e87s01
+    reason: Deferred. Claude Code already reviews pull requests; other hosts may still need it.
+    resume_when: A user on another host asks for it.
+  - id: e87s02
+    reason: Dropped 2026-12-23. Current agents read a failed CI log when asked.
+    resume_when: Not planned.
+  - id: e88s01
+    reason: Deferred. Control bands need data.
+    resume_when: e96 has recorded enough measured stories.
+  - id: e88s03
+    reason: Deferred. Depends on e88s01.
+    resume_when: e88s01 resumes.
 renumbered:
   note: >-
     e50 and e52 earlier named other, retired epics (Codex reach / AGENTS.md spine and Integration
@@ -185,6 +183,38 @@ done_epics_summary:
     - e78
     - e79
 epics:
+  - id: e95
+    title: 'Fix What Survives the Cut'
+    wsjf: 8.0
+    bcps: 0
+    capsule_dir: epics/e95-fix-before-cut
+    mode: capsule
+    status: scoped
+    source: Owner-approved roadmap order, 2026-12-23
+  - id: e96
+    title: 'Collect Delivery Data Without Typing'
+    wsjf: 7.0
+    bcps: 0
+    capsule_dir: epics/e96-collect-delivery-data
+    mode: capsule
+    status: scoped
+    source: Owner-approved roadmap order, 2026-12-23
+  - id: e97
+    title: 'Install bigpowers as a Claude Code Plugin'
+    wsjf: 6.0
+    bcps: 0
+    capsule_dir: epics/e97-claude-plugin-marketplace
+    mode: capsule
+    status: scoped
+    source: Owner-approved roadmap order, 2026-12-23
+  - id: e98
+    title: 'Prove the Gain and Cut the Cost'
+    wsjf: 5.0
+    bcps: 0
+    capsule_dir: epics/e98-prove-and-cheapen
+    mode: capsule
+    status: scoped
+    source: Owner-approved roadmap order, 2026-12-23
   - id: e84
     title: AGENTS.md First — One Harness-Neutral Instruction File
     wsjf: 10.5

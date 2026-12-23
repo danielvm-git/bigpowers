@@ -19,7 +19,7 @@ value_engineering: specs/VALUE-ENGINEERING-playbook-compat.md
 stories:
 - id: e87s01
   title: Opt-in agent review on every PR
-  status: todo
+  status: deferred
   bcps: 31
   bcp_13d:
     dimensions:
@@ -56,7 +56,7 @@ stories:
     && grep -q 'Important' docs/templates/REVIEW-GUIDELINES.md && grep -qi 'nit' docs/templates/REVIEW-GUIDELINES.md
 - id: e87s02
   title: Failed CI builds get an agent triage note
-  status: todo
+  status: deferred
   bcps: 18
   bcp_13d:
     dimensions:
