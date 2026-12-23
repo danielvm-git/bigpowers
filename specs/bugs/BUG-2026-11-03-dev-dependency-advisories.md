@@ -1,6 +1,6 @@
 ---
 bug_id: BUG-2026-11-03-dev-dependency-advisories
-status: open
+status: resolved
 severity: medium
 scope: development dependencies / release tooling
 title: "The dev tree reports 49 advisories (2 critical) in the npm bundle inside @semantic-release/npm and the semantic-release/ts-morph/glob toolchain; clearing them needs major release-plugin upgrades"
@@ -12,7 +12,7 @@ commit_message: "chore(deps): clear the development dependency advisories"
 
 # BUG-2026-11-03: development dependency advisories
 
-**Status: open — reduced to the npm bundle; the remainder needs human approval (see Progress).** Found while clearing the production tree
+**Status: resolved — the remainder is accepted by the owner (see Decision).** Found while clearing the production tree
 (`BUG-2026-11-03-prod-dependency-advisories`). Dev-only risk, and the remediation is a major
 toolchain move, so it is recorded rather than bundled into a security fix.
 
@@ -78,7 +78,15 @@ the same package contents. Not exercised: a real upload to npm and a real GitHub
 
 ## Acceptance criteria
 
-- [ ] `npm audit` reports no vulnerabilities, or the remainder is reviewed and recorded here with
+- [x] `npm audit` reports no vulnerabilities, or the remainder is reviewed and recorded here with
       human approval.
 - [x] Release dry-run succeeds on the upgraded toolchain.
 - [x] `npm audit --omit=dev` stays clean (`prod-dependency-audit` gate green).
+
+## Decision (2026-12-23)
+
+The owner accepted the remaining risk and closed the bug. `npm audit` on main at this date reports 27
+(23 moderate, 4 high, 0 critical), all in development dependencies; `npm audit --omit=dev` reports 0.
+`npm audit fix` without `--force` changes nothing. A trial lockfile with semantic-release 26 and
+`@semantic-release/npm` 14 reports 18 with the same 4 high, and needs Node 26.13 in the release job, so it
+was not taken.

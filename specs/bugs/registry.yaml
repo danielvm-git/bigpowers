@@ -673,7 +673,7 @@ bugs:
     risk_level: "low"
     commit_message: "fix(cli): report the installed version after a self-update"
   - id: BUG-2026-11-03-dev-dependency-advisories
-    status: open
+    status: resolved
     severity: medium
     scope: development dependencies / release tooling
     title: "The dev tree reports 49 advisories (2 critical) in the npm bundle inside @semantic-release/npm and the semantic-release/ts-morph/glob toolchain; clearing them needs major release-plugin upgrades"
