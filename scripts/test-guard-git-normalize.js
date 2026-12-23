@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// story: BUG-2026-11-03-guard-git-flag-normalize
+// story: BUG-2026-11-03-guard-git-flag-normalize BUG-2026-12-22-guard-normalize-probe-serial
 // test-guard-git-normalize.js — the guard must judge git ARGV, not substrings (#184).
 //
 // Literal patterns miss `git -C repo <destructive>` and `reset -q --hard`: the
@@ -76,27 +76,46 @@ function runHook(hook, command, cwd, extraEnv = {}) {
 // read (test-secret-hook.sh covers that). The rows judge the guard, so that block is not its verdict.
 const SECRET_GATE_ONLY = /secret scan could not run/;
 
-/** runHook without blocking, so the rows can run side by side: the hooks only read the repository. */
-function runHookAsync(hook, command, cwd) {
+/** Run a program without blocking, so the rows can run side by side: the guards only read the repository. */
+function runAsync(program, args, input, cwd) {
   return new Promise((resolve, reject) => {
-    const child = spawn('bash', [hook], { env: ENV, cwd });
+    const child = spawn(program, args, { env: ENV, cwd });
     let stdout = '', stderr = '';
     child.stdout.on('data', (d) => { stdout += d; });
     child.stderr.on('data', (d) => { stderr += d; });
     child.stdin.on('error', () => {});
     child.on('error', reject);
     child.on('close', (status) => resolve({ status, stdout, stderr }));
-    child.stdin.end(JSON.stringify({ command }));
+    child.stdin.end(input);
   });
 }
+
+const runHookAsync = (hook, command, cwd) => runAsync('bash', [hook], JSON.stringify({ command }), cwd);
+
+const WORKERS = Math.max(2, os.cpus().length);
 
 /** `items.map(fn)` for an async `fn`, with one call running per CPU. */
 async function pool(items, fn) {
   const out = new Array(items.length);
   let next = 0;
   const worker = async () => { while (next < items.length) { const i = next++; out[i] = await fn(items[i], i); } };
-  await Promise.all(Array.from({ length: Math.max(2, os.cpus().length) }, worker));
+  await Promise.all(Array.from({ length: WORKERS }, worker));
   return out;
+}
+
+/** The TS verdict of every row. The probe judges its rows one by one and starts git for each, so the
+ *  rows are dealt out to one probe per CPU. Throws when a probe fails or skips a row. */
+async function probeVerdicts(rows) {
+  const verdicts = new Array(rows.length);
+  await pool(Array.from({ length: WORKERS }, (_, shard) => shard), async (shard) => {
+    const mine = rows.map((_, i) => i).filter((i) => i % WORKERS === shard);
+    const run = await runAsync('node', ['scripts/omp-guard-probe.ts'], JSON.stringify(mine.map((i) => rows[i])), ROOT);
+    if (run.status !== 0) throw new Error(run.stderr.trim().split('\n').pop().slice(0, 300) || 'no stderr');
+    const got = JSON.parse(run.stdout.trim().split('\n').pop());
+    if (got.length !== mine.length) throw new Error(`${got.length} verdicts for ${mine.length} rows`);
+    mine.forEach((row, i) => { verdicts[row] = got[i]; });
+  });
+  return verdicts;
 }
 
 console.log('=== test-guard-git-normalize.js ===');
@@ -120,14 +139,10 @@ try {
     return { command: c.command, branch, cwd: repos[branch] };
   });
 
-  // (b) one node start for every row.
-  const probe = spawnSync('node', ['scripts/omp-guard-probe.ts'], { input: JSON.stringify(rows), encoding: 'utf8', env: ENV });
-  if (probe.status !== 0) {
-    const last = probe.stderr.trim().split('\n').pop().slice(0, 300);
-    bad(`TS probe failed: ${last || 'no stderr'}`);
-  } else {
-    const lines = probe.stdout.trim().split('\n');
-    const ts = JSON.parse(lines[lines.length - 1]);
+  // (b) the TS extension, through the probe.
+  let ts = null;
+  try { ts = await probeVerdicts(rows); } catch (error) { bad(`TS probe failed: ${error.message}`); }
+  if (ts) {
     let shellFails = 0, tsFails = 0, disagree = 0, piFails = 0, piRows = 0;
     const shellRuns = await pool(rows, ({ command, branch }) => runHookAsync(HOOK, command, repos[branch]));
     // The pi/OMP fallback has no commit-subject or footer rules; it must match every feature-branch row.
