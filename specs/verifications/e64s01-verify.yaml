@@ -1,0 +1,45 @@
+story_id: e64s01
+epic_id: e64
+verified_at: '2026-12-22T10:43:13Z'
+risk: P2
+mode: capsule
+note: 'Backfill: the verify command was re-run after the story was done. stdout holds the last lines.'
+terminal_verdict:
+  command: bash scripts/test-adapter-render.sh
+  exit_code: 0
+  stdout: |2-
+      PASS zcode: traversal wrote nothing outside the destination
+      PASS zed: render_skill writes an artifact from a SkillIR
+      PASS zed: rejects path traversal in skill name
+      PASS zed: traversal wrote nothing outside the destination
+      PASS test-adapters.sh reports 0 failed across the registry
+    test-adapter-render: 63 passed, 0 failed
+commands:
+  - cmd: >-
+      test -f specs/security/epics/e64/THREAT_MODEL.md && grep -q 'LOW' specs/security/epics/e64/THREAT_MODEL.md && echo
+      OK
+    result: PASS
+    stdout: OK
+  - cmd: >-
+      test -f .gemini/extensions/bigpowers/hooks/HOOKS.md && test -f
+      .gemini/extensions/bigpowers/hooks/hooks-manifest.json && test -f
+      .gemini/extensions/bigpowers/hooks/settings.json.example && test -f
+      .gemini/extensions/bigpowers/hooks/before-tool-git-guard.sh && echo OK
+    result: PASS
+    stdout: OK
+  - cmd: >-
+      bash -n scripts/adapters/gemini.sh && bash -n scripts/lib/sync-render.sh && grep -q 'list_hook_events'
+      scripts/adapters/gemini.sh && bash scripts/test-adapter-render.sh && echo OK
+    result: PASS
+    stdout: |2-
+        PASS zed: render_skill writes an artifact from a SkillIR
+        PASS zed: rejects path traversal in skill name
+        PASS zed: traversal wrote nothing outside the destination
+        PASS test-adapters.sh reports 0 failed across the registry
+      test-adapter-render: 63 passed, 0 failed
+      OK
+  - cmd: >-
+      grep -q 'e64s01' specs/epics/e64-integration-gemini/epic.yaml && bash scripts/lib/plan-consistency-check.sh
+      specs/epics/e64-integration-gemini/ 2>&1 | grep -qv CRITICAL && echo OK
+    result: PASS
+    stdout: OK

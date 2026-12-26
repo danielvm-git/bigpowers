@@ -6,7 +6,9 @@
 #
 # Runs AFTER @semantic-release/npm has bumped package.json (so derived
 # artifacts like .gemini/ and .pi/ read the new version from there).
-# Runs BEFORE @semantic-release/git commits everything.
+# The release commits nothing back to main (the ruleset requires green checks), so these
+# edits live only in the CI workspace and reach users through the npm package
+# (BUG-2026-12-21-release-commit-blocked-by-required-checks).
 
 set -euo pipefail
 

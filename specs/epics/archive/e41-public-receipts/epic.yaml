@@ -30,7 +30,7 @@ note: >
 stories:
   - id: e41s01
     bcp: 3
-    status: todo
+    status: done
     title: "Create scripts/build-receipts.sh — aggregate all quality evidence into specs/receipts.json"
     spec: e41s01-build-receipts.md
     tasks: e41s01-tasks.yaml
@@ -58,7 +58,7 @@ stories:
         verify: "python3 -c \"import json; d=json.load(open('specs/receipts.json')); assert all('source' in v for v in d.values())\" && echo OK"
   - id: e41s02
     bcp: 3
-    status: todo
+    status: done
     title: "Render /receipts page on the e28 docs site from receipts.json"
     spec: e41s02-receipts-page.md
     tasks: e41s02-tasks.yaml
@@ -78,7 +78,7 @@ stories:
         verify: "grep -qi 'not yet measured' website/src/pages/receipts.astro && echo OK"
   - id: e41s03
     bcp: 2
-    status: todo
+    status: done
     title: "CI wiring — regenerate receipts on every main push; provenance gate, e40-style"
     spec: e41s03-ci-wiring.md
     tasks: e41s03-tasks.yaml
@@ -95,7 +95,7 @@ stories:
         verify: "grep -q 'build-receipts' .github/workflows/docs-site.yml && python3 -c \"import yaml; yaml.safe_load(open('.github/workflows/docs-site.yml'))\" && echo OK"
   - id: e41s04
     bcp: 1
-    status: todo
+    status: done
     title: "Honesty guardrails codified — validate-okf checks receipts.json source tags"
     spec: e41s04-honesty-guardrails.md
     tasks: e41s04-tasks.yaml
@@ -110,7 +110,7 @@ stories:
         verify: "grep -q 'receipts' scripts/validate-okf.sh && echo OK"
   - id: e41s05
     bcp: 1
-    status: todo
+    status: done
     title: "README + launch note point to the live receipts page"
     spec: e41s05-readme-launch-note.md
     tasks: e41s05-tasks.yaml

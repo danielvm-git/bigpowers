@@ -1,113 +1,77 @@
-# Audit Code — danielvm-git/epic-build-end-to-end-0a32fb (epic e83)
+# Audit Code: e94 / e94s05 (doctrine and golden gates), and the epic
 
-Target: `git diff origin/main...HEAD` (18 commits — the 13 e83 story commits plus the
-two `sync-post.sh` drift fixes landed while releasing).
-Generated adapters (`.cursor/`, `.gemini/`, `.pi/`, `specs/codebase-wiki/`,
-`specs/traceability-matrix.json`) are renders and are not reviewed line by line.
+audited_range: { base: dfccc8a1fefe4a40c4807e6b6a1a800846f7a1fc, head: 4de8a975449e7003a4cbb18215a9e400a5a1ac9c, commits: 72 }
 
-**VERDICT: PASS** (3 items waived, all stated below)
+The last commit is the one that adds this file, the security review and the status update.
+Generated adapters, wiki pages and the replay file are renders and are not reviewed line by line.
 
-## What was executed
+**VERDICT: PASS** (3 items waived, stated below)
 
-| Gate | Command | Result |
-|---|---|---|
-| Compliance | `npm run compliance` | exit 0 — `validate-doctrine: ALL checks passed`, `check-skill-links: OK` |
-| Verification gates | `bash scripts/run-verification-gates.sh` | **63/63 deterministic**, combined verdict PASS |
-| Traceability | `bash scripts/trace-stories.sh --strict` | exit 0 |
-| Story verifies | `bash scripts/verify-e83.sh e83s01..e83s05` | 5/5 exit 0 |
-| Generated-artifact drift | CI's exact step (`sync-skills.sh` + `git diff --exit-code .pi .gemini …`) | exit 0 |
-| New regression test | `bash tests/test-manifest-skill-count-once.sh` | PASS (was FAIL before the fix) |
+This is a self-review by the coding agent. No independent reviewer ran; `request-review` is the next step.
+
+## e94s05: what was executed
+
+| Check | Result |
+|---|---|
+| The four content checks of the story, before the edits | all four failed |
+| The same checks after | all four pass |
+| `npm run compliance` | exit 0; it first failed on a real rule: `release-branch/SKILL.md` was 151 lines against a cap of 150, fixed by merging one sentence, now 149 |
+| `bash scripts/run-skill-verify.sh` for release-branch and guard-git | pass |
+| `bash scripts/generate-reference-nav.sh` | both REFERENCE navigation tables rebuilt by the script, not by hand |
+| Strict traceability, plan consistency, g12 | pass |
+| First full run of the gates | **failed 78 of 80**: package-contents, story-verify and the website drift (see below); all three fixed |
+| Full gates, including the three new `merge-by-risk` gates, drift and the release gate | run after this commit; result in the summary |
 
 ## Supply Chain & Security
 
-- ✓ No new dependencies. `package.json` diff is the description string only.
-- ✓ No secrets in the diff (`sk-`, `ghp_`, `AKIA`, PEM blocks — all absent).
-- ✓ No `eval`, `exec(`, `os.system`, `subprocess`, `shell=True`, `pickle` or unsafe
-  `yaml.load` in any new or changed script (`check-catalog-drift.py`, `stamp-skill-counts.sh`,
-  `verify-e83.sh`).
-- ✓ `stamp-skill-counts.sh` interpolates `$n` into a `perl -0pi -e` expression; `$n` is
-  `find … | wc -l` output, strictly numeric — no injection path.
-- ✓ `bin/bigpowers.js` now `realpathSync`s each link inside `try/catch` and counts a
-  resolution failure as *foreign* rather than owned — fails closed, which is the safe direction.
-- ✓ Fresh `specs/security/REVIEW.md` for this branch. No unresolved HIGH findings.
-- ✓ No network, auth, PII or deserialization surface added.
+- PASS No new dependency; documentation, a gate list and generated adapters only.
+- PASS No secret in the diff (the `sk-` pattern only matches the file name `risk-classifier.md`); no AI attribution footer; every subject is a Conventional Commit of 72 characters or fewer.
+- PASS The doctrine tells agents never to look for another way after exit 3, and names the owner-only ruleset step instead of changing the setting.
+- PASS Security review: `specs/security/REVIEW.md`.
 
-## Correctness of the five stories (spot-verified by execution, not by reading)
+## Scope and style
 
-- e83s01 — `specs/state.yaml release.last_tag: v2.94.2` now matches the live tag and
-  `package.json`; `sync-version-mirrors.sh` writes it going forward. Was `v2.93.3` on main.
-- e83s02 — `countSkillLinks()` separates owned from foreign links and reports the foreign
-  count instead of folding it into the total.
-- e83s03 — `specs/receipts.json` reports `source: mixed` with
-  `{measured: 1, estimated: 52, backfilled: 12}` and `stale: true`; the estimate is no
-  longer labelled as measured.
-- e83s04 — `VISION_LATEST.yaml` no longer claims "61 skills"; `check-catalog-drift.sh` is silent.
-- e83s05 — the false `ACTIVE_WORK` block is gone; the gate now emits the trigger
-  (`{"trigger":"feature_branch"}`), so an unearned block is diagnosable instead of opaque.
+- PASS Scope: CONVENTIONS, two skills, one reference page, the gate list and the adapters `sync-skills.sh` regenerated. No new skill (catalog freeze); no script behaviour change.
+- PASS Generated files came from `sync-skills.sh` and `generate-reference-nav.sh`, never by hand; the commits keep sources, gates and generated copies apart.
+- PASS The new gates run three groups of tests that already pass; the guard parity table was already a gate and is not duplicated.
 
-## Found while releasing (fixed here)
+## The epic as a whole (e94, five stories)
 
-- **Local/CI gate parity gap.** `npm run compliance` and
-  `scripts/run-verification-gates.sh` never ran `validate-okf.sh` over `specs/`, so both went
-  green while CI's `sync` job was red: e83s03 labels a blended reading `source: "mixed"` and
-  `verify-e83.sh` asserts that label, but `validate-okf-kinds.sh` allowlisted only
-  measured/estimated/backfilled/absent. Fixed by accepting `mixed` **and** requiring
-  `value.source_breakdown` whose parts sum to `value.story_count`, plus a new `okf-bundles`
-  golden gate over the same six directories CI validates. Negative path proven: a breakdown
-  that does not sum fails.
+| Story | What | Tests |
+|---|---|---|
+| e94s01 | classifier, `specs/risk-paths.yaml`, ADR-0008, replay | 45 |
+| e94s02 | `merge-pr.sh` decides by tier | 45 with s03 |
+| e94s03 | CI lock; `wait-for-ci.sh` fixed | 14 |
+| e94s04 | hook and TS rule, argv bypass fixed, `land-branch.sh` | 91 parity rows, 12 hook, 11 land |
+| e94s05 | doctrine and golden gates | content checks and compliance |
+
+Defects found while building and fixed: BUG-2026-12-20-wait-for-ci-fail-open, BUG-2026-12-20-guard-argv-bypass-separators,
+the pi/OMP fallback that never ran the normalizer, a stale `align-grid` page, a red g12 status gate. Mutation runs killed 33 of 33 once
+test gaps were closed (9 on the CI lock, 6 on merge-pr, 18 on the guard); the runs found four tests that passed for the wrong reason.
+Replay of the last 40 merged PRs: 7 low, 2 medium, 31 high, so the agent would have merged 9.
+
+## Found while verifying (fixed here)
+
+The first full run failed, and all three causes were mine:
+
+- **A shipped skill linked to a page the npm package did not carry.** The packed release-branch skill embeds its REFERENCE, which links `docs/references/merge-by-risk.md`; `.npmignore` allows only four reference pages, so an npm install would have had a dangling link. The page is now on the allow list (`package-contents` passes).
+- **The story's own `verify:` called `run-story-verify.sh`,** which refuses a recursive verify. It is now a concrete command.
+- **Two generated website pages were stale** after the skill edits, which the CI drift gate would have rejected. They were regenerated by `sync-skills.sh` and committed apart.
+
+- **The CI found a bug the local runs could not.** On the GitHub runner `merge-pr.sh` answered exit 2 instead of 4 for a PR with no checks: `jq -e` on an empty input exits 0 there (it exits 4 on the jq used locally), so the empty reply was judged as a list of checks, the counters came back empty and `[ "" -eq 0 ]` failed. Fail closed, but with the wrong code and a shell error. Fixed by testing the empty reply in the shell and defaulting unreadable counters to not-green; a test with a jq that behaves like the runner's now reproduces it anywhere, and fails without the fix. The merge-pr test also lists its failed cases before the summary, because the gate keeps only the last 20 lines of a test's output.
+- **`main` moved by 10 commits while the work was local.** One of them (#271) edited `git-argv.js`, which this epic rewrote. The merge had three conflicts (`git-argv.js`, the bug registry and the execution status); each was resolved by keeping both sides, and the guard, parity, classifier and planning-status checks were rerun on the merged tree.
 
 ## Waived items
 
-1. **`scripts/stamp-skill-counts.sh` is mode 644, not 755.** Safe as written — every caller
-   uses `bash "$REPO_ROOT/scripts/stamp-skill-counts.sh"`. Waived rather than changed so the
-   release diff stays scoped to the drift fix.
-2. **`stamp-skill-counts.sh` mutates `package.json` and `mcp-server.js` in place via `perl -0pi`.**
-   Non-atomic. Tolerable: both are git-tracked, regenerated by `sync-skills.sh`, and any
-   partial write is caught by the CI drift gate. The atomic-write concern is
-   `BUG-2026-11-03-atomic-yaml-writes`' class, not new here.
-3. **`specs/lib/check-catalog-drift.py` is a new 59-line script with no unit test.** Covered
-   indirectly by `verify-e83.sh e83s04` (it asserts the script emits no `WARNING`) and by the
-   golden `skill-catalog` gate.
+1. The three new gates add roughly two minutes to the golden suite, because the merge-pr and land-branch tests wait on a one-second interval.
+2. `docs/references/merge-by-risk.md` states the ruleset as it was on 2026-12-20; it is the owner's setting and can change without this repository noticing.
+3. The guards of nine other hosts still match substrings (named in the reference page and the sweep file).
 
-## CONVENTIONS.md Compliance
+## CONVENTIONS.md compliance
 
-- ✓ Conventional Commits on all 18 commits.
-- ✓ No `Co-authored-by` / AI attribution footer in any commit body (P1).
-- ✓ Story tags present as `#` comments in file headers (`sync-post.sh`, `verify-e83.sh`,
-  `check-spec-version-gap.sh`, `bin/bigpowers.js`, `run-story-verify.sh`), not as
-  non-spec frontmatter keys.
-- ✓ Generated targets regenerated via `sync-skills.sh`, never hand-edited.
-- ✓ No generated file was edited directly in this audit or the fix.
-
-## Types and Safety
-
-- Shell scripts are `set -euo pipefail`. `check_active_work()` returns `""` rather than the
-  dual-purpose `"false"` string — the previous boolean-as-string comparison was the actual
-  defect in e83s05, and the replacement cannot be confused with a trigger name.
-- `run-story-verify.sh` refuses re-entry via `BP_STORY_VERIFY_ACTIVE` plus a command-shape
-  guard; a self-referential verify now fails loudly instead of hanging the gate.
-
-## Test Coverage
-
-- ✓ New behaviour has a failing-first test: `tests/test-manifest-skill-count-once.sh` was red
-  on the unpatched tree (both manifests said "80 … 80") and green after `sync-post.sh`.
-  Committed separately as `test(sync):` before `fix(sync):`.
-- ✓ `tests/test-spec-version-gap-trigger.sh` and `tests/test-story-verify-recursion.sh` cover
-  e83s05 and the story-verify recursion.
-- ⚠️ No test asserts `release.last_tag` mirrors the version (e83s01). Covered by
-  `verify-e83.sh` grep only. Waived — the fix is a two-line YAML write, and a full mirror
-  assertion would duplicate `sync-version-mirrors.sh`.
-
-## Red Flags (self-check)
-
-- ✗ Did I review generated files? No — excluded deliberately, CI's drift gate owns them.
-- ✗ Did I run the suite on a clean checkout? No — the worktree carries no uncommitted changes
-  and `git status` was clean before the gates ran, but it is not a scratch `$HOME`. That gap is
-  the subject of e89s04.
-- ✓ Did I treat a red gate as pre-existing? No — the CI drift gate was red, I proved the cause,
-  wrote a test, and fixed it before declaring ready.
+- PASS Output under `specs/` and `docs/`, scripts under `scripts/`, no `gh issue create`, no direct GitHub REST call.
+- PASS Story tags `# story: e94s05` are in the reference page.
 
 ## Next
 
-`release-branch` step 5: land via `scripts/land-branch.sh`. Then step 7a — all five e83 stories
-are `done`, so the capsule moves to `specs/epics/archive/`.
+`request-review`, then open the PR with `release-branch`. The PR changes hooks, gates, merge scripts and the policy, which the policy marks high, so the human merges it. After the release, `bigpowers update` installs the new hook rules on this machine.

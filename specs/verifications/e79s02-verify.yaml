@@ -1,0 +1,10 @@
+story_id: e79s02
+epic_id: e79
+verified_at: '2026-12-22T10:47:25Z'
+risk: P2
+mode: capsule
+note: 'Backfill: the verify command was re-run after the story was done. stdout holds the last lines.'
+terminal_verdict:
+  command: bash scripts/validate-agentic-ste.sh && grep -q 'AGENTIC-STE' skills/craft-skill/SKILL.md
+  exit_code: 0
+  stdout: 'validate-agentic-ste: self-test PASS'

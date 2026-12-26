@@ -3,7 +3,7 @@
 ## Cold-start smoke
 
 ```bash
-# Example — adapt to project CLAUDE.md
+# Example — adapt to project AGENTS.md
 pkill -f "<dev-server>" 2>/dev/null || true
 rm -rf .next/cache node_modules/.cache 2>/dev/null || true
 <run command> &

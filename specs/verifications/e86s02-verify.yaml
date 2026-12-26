@@ -1,0 +1,16 @@
+story_id: e86s02
+epic_id: e86
+verified_at: '2026-12-22T10:47:28Z'
+risk: P1
+mode: capsule
+note: 'Backfill: the verify command was re-run after the story was done. stdout holds the last lines.'
+terminal_verdict:
+  command: bash scripts/test-test-lock-hook.sh
+  exit_code: 0
+  stdout: |2-
+      PASS Test file edit allowed when authoring RED test
+      PASS Test file edit denied after RED commit in fix_bug
+      PASS Test file write denied after RED commit in fix_bug
+      PASS Source file edit allowed after RED commit in fix_bug
+      PASS Test file edit allowed when active_flow is not fix_bug
+    === Summary: 5 passed, 0 failed ===

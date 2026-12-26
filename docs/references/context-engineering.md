@@ -74,7 +74,7 @@ boundaries, explicit handoff contracts, and no hidden dependencies.
 ## Effort Classification
 
 Context engineering strategies vary in token cost and cognitive load. Skills
-carry an `effort:` frontmatter field to help agents select the right skill
+carry a `metadata.bigpowers-effort` frontmatter field to help agents select the right skill
 for their current context budget:
 
 | effort | Meaning | Token cost | When to use |

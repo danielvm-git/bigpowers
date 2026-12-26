@@ -16,6 +16,9 @@
  *   R5  no duplicate top-level key. PyYAML accepted duplicates (last wins) while pi's `yaml` package
  *       throws, so R2 alone could not see this class of defect (issue #207).
  *
+ *   R6  a top-level `effort:` holds a value Claude Code accepts. bigpowers' own tier lives in
+ *       metadata.bigpowers-effort (ADR-0009).
+ *
  * R4 and R5 are plain structural checks that describe the exact failure pi reports.
  * Exits 1 on any failure. Called by the sync-skills.sh post-generation guard.
  */
@@ -26,6 +29,7 @@ const { yaml } = require('./lib/bp-yaml');
 const { pyStrip } = require('./lib/py-compat');
 
 const SKILL_ROOTS = ['skills', '.pi/skills'];
+const HOST_EFFORT = new Set(['low', 'medium', 'high', 'xhigh', 'max']);
 const TOP_LEVEL_KEY = /^([A-Za-z0-9_][A-Za-z0-9_.-]*):/;
 
 const loadYaml = (text) => yaml.load(text, { schema: yaml.CORE_SCHEMA });
@@ -103,6 +107,10 @@ function validateTree(root) {
     if (typeof data.description === 'string' && data.description.includes('model: sonnet')) {
       res.semantic.push(skill);
     }
+    if (data.effort !== undefined && !HOST_EFFORT.has(data.effort)) {
+      res.structure.push([skill, [`R6 effort: '${data.effort}' is not a host value (low, medium, high, xhigh, max); put the bigpowers tier in metadata.bigpowers-effort`]]);
+      continue;
+    }
     res.passed.push(skill);
   }
   return res;
@@ -124,13 +132,13 @@ function main() {
     `Delimiter FAIL (must start with '---'): ${n.d}`,
     `Parse FAIL: ${n.p}`,
     `Semantic issues (model in desc): ${n.s}`,
-    `Structure FAIL (R4 HTML comment / R5 duplicate key): ${n.st}`,
+    `Structure FAIL (R4 HTML comment / R5 duplicate key / R6 effort value): ${n.st}`,
     '');
 
   if (n.d) out.push("=== DELIMITER FAILURES (file does not start with '---') ===", ...all.delimiter.map(([s, e]) => `  ${s}: ${e}`), '');
   if (n.p) out.push('=== PARSE FAILURES ===', ...all.parse.map(([s, e]) => `  ${s}: ${e}`), '');
   if (n.s) out.push('=== SEMANTIC ISSUES (model embedded in description) ===', ...[...all.semantic].sort().map((s) => `  ${s}`), '');
-  if (n.st) out.push('=== STRUCTURE FAILURES (pi would drop the skill) ===', ...all.structure.flatMap(([s, ps]) => ps.map((p) => `  ${s}: ${p}`)), '');
+  if (n.st) out.push('=== STRUCTURE FAILURES (a host would drop or misread the skill) ===', ...all.structure.flatMap(([s, ps]) => ps.map((p) => `  ${s}: ${p}`)), '');
 
   const failed = n.d + n.p + n.s + n.st;
   if (failed) {

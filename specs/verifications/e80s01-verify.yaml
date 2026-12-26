@@ -1,0 +1,18 @@
+story_id: e80s01
+epic_id: e80
+verified_at: '2026-12-22T10:47:26Z'
+risk: P1
+mode: capsule
+note: 'Backfill: the verify command was re-run after the story was done. stdout holds the last lines.'
+terminal_verdict:
+  command: >-
+    bash scripts/run-skill-verify.sh skills/develop-tdd && bash scripts/run-skill-verify.sh skills/validate-fix && bash
+    scripts/run-skill-verify.sh skills/enforce-first && bash scripts/run-skill-verify.sh skills/gate-trace
+  exit_code: 0
+  stdout: |-
+    PASS: skills/validate-fix
+    Results: 1 PASS, 0 FAIL, 0 SKIP
+    PASS: skills/enforce-first
+    Results: 1 PASS, 0 FAIL, 0 SKIP
+    PASS: skills/gate-trace
+    Results: 1 PASS, 0 FAIL, 0 SKIP

@@ -10,11 +10,6 @@ description: "Analyze the blast radius of a proposed change before any code is w
 
 Find the blast radius of the proposed change before a single line is written.
 
-## Modes
-
-- Default: full impact analysis (dependents + affected stories + test coverage mapping)
-- --lightweight: Fast fan-in/fan-out only (<10s). Maps callers and imports without test coverage mapping. Used by build-epic step 2 as a pre-plan gate. Risk score > 7 triggers a mandatory grill-me session before proceeding.
-
 ## Process
 
 ### 1. Identify the target
@@ -24,7 +19,7 @@ Name the symbol, module, or file being changed. If the user hasn't specified, as
 ### 2. Find dependents
 
 ```
-grep -rn "[symbol-name]" . --include="*.ts" | grep -v node_modules
+grep -rn "[symbol-name]" . --include="*.ts" --include="*.tsx" --include="*.js" --include="*.jsx" --include="*.mjs" --include="*.py" --include="*.go" --include="*.java" --include="*.rb" --include="*.php" --include="*.rs" --include="*.sh" | grep -v node_modules
 git log --oneline -10 -- [file-path]
 ```
 
@@ -79,13 +74,4 @@ grep -rn "[symbol-name]" . --include="*.test.*" --include="*.spec.*"
 
 → verify: `grep "Risk:" specs/IMPACT_LATEST.md`
 
-Suggest `plan-work` once risk is understood and any test gaps are noted.
-
-## Risk score gating
-
-In `--lightweight` mode (used by build-epic step 2), assign a numeric risk score (1–10):
-- Fan-in (how many callers): 0–4 points
-- Fan-out (how many dependencies the module itself uses): 0–3 points  
-- Recent churn (git log --oneline -5 count): 0–3 points
-
-**Risk score > 7**: Gate — require a `grill-me` session before proceeding to implementation. Document the grill-me result in the impact report at `specs/IMPACT-<epic>-<story>.md`.
+Suggest `grill-me` to stress-test the change, then `plan-work` once risk is understood and any test gaps are noted.

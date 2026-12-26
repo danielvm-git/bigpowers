@@ -1,4 +1,3 @@
-# story: e45s26
 # fixture: CWE-89 positive — MUST be flagged as SQL injection
 import sqlite3
 

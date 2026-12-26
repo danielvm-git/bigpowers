@@ -147,7 +147,7 @@ install_codex() {
   source "$REPO_ROOT/scripts/lib/context-wire.sh"
   local agents_src="$REPO_ROOT/AGENTS.md"
   [[ -f "$agents_src" ]] || agents_src="$REPO_ROOT/docs/templates/AGENTS.md"
-  wire_context_mode config-bridge "$CODEX_CONFIG_FILE" "instructions" "AGENTS.md"
+  wire_context_mode config-bridge "" "$CODEX_CONFIG_FILE" "instructions" "AGENTS.md"
   if [[ -f "$CODEX_HOOK_SRC" ]]; then
     echo "Codex CLI Hooks → $CODEX_HOOKS_DIR/"
     link "$CODEX_HOOK_SRC" "$CODEX_HOOKS_DIR/pre-tool-git-guard.sh"

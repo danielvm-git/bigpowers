@@ -170,32 +170,37 @@ echo "✅ All pre-commit checks passed"
 
 ## Merge Conflicts (Resolution Strategy)
 
-**Prevention:** Rebase frequently to avoid long-lived feature branches
+**Prevention:** sync early, sync often — but sync by *merge* for
+story branches, by *rebase* only for short, unreviewed branches.
+Replaying ~100 story commits through a rebase multiplies bookkeeping
+conflicts for no benefit.
 
 ```bash
-# Bring main into feature branch
-git rebase origin/main
-
-# If conflicts, resolve them:
-git status  # Shows conflicting files
-# Edit files to resolve
-git add <resolved-files>
-git rebase --continue
-
-# Once conflict-free, force-push feature branch
-git push -f origin feat/orchestrate
+# Before creating a PR (release-branch Step 1.5):
+bash scripts/sync-main.sh
+#   - ≤10 commits: rebase onto origin/main
+#   - story branch: trial merge (--no-commit) lists conflicts first,
+#     then merges; bookkeeping-only conflicts are auto-resolved
+#   - code conflicts: script aborts, resolve by judgment
 ```
 
-**During Merge:** Never auto-merge; always review
+**Bookkeeping vs code.** Most conflicts are in `specs/` ledgers
+(`state.yaml`, `execution-status.yaml`, `agent-locks.yaml`) — both
+sides append/overwrite the same fields, which is not real contention:
 
-```bash
-# Before merging to main:
-git checkout main
-git merge --no-ff feat/orchestrate  # Create explicit merge commit
+- `agent-locks.yaml` — append-only: union, keep both sides.
+- `state.yaml` / `execution-status.yaml` — three-way merge: scalars
+  keep ours, narrative fields (`handoff`, `notes`) keep both.
+- Generated artifacts (`traceability-matrix.json`, `codebase-wiki/`) —
+  regenerate after the sync, never hand-merge.
+- **Code files** — resolve by judgment: inspect `HEAD` vs
+  `origin/main` vs merge-base, pick/combine, re-run verification.
 
-# Or rebase-and-merge (preferred for clean history):
-git rebase feat/orchestrate main
-```
+**Pushing after a rebase:** `git push --force-with-lease` — never bare
+`git push -f` (it overwrites commits you have not seen).
+
+**After any sync:** re-run verification. A clean sync is not proof
+the code works on the new base.
 
 ---
 

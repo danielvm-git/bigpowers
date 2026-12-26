@@ -10,12 +10,11 @@
 | 32–35 | Summary |
 | 36–41 | Verify |
 | 42–47 | specs/ artifacts |
-| 48–58 | Worktree cleanup details |
-| 59–81 | Cycle-time recording |
+| 48–54 | Branch cleanup details |
+| 55–77 | Cycle-time recording |
 | 82–100 | Why not story_start minus story_end? |
-| 101–121 | CI verification |
-| 122–127 | Solo-local fallback detail |
-| 128–134 | Handoff |
+| 92–112 | CI verification |
+| 113–118 | Handoff |
 | 135–159 | Reference block 1 |
 
 # Release Branch — Reference
@@ -45,21 +44,19 @@ EOF
 )"
 ```
 
-## Worktree cleanup details
+## Branch cleanup details
 
 ```bash
-# From the main repo root
-git worktree prune
-git worktree remove ../<branch-name> 2>/dev/null || true
+git checkout main
 git branch -d <branch-name>
 ```
 
-If `git worktree remove` fails due to uncommitted changes, ask: "There are uncommitted changes in the worktree. Force remove? (y/n)". If yes: `git worktree remove -f ../<branch-name>`.
-
 ## Cycle-time recording
 
-After landing the branch, record delivery metrics using the git-derived,
-additive script (replaces hand-arithmetic):
+On the feature branch, **before creating the PR** (release-branch Step 5.5),
+record delivery metrics using the git-derived, additive script (replaces
+hand-arithmetic). The row rides in the same PR as the code — never as a
+separate post-merge spec PR.
 
 ```bash
 bash scripts/record-cycle-time.sh append \
@@ -119,41 +116,7 @@ and git-only fallback when `gh` CLI is unavailable.
 
 ---
 
-## Solo-local fallback detail
-
-The fallback sequence (Path B above) handles the "remote has moved" case with `git pull --rebase`. Use when `scripts/land-branch.sh` is absent.
-
-**Acceptance:** When fallback runs, main is updated, feature branch is deleted locally, and output states `"used fallback merge (land-branch.sh not found)"`.
-
 ## Handoff
 
 Gate: READY -> next: survey-context
 Writes: state.yaml handoff.next_skill = survey-context
-
----
-
-## Reference block 1
-
-```bash
-# Fallback: manual squash-merge when land-branch.sh is absent
-FEATURE_BRANCH=<task-slug>
-DEFAULT_BRANCH=$(git symbolic-ref refs/remotes/origin/HEAD 2>/dev/null | sed 's@^refs/remotes/origin/@@' || echo main)
-
-# Ensure we're on the feature branch
-if [ "$(git branch --show-current)" != "$FEATURE_BRANCH" ]; then
-  git checkout "$FEATURE_BRANCH"
-fi
-
-# Checkout default branch and update
-git checkout "$DEFAULT_BRANCH"
-git pull --rebase origin "$DEFAULT_BRANCH" 2>/dev/null || git pull origin "$DEFAULT_BRANCH"
-
-# Squash-merge the feature branch
-git merge --no-ff "$FEATURE_BRANCH" -m "<conventional-commit-message>"
-
-# Push
-git push origin "$DEFAULT_BRANCH"
-
-# Clean up local feature branch
-git branch -d "$FEATURE_BRANCH"
-```

@@ -7,6 +7,7 @@
 # Also detects SC- scenario gaps (sc-gap).
 #
 # Checks: verify-gap, test-gap, epic-orphan, stale-tag, double-tag, bootstrap-testless, sc-gap.
+# verify-gap skips the exact story ids in specs/verifications/verify-gap-baseline.yaml.
 # Severities: HIGH / MEDIUM / LOW. Exit 1 on HIGH findings.
 
 set -euo pipefail

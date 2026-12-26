@@ -49,7 +49,8 @@ case "$STEP" in
 
   slice-tasks)
     # Assert at least one task file exists in specs/epics/
-    if ! find specs/epics -name "*-tasks.yaml" 2>/dev/null | grep -q .; then
+    # No pipe: under pipefail, `find | grep -q` fails once grep stops reading early (GH #183).
+    if [[ -z "$(find specs/epics -name "*-tasks.yaml" -print 2>/dev/null)" ]]; then
       echo "ERROR [slice-tasks]: No tasks files (*-tasks.yaml) found in specs/epics/." >&2
       exit 1
     fi

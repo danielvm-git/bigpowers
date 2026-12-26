@@ -1,0 +1,16 @@
+story_id: e94s01
+epic_id: e94
+verified_at: '2026-12-22T10:50:17Z'
+risk: P1
+mode: capsule
+note: 'Backfill: the verify command was re-run after the story was done. stdout holds the last lines.'
+terminal_verdict:
+  command: bash scripts/test-classify-pr-risk.sh
+  exit_code: 0
+  stdout: |2-
+      PASS ignore glob is under a drift path: SKILL-INDEX.md
+      PASS ignore glob is under a drift path: specs/SKILL-SEARCH-INDEX_LATEST.md
+      PASS not ignored: .gemini/extensions/bigpowers/hooks/run-hook.cmd
+      PASS not ignored: README.md
+      PASS not ignored: website/src/content/docs/skills/x.mdx
+    === Summary: 95 passed, 0 failed ===

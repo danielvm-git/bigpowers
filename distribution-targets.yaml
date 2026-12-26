@@ -1,0 +1,83 @@
+# story: e90s03
+# distribution-targets.yaml — which global path bigpowers owns for each host, and how.
+# One entry per host, one owner per host, no two hosts on one path (GH #214).
+# Validated by scripts/validate-distribution-targets.sh. Paths are relative to $HOME.
+#
+# owner: the one channel that installs for this host
+#   install — bigpowers setup / scripts/install.sh
+#   package — the host's own package manager (e.g. pi's package setting)
+# mode:
+#   skill-links — one symlink per skill inside path
+#   rule-links  — one symlink per rendered rule file inside path
+#   dir-link    — path itself is a symlink to a rendered directory
+#   file-link   — path is a symlink to one instruction file
+version: 1
+hosts:
+  - id: claude
+    owner: install
+    path: .claude/skills
+    mode: skill-links
+  - id: gemini
+    owner: install
+    path: .gemini/extensions/bigpowers
+    mode: dir-link
+  - id: antigravity
+    owner: install
+    path: .gemini/config/plugins/bigpowers
+    mode: dir-link
+  - id: pi
+    owner: install
+    path: .pi/agent/skills
+    mode: skill-links
+  - id: hermes
+    owner: install
+    path: .hermes/skills
+    mode: skill-links
+  - id: zcode
+    owner: install
+    path: .zcode/skills
+    mode: skill-links
+  - id: mimo
+    owner: install
+    path: .mimocode/skills
+    mode: skill-links
+  - id: qwen
+    owner: install
+    path: .qwen/skills
+    mode: skill-links
+  - id: codebuddy
+    owner: install
+    path: .codebuddy/skills
+    mode: skill-links
+  - id: cline
+    owner: install
+    path: .cline/skills
+    mode: skill-links
+  - id: kilocode
+    owner: install
+    path: .kilocode/rules
+    mode: rule-links
+  - id: trae
+    owner: install
+    path: .trae/skills
+    mode: skill-links
+  - id: windsurf
+    owner: install
+    path: .codeium/windsurf/rules
+    mode: rule-links
+  - id: opencode
+    owner: install
+    path: .config/opencode/skills
+    mode: skill-links
+  - id: copilot
+    owner: install
+    path: .copilot/skills
+    mode: skill-links
+  - id: cursor
+    owner: install
+    path: .cursor/rules
+    mode: dir-link
+  - id: codex
+    owner: install
+    path: .codex/AGENTS.md
+    mode: file-link

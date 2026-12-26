@@ -673,12 +673,12 @@ bugs:
     risk_level: "low"
     commit_message: "fix(cli): report the installed version after a self-update"
   - id: BUG-2026-11-03-dev-dependency-advisories
-    status: open
+    status: resolved
     severity: medium
     scope: development dependencies / release tooling
     title: "The dev tree reports 49 advisories (2 critical) in the npm bundle inside @semantic-release/npm and the semantic-release/ts-morph/glob toolchain; clearing them needs major release-plugin upgrades"
     file: bugs/BUG-2026-11-03-dev-dependency-advisories.md
-    files_changed: "(none yet)"
+    files_changed: "package.json, package-lock.json, scripts/test-release-config-no-push.sh, scripts/test-prod-dependency-audit.sh, specs/tech-architecture/tech-stack.md"
     approach: "Review the supported semantic-release plugin matrix, move the release tooling to a non-vulnerable set (or apply narrowly scoped overrides), then re-run the release dry-run, compliance and every gate before accepting the new graph"
     risk_level: "medium"
     commit_message: "chore(deps): clear the development dependency advisories"
@@ -783,15 +783,15 @@ bugs:
     risk_level: "low"
     commit_message: "fix(ci): remove live docker daemon requirement from e58s07 story verify"
   - id: BUG-2026-11-03-story-verify-e58-eval-flake
-    status: open
+    status: fixed
     severity: high
     scope: ci / story-verify
     title: "story-verify goes red on main for e58s01/e58s02/e58s03 on an intermittent failure inside test_ab_eval.py that does not reproduce locally"
     file: bugs/BUG-2026-11-03-story-verify-e58-eval-flake.md
-    files_changed: "scripts/run-story-verify.sh"
-    approach: "Gate now prints a 'detail:' line naming the failing test so the next occurrence is diagnosable; root cause unknown after ~280 reproduction attempts, so it is logged rather than papered over"
+    files_changed: "scripts/run-story-verify.sh, specs/benchmarks/ab/tasks/ab-07-retry-backoff/, specs/benchmarks/ab/tasks/ab-04-rate-limiter-window/, tests/test_ab_tasks.py, tests/fixtures/ab-hostile-clock.mjs"
+    approach: "ab-07 failed a right solution when two timers read 299 ms instead of 300. Task grades now leave slack below, judge upper bounds on the fastest of five attempts or freeze Date, and a hostile-clock test replays the flake every time"
     risk_level: "low"
-    commit_message: "fix(scripts): name the failing test when story verify goes red"
+    commit_message: "fix(benchmarks): make A/B task grades independent of machine load"
   - id: BUG-2026-11-03-trace-indexes-other-worktrees
     status: fixed
     severity: medium
@@ -958,7 +958,7 @@ bugs:
     risk_level: "medium"
     commit_message: "fix(setup): render skills at publish time, not on every install"
   - id: BUG-2026-12-08-blind-spots-status-parser-vacuous
-    status: open
+    status: fixed
     severity: medium
     scope: check-blind-spots
     title: "check-blind-spots never reads story status, so 4 of its 7 checks (verify-gap, test-gap, epic-orphan, bootstrap-testless) can never fire"
@@ -1017,3 +1017,223 @@ bugs:
     approach: "Found while porting to Node; the port builds the report text and writes it with the atomic writer, as the code meant to"
     risk_level: "low"
     commit_message: "fix(scripts): run-benchmark writes its report (was a NameError); port to Node"
+  - id: BUG-2026-12-20-done-stories-missing-verify-evidence
+    status: fixed
+    severity: medium
+    scope: verify-work / evidence
+    title: "331 done stories have no specs/verifications/<id>-verify.yaml, which verify-work's HARD GATE requires; gate-trace now blocks on them"
+    file: bugs/BUG-2026-12-20-done-stories-missing-verify-evidence.md
+    files_changed: "scripts/lib/blind-spots.js, scripts/check-blind-spots.sh, scripts/lib/golden-suite-gates.sh, scripts/test-classify-pr-risk.sh, specs/risk-paths.yaml, specs/blind-spots.json, tests/test-blind-spots-status.sh, specs/verifications/verify-gap-baseline.yaml, 55 specs/verifications/<id>-verify.yaml"
+    approach: "Re-ran the verify commands of the 59 live-capsule stories without evidence (54 plus e94s01-e94s05) and recorded the 55 that proved something; verify-gap-baseline.yaml lists the 277 archived stories and the 4 not verifiable, so only new gaps fire"
+    risk_level: "low"
+    commit_message: "fix(verify): backfill or baseline verify evidence for done stories"
+  - id: BUG-2026-12-20-gemini-agy-install-path-clash
+    status: resolved
+    severity: medium
+    scope: installer
+    title: "Gemini CLI and Antigravity install to the same path, ~/.gemini/config/plugins/bigpowers"
+    file: bugs/BUG-2026-12-20-gemini-agy-install-path-clash.md
+  - id: BUG-2026-12-20-generated-path-guard-absolute
+    status: resolved
+    severity: medium
+    scope: hooks
+    title: "The generated-path guard allows every edit sent with an absolute path"
+    file: bugs/BUG-2026-12-20-generated-path-guard-absolute.md
+  - id: BUG-2026-12-20-guard-argv-bypass-separators
+    status: resolved
+    severity: high
+    scope: guard-git hook
+    title: "The git argv guard misses a destructive command after a glued separator, a newline, a substitution or inside bash -c"
+    file: bugs/BUG-2026-12-20-guard-argv-bypass-separators.md
+  - id: BUG-2026-12-20-okf-printf-locale
+    status: resolved
+    severity: medium
+    scope: validators
+    title: "validate-okf prints wrong scores and errors under decimal-comma locales"
+    file: bugs/BUG-2026-12-20-okf-printf-locale.md
+  - id: BUG-2026-12-20-wait-for-ci-fail-open
+    status: resolved
+    severity: high
+    scope: release gate
+    title: "wait-for-ci.sh reports success when every run was cancelled or timed out"
+    file: bugs/BUG-2026-12-20-wait-for-ci-fail-open.md
+  - id: BUG-2026-12-20-website-docs-drift-unchecked
+    status: fixed
+    severity: low
+    scope: ci / website
+    title: "CI's generated-artifact diff covers website/src/content/docs, but sync-skills never regenerates it, so stale website pages pass"
+    file: bugs/BUG-2026-12-20-website-docs-drift-unchecked.md
+    files_changed: "website/src/content/docs (untracked), .github/workflows/test-build-release.yml, tests/test-website-pages-untracked.sh, scripts/lib/golden-suite-gates.sh, scripts/validate-docs-base-path.sh, scripts/test-classify-pr-risk.sh, AGENTS.md, CONVENTIONS.md, website/README.md"
+    approach: "Untrack website/src/content/docs to match .gitignore and drop it from the CI diff list; every site build runs prebuild.mjs, and a gate fails if a page is tracked again"
+    risk_level: "low"
+    commit_message: "fix(ci): make the website docs drift check real"
+  - id: BUG-2026-12-21-guard-branch-switch-in-command
+    status: fixed
+    severity: high
+    scope: guard-git hook
+    title: "A branch switch earlier in the same command is not tracked by the protected-branch rules"
+    file: bugs/BUG-2026-12-21-guard-branch-switch-in-command.md
+    files_changed: "scripts/lib/git-argv.js, extensions/omp-hooks.ts, scripts/test-guard-git-normalize.js, specs/verifications/fixtures/guard-git-normalize.yaml, docs/references/merge-by-risk.md"
+    approach: "Track the branch through the segments in classify(); add parity rows"
+    risk_level: "medium"
+    commit_message: "fix(hooks): follow a branch switch inside one command"
+  - id: BUG-2026-12-21-guard-config-command-values
+    status: fixed
+    severity: medium
+    scope: guard-git hook
+    title: "git config writes that define a command (core.pager, core.sshCommand, credential.helper) are allowed"
+    file: bugs/BUG-2026-12-21-guard-config-command-values.md
+    files_changed: "scripts/lib/git-argv.js, extensions/omp-hooks.ts, specs/verifications/fixtures/guard-git-normalize.yaml"
+    approach: "In classifyGit config, read value arguments as payloads"
+    risk_level: "medium"
+    commit_message: "fix(hooks): read the command values of git config writes"
+  - id: BUG-2026-12-21-guard-directory-change-forms
+    status: fixed
+    severity: medium
+    scope: guard-git hook
+    title: "Only the plain `cd dir` form moves the protected-branch rules to another repository"
+    file: bugs/BUG-2026-12-21-guard-directory-change-forms.md
+    files_changed: "scripts/lib/git-argv.js, extensions/omp-hooks.ts, scripts/test-guard-git-normalize.js, specs/verifications/fixtures/guard-git-normalize.yaml, docs/references/merge-by-risk.md"
+    approach: "Read cd options, pushd, builtin/command, compound-command keywords, GIT_DIR and --git-dir in gitInvocations; fail closed on unresolved targets"
+    risk_level: "medium"
+    commit_message: "fix(hooks): follow every literal directory change of a git command"
+  - id: BUG-2026-12-21-guard-git-runner-commands
+    status: fixed
+    severity: medium
+    scope: guard-git hook
+    title: "Other git commands that run or push are not judged (difftool -x, filter-branch, send-pack, subtree push)"
+    file: bugs/BUG-2026-12-21-guard-git-runner-commands.md
+    files_changed: "scripts/lib/git-argv.js, extensions/omp-hooks.ts, specs/verifications/fixtures/guard-git-normalize.yaml"
+    approach: "Extend gitPayloads and the push rules in both engines"
+    risk_level: "medium"
+    commit_message: "fix(hooks): judge the commands of difftool, filter-branch and send-pack"
+  - id: BUG-2026-12-21-guard-graphql-json-escape
+    status: fixed
+    severity: medium
+    scope: guard-git hook
+    title: "A JSON \\u escape hides a GraphQL merge mutation sent with gh api --input"
+    file: bugs/BUG-2026-12-21-guard-graphql-json-escape.md
+    files_changed: "scripts/lib/git-argv.js, extensions/omp-hooks.ts, specs/verifications/fixtures/guard-git-normalize.yaml"
+    approach: "Decode JSON escapes of the command text before GRAPHQL_MERGE"
+    risk_level: "medium"
+    commit_message: "fix(hooks): decode JSON escapes before the GraphQL merge check"
+  - id: BUG-2026-12-21-guard-heredoc-body-false-positive
+    status: fixed
+    severity: low
+    scope: guard-git hook
+    title: "A quoted heredoc body is judged as commands even when it only feeds a commit or PR message"
+    file: bugs/BUG-2026-12-21-guard-heredoc-body-false-positive.md
+    files_changed: "scripts/lib/git-argv.js, extensions/omp-hooks.ts, specs/verifications/fixtures/guard-git-normalize.yaml, hooks/pre-tool-use.sh, hooks/pre/bash.sh, scripts/test-guard-git-normalize.js"
+    approach: "Read a heredoc body as commands only when its consumer runs it"
+    risk_level: "medium"
+    commit_message: "fix(hooks): read a quoted heredoc body as data when nothing runs it"
+  - id: BUG-2026-12-21-guard-parameter-expansion-quotes
+    status: fixed
+    severity: high
+    scope: guard-git hook
+    title: "Quotes inside a double-quoted `${...}` put the guard out of step with bash"
+    file: bugs/BUG-2026-12-21-guard-parameter-expansion-quotes.md
+    files_changed: "scripts/lib/git-argv.js, extensions/omp-hooks.ts, specs/verifications/fixtures/guard-git-normalize.yaml"
+    approach: "Model ${...} in consumeQuoted of both engines; add parity rows"
+    risk_level: "medium"
+    commit_message: "fix(hooks): read parameter expansions inside double quotes"
+  - id: BUG-2026-12-21-guard-redirect-ampersand-splits
+    status: fixed
+    severity: high
+    scope: guard-git hook
+    title: "The & or | inside a redirect (2>&1, >&2, &>, >|) is read as a command separator"
+    file: bugs/BUG-2026-12-21-guard-redirect-ampersand-splits.md
+    files_changed: "scripts/lib/git-argv.js, extensions/omp-hooks.ts, specs/verifications/fixtures/guard-git-normalize.yaml"
+    approach: "Recognize the redirect operators in readOperator/consume in both engines; add parity rows"
+    risk_level: "medium"
+    commit_message: "fix(hooks): read redirect operators that contain & or |"
+  - id: BUG-2026-12-21-guard-redirect-word-hides-subcommand
+    status: fixed
+    severity: high
+    scope: guard-git hook
+    title: "A redirect word before the subcommand hides a gh or git subcommand from the guard"
+    file: bugs/BUG-2026-12-21-guard-redirect-word-hides-subcommand.md
+    files_changed: "scripts/lib/git-argv.js, extensions/omp-hooks.ts, specs/verifications/fixtures/guard-git-normalize.yaml"
+    approach: "Strip redirect words in gitInvocations/ghInvocations in scripts/lib/git-argv.js and extensions/omp-hooks.ts; add parity rows"
+    risk_level: "medium"
+    commit_message: "fix(hooks): read argv after removing redirect words"
+  - id: BUG-2026-12-21-guard-substitution-quote-drift
+    status: fixed
+    severity: high
+    scope: guard-git hook
+    title: "A quote or ) nested inside a double-quoted `$(...)` puts the guard out of step with bash"
+    file: bugs/BUG-2026-12-21-guard-substitution-quote-drift.md
+    files_changed: "scripts/lib/git-argv.js, extensions/omp-hooks.ts, specs/verifications/fixtures/guard-git-normalize.yaml"
+    approach: "Reuse the tokenizer state to find the closing parenthesis; add parity rows"
+    risk_level: "medium"
+    commit_message: "fix(hooks): end a quoted substitution where bash ends it"
+  - id: BUG-2026-12-21-omp-guard-handler-throws
+    status: fixed
+    severity: medium
+    scope: guard-git hook
+    title: "The TS tool_call handler does not catch an engine error"
+    file: bugs/BUG-2026-12-21-omp-guard-handler-throws.md
+    files_changed: "extensions/omp-hooks.ts, scripts/omp-smoke.ts, scripts/validate-omp-extension.sh"
+    approach: "Wrap evaluateBashCall in the tool_call handler in try/catch returning block"
+    risk_level: "medium"
+    commit_message: "fix(hooks): block when the TS guard engine throws"
+  - id: BUG-2026-12-21-release-commit-blocked-by-required-checks
+    status: fixed
+    severity: high
+    scope: release
+    title: "The release commit to main is rejected once the main ruleset requires green status checks"
+    file: bugs/BUG-2026-12-21-release-commit-blocked-by-required-checks.md
+    files_changed: ".releaserc.json, scripts/test-release-config-no-push.sh, scripts/lib/golden-suite-gates.sh, scripts/sync-version-mirrors.sh, .github/SEMANTIC-RELEASE.md, .github/SETUP.md, .github/CONVENTIONAL-COMMITS.md"
+    approach: "Publish without committing back: drop @semantic-release/git and @semantic-release/changelog; the version is stamped in the CI workspace for the npm package; a gate fails if a plugin that writes to the branch returns"
+    risk_level: "high"
+    commit_message: "fix(release): publish without committing back to main"
+  - id: BUG-2026-12-21-skill-effort-not-host-values
+    status: fixed
+    severity: low
+    scope: skills / frontmatter
+    title: "All 80 skills set effort: standard or light, which are not Claude Code effort values (low, medium, high, xhigh, max), so the field Claude Code acts on carries bigpowers' own tiers"
+    file: bugs/BUG-2026-12-21-skill-effort-not-host-values.md
+    files_changed: "skills/*/SKILL.md, scripts/validate-skill-yaml.js, scripts/lib/{skill-common.sh,srp-engine.js,okf-index.js,check-catalog-drift.js}, scripts/tombstone-skill.sh, tests/test-skill-frontmatter-strict.sh, docs/references/context-engineering.md"
+    approach: "Per ADR-0009: move the tier to metadata.bigpowers-effort and project host values in rendered copies (e91s03)"
+    risk_level: "low"
+    commit_message: "fix(skills): project host effort values instead of bigpowers tiers"
+  - id: BUG-2026-12-21-squash-adds-ai-coauthor
+    status: fixed
+    severity: medium
+    scope: git-attribution
+    title: "A squash merge adds an AI Co-authored-by trailer to main when the branch commits carry an AI identity"
+    file: bugs/BUG-2026-12-21-squash-adds-ai-coauthor.md
+    files_changed: "tests/test-no-ai-coauthors.sh"
+    approach: "Fail the no-ai-coauthors gate on the branch when any commit's author or committer is an AI identity, so the trailer can't be produced at merge time"
+    risk_level: "low"
+    commit_message: "fix(tests): fail on AI-authored commits before squash merge"
+  - id: BUG-2026-12-22-guard-normalize-probe-serial
+    status: fixed
+    severity: medium
+    scope: verification gates
+    title: "story-verify fails on macOS because the git guard fixture test runs past the 120 s limit"
+    file: bugs/BUG-2026-12-22-guard-normalize-probe-serial.md
+    files_changed: "scripts/test-guard-git-normalize.js, scripts/run-story-verify.sh"
+    approach: "Deal the TS probe's rows out to one probe per CPU, raise the verify limit to 300 s, and report a timeout as a timeout"
+    risk_level: "low"
+    commit_message: "fix(gates): run the guard fixture probe in parallel and name verify timeouts"
+  - id: BUG-2026-12-23-slice-tasks-assert-pipefail
+    status: fixed
+    severity: medium
+    scope: planning checks
+    title: "The slice-tasks artifact check says no task files exist when there are hundreds"
+    file: bugs/BUG-2026-12-23-slice-tasks-assert-pipefail.md
+    files_changed: "scripts/lib/assert-planning-artifacts.sh, tests/test-artifact-assertions.sh"
+    approach: "Test for the text of `find` without a pipe."
+    risk_level: "low"
+    commit_message: "fix(planning): find task files without a pipe that can fail"
+  - id: BUG-2026-12-23-state-active-epic-unchecked
+    status: fixed
+    severity: low
+    scope: verification gates
+    title: "state.yaml can name a finished epic as active and no gate notices"
+    file: bugs/BUG-2026-12-23-state-active-epic-unchecked.md
+    files_changed: "scripts/lib/g12_status_check.py, scripts/golden-g12-status-consistency.sh, specs/state.yaml"
+    approach: "G-12 check 6 fails when active_epic is done, with a self-test case; state.yaml corrected."
+    risk_level: "low"
+    commit_message: "fix(gates): fail when state.yaml names a done epic as active"

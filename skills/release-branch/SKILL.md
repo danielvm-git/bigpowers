@@ -1,43 +1,37 @@
 ---
 name: release-branch
-# story: e14s01 e15s03
 model: haiku
-effort: standard
-description: Make the merge/PR/keep/discard decision for a feature branch, verify coverage gates, create the PR with gh, and clean up the worktree. Use when a feature is done and ready to ship, or when user says "release", "merge", or "open a PR".
+metadata: {bigpowers-effort: standard}
+description: Make the merge/PR/keep/discard decision for a feature branch, verify coverage gates, create the PR with gh, and delete the branch. Use when a feature is done and ready to ship, or when user says "release", "merge", or "open a PR".
 ---
 
-<!-- story: e38s07 -->
-<!-- story: e45s15 -->
-<!-- story: e45s32 -->
-<!-- story: e45s39 -->
-<!-- story: e82s02 -->
-<!-- story: e20s02 -->
 
 
 # Release Branch
 
 > **HARD GATE** — Do NOT merge or release if tests fail or if coverage gates are not met. If the branch is red, return to `develop-tdd` to fix regressions or add missing tests before proceeding.
 
-Finalize a completed feature branch: verify coverage gates, integrate onto `main`, and clean up the worktree.
+Finalize a completed feature branch: verify coverage gates, integrate onto `main`, and delete the branch.
 
-## Additional modes
-- `--hotfix`: Cherry-pick to main + tag. Skip PR in solo.
-- `--squash-state`: Squash `chore(state):` commits before merge.
+## Ship path — permanent team-pr
 
-## Integrate mode
-
-Read `specs/state.yaml` key `workflow_mode` (`team-pr` | `solo-git`). Fall back to `profiles/solo-git.md`.
-
-| Mode | When | Ship path |
-|------|------|-----------|
-| **solo-local** | `workflow_mode: solo-git` | Auto: `scripts/land-branch.sh` if present, else fallback (Step 5) |
-| **team-pr** | `workflow_mode: team-pr` (default) | `gh pr create` → `gh pr merge --squash` |
-
-If unsure, prefer **solo-local**. Also read `state.yaml` `vcs.kind`: Git follows the procedures below; Jujutsu uses workspaces/bookmarks and must not call Git-only landing scripts.
+Always `gh pr create` → `bash scripts/merge-pr.sh <pr-number>` (Step 6).
 
 ## Process
 
 > **Timing:** `bash scripts/bp-timing.sh start release-branch` at invocation; `bash scripts/bp-timing.sh end release-branch` before handoff.
+
+### 1.5 Sync with main
+
+> **HARD GATE** — Do NOT verify or ship a branch that is behind `origin/main`.
+
+```bash
+bash scripts/sync-main.sh
+```
+
+- Not behind → proceed. ≤10 commits → rebase (`--force-with-lease`); story branches → merge (trial probe first).
+- Bookkeeping-only conflicts (`specs/` ledgers) are auto-resolved; code conflicts abort — resolve by judgment, re-run the script.
+- After any sync, **re-run Step 1 verification** — a clean sync is not proof the code works on the new base.
 
 ### 1. Final verification
 
@@ -49,7 +43,7 @@ git log main...HEAD --format="%B" | grep -qiE 'co[- ]authored[- ]by' && echo "�
 ```
 
 - [ ] All tests pass, no type errors, no lint violations, all commits follow Conventional Commits
-- [ ] **NO `Co-authored-by` or `Co-Authored-By`** in any commit body — P1 rule (CONVENTIONS.md § Git Attribution). `land-branch.sh` blocks the merge if found.
+- [ ] **NO `Co-authored-by` or `Co-Authored-By`** in any commit body — P1 rule (CONVENTIONS.md § Git Attribution). The git hook blocks these.
 
 ### 2. Coverage check
 
@@ -59,13 +53,13 @@ git log main...HEAD --format="%B" | grep -qiE 'co[- ]authored[- ]by' && echo "�
 
 - [ ] `specs/security/REVIEW.md` exists and is fresh (matches current branch diff)
 
-### 2b. Audit-code & Traceability gates (HARD GATES — Issue #182)
+### 2b. Audit-code & Traceability gates (HARD GATES)
 
 - [ ] Run `bash scripts/lib/assert-epic-gate.sh release` (asserts `specs/AUDIT_LATEST.md` passed; blocks release on failure).
 - [ ] No unresolved HIGH security findings with confidence ≥ 8 (or documented in `specs/security/EXCEPTIONS.md`).
-- [ ] Run `gate-trace`. FAIL blocks merge; CONCERNS requires explicit override in `specs/state.yaml`. WAIVED if no matrix available.
+- [ ] Invoke the `gate-trace` skill. FAIL blocks merge; CONCERNS requires explicit override in `specs/state.yaml`. WAIVED if no matrix available.
 
-> **Adversarial refute framing (e45s32):** The final pre-merge check is **refute, not rubber-stamp**. Before declaring ready, actively try to disprove traceability completeness — missing story tags, absent verify evidence, stale security review. Only proceed when refutation fails.
+> **Adversarial refute framing:** The final pre-merge check is **refute, not rubber-stamp**. Before declaring ready, actively try to disprove traceability completeness — missing story tags, absent verify evidence, stale security review. Only proceed when refutation fails.
 
 ### 3. Diff review
 
@@ -73,24 +67,29 @@ git log main...HEAD --format="%B" | grep -qiE 'co[- ]authored[- ]by' && echo "�
 
 ### 4. Decision
 
-Options: **Release (solo-local)** / **Open PR** / **Keep branch** / **Discard**
+Options: **Release (open PR)** / **Keep branch** / **Discard**
 
 ### 5. Integrate
 
-Run `commit-message` first. Git solo-local uses `land-branch.sh`. Jujutsu team mode explicitly advances and pushes a bookmark; `-m` is mandatory for commit/describe operations:
+Create the PR (Step 6).
 
-```bash
-# Git solo-local
-bash scripts/land-branch.sh <task-slug> "feat(scope): description"
-# Jujutsu team PR
-jj describe -m "feat(scope): description"
-jj bookmark set <task-slug> -r @
-jj git push -b <task-slug>
-```
+### 5.5 Landing bookkeeping (on the branch, before the PR)
 
-Jujutsu solo-local landing is unsupported: run `bp_require_vcs_operation "$PWD" land-branch` and stop with its remediation instead of invoking the Git backend.
+Do the post-landing bookkeeping **here, on the feature branch**, so it rides
+in the same PR — never as a separate post-merge spec PR:
 
-### 6. Create PR (team-pr only)
+1. Flip the story row to `done` in `specs/execution-status.yaml`.
+2. Release the agent lock in `specs/agent-locks.yaml`.
+3. Update `specs/state.yaml` handoff (`next_skill`, gate, story id).
+4. Record cycle time on the branch (see [REFERENCE.md](REFERENCE.md#cycle-time-recording)).
+5. Commit as one `chore(state): <story-id> release record` commit.
+
+> **Note:** `lead_time_minutes` is measured first-commit → PR creation
+> (`--merged-at` defaults to now), not first-commit → merge. The error is
+> the PR review window (minutes) against multi-hour lead times — accepted
+> in exchange for a single PR.
+
+### 6. Create PR
 
 Create the pull request with a **literal provenance marker** in the body so agent-generated PRs are identifiable and do not rot silently:
 
@@ -98,7 +97,7 @@ Create the pull request with a **literal provenance marker** in the body so agen
 <!-- bigpowers-provenance: agent-generated -->
 ```
 
-Place the marker on its own line immediately after the `## Summary` heading. Then merge via `gh`:
+Place the marker on its own line immediately after the `## Summary` heading. Then merge with the script:
 
 ```bash
 gh pr create --title "..." --body "$(cat <<'EOF'
@@ -112,8 +111,10 @@ gh pr create --title "..." --body "$(cat <<'EOF'
 
 EOF
 )"
-gh pr merge --squash --delete-branch
+bash scripts/merge-pr.sh <pr-number>
 ```
+
+`merge-pr.sh` decides who merges from the files the PR changes (`specs/risk-paths.yaml`). It waits for every check to finish, so run it in the background. **Exit 3 means a human must merge:** stop, report the reasons it printed and the command it gave, and look for no other way. Never run `gh pr merge` yourself; the hook denies it. Other exit codes and the tuning guide: [Merge by risk](REFERENCE.md#merge-by-risk).
 
 `semantic-release` auto-detects the commit, bumps SemVer, tags the repo, generates release notes.
 
@@ -125,9 +126,9 @@ gh pr merge --squash --delete-branch
 mv specs/epics/eNN-slug specs/epics/archive/
 ```
 
-### 7b. CI verification & agent lock release (e39s02)
+### 7b. CI verification & agent lock release
 
-> **HARD GATE** — Do NOT declare success until CI completes. **Three-independent-facts** (e45s15): commit landed, workflow green, registry visible — see [REFERENCE.md](REFERENCE.md#three-independent-facts-release).
+> **HARD GATE** — Do NOT declare success until CI completes. **Three-independent-facts**: commit landed, workflow green, registry visible — see [REFERENCE.md](REFERENCE.md#three-independent-facts-release).
 
 ```bash
 bash scripts/wait-for-ci.sh --timeout 600 --interval 30
@@ -136,9 +137,9 @@ bash scripts/wait-for-ci.sh --timeout 600 --interval 30
 - [ ] CI passes; `release.ci_verified: true` in state.yaml
 - On failure: `handoff.next_skill = fix-bug`
 
-### 8. Clean up & return
+### 8. Return to main
 
-Git: prune worktree, delete branch, return to main. Jujutsu: `jj workspace forget <workspace>` only after integration; do not delete its bookmark implicitly. Cycle-time: see [REFERENCE.md](REFERENCE.md#cycle-time).
+`bash scripts/merge-pr.sh` (Step 6) merges and deletes the branch. Return to `main`. Cycle-time: see [REFERENCE.md](REFERENCE.md#cycle-time).
 
 Report: "Branch released."
 

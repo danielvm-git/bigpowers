@@ -1,4 +1,3 @@
-// story: e80s05
 // Negative fixture: correctly scoped tenant query (must NOT be flagged).
 //
 // The org comes from the authenticated context, never from the request, and it

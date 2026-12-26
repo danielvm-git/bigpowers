@@ -1,7 +1,7 @@
 ---
 name: investigate-bug
 model: sonnet
-effort: standard
+metadata: {bigpowers-effort: standard}
 description: Investigate a bug or issue by exploring the codebase to find root cause, then write a TDD-based fix plan to specs/bugs/BUG-*.md. Use when user reports a bug, wants to investigate a problem, mentions "triage", or wants to plan a fix.
 ---
 
@@ -122,7 +122,6 @@ After writing the bug file, print a one-line summary of the root cause and sugge
 
 ## References
 
-<!-- story: e35s10 -->
 
 - [Feathers' Seams & Characterization Tests](../../docs/references/feathers.md) — seam types, characterization tests, and the legacy code change algorithm
 - [Fowler's Code Smells](../../docs/references/fowler.md) — identifying structural problems by smell before investigating

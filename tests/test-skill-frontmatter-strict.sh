@@ -79,7 +79,7 @@ cat > "$tree/skills/demo/SKILL.md" <<'EOF'
 # story: e01s02
 name: demo
 model: haiku
-effort: standard
+effort: medium
 description: fixture
 ---
 <!-- story: e01s03 -->
@@ -108,6 +108,23 @@ if [ "$STATUS" -eq 0 ]; then
   ok "T4 accepts HTML story tag in the body"
 else
   bad "T4 expected pass, got status=$STATUS"
+fi
+
+# T6 — `effort:` is a field Claude Code acts on: only its values may stand there (ADR-0009)
+tree="$(new_tree "$WORK/t6" demo)"
+cat > "$tree/skills/demo/SKILL.md" <<'EOF'
+---
+name: demo
+effort: standard
+description: fixture
+---
+body
+EOF
+run_in "$tree"
+if [ "$STATUS" -ne 0 ] && grep -q 'R6' <<<"$OUT"; then
+  ok "T6 rejects a bigpowers tier in the host's effort field (R6)"
+else
+  bad "T6 expected failure with R6, got status=$STATUS"
 fi
 
 # T5 — the repository itself must be clean under the strict rules

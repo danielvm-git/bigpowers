@@ -30,7 +30,7 @@ git push origin main
 GitHub Actions automatically:
 
 1. Analyzes commits and bumps semver
-2. Updates `CHANGELOG.md` and `package.json`
+2. Stamps the version into `package.json` in the CI workspace (no commit to `main`)
 3. Publishes to [npm](https://www.npmjs.com/package/bigpowers)
 4. Creates a GitHub Release and git tag
 

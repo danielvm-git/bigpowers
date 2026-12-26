@@ -5,7 +5,7 @@ bcps: 0
 bcps_projected: 8
 capsule_dir: epics/e57-adopt-okf-envelope
 mode: capsule
-status: scoped
+status: deferred
 elaborated: 2026-07-22
 elaboration: planning-context.yaml
 depends_on: [e54]

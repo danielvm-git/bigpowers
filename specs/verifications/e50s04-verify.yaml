@@ -1,0 +1,18 @@
+story_id: e50s04
+epic_id: e50
+verified_at: "2026-12-21T00:47:58Z"
+risk: P2
+mode: capsule
+terminal_verdict:
+  command: bash scripts/doctor.sh
+  exit_code: 0
+  stdout: |
+    bigpowers doctor
+      ok    install-channels     verify-distribution: clean (exactly one channel per host)
+      ok    claude-skill-links   no dangling skill links in ~/.claude/skills
+      ok    skill-frontmatter    PASS: all SKILL.md YAML frontmatter valid (sources + .pi/skills)
+      ok    mcp-placement        MCP keys sit in the files that read them
+    doctor: no failures
+commands:
+  - cmd: bash tests/test-doctor.sh
+    result: PASS

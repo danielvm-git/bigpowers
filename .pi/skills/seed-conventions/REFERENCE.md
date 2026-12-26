@@ -1,5 +1,6 @@
 # story: e51s02 e37s01 e37s03 e37s14
 # story: e45s21
+# story: e84s02
 # Seed Conventions — Reference Templates
 
 ## Navigation
@@ -7,25 +8,27 @@
 | Lines | Section |
 |-------|---------|
 | 1 | Title |
-| 5–29 | Navigation |
-| 30–53 | Fenced markers (e45s21) |
-| 54–65 | AGENTS.md spine (Reach Template — e37s01) |
-| 66–77 | Agent config template (legacy — prefer AGENTS.md spine) |
-| 78–81 | Project |
-| 82–91 | Commands |
-| 92–94 | Architecture |
-| 95–98 | Conventions |
-| 99–104 | Never |
-| 105–114 | Agent Rules |
-| 115–123 | opencode.json template |
-| 124–133 | Aider — `.aider.conf.yml` bridge (e37s03) |
-| 134–146 | Codex CLI — project-local `.codex/config.toml` + AGENTS.md (e37s14) |
-| 147–156 | CONVENTIONS.md |
-| 157–160 | Stack profile fragments |
-| 161–164 | Local tool wiring (optional interview step 8) |
-| 165–173 | Cursor — project-local `.cursor/rules` symlink |
-| 174–187 | OpenCode — project-local `opencode.json` + `AGENTS.md` |
-| 188–190 | When to offer |
+| 6–32 | Navigation |
+| 33–56 | Fenced markers (e45s21) |
+| 57–68 | AGENTS.md spine (Reach Template — e37s01) |
+| 69–76 | Migrate an existing CLAUDE.md |
+| 77–87 | CLAUDE.local.md warning |
+| 88–99 | Agent config template (legacy — prefer AGENTS.md spine) |
+| 100–103 | Project |
+| 104–113 | Commands |
+| 114–116 | Architecture |
+| 117–120 | Conventions |
+| 121–126 | Never |
+| 127–136 | Agent Rules |
+| 137–145 | opencode.json template |
+| 146–155 | Aider — `.aider.conf.yml` bridge (e37s03) |
+| 156–168 | Codex CLI — project-local `.codex/config.toml` + AGENTS.md (e37s14) |
+| 169–178 | CONVENTIONS.md |
+| 179–182 | Stack profile fragments |
+| 183–186 | Local tool wiring (optional interview step 8) |
+| 187–195 | Cursor — project-local `.cursor/rules` symlink |
+| 196–209 | OpenCode — project-local `opencode.json` + `AGENTS.md` |
+| 210–212 | When to offer |
 
 ## Fenced markers (e45s21)
 
@@ -56,12 +59,31 @@ Seed these marker IDs in generated `AGENTS.md`:
 Canonical source: copy from `docs/templates/AGENTS.md` in the bigpowers repo (Reach Template).
 Do not invent structure ad hoc — the template includes multi-agent preamble, Preflight, Test/Lint/Build sections.
 
-When local tool wiring is opted in:
+Seed writes the spine by default (e84s02):
 1. Copy Reach Template → project root `AGENTS.md`, fill interview placeholders
-2. `ln -sf AGENTS.md CLAUDE.md` (or content copy on Windows when symlink fails)
-3. Write `opencode.json` with `"instructions": ["AGENTS.md"]`
+2. `ln -sf AGENTS.md CLAUDE.md` and `ln -sf AGENTS.md GEMINI.md` (content copy on Windows when symlink fails)
+3. When OpenCode wiring is opted in, write `opencode.json` with `"instructions": ["AGENTS.md"]`
 
-When user **opts out** of local tool wiring, do not emit AGENTS.md spine artifacts.
+With `--claude-only`, skip the spine: write a standalone `CLAUDE.md` from the legacy template below.
+
+### Migrate an existing CLAUDE.md
+
+When the project already has a regular-file `CLAUDE.md` and no `AGENTS.md`:
+1. `git mv CLAUDE.md AGENTS.md` — the user's prose moves unchanged.
+2. Replace only the content between `<!-- BEGIN bigpowers:… -->` / `<!-- END bigpowers:… -->` pairs; append missing fences at file end.
+3. `ln -s AGENTS.md CLAUDE.md`; add the `GEMINI.md` link the same way.
+4. When both files exist as regular files, do not merge them. Report both paths and ask the user which one is canonical.
+
+### CLAUDE.local.md warning
+
+Claude Code's default Project instructions mode, `claude-md-or-agents-md`, reads `AGENTS.md` only when no
+`CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` exists in the working directory or above it.
+A lone `CLAUDE.local.md` therefore hides `AGENTS.md`. When seed finds one without a `CLAUDE.md` link, warn:
+
+> `CLAUDE.local.md` stops Claude Code from reading `AGENTS.md`. Keep the `CLAUDE.md` symlink, or set
+> Project instructions to `claude-md-and-agents-md` in `/config`.
+
+The `CLAUDE.md` symlink that seed writes avoids the problem: Claude Code then reads `CLAUDE.md` (the spine) plus `CLAUDE.local.md`.
 
 ## Agent config template (legacy — prefer AGENTS.md spine)
 

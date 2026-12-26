@@ -1,3 +1,52 @@
+## [2.99.3](https://github.com/danielvm-git/bigpowers/compare/v2.99.2...v2.99.3) (2026-12-20)
+
+
+### Bug Fixes
+
+* **installer:** stop Gemini CLI and Antigravity sharing one install path ([#272](https://github.com/danielvm-git/bigpowers/issues/272)) ([fd7b504](https://github.com/danielvm-git/bigpowers/commit/fd7b504fd0573bee3c870613484e21c4718bb94a))
+
+## [2.99.2](https://github.com/danielvm-git/bigpowers/compare/v2.99.1...v2.99.2) (2026-12-20)
+
+
+### Bug Fixes
+
+* **scripts:** clear main's red verification gates ([#271](https://github.com/danielvm-git/bigpowers/issues/271)) ([8fc9877](https://github.com/danielvm-git/bigpowers/commit/8fc987777e7b6dda0bc1abc0dbd7d10c646da2e3))
+
+## [2.99.1](https://github.com/danielvm-git/bigpowers/compare/v2.99.0...v2.99.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* **hooks:** block generated files sent as absolute paths ([#264](https://github.com/danielvm-git/bigpowers/issues/264)) ([739dbde](https://github.com/danielvm-git/bigpowers/commit/739dbde54ce7e37bfeecb315d8c2c410337c343e))
+
+# [2.99.0](https://github.com/danielvm-git/bigpowers/compare/v2.98.0...v2.99.0) (2026-12-20)
+
+
+### Features
+
+* **ci:** reintroduce historical host defects as fixtures (e89s07) ([#263](https://github.com/danielvm-git/bigpowers/issues/263)) ([21130ce](https://github.com/danielvm-git/bigpowers/commit/21130ce039fbe05a350ea74e97b17833acf311c1)), closes [#121](https://github.com/danielvm-git/bigpowers/issues/121) [#123](https://github.com/danielvm-git/bigpowers/issues/123) [#208](https://github.com/danielvm-git/bigpowers/issues/208) [#173](https://github.com/danielvm-git/bigpowers/issues/173) [#213](https://github.com/danielvm-git/bigpowers/issues/213) [#213](https://github.com/danielvm-git/bigpowers/issues/213)
+
+# [2.98.0](https://github.com/danielvm-git/bigpowers/compare/v2.97.0...v2.98.0) (2026-12-20)
+
+
+### Features
+
+* **ci:** add MCP startup conformance to host checks (e89s06) ([#262](https://github.com/danielvm-git/bigpowers/issues/262)) ([0e1ebb3](https://github.com/danielvm-git/bigpowers/commit/0e1ebb36bbee348a18f6505a0ab26dc1aeed3dea)), closes [#213](https://github.com/danielvm-git/bigpowers/issues/213)
+
+# [2.97.0](https://github.com/danielvm-git/bigpowers/compare/v2.96.12...v2.97.0) (2026-12-20)
+
+
+### Features
+
+* **ci:** host conformance entrypoint and artifact checks (e89s04-s05) ([#260](https://github.com/danielvm-git/bigpowers/issues/260)) ([1adc074](https://github.com/danielvm-git/bigpowers/commit/1adc074f4f1595b065f6abaf3dde773ed5df9b01)), closes [#213](https://github.com/danielvm-git/bigpowers/issues/213)
+
+## [2.96.12](https://github.com/danielvm-git/bigpowers/compare/v2.96.11...v2.96.12) (2026-12-20)
+
+
+### Bug Fixes
+
+* ship skill-linked docs in npm package, fix config-bridge arity ([#259](https://github.com/danielvm-git/bigpowers/issues/259)) ([38d23db](https://github.com/danielvm-git/bigpowers/commit/38d23dba7e6a7907cc87292b0b979d788eee575e)), closes [#258](https://github.com/danielvm-git/bigpowers/issues/258) [#258](https://github.com/danielvm-git/bigpowers/issues/258) [#257](https://github.com/danielvm-git/bigpowers/issues/257) [#257](https://github.com/danielvm-git/bigpowers/issues/257)
+
 ## [2.96.11](https://github.com/danielvm-git/bigpowers/compare/v2.96.10...v2.96.11) (2026-12-09)
 
 

@@ -1,0 +1,19 @@
+# story: e52s03
+# bigpowers MCP profile — the one source for bigpowers' MCP servers (ADR-0010).
+# Regenerate host files with: bash scripts/generate-mcp-config.sh
+#
+# servers.<name>:
+#   command, args, cwd — the launch spec. Keep the `:-.` default on every ${VAR}: Claude Code project
+#                        scope leaves unset variables literal (#168); never use ${workspaceFolder} (#123).
+#   hosts              — hosts that get this server in the project .mcp.json (omp, claude).
+#   adapter            — pi-mcp-adapter-only keys (directTools, toolExposure), written to
+#                        .pi/mcp-adapter.json. pi's own mcp.json is never written.
+# No `settings:` here: settings.projectServers is the user's choice, in their global adapter file.
+version: 1
+servers:
+  bigpowers-mcp:
+    command: node
+    args:
+      - ${OMP_PLUGIN_ROOT:-.}/bigpowers-mcp/build/index.js
+    cwd: ${OMP_PLUGIN_ROOT:-.}
+    hosts: [omp, claude]

@@ -27,6 +27,11 @@ ensure_website_deps() {
   ta_ok "website deps installed for build check"
 }
 
+# The pages are not committed, so write them before reading them.
+if ! node "$WEBSITE/scripts/prebuild.mjs" >/dev/null; then
+  ta_err "website prebuild failed — cannot check the generated pages"
+fi
+
 INDEX_MDX="$WEBSITE/src/content/docs/index.mdx"
 LLMS_TXT="$WEBSITE/public/llms.txt"
 

@@ -21,9 +21,9 @@ stories:
     bcps: 2
   - id: e12s05
     title: "Installation docs — document pi install process"
-    status: todo
+    status: done
     bcps: 1
   - id: e12s06
     title: "Validation — test pi loads all skills correctly"
-    status: todo
+    status: done
     bcps: 1

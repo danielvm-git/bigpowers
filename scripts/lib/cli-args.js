@@ -24,7 +24,8 @@ function parseArgs(argv) {
     } else if (SUBCOMMANDS.has(arg)) continue;
     else throw new Error(`Unknown option '${arg}'. Run: bigpowers setup --help`);
   }
-  if (opts.scope && opts.scope !== 'global' && opts.scope !== 'local') {
+  const scopeOk = !opts.scope || opts.scope === 'global' || opts.scope === 'local';
+  if (!scopeOk) {
     throw new Error(`--scope must be 'global' or 'local', got '${opts.scope}'`);
   }
   return opts;

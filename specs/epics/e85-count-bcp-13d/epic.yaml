@@ -5,7 +5,7 @@ wsjf: 4.3
 bcps: 42
 capsule_dir: epics/e85-count-bcp-13d
 mode: capsule
-status: scoped
+status: deferred
 sliced: '2026-10-30'
 wsjf_rationale: BV 5 + TC 3 + RR 5 / Job 3 ≈ 4.3
 source: >-
@@ -49,7 +49,9 @@ stories:
   - skills/slice-tasks/SKILL.md
   - docs/references/bcp.md
   tasks: e85s01-tasks.yaml
-  verify: bash scripts/run-story-verify.sh e85s01
+  verify: >-
+    grep -c '^### D' skills/plan-release/BCP-13D.md | grep -qx 10 && grep -q 'ciandt-oss/bcp-agent' skills/plan-release/BCP-13D.md
+    && ! grep -q 'flow-ciandt/bcp-agent' docs/references/bcp.md && grep -q '13' docs/references/bcp.md
 - id: e85s02
   title: NFR dimensions, maturity gate and count provenance
   status: todo
@@ -81,4 +83,5 @@ stories:
   - skills/plan-release/BCP-13D.md
   - skills/plan-work/SKILL.md
   tasks: e85s02-tasks.yaml
-  verify: bash scripts/run-story-verify.sh e85s02
+  verify: >-
+    grep -q 'D13' skills/plan-release/BCP-13D.md && grep -q 'CMS' skills/plan-release/BCP-13D.md && grep -q 'counted_by' skills/plan-release/BCP-13D.md

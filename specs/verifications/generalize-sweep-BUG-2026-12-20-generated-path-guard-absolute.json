@@ -1,0 +1,8 @@
+{
+  "defect_class": "path-rule-matches-raw-string",
+  "grep_pattern": "FILE_PATH.*=~",
+  "match_count": 1,
+  "sweep_scope": "hooks scripts/hooks extensions",
+  "patched_in_pr": ["hooks/pre-tool-use.sh"],
+  "tracked_issues": []
+}

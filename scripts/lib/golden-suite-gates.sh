@@ -50,6 +50,12 @@ GOLDEN_GATES=(
   # bigpowers' own repo against its own package.json is the natural gate.
   "g16-spec-version-gap-selftest:bash scripts/golden-g16-spec-version-gap.sh --self-test:false"
   "g16-spec-version-gap:bash scripts/golden-g16-spec-version-gap.sh:false"
+  # Issue #213 / e89s04: every host check from a scratch HOME, so dev-machine leftovers cannot mask a defect.
+  "host-conformance-selftest:bash tests/test-run-host-conformance.sh:false"
+  "host-artifacts-selftest:bash tests/test-host-artifacts.sh:false"
+  "host-mcp-selftest:bash tests/test-host-mcp.sh:false"
+  "host-defect-fixtures-selftest:bash tests/test-host-defect-fixtures.sh:false"
+  "host-conformance:bash scripts/run-host-conformance.sh:false"
   "target-contracts:bash scripts/test-target-contracts.sh:false"
   # Registry-driven replacements for the 25 hand-written per-target scripts.
   "install-hub:bash scripts/test-install-hub.sh:false"
@@ -85,6 +91,8 @@ GOLDEN_GATES=(
   # The renderer (srp-engine.js, link-utils.js) is Node; its unit tests moved off Python.
   "srp-engine-unit:node --test tests/srp-engine.test.js:false"
   "okf-benchmark-unit:node --test tests/okf-benchmark.test.js:false"
+  # A/B eval harness: fake agents only, so no Docker, network or cost (~15 s). Container tests skip.
+  "ab-eval-unit:bash scripts/test-ab-eval.sh:false"
   # audit-compliance-report.sh emits pass-warn for a score of 94-96; the OKF validator must accept it.
   "okf-gate-status:bash tests/test-okf-gate-status.sh:false"
   # Step 3 of the lean map: the package ships what Tier 1 and the CLI reach and
@@ -126,15 +134,39 @@ GOLDEN_GATES=(
   "guard-git-normalize:node scripts/test-guard-git-normalize.js:false"
   # Guard reads branch from session cwd, not hook process cwd.
   "guard-session-cwd:bash scripts/test-guard-session-cwd.sh:false"
+  # Production deploys ask, and a commit that adds a secret is blocked, in every harness (e86s03/s04).
+  "deploy-ask-hook:bash scripts/test-deploy-ask-hook.sh:false"
+  "secret-hook:bash scripts/test-secret-hook.sh:false"
   "specs-parse:bash scripts/validate-specs-yaml.sh:false"
   # CI's sync job validates OKF bundles in six specs/ dirs; the local gate set did
   # not, so a green Preflight coexisted with a red CI sync job (e83s03, source
   # "mixed" in receipts.json). Keep both lists identical.
   "okf-bundles:bash tests/test-okf-bundles.sh:false"
+  # The validator formatted scores with printf %.1f, which fails under
+  # decimal-comma locales (BUG-2026-12-20-okf-printf-locale).
+  "okf-locale:bash tests/test-okf-locale.sh:false"
+  # Gemini CLI and Antigravity both installed to ~/.gemini/config/plugins/bigpowers, so the
+  # last one won and uninstalling either removed the other (BUG-2026-12-20-gemini-agy-install-path-clash).
+  "gemini-agy-no-clash:bash tests/test-gemini-agy-no-clash.sh:false"
   # P1: hooks and land-branch.sh block AI attribution, but neither runs when a PR
   # is merged with `gh pr merge`, so the rule was enforced only on the solo-local
   # path. This gate covers the commits a change introduces.
   "no-ai-coauthors:bash tests/test-no-ai-coauthors.sh:false"
+  # Story done-ness must agree between epic.yaml and execution-status.yaml; 79 stories
+  # in 16 done epics had drifted (BUG-001 class, story level).
+  "story-status-drift:bash tests/test-story-status-drift.sh:false"
+  # verify-gap fires for a new done story; the baseline hides only the stories it lists.
+  "blind-spots-status:bash tests/test-blind-spots-status.sh:false"
+  # One owner and one path per host in distribution-targets.yaml, matching what installGlobal()
+  # writes (e90s03, GH #214).
+  "distribution-targets:bash tests/test-validate-distribution-targets.sh:false"
+  # install.sh, setup and sync-skills read hosts from that manifest; setup refuses a second
+  # channel for one host (e90s04/s05).
+  "install-from-manifest:bash tests/test-install-from-manifest.sh:false"
+  # bigpowers doctor: failing checks exit 1 with a fix line; MCP misplacement warns (e50s03/s04).
+  "doctor:bash tests/test-doctor.sh:false"
+  # .mcp.json is generated from .bigpowers/mcp.profile.yaml and must not drift (e52s03, ADR-0010).
+  "mcp-profile:bash tests/test-generate-mcp-config.sh:false"
   # The runner itself: failing output is shown, skips are named and reasoned.
   "golden-gate-runner:bash scripts/test-golden-gate-runner.sh:false"
   # Pipefail SIGPIPE races: fix shapes hold, git output never feeds grep -q/head.
@@ -144,6 +176,8 @@ GOLDEN_GATES=(
   # One pipeline, release needs: every gate, pinned runner and actions.
   "ci-pipeline-contract-selftest:bash scripts/test-ci-pipeline-contract.sh --self-test:false"
   "ci-pipeline-contract:bash scripts/test-ci-pipeline-contract.sh:false"
+  # Website pages are built by prebuild.mjs, never committed, so nothing can go stale.
+  "website-pages-untracked:bash tests/test-website-pages-untracked.sh:false"
   # Release audit gate must fail-closed on missing or stale audited_range
   # (BUG-2026-11-07-assert-epic-gate-fail-open).
   "assert-epic-gate:bash tests/test-assert-epic-gate.sh:false"
@@ -151,6 +185,13 @@ GOLDEN_GATES=(
   # done. Tier 1 (SKILL.md) is run-skill-verify.sh in test-build-release.yml.
   "story-verify-selftest:bash scripts/run-story-verify.sh --self-test:false"
   "story-verify:bash scripts/run-story-verify.sh:false"
+  # Merge by risk (e94): the classifier, merge-pr with its CI lock, wait-for-ci, the merge guard
+  # and land-branch. The shell and TS verdict table is the guard-git-normalize gate above.
+  "merge-by-risk-classifier:bash scripts/test-classify-pr-risk.sh && bash scripts/test-generated-trees-owned.sh --self-test && bash scripts/test-generated-trees-owned.sh:false"
+  "merge-by-risk-merge-pr:bash scripts/test-merge-pr.sh && bash scripts/test-wait-for-ci.sh:false"
+  "merge-by-risk-guard:bash scripts/test-merge-guard-hook.sh && bash scripts/test-land-branch-risk.sh:false"
+  # main requires green checks with no Actions bypass: the release must not commit back to main.
+  "release-no-push:bash scripts/test-release-config-no-push.sh:false"
 )
 
 GOLDEN_GREEN='\033[0;32m'

@@ -5,33 +5,43 @@
 | Lines | Section |
 |-------|---------|
 | 1 | Title |
-| 3–16 | Navigation |
-| 17–28 | Secret patterns (audit + pre-commit) |
-| 29–46 | Copy layout |
-| 47–72 | Claude Code |
-| 73–94 | Cursor and Cursor CLI |
-| 95–122 | Gemini CLI |
-| 123–137 | Google Antigravity |
-| 138–180 | Verify (local tests) |
+| 3–18 | Navigation |
+| 19–33 | Secret patterns (audit + pre-commit) |
+| 34–38 | Production deploys |
+| 39–56 | Copy layout |
+| 57–82 | Claude Code |
+| 83–103 | Cursor and Cursor CLI |
+| 104–131 | Gemini CLI |
+| 132–146 | Google Antigravity |
+| 147–190 | Verify (local tests) |
+| 191–204 | PR merges (e94) |
 
 ## Secret patterns (audit + pre-commit)
 
-Agents must not commit files containing:
+`scripts/lib/secret-scan.js` reads the lines that a `git commit` adds: the index, plus the working tree for
+`commit -a`, `commit <path>` and a `git add` in the same command. It also reads the command itself (message,
+heredocs). The formats are in `scripts/lib/secret-patterns.js`; each needs a fixed prefix or name and a random
+part, so `ghp_xxxx`, a documented example or a PEM header without a key passes. A plain `password = "..."` is not
+matched.
 
-- `sk-` (OpenAI API keys)
-- `ghp_` / `gho_` (GitHub tokens)
-- `AKIA` (AWS access key id)
-- `xoxb-` (Slack bot tokens)
-- `-----BEGIN` private keys
+False positives go into `.bigpowers/secret-allowlist` with the user's consent (format: the `hook-commits` skill).
+When the scan cannot run, the commit is blocked with the cause.
 
-Use `audit-code` supply-chain checklist before commit. Consider `git-secrets` or custom pre-commit hook in target projects.
+**Not seen:** a commit that a script or a git alias makes, `git merge --continue` and similar, and commands inside
+`git submodule foreach`. The pre-commit step of `hook-commits` covers those. Secrets already in history need a
+history scanner.
+
+## Production deploys
+
+`scripts/lib/deploy-gate.js` finds the deploy; the `deploy` skill's reference has the rules, the approval routes
+and the log. The Cursor hook must run on every shell command for this, so its entry below has no `matcher`.
 
 ## Copy layout
 
-The main script is `pre-tool-use.sh`.
+The main script is `pre-tool-use.sh`. Link it; do not copy it: it finds its rules in `scripts/lib/` of the package.
 
-```text
-<hooks-dir>/pre-tool-use.sh
+```bash
+ln -s "$(npm root -g)/bigpowers/hooks/pre-tool-use.sh" <hooks-dir>/pre-tool-use.sh
 ```
 
 Example project locations:
@@ -46,7 +56,7 @@ Use the same layout for user-level hooks (`~/.claude/hooks`, `~/.cursor/hooks`, 
 
 ## Claude Code
 
-Hook command does **not** need `GIT_GUARDRAILS_MODE` (defaults to `claude`).
+Hook command does **not** need `GIT_GUARDRAILS_MODE` (defaults to `claude`). The matcher must include `Edit` and `Write`: with `Bash` alone, the file-edit rules never run.
 
 **Project** (`.claude/settings.json`):
 
@@ -55,7 +65,7 @@ Hook command does **not** need `GIT_GUARDRAILS_MODE` (defaults to `claude`).
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Bash",
+        "matcher": "Bash|Edit|Write",
         "hooks": [
           {
             "type": "command",
@@ -82,8 +92,7 @@ Use `beforeShellExecution`. Set `GIT_GUARDRAILS_MODE=cursor`.
   "hooks": {
     "beforeShellExecution": [
       {
-        "command": "GIT_GUARDRAILS_MODE=cursor .cursor/hooks/pre-tool-use.sh",
-        "matcher": "git"
+        "command": "GIT_GUARDRAILS_MODE=cursor .cursor/hooks/pre-tool-use.sh"
       }
     ]
   }
@@ -178,3 +187,19 @@ test -x scripts/land-branch.sh && echo OK
 echo '{"tool_input":{"command":"git status"}}' | GIT_GUARDRAILS_MODE=gemini ./pre-tool-use.sh
 # Expected: exit 0, {"decision":"allow"}
 ```
+
+## PR merges (e94)
+
+The hook denies a PR merge that does not go through `scripts/merge-pr.sh`. Check it:
+
+```bash
+echo '{"tool_name":"Bash","tool_input":{"command":"gh pr merge 1 --squash"}}' | bash hooks/pre-tool-use.sh
+# Expected: exit 2, message names scripts/merge-pr.sh
+echo '{"tool_name":"Bash","tool_input":{"command":"bash scripts/merge-pr.sh 1 --dry-run"}}' | bash hooks/pre-tool-use.sh
+# Expected: exit 0
+bash scripts/test-merge-guard-hook.sh && node scripts/test-guard-git-normalize.js
+```
+
+The hook is installed per user: the rules apply on your machine after the release that contains them is installed.
+The guards of Cline, CodeBuddy, Codex, Hermes, Kilocode, Qwen, Trae and Windsurf still match literal substrings.
+

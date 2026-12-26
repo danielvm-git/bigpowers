@@ -35,7 +35,7 @@ stories:
     title: "Land record-cycle-time.sh — git-derived additive effort + lead_time (report/append + additivity self-check)"
     spec: e40s01-land-record-cycle-time.md
     tasks: e40s01-tasks.yaml
-    status: todo
+    status: done
     description: |
       Script drafted & verified this session (interleaving + overnight cases both
       sum exactly to whole-repo total). Story = integrate, add usage/help guard,
@@ -45,7 +45,7 @@ stories:
     title: "Wire record-cycle-time.sh append into release-branch; deprecate story_start/story_end hand-arithmetic in survey-context + release-branch"
     spec: e40s02-wire-release-branch.md
     tasks: e40s02-tasks.yaml
-    status: todo
+    status: done
     description: |
       release-branch calls the script at merge (deriving effort/lead_time from
       git), removing the agent from the measurement loop. Update REFERENCE.md
@@ -55,7 +55,7 @@ stories:
     title: "Adopt OKF story-metrics bundle format (specs/templates/story-metrics.okf.md); emit one bundle per merged story"
     spec: e40s03-okf-story-metrics.md
     tasks: e40s03-tasks.yaml
-    status: todo
+    status: done
     description: |
       record-cycle-time.sh emits an OKF bundle (YAML frontmatter + body) per
       story instead of a flat ledger row, keyed by aggregation tag
@@ -65,7 +65,7 @@ stories:
     title: "Agent code-gen telemetry capture where harness exposes usage (pi, Claude Code): cost, tokens, cache_hit, tier, tool_calls"
     spec: e40s04-agent-telemetry.md
     tasks: e40s04-tasks.yaml
-    status: todo
+    status: done
     description: |
       GSD-2/gsd-pi model (metrics.ts snapshotUnitMetrics). Naturally additive →
       Σ = project total, no idle heuristic. Human UAT wait falls between
@@ -76,7 +76,7 @@ stories:
     title: "DORA four keys per story, computed from git/deploy events (lead time, deploy frequency, change failure, restore time) — median/rate aggregation only"
     spec: e40s05-dora-four-keys.md
     tasks: e40s05-tasks.yaml
-    status: todo
+    status: done
     description: |
       Absorbs e35. Per story captures the raw event; the DORA metric is the
       cross-story aggregate (lead time / restore = median; deploy freq / change
@@ -86,7 +86,7 @@ stories:
     title: "validate-okf.sh + provenance gate (e31-style): bundle valid iff generator ran and commit_range resolves; wire into compliance CI"
     spec: e40s06-validate-okf.md
     tasks: e40s06-tasks.yaml
-    status: todo
+    status: done
     description: |
       Conformance: required keys, source enum (measured|estimated|backfilled),
       correct additive-vs-median tag per field, bounds sanity (no cycle_minutes<=0,
@@ -96,7 +96,7 @@ stories:
     title: "Quarantine fabricated cycle-times.yaml rows (tag source: backfilled) and exclude from aggregates"
     spec: e40s07-quarantine-fabricated.md
     tasks: e40s07-tasks.yaml
-    status: todo
+    status: done
     description: |
       Tag the templated/impossible rows (e01/e02 45-min blocks, e13 identical
       timestamps, 120 BCP/hr) as backfilled so they never pollute the benchmark
@@ -106,7 +106,7 @@ stories:
     title: "Benchmark axes scaffold in specs/benchmarks using OKF bundles (delivery, reliability, cost, routing, quality)"
     spec: e40s08-benchmark-axes.md
     tasks: e40s08-tasks.yaml
-    status: todo
+    status: done
     description: |
       Wire the OKF benchmark-axes table (from story-metrics.okf.md) into the
       existing specs/benchmarks/ schema (e23 run-benchmark) so cross-run

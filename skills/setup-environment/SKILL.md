@@ -3,7 +3,7 @@ disable-model-invocation: true
 name: setup-environment
 description: Pre-install dependencies and configure tools before development work begins. Use at session start on a fresh clone, before kickoff-branch, or when user says setup environment or install deps.
 model: haiku
-effort: standard
+metadata: {bigpowers-effort: standard}
 ---
 
 # Setup Environment

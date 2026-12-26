@@ -30,7 +30,7 @@ Regenerate: `bash scripts/build-skill-index.sh`
 | execute-plan | haiku | Batch-execute tasks from the active epic capsule sequentially, with a human checkpoint after each step. Use when user has an approved plan and wants step-by-step oversight. |
 | extract-design | sonnet | "Extract a Google DESIGN.md file from an HTML prototype (claude.ai/design or any styled page) using Puppeteer, producing machine-readable tokens and AI-generated prose. Use when the user has an HTML p |
 | find-way | sonnet | Plan a large effort as a shared map of decision tickets on an issue tracker, resolving them one at a time until the way is clear. Use when an idea is too big for one session, needs structured explorat |
-| fix-bug | sonnet | Bug fix orchestrator — active_flow fix_bug; reads specs/bugs/BUG-*.md; chains investigate-bug, develop-tdd, validate-fix. Use when user reports a defect. |
+| fix-bug | sonnet | Bug fix chain — investigate-bug, kickoff-branch, develop-tdd, validate-fix, release-branch. Use when user reports a defect. |
 | gate-trace | haiku | "Deterministic traceability quality gate — reads coverage matrix + blind-spot data, applies decision rules with oracle confidence downgrade, emits PASS/CONCERNS/FAIL/WAIVED verdict. Use before relea |
 | generate-allure-report | sonnet | "Generate Allure-ready reports from bigpowers YAML metadata. Reads execution-status.yaml, release-plan.yaml, epic capsules, task YAMLs, cycle-times.yaml, and bug registry to produce allure-results/jun |
 | grill-me | sonnet | Interactive assumption-surfacing Q&A that stress-tests a plan through relentless questioning until every decision is resolved. Use when user wants to challenge a plan, validate decisions from conversa |
@@ -40,7 +40,7 @@ Regenerate: `bash scripts/build-skill-index.sh`
 | hook-commits | haiku | Set up pre-commit hooks with lint-staged (Prettier), type checking, and tests in the current repo. Use when user wants to add pre-commit hooks, set up Husky, configure lint-staged, or add commit-time  |
 | inspect-quality | sonnet | Interactive QA session where user reports bugs or issues conversationally, and the agent logs them to specs/bugs/registry.yaml with a structured audit schema. Explores the codebase in the background f |
 | investigate-bug | sonnet | Investigate a bug or issue by exploring the codebase to find root cause, then write a TDD-based fix plan to specs/bugs/BUG-*.md. Use when user reports a bug, wants to investigate a problem, mentions " |
-| kickoff-branch | haiku | Create an isolated Git worktree/branch or Jujutsu workspace, then verify a clean test baseline before code. Use when starting a feature or task. |
+| kickoff-branch | haiku | Create an isolated Git branch, then verify a clean test baseline before code. Use when starting a feature or task. |
 | maintain-wiki | haiku | "Agent-maintained OKF wiki — INGEST source docs, LINT for issues, QUERY across concept pages. Run as part of build-epic Step 8 and verify-work Phase 3." |
 | map-codebase | sonnet | "Derives the tech-stack doc from scratch by scanning the codebase — analyzes stack, architecture, and gray areas (error handling, API shapes) and persists findings into specs/tech-architecture/tech- |
 | migrate-spec | sonnet | Detect GSD, spec-kit, or BMAD spec artifacts and transform them into bigpowers YAML layout (state.yaml, release-plan.yaml, epics/, requirements/, plans/, ADRs). Use when migrating foreign spec docs. |
@@ -52,8 +52,8 @@ Regenerate: `bash scripts/build-skill-index.sh`
 | plan-tests | opus | "Design a risk-scaled test architecture for an epic before implementation begins. Produces prioritized scenarios, test level distribution, and fixture plans based on TEA and bigpowers principles." |
 | plan-work | opus | "PLANNING SPINE STEP 3 of 3 — Plan the work: write detailed implementation tasks into the active epic capsule (specs/epics/eNN-slug/). Produces countable-story-format .md specs and runnable -tasks.y |
 | publish-package | sonnet | "Package registry publishing for npm, crates.io, PyPI, and Homebrew. Verifies prerequisites, runs the publish command, confirms success, and surfaces actionable error hints on failure." |
-| quick-fix | sonnet | "Streamlined fast-path for trivial data-only fixes — no TDD, no branching ceremony. Collapses 6 skills into 2 for changes that are purely data with no logic risk. Aborts with fallback to investigate |
-| release-branch | haiku | Make the merge/PR/keep/discard decision for a feature branch, verify coverage gates, create the PR with gh, and clean up the worktree. Use when a feature is done and ready to ship, or when user says " |
+| quick-fix | sonnet | "Streamlined fast-path for trivial data-only fixes — no TDD, no preflight/worktree ceremony. Collapses 6 skills into 2 for changes that are purely data with no logic risk. Aborts with fallback to in |
+| release-branch | haiku | Make the merge/PR/keep/discard decision for a feature branch, verify coverage gates, create the PR with gh, and delete the branch. Use when a feature is done and ready to ship, or when user says "rele |
 | request-review | opus | Dispatch a fresh reviewer agent with a clean context to critique the code after audit-code passes. The reviewer has no shared state with the coding agent and gives a genuine second opinion. Use after  |
 | research-first | sonnet | Look-before-build — search registries, repo, existing skills, and web for prior art before implementing. Appends Prior Art to the spec. Use after survey-context and before elaborate-spec, when addin |
 | reset-baseline | haiku | Restore the project to a known clean state between agent runs or experiments. Use between benchmark runs, after a failed spike, or when user wants a clean working tree. |
@@ -64,7 +64,7 @@ Regenerate: `bash scripts/build-skill-index.sh`
 | scope-work | sonnet | "PLANNING SPINE STEP 1 of 3 — Scope the work: define what is in and out of scope and save as specs/product/SCOPE_LATEST.yaml. Use before slice-tasks or plan-release on any new initiative. Not a subs |
 | search-skills | haiku | Find the right bigpowers skill from natural-language intent using a local lexical index over SKILL.md frontmatter. Use when unsure which skill to invoke, or at start of research-first. |
 | security-review | sonnet | > |
-| seed-conventions | sonnet | Generate CLAUDE.md and CONVENTIONS.md for a brand-new project through a brief interview, and create the specs/ directory with evolved bigpowers structure (product/, tech-architecture/, verifications/, |
+| seed-conventions | sonnet | Generate AGENTS.md (with CLAUDE.md and GEMINI.md symlinks) and CONVENTIONS.md for a brand-new project through a brief interview, and create the specs/ directory with evolved bigpowers structure (produ |
 | session-state | haiku | Track implementation decisions and progress in specs/state.yaml to prevent context rot. Use at the start of a session to load context, and whenever a significant decision is made or a milestone is rea |
 | setup-environment | haiku | Pre-install dependencies and configure tools before development work begins. Use at session start on a fresh clone, before kickoff-branch, or when user says setup environment or install deps. |
 | simple-english | sonnet | Write or rewrite technical text with the rules of ASD-STE100 Simplified Technical English so the result is clear, unambiguous, and free of AI slop. Use for documentation, READMEs, runbooks, procedures |
@@ -79,7 +79,7 @@ Regenerate: `bash scripts/build-skill-index.sh`
 | using-bigpowers | sonnet | One-time bootstrap that introduces the bigpowers skills system, the PMBOK lifecycle arc, and tells you which skill to call first for your situation. Use when starting with bigpowers for the first time |
 | validate-contracts | sonnet | "Assert data shape consistency across system boundaries — live API responses against JSON Schema, key-set comparison across layers, data shape validation for migrations and exports. Catches silent d |
 | validate-fix | haiku | Prove a fix works before declaring done — re-run the failing test, run the full suite, typecheck, lint, and harden against recurrence. Use after implementing a bug fix, when user says "is this fixed |
-| verify-work | haiku | Multi-phase UAT gate — cold-start smoke, build, typecheck, lint, tests, step-by-step manual verification, gaps-closure loop. Use after execute-plan or develop-tdd, before audit-code. |
+| verify-work | haiku | Multi-phase UAT gate — cold-start smoke, build, typecheck, lint, tests, step-by-step manual verification, gaps-closure loop. Use after develop-tdd, before audit-code. |
 | visual-dashboard | sonnet | Start a browser-based dashboard that visualizes architecture, implementation plans, and project status. Persists artifacts in .bigpowers/dashboard/. Reads specs/state.yaml, release-plan.yaml, epics, a |
 | wire-ci | sonnet | "CI pipeline setup with bundled, forge-neutral templates and local validation. Detects the forge from the git remote, generates workflows for supported forges, and skips honestly for the rest. The CI  |
 | wire-observability | sonnet | Add structured JSON logging, observability commands, and idempotent setup scripts to a project. Use when a project needs production-readiness instrumentation, when user wants structured logging, or as |

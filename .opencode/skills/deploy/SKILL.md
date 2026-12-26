@@ -12,6 +12,8 @@ description: "Build → verify artifact → deploy → wait → smoke deployment
 >
 > **HARD GATE** — The deploy skill orchestrates deployment; the `smoke-test` skill validates post-deploy health. Chain them: `deploy → smoke-test`.
 
+> **HARD GATE** — A production deploy needs the user's yes. Where the bigpowers hook is installed it asks (Claude Code, pi) or denies (Cursor, Gemini). On a deny, stop and ask the user; never rephrase the command to get past it. See [REFERENCE.md](REFERENCE.md#production-approval).
+
 Orchestrate a full build-to-deployment pipeline: build the artifact, verify it exists and is non-empty, invoke a platform deploy tool (MCP or CLI), poll until the deploy completes or times out, then run a baseline smoke test against the live URL.
 
 ## Pipeline Stages
@@ -127,6 +129,36 @@ Before declaring deploy success, verify **three independent facts** — build ar
 | `RETRY_MAX` | `3` | Max deploy retry attempts |
 | `BUILD_COMMAND` | *(auto-detect)* | Override build command |
 
+
+---
+
+## Production approval
+
+`hooks/pre-tool-use.sh` finds a production deploy in the command (`scripts/lib/deploy-gate.js`), also behind
+`&&`, `bash -c`, `npx` or `sudo`.
+
+| Harness | What happens |
+|---------|--------------|
+| Claude Code | The hook returns `ask`, and you get a permission prompt. In `bypassPermissions` mode it denies, because only a deny is sure to hold there. |
+| pi / OMP extension | A confirm dialog. Without a UI, the command is blocked. |
+| Cursor, Gemini, pi shell hook | The command is denied, and the reason names the two approval routes. |
+
+**Approval routes after a deny.** The user runs the command in their own terminal, or starts the agent with
+`BIGPOWERS_DEPLOY_APPROVED=1` in its environment. That variable approves every deploy of the session. Written
+inside the command it does nothing, so an agent cannot approve itself.
+
+**What counts.** Tools that go live by default (`fly deploy`, `wrangler deploy`, `firebase deploy`,
+`gcloud run deploy`, ...), `--prod` on Vercel and Netlify, scripts named `deploy` (`npm run deploy`,
+`make deploy`, `./deploy.sh`), the `DEPLOY_COMMAND` and `DEPLOY_SSH_*` routes of this skill, and `kubectl`,
+`helm`, `terraform`, `pulumi`, `serverless`, `rsync` when an argument names `prod` or `production`.
+Previews, staging targets, `--dry-run` and `--help` run without a question.
+
+**What does not.** A deploy inside a script with another name, an MCP deploy tool, and package publishing
+(`npm publish`) are not seen. Name deploy scripts `deploy`, and ask the user before an MCP deploy.
+
+**Log.** Each decision is one line in `~/.bigpowers/deploy-decisions.jsonl`: time, harness, decision (`ask`,
+`deny`, `approved`, `declined`), rule and folder. The command itself is left out, because it can hold a token.
+For `ask` the log records the question, not your answer.
 
 ---
 

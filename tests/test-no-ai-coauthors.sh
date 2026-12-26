@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # story: e38s08
+# story: BUG-2026-12-21-squash-adds-ai-coauthor
 # test-no-ai-coauthors.sh — no commit introduced by this change may carry an AI
 # attribution footer (CONVENTIONS.md § Git Attribution, P1).
 #
@@ -17,6 +18,10 @@ set -euo pipefail
 cd "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 PATTERN='^[[:space:]]*co[- ]authored[- ]by:'
+# A commit authored or committed by an AI identity makes GitHub's squash merge
+# append a Co-authored-by trailer to main (BUG-2026-12-21-squash-adds-ai-coauthor),
+# so catch the identity on the branch, before the merge.
+AI_IDENTITY='noreply@anthropic\.com'
 
 scan_range() { # $1 = git range or empty
   local range="$1" hits
@@ -37,6 +42,15 @@ scan_range() { # $1 = git range or empty
     echo "authored solely by the human user (CONVENTIONS.md § Git Attribution)."
     return 1
   fi
+  hits=$(git log "$range" --format='%h %an <%ae> / %cn <%ce> %s' 2>/dev/null | grep -iE "$AI_IDENTITY" || true)
+  if [ -n "$hits" ]; then
+    echo "FAIL: commits authored or committed by an AI identity:"
+    printf '  - %s\n' "$hits"
+    echo ""
+    echo "Recommit as the human user. A squash merge of these commits adds a"
+    echo "Co-authored-by trailer to main (CONVENTIONS.md § Git Attribution)."
+    return 1
+  fi
   echo "ok  : no AI attribution in $range"
 }
 
@@ -54,6 +68,10 @@ self_test() {
     echo c > c.txt && git add c.txt
     git commit -qm "feat(x): bad" -m "Co-Authored-By: Someone <s@example.com>"
     if scan_range "base..HEAD" >/dev/null; then echo "FAIL (co-authored commit should fail)"; exit 1; else echo "PASS (co-authored commit fails)"; fi
+    git reset -q --hard base
+    echo d > d.txt && git add d.txt
+    git -c user.name=Claude -c user.email=noreply@anthropic.com commit -qm "feat(x): ai author"
+    if scan_range "base..HEAD" >/dev/null; then echo "FAIL (AI-authored commit should fail)"; exit 1; else echo "PASS (AI-authored commit fails)"; fi
   ) || ok=0
   [ "$ok" -eq 1 ] && echo "OK: no-ai-coauthors self-test" || { echo "self-test FAILED"; exit 1; }
 }

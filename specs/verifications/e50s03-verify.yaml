@@ -1,0 +1,37 @@
+story_id: e50s03
+epic_id: e50
+verified_at: '2026-12-21T00:57:22Z'
+risk: P2
+mode: capsule
+terminal_verdict:
+  command: bash scripts/doctor.sh --json
+  exit_code: 0
+  stdout: |
+    {
+      "root": "/home/user/bigpowers",
+      "checks": [
+        {
+          "name": "install-channels",
+          "status": "ok",
+          "detail": "verify-distribution: clean (exactly one channel per host)"
+        },
+        {
+          "name": "claude-skill-links",
+          "status": "ok",
+          "detail": "no dangling skill links in ~/.claude/skills"
+        },
+        {
+          "name": "skill-frontmatter",
+          "status": "ok",
+          "detail": "PASS: all SKILL.md YAML frontmatter valid (sources + .pi/skills)"
+        },
+        {
+          "name": "mcp-placement",
+          "status": "ok",
+          "detail": "MCP keys sit in the files that read them"
+        }
+      ]
+    }
+commands:
+  - cmd: bash tests/test-doctor.sh
+    result: PASS

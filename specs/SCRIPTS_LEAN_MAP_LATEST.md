@@ -112,7 +112,8 @@ and the shared YAML CLI shrinks that further.
   Antigravity files and the Hermes/Zcode/Mimo renders. A git clone still renders at setup.
 
 - **Step 2 done (dead clusters):** deleted the A/B eval harness (7 Python modules, sandbox, runners,
-  10 `tests/test_ab_*.py`, harness inputs in `specs/benchmarks/ab/`; `ab/reports/` kept as history),
+  10 `tests/test_ab_*.py`, harness inputs in `specs/benchmarks/ab/`; `ab/reports/` kept as history;
+  *restored trimmed on 2026-12-22 for epics e56 and e88, gated in CI and left out of the npm package*),
   the wave_b hub codegen (5 Python files), `convert-legado.sh`, `enrich-epics-from-archive.sh` (+ npm script) and
   `generate-viz-graph.sh`. The done e58 capsule moved to `specs/epics/archive/`, so story-verify no longer runs
   its tests. About 10.2k lines removed, ~3.2k of them Python.

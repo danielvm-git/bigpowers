@@ -1,4 +1,3 @@
-# story: e45s26
 # fixture: CWE-89 negative — MUST NOT be flagged (parameterized query)
 import sqlite3
 

@@ -18,8 +18,10 @@ Ask: "Which of these are you most confident about? Which are you less sure of?"
 For each dependency, fetch the actual documentation:
 
 ```
-WebFetch the official docs for [library/API]
+web_fetch_exa the official docs for [library/API]
 ```
+
+Local files first: if the relevant docs are in the repo (`specs/`, `AGENTS.md`, `CONVENTIONS.md`, local reference/legal files), read them directly and cite the file path instead of fetching from the web.
 
 Prioritize:
 - The API reference for the specific method being used

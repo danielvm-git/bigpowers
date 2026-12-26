@@ -9,7 +9,7 @@
   - Production: No production npm dependencies for the core package.
   - Dashboard: `blessed` (0.1.81), `chokidar` (3.6.0), `express` (4.19.0), `js-yaml` (4.1.0).
   - Website: `@astrojs/starlight` (0.41.3), `@astrojs/sitemap` (3.7.3), `sharp` (0.34.5).
-  - DevDependencies: `semantic-release` (24.2.0) and associated plugins for automated tag and changelog publishing.
+  - DevDependencies: `semantic-release` (25.0.9) and associated plugins for automated tag, npm and GitHub release publishing.
 
 ## Architecture
 - **Pattern Description**: Documentation-as-Code / Build-time Compilation. The project acts as a single-source-of-truth for AI agent skills (`SKILL.md` files) and compiles them into IDE-specific formats (Cursor rules, Gemini CLI extensions, Pi skills, OKF concepts).

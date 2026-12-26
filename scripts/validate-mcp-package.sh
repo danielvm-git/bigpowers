@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # story: e32s06
+# story: e52s04
 # MCP package integrity guard — shipped .mcp.json must start from OMP plugin installs
 # and root package.json must declare bigpowers-mcp runtime dependencies.
 set -euo pipefail
@@ -62,6 +63,32 @@ else
     ta_err "MCP smoke failed — $(head -3 "$SMOKE_ERR" 2>/dev/null | tr '\n' ' ')"
   fi
   rm -f "$SMOKE_ERR"
+fi
+
+echo "--- [MCP] installed package smoke (e52s04) ---"
+# Stage exactly the files `npm pack` ships, then start the server from that copy the way the
+# omp plugin and Claude Code hosts do. Catches a build file or .mcp.json left out of the tarball,
+# which the repo-root smoke above cannot see. Dependencies resolve through a node_modules link.
+if ! command -v npm >/dev/null 2>&1 || [[ ! -d "$REPO_ROOT/node_modules" ]]; then
+  echo "warn: npm or node_modules unavailable — skipping installed package smoke"
+else
+  PKG_STAGE=$(mktemp -d)
+  if npm pack --dry-run --json --ignore-scripts 2>/dev/null \
+      | node -e 'const fs=require("fs"),path=require("path");const [dst]=process.argv.slice(1);
+          for(const f of JSON.parse(fs.readFileSync(0,"utf8"))[0].files){const t=path.join(dst,f.path);
+          fs.mkdirSync(path.dirname(t),{recursive:true});fs.copyFileSync(f.path,t);}' "$PKG_STAGE"; then
+    ln -s "$REPO_ROOT/node_modules" "$PKG_STAGE/node_modules"
+    SMOKE_ERR=$(mktemp)
+    if MCP_SMOKE_ROOT="$PKG_STAGE" node "$REPO_ROOT/scripts/mcp-smoke.ts" >/dev/null 2>"$SMOKE_ERR"; then
+      ta_ok "MCP server starts from the installed package file set (omp + claude-code)"
+    else
+      ta_err "installed package smoke failed — $(head -3 "$SMOKE_ERR" 2>/dev/null | tr '\n' ' ')"
+    fi
+    rm -f "$SMOKE_ERR"
+  else
+    ta_err "npm pack --dry-run failed — cannot stage the installed package"
+  fi
+  rm -rf "$PKG_STAGE"
 fi
 
 echo "---"

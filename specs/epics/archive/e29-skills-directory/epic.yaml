@@ -20,7 +20,7 @@ stories:
   - id: e29s01
     title: "Location-agnostic skill discovery in all consumer scripts"
     bcps: 3
-    status: todo
+    status: done
     ac: >
       GIVEN skills still at the repo root
       WHEN any consumer script (sync-skills, install, check-skill-size,
@@ -34,7 +34,7 @@ stories:
   - id: e29s02
     title: "Relocate skill sources to skills/ and re-point CI"
     bcps: 3
-    status: todo
+    status: done
     ac: >
       GIVEN location-agnostic scripts (e29s01 shipped)
       WHEN all skill directories are git-mv'd into skills/ and
@@ -50,7 +50,7 @@ stories:
   - id: e29s03
     title: "Root cleanup and doctrine update"
     bcps: 1
-    status: todo
+    status: done
     ac: >
       GIVEN the skills/ layout is live
       WHEN COMMIT-MESSAGE.md and RELEASE.md move into docs/ and CLAUDE.md,

@@ -47,9 +47,15 @@ allure-results/
 
 # A/B eval live progress shard (rewritten by every run; the report is the durable artifact)
 specs/benchmarks/reports/ab-live.jsonl
+# A/B eval agent transcripts (large; pin the report, not these)
+specs/benchmarks/reports/traces/
 
 # Generated render targets (not committed)
-.bigpowers/
+.bigpowers/*
+# The MCP profile is the committed source for .mcp.json (ADR-0009, e52s03).
+!.bigpowers/mcp.profile.yaml
+# Reviewed exceptions of the commit secret scan (e86s03).
+!.bigpowers/secret-allowlist
 
 # Fork-only personal area (local tracking docs, personal tooling)
 personal/*

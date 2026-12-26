@@ -1,0 +1,1 @@
+{"name":"fx","version":"1.0.0","dependencies":{},"pi":{"extensions":["extensions/hooks.ts"],"prompts":["./.pi/prompts"],"skills":["./skills"]}}

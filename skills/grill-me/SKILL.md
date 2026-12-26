@@ -1,7 +1,7 @@
 ---
 name: grill-me
 model: sonnet
-effort: standard
+metadata: {bigpowers-effort: standard}
 description: Interactive assumption-surfacing Q&A that stress-tests a plan through relentless questioning until every decision is resolved. Use when user wants to challenge a plan, validate decisions from conversation/context, or mentions "grill me". For doc-grounded variant, use grill-with-docs.
 ---
 
@@ -33,7 +33,7 @@ Ground every challenge in real documentation — no assumption about a library's
 
 Short form:
 1. List every external library, third-party API, and framework behavior relied upon.
-2. Fetch the actual docs for each (`WebFetch` the official API reference).
+2. Fetch the actual docs for each (`web_fetch_exa` the official API reference). Local files first: if the relevant docs are in the repo (`specs/`, `AGENTS.md`, `CONVENTIONS.md`, local reference/legal files), read them directly and cite the file path instead of fetching from the web.
 3. Challenge each plan assumption against the real docs: correct method signature? right version? deprecated?
 4. Report confirmed ✓, corrected ✗ (with the real behavior), and uncertain → `spike-prototype`.
 5. Update the plan for each confirmed discrepancy.

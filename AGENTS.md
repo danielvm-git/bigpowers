@@ -68,7 +68,7 @@ Pre-merge: `npm run compliance && bash scripts/run-verification-gates.sh`. If BC
 
 - Collection of verb-noun skills under `skills/`, each with a single `SKILL.md` source of truth.
 - Runtime specs in `specs/state.yaml`, `specs/release-plan.yaml`, and `specs/execution-status.yaml`; intent in `specs/product/`; epics in `specs/epics/`.
-- Generated targets: `.cursor/rules/`, `.gemini/extensions/bigpowers/`, `.pi/skills/`, and `website/src/content/docs/`. Run `bash scripts/sync-skills.sh` after any changes.
+- Generated targets: `.cursor/rules/`, `.gemini/extensions/bigpowers/`, `.pi/skills/`, and `website/src/content/docs/`. Run `bash scripts/sync-skills.sh` after any changes. The website pages are not committed: the site build writes them (`website/scripts/prebuild.mjs`).
 - **Never** edit generated targets directly. Never create a skill without a `SKILL.md` file. Never push without running `sync-skills.sh`.
 
 ## Token Management & Toolchain

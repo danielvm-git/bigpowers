@@ -64,3 +64,57 @@ Upstream base for all current entries: `6facf0b1` (v2.96.11).
 - **Upstream PR:** strong candidate — the mechanism is Pi-native and
   per-skill; the pipeline + parser fixes are upstream bugs worth fixing
   there too.
+
+## FORK-004 — Strip CLAUDE.md references from visible skills
+
+Visible skills point at `AGENTS.md` instead of `CLAUDE.md`. `run-benchmark`
+hidden. 23 visible skills.
+
+## FORK-005 — Remove Jujutsu references from visible skills
+
+Git-only: `commit-message`, `kickoff-branch`, `release-branch`,
+`survey-context`.
+
+## FORK-006 — Strip epic/story provenance from visible skills
+
+`<!-- story: -->` tags and `eXXsYY` parentheticals removed from visible
+skills and supporting files.
+
+## FORK-007 — Permanent team-pr mode, branch-only kickoff
+
+`kickoff-branch` creates a plain branch (no worktree); `release-branch`
+always `gh pr create` → merge (no modes, no `land-branch.sh`).
+
+## FORK-008 — Clean automated/orchestration modes from visible skills
+
+Removed `--gate`/`--fast`/`--lightweight`/`--smoke`/`--cli`/`--hotfix`,
+`bug_cycle` state machines, subagent mandates; rewrote `survey-context`,
+`fix-bug`. Rebased onto upstream (40 commits) and regenerated renders.
+
+## FORK-009 — Hide commit-message skill, route review to release-branch
+
+`commit-message` hidden via `disable-model-invocation` (conventions
+moved to `CONVENTIONS.md`; still invocable via `/skill:commit-message`).
+`request-review` and `respond-review` now offer `release-branch`;
+`audit-code` handoff and `validate-fix` suggestion route to
+`release-branch`; `release-branch` Step 5 no longer runs
+`commit-message` first. 22 visible skills.
+
+## FORK-010 — Sync with main before shipping (merge-first)
+
+`release-branch` Step 1.5 runs `scripts/sync-main.sh`: fetch, trial
+probe, rebase short branches (≤10 commits), merge story branches;
+bookkeeping-only conflicts (`specs/` ledgers) resolved mechanically
+by `scripts/lib/resolve-bookkeeping.py` (union / three-way narrative),
+code conflicts abort. Re-verify after sync. `kickoff-branch` stops
+on non-fast-forward pull. `git-integration.md` conflict section
+rewritten (merge-first, `--force-with-lease`, drop `merge --no-ff`).
+
+## FORK-011 — Landing bookkeeping on the branch, before the PR
+
+`release-branch` Step 5.5: flip `execution-status`, release agent
+lock, update `state.yaml` handoff, record cycle time — one
+`chore(state)` commit on the feature branch. Eliminates the
+post-merge spec-only PR ritual (88 in ebilling, median 4.1 min after
+merge). `lead_time_minutes` now measures first-commit → PR creation
+(accepted approximation).

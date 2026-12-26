@@ -4,7 +4,7 @@ disable-model-invocation: true
 name: deploy
 description: "Build → verify artifact → deploy → wait → smoke deployment pipeline. Platform-agnostic (MCP or CLI), with configurable timeout, retry with exponential backoff, and integrated health-check. The deploy half of CI/CD: run after build to push to production."
 model: sonnet
-effort: standard
+metadata: {bigpowers-effort: standard}
 ---
 
 # Deploy
@@ -14,6 +14,8 @@ effort: standard
 > **HARD GATE** — Use this skill from a CI/CD pipeline or post-merge on `main`/`master`. Never deploy from a feature branch.
 >
 > **HARD GATE** — The deploy skill orchestrates deployment; the `smoke-test` skill validates post-deploy health. Chain them: `deploy → smoke-test`.
+
+> **HARD GATE** — A production deploy needs the user's yes. Where the bigpowers hook is installed it asks (Claude Code, pi) or denies (Cursor, Gemini). On a deny, stop and ask the user; never rephrase the command to get past it. See [REFERENCE.md](REFERENCE.md#production-approval).
 
 Orchestrate a full build-to-deployment pipeline: build the artifact, verify it exists and is non-empty, invoke a platform deploy tool (MCP or CLI), poll until the deploy completes or times out, then run a baseline smoke test against the live URL.
 

@@ -1,10 +1,11 @@
 # story: e37s01
+# story: e84s02
 # story: e45s21
 # story: e81s01
 # scenario: SC-e37s01-P1-01
 # [Project Name] — AI Agents
 
-> **Multi-agent context** — This file is the canonical project context for **Cline**, **Aider**, **OpenCode**, and other AGENTS.md-native tools. Claude Code and Cursor read it via the `CLAUDE.md` symlink.
+> **Multi-agent context** — This file is the canonical project context for **Cline**, **Aider**, **OpenCode**, and other AGENTS.md-native tools. Claude Code 2.1.277+ reads it directly; older Claude Code versions and Cursor read it via the `CLAUDE.md` symlink.
 
 Read CONVENTIONS.md before any GitHub or git operation.
 

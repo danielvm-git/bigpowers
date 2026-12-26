@@ -2,7 +2,7 @@
 disable-model-invocation: true
 name: execute-plan
 model: haiku
-effort: standard
+metadata: {bigpowers-effort: standard}
 description: Batch-execute tasks from the active epic capsule sequentially, with a human checkpoint after each step. Use when user has an approved plan and wants step-by-step oversight.
 ---
 

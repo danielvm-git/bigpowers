@@ -1,0 +1,8 @@
+{
+  "defect_class": "success-defined-as-absence-of-failure",
+  "grep_pattern": "conclusion == \"failure\"",
+  "match_count": 1,
+  "sweep_scope": "scripts hooks skills extensions .github bin",
+  "patched_in_pr": ["scripts/wait-for-ci.sh"],
+  "tracked_issues": []
+}

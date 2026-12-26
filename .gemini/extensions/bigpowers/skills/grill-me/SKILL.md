@@ -33,7 +33,7 @@ Ground every challenge in real documentation — no assumption about a library's
 
 Short form:
 1. List every external library, third-party API, and framework behavior relied upon.
-2. Fetch the actual docs for each (`WebFetch` the official API reference).
+2. Fetch the actual docs for each (`web_fetch_exa` the official API reference). Local files first: if the relevant docs are in the repo (`specs/`, `AGENTS.md`, `CONVENTIONS.md`, local reference/legal files), read them directly and cite the file path instead of fetching from the web.
 3. Challenge each plan assumption against the real docs: correct method signature? right version? deprecated?
 4. Report confirmed ✓, corrected ✗ (with the real behavior), and uncertain → `spike-prototype`.
 5. Update the plan for each confirmed discrepancy.
@@ -64,8 +64,10 @@ Ask: "Which of these are you most confident about? Which are you less sure of?"
 For each dependency, fetch the actual documentation:
 
 ```
-WebFetch the official docs for [library/API]
+web_fetch_exa the official docs for [library/API]
 ```
+
+Local files first: if the relevant docs are in the repo (`specs/`, `AGENTS.md`, `CONVENTIONS.md`, local reference/legal files), read them directly and cite the file path instead of fetching from the web.
 
 Prioritize:
 - The API reference for the specific method being used

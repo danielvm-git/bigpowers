@@ -1,0 +1,25 @@
+story_id: e84s02
+epic_id: e84
+verified_at: "2026-12-20T23:58:55Z"
+risk: P2
+mode: capsule
+terminal_verdict:
+  command: bash -c "<e84s02 story verify from epic.yaml>"
+  exit_code: 0
+  stdout: |
+    SKIP: skills/seed-conventions
+    
+    Results: 0 PASS, 0 FAIL, 1 SKIP
+commands:
+  - cmd: grep -q -- '--claude-only' skills/seed-conventions/SKILL.md && grep -qiE 'AGENTS\.md.*by default|by default.*AGENTS\.md' skills/seed-conventions/SKILL.md && bash scripts/run-skill-verify.sh skills/seed-conventions
+    result: PASS
+  - cmd: grep -q 'CLAUDE.local.md' skills/seed-conventions/REFERENCE.md
+    result: PASS
+  - cmd: grep -q 'instructionFiles' docs/references/agent-config-files-and-okf.md && grep -q '2.1.277' docs/references/agent-config-files-and-okf.md
+    result: PASS
+sources:
+  - https://code.claude.com/docs/en/memory#agents-md
+  - https://claude.com/changelog/claude-code-reads-agents-md
+notes: >-
+  Modes, version floor (2.1.277, 2.1.281 for Bedrock/telemetry-off) and the CLAUDE.local.md behaviour
+  were checked against the Claude Code memory docs on 2026-12-20.

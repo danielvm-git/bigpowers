@@ -5,11 +5,13 @@ bcps: 19
 tasks:
 - id: 1
   description: bigpowers-dashboard uses cockpit-model.cjs; its tests pass
-  verify: npm --prefix dashboard test
+  # Tightened 2026-12-20: dashboard tests already passed before any work.
+  verify: grep -rq 'cockpit-model' dashboard/src && npm --prefix dashboard test
   risk: P2
   status: todo
 - id: 2
   description: No dashboard loader re-derives metrics from specs/ itself
-  verify: '! grep -q ''cycle-times.yaml'' dashboard/src/loaders/metrics.js'
+  # Tightened 2026-12-20: metrics.js never read the ledger; reader.js does.
+  verify: '! grep -q ''cycle-times.yaml'' dashboard/src/loaders/metrics.js dashboard/src/loaders/reader.js'
   risk: P2
   status: todo

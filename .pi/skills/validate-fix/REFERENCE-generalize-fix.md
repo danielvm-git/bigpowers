@@ -1,4 +1,4 @@
-# Generalize-fix (e80s04 / GH #98)
+# Generalize-fix
 
 After local hardening in `validate-fix`, sweep the **defect class** across the codebase.
 

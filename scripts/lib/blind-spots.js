@@ -2,6 +2,8 @@
 // story: e53s01
 // story: e38s04
 // story: BUG-2026-12-08-tier1-scripts-need-python
+// story: BUG-2026-12-08-blind-spots-status-parser-vacuous
+// story: BUG-2026-12-20-done-stories-missing-verify-evidence
 'use strict';
 /*
  * TEA-inspired heuristic blind-spot detector (Node port of blind-spots.py).
@@ -16,7 +18,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { pyDumps, pySuffix, pyStem, isoNow, pySlice, writeTextAtomic } = require('./py-compat');
+const { loadYaml, pyDumps, pySuffix, pyStem, isoNow, pySlice, writeTextAtomic } = require('./py-compat');
 
 const [ROOT, BLIND_SPOTS_JSON, EXEC_STATUS, MATRIX_JSON, VERIFICATIONS_DIR, EPICS_DIR] = process.argv.slice(2);
 const findings = [];
@@ -24,27 +26,44 @@ const isDir = (p) => { try { return fs.statSync(p).isDirectory(); } catch { retu
 const byName = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 
 /**
- * development_status → { id: status }. Kept line-for-line with the Python original,
- * whose regex demands leading whitespace on an already-stripped line, so it never
- * matches and this returns {} — checks A, B, C and F never fire
- * (BUG-2026-12-08-blind-spots-status-parser-vacuous).
+ * stories.<id>.status → { id: status }. Story status lives under `stories:`;
+ * `development_status:` only holds phase metadata (same read as trace-stories.js).
+ * The Python original matched `development_status:` with a regex that never fired,
+ * so checks A, B, C and F were vacuous (BUG-2026-12-08-blind-spots-status-parser-vacuous).
  */
 function parseExecStatus(file) {
+  if (!fs.existsSync(file)) return {};
+  const stories = loadYaml(file)?.stories;
+  if (!stories || typeof stories !== 'object') return {};
   const status = {};
-  if (!fs.existsSync(file)) return status;
-  let inDevStatus = false;
-  for (const line of fs.readFileSync(file, 'utf8').split(/\r?\n/)) {
-    const stripped = line.trim();
-    if (stripped.startsWith('development_status:')) { inDevStatus = true; continue; }
-    if (!inDevStatus) continue;
-    if (stripped.includes(':') && !stripped.startsWith('#')) {
-      const m = /^\s+(\S+):\s*"([^"]*)"/.exec(stripped);
-      if (m) status[m[1]] = m[2];
-    }
+  for (const [sid, entry] of Object.entries(stories)) {
+    if (entry && typeof entry.status === 'string') status[sid] = entry.status;
   }
   return status;
 }
 const devStatus = parseExecStatus(EXEC_STATUS);
+
+/**
+ * Story ids in verify-gap-baseline.yaml: done before evidence was enforced, or not verifiable where
+ * the backfill ran. Exact ids only. A malformed file stops the check instead of hiding a gap.
+ */
+function loadBaseline(file) {
+  if (!fs.existsSync(file)) return new Set();
+  const reject = (why) => {
+    console.error(`check-blind-spots.sh: verify-gap-baseline.yaml: ${why}`);
+    process.exit(1);
+  };
+  const doc = loadYaml(file) || {};
+  if (!doc.baselined_on) reject('baselined_on is missing');
+  const unverifiable = doc.unverifiable || [];
+  const unexplained = unverifiable.find((e) => !e.reason);
+  if (unexplained) reject(`${unexplained.id} has no reason`);
+  const ids = [...Object.values(doc.archived || {}).flat(), ...unverifiable.map((e) => e.id)];
+  const bad = ids.find((id) => !/^e\d+s\d+$/.test(id));
+  if (bad !== undefined) reject(`'${bad}' is not a story id`);
+  return new Set(ids);
+}
+const baseline = loadBaseline(path.join(VERIFICATIONS_DIR, 'verify-gap-baseline.yaml'));
 
 const matrix = fs.existsSync(MATRIX_JSON) ? JSON.parse(fs.readFileSync(MATRIX_JSON, 'utf8')) : null;
 const taggedFiles = new Map();
@@ -88,7 +107,8 @@ function hasTestFiles(codeFiles) {
     const stem = pyStem(cf);
     return allCodeFiles.some((tf) => {
       const name = path.basename(tf);
-      if (path.dirname(tf) === dir && TEST_PATTERNS.some((p) => p.test(name)) && name.includes(stem)) return true;
+      const sameDirTest = path.dirname(tf) === dir && TEST_PATTERNS.some((p) => p.test(name));
+      if (sameDirTest && name.includes(stem)) return true;
       return ['tests', 'test', '__tests__'].some((t) => tf.includes(path.join(dir, t)) && name.includes(stem));
     });
   });
@@ -98,7 +118,7 @@ const add = (finding) => findings.push(finding);
 
 // Check A: verify-gap
 for (const [sid, status] of Object.entries(devStatus)) {
-  if (status === 'done' && !fs.existsSync(path.join(VERIFICATIONS_DIR, `${sid}-verify.yaml`))) {
+  if (status === 'done' && !baseline.has(sid) && !fs.existsSync(path.join(VERIFICATIONS_DIR, `${sid}-verify.yaml`))) {
     add({ check: 'verify-gap', story_id: sid, severity: 'HIGH',
       description: `Story ${sid} is marked done but no verification evidence exists at specs/verifications/${sid}-verify.yaml`,
       remediation: `Run verify-work for ${sid} or create the verification evidence file` });
@@ -126,7 +146,8 @@ for (const dir of capsuleDirs()) {
   if (!fs.existsSync(path.join(dir, 'epic.yaml'))) continue;
   for (const name of tasksIn(dir, /^e.*[0-9]-tasks\.yaml$/)) {
     const sid = /^(e\d+s\d+)/.exec(name)?.[1];
-    if (sid && ['done', 'active'].includes(devStatus[sid] ?? 'backlog') && !taggedFiles.has(sid)) {
+    const orphan = sid && ['done', 'active'].includes(devStatus[sid] ?? 'backlog') && !taggedFiles.has(sid);
+    if (orphan) {
       add({ check: 'epic-orphan', story_id: sid, severity: 'LOW',
         description: `Story ${sid} has capsule tasks but no story tags found in any code file`,
         remediation: `Add \`// story: ${sid}\` tags to implementing files` });

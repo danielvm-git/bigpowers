@@ -89,7 +89,9 @@ echo "Discovered $(wc -w <<<"$TARGETS" | tr -d ' ') install targets"
 
 DRY_OUT="$(bash "$INSTALL_SH" --dry-run 2>&1 || true)"
 DRY_UNINSTALL="$(bash "$INSTALL_SH" --dry-run --uninstall 2>&1 || true)"
-SETUP_IDS="$(sed -n '/SUPPORTED_IDS = new Set/,/);/p' "$SETUP_JS")"
+# e90s04: setup's supported set is derived from distribution-targets.yaml.
+SETUP_IDS="$(node -e 'const c=require(process.argv[1]).setupCatalogue(process.argv[2]);console.log([...c.SUPPORTED_IDS].map((i)=>"\x27"+i+"\x27").join(" "))' \
+  "$PWD/scripts/lib/setup-catalogue.js" "$PWD")"
 
 for id in $TARGETS; do
   # shellcheck disable=SC2086
@@ -128,7 +130,7 @@ done
 bash -n "$INSTALL_SH" && ta_pass "bash -n install.sh" || ta_fail "bash -n install.sh"
 node --check "$HELPERS_JS" >/dev/null 2>&1 && ta_pass "node --check install-helpers.js" || ta_fail "node --check install-helpers.js"
 node --check "$SETUP_JS" >/dev/null 2>&1 && ta_pass "node --check setup.js" || ta_fail "node --check setup.js"
-grep -q "SUPPORTED_IDS = new Set" "$SETUP_JS" && ta_pass "setup.js defines SUPPORTED_IDS" || ta_fail "setup.js missing SUPPORTED_IDS"
+grep -q "setup-catalogue" "$SETUP_JS" && ta_pass "setup.js takes SUPPORTED_IDS from setup-catalogue (distribution-targets.yaml)" || ta_fail "setup.js does not read setup-catalogue"
 
 # Registry coverage is reported, not enforced: copilot, opencode, claude and
 # antigravity ship install functions but have no targets.yaml row today.

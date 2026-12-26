@@ -3,402 +3,402 @@
   "skills": {
     "align-grid": {
       "description": "\"Build editorial/magazine/report webpages on a GENUINE Müller-Brockmann modular grid (International Typographic Style) — not a decorative one. Encodes the discipline (columns + modules + baseline, grotesque type, flush-left, restrained black/white/red palette) AND the hard-won front-end engineering to make the grid real, visible, and verified: one CSS-variable source of truth, an interactive grid-toggle overlay that lives in the SAME content box as the content, subgrid \\\"bands\\\" so every element snaps to a column line, an 8px baseline lock, and runtime OPTICAL ALIGNMENT that puts display type's ink (not its box) on the line. Ships with a scaffold generator and a Puppeteer verification harness that proves 0px adherence.\"",
-      "sha256": "84c623e22ce4297c",
+      "sha256": "75d7f274362d06d7",
       "path": "skills/align-grid/SKILL.md"
     },
     "assess-impact": {
       "description": "Analyze the blast radius of a proposed change before any code is written. Maps dependents, affected stories, and test coverage. Produces specs/IMPACT_LATEST.md. Use before plan-work on any non-trivial change, when touching a shared module, or when the user asks \"what does this break?\".",
-      "sha256": "4168a9484c4e7d30",
+      "sha256": "710252b07915c5bb",
       "path": "skills/assess-impact/SKILL.md"
     },
     "audit-code": {
       "description": "Self-review checklist for the coding agent to run before dispatching a reviewer. Checks CONVENTIONS.md compliance, Boy Scout Rule, test coverage, types, and SOLID. Produces a pass/fail checklist. Use before request-review, before committing, or when user asks for a code quality check.",
-      "sha256": "cac2913f66f872f6",
+      "sha256": "d8dd6f2c3fb5dc9d",
       "path": "skills/audit-code/SKILL.md"
     },
     "audit-plan": {
       "description": "Evaluate an incoming project plan against bigpowers principles and conventions, surface gaps, and produce a READY/NOT READY verdict before engagement begins. Use when a new project arrives, when adapting a foreign plan, or before running seed-conventions on an unfamiliar codebase.",
-      "sha256": "7b9c6e8db67221a8",
+      "sha256": "4c8dae89d3e3b6bc",
       "path": "skills/audit-plan/SKILL.md"
     },
     "build-epic": {
       "description": "Eight-step epic build cycle — reads state.yaml, execution-status.yaml, and one epic capsule; updates status via bp-yaml-set or direct edit. Resume mode runs one step per invocation. Use instead of ad-hoc execute-plan for release work.",
-      "sha256": "efb28ee5db14e112",
+      "sha256": "a348d277cd1de7d4",
       "path": "skills/build-epic/SKILL.md"
     },
     "change-request": {
       "description": "Add a new requirement or reorder epics by WSJF against specs/release-plan.yaml and epic capsule directories. Modes Add and Reorder. Use when a new requirement arrives mid-release or the plan needs prioritization.",
-      "sha256": "0974e422c9633172",
+      "sha256": "7cbe3fc6078aa4d2",
       "path": "skills/change-request/SKILL.md"
     },
     "commit-message": {
       "description": "Reviews working-tree changes, then drafts a Conventional Commits title/body and states the semantic-release version bump a single such commit would imply. Also notes which defensive-code categories were touched. Use when the user wants to commit recent work, prepare a Conventional Commits message, or asks for semantic-release / semver-consistent messaging before git commit.",
-      "sha256": "58bc72a02aa4ce00",
+      "sha256": "c46b7558dbef4712",
       "path": "skills/commit-message/SKILL.md"
     },
     "compose-workflow": {
       "description": "Chain multiple bigpowers skills into a custom workflow recipe saved in specs/. Use when a project repeats a non-standard skill sequence, or user wants a documented playbook beyond orchestrate-project modes.",
-      "sha256": "d5aa7852f9db5b54",
+      "sha256": "1aa603e12426a01d",
       "path": "skills/compose-workflow/SKILL.md"
     },
     "craft-skill": {
       "description": "Create new bigpowers skills with proper structure, progressive disclosure, and bundled resources. Use when user wants to create, write, or build a new skill for the bigpowers lifecycle.",
-      "sha256": "a180294f263acb4f",
+      "sha256": "c1c7a9140a4f9e58",
       "path": "skills/craft-skill/SKILL.md"
     },
     "deepen-architecture": {
       "description": "Find deepening opportunities in a codebase, informed by the domain language in specs/tech-architecture/tech-stack.md and the decisions in specs/adr/. Use when the user wants to improve architecture, find refactoring opportunities, consolidate tightly-coupled modules, or make a codebase more testable and AI-navigable.",
-      "sha256": "ecdc640658e1d016",
+      "sha256": "99ad8aeabec61ab2",
       "path": "skills/deepen-architecture/SKILL.md"
     },
     "define-language": {
       "description": "Extract a DDD-style ubiquitous language glossary from the current conversation, flagging ambiguities and proposing canonical terms. Saves to specs/UBIQUITOUS_LANGUAGE_LATEST.md. Use when user wants to define domain terms, build a glossary, harden terminology, create a ubiquitous language, or mentions \"domain model\" or \"DDD\".",
-      "sha256": "e55bfd658309ef4b",
+      "sha256": "bebfaff3656c2c7a",
       "path": "skills/define-language/SKILL.md"
     },
     "define-success": {
       "description": "\"TOMBSTONE — renamed/merged to plan-work. This stub resolves for one release then is removed.\"",
-      "sha256": "c658b899e13cab3a",
+      "sha256": "99e2f4a1e99ad856",
       "path": "skills/define-success/SKILL.md"
     },
     "delegate-task": {
       "description": "Delegate one complex task to a single subagent, review its work in two stages before merging back. Sequential — one agent at a time, with oversight. Use when a task is complex and requires careful review before the result is accepted. Distinct from dispatch-agents (no parallelism here; reviewer sees full diff before proceeding).",
-      "sha256": "914e0edf9ff3ba29",
+      "sha256": "bb6b069a834b9b5f",
       "path": "skills/delegate-task/SKILL.md"
     },
     "deploy": {
       "description": "\"Build → verify artifact → deploy → wait → smoke deployment pipeline. Platform-agnostic (MCP or CLI), with configurable timeout, retry with exponential backoff, and integrated health-check. The deploy half of CI/CD: run after build to push to production.\"",
-      "sha256": "b4c768929300729f",
+      "sha256": "fd6b6fc6d84e5a83",
       "path": "skills/deploy/SKILL.md"
     },
     "design-interface": {
       "description": "Generate multiple radically different interface designs for a module using parallel sub-agents, then compare trade-offs. Based on \"Design It Twice\" from A Philosophy of Software Design. Use when user wants to design an API, explore interface options, compare module shapes, or mentions \"design it twice\".",
-      "sha256": "2e2e689ef983e354",
+      "sha256": "901e822975d95e4e",
       "path": "skills/design-interface/SKILL.md"
     },
     "develop-tdd": {
       "description": "Test-driven development with red-green-refactor loop using vertical slices. Use for features (epic tasks) or bugs (specs/bugs/BUG-*.md).",
-      "sha256": "433c1315e6604899",
+      "sha256": "d331c105cde6342a",
       "path": "skills/develop-tdd/SKILL.md"
     },
     "diagnose-root": {
       "description": "Run 4-phase root cause analysis — reproduce, isolate, hypothesize, verify. Use when a bug is confirmed but root cause is unclear, after investigate-bug, or when user mentions root cause analysis.",
-      "sha256": "29ae28bdaf599530",
+      "sha256": "41269b3ab2205bad",
       "path": "skills/diagnose-root/SKILL.md"
     },
     "diagnose-stall": {
       "description": "Diagnose why agent orchestration stopped producing progress — silent stalls in /loop, dispatch-agents, or execute-plan. Use when work appears hung, no output for several minutes, or a subagent never returned.",
-      "sha256": "0b266f74df2e1d02",
+      "sha256": "1a49ed8b1bab5a11",
       "path": "skills/diagnose-stall/SKILL.md"
     },
     "dispatch-agents": {
       "description": "Dispatch multiple subagents in parallel on independent tasks. No waiting between them — all run concurrently. Use when tasks are truly decoupled and speed matters. Distinct from delegate-task (concurrent here, no inter-task review gate).",
-      "sha256": "2c77ef886083d8e7",
+      "sha256": "6c02459c40e0c645",
       "path": "skills/dispatch-agents/SKILL.md"
     },
     "edit-document": {
       "description": "Edit and improve documents by restructuring sections, improving clarity, and tightening prose. Use when user wants to edit, revise, restructure, or improve any document — including specs/ files, articles, READMEs, or technical writing.",
-      "sha256": "c543af1443aa12c7",
+      "sha256": "0796431551eb43dd",
       "path": "skills/edit-document/SKILL.md"
     },
     "elaborate-spec": {
       "description": "Refine a rough idea into a clear, detailed specification through dialogue. Does not produce code. Use when user has a vague idea, wants to think through a feature before planning, or needs to turn \"I want X\" into a concrete spec.",
-      "sha256": "ec89fb9e2e430c18",
+      "sha256": "c6e14a11643dfed4",
       "path": "skills/elaborate-spec/SKILL.md"
     },
     "enforce-first": {
       "description": "Apply the F.I.R.S.T test quality rubric (per CONVENTIONS.md §Tests) to a test suite or individual tests. Use when develop-tdd is writing tests, when test quality needs to be checked, or when user mentions F.I.R.S.T or \"test quality\".",
-      "sha256": "54a80f868a842fad",
+      "sha256": "54db6358a92f1e8a",
       "path": "skills/enforce-first/SKILL.md"
     },
     "evolve-skill": {
       "description": "Benchmark-gated skill evolution — consume bigpowers-benchmark report, propose plan-work change, edit skill via craft-skill, re-run benchmark, record ADR. Use when a skill underperforms on benchmark or stocktake finds systemic gap.",
-      "sha256": "1ccc0cb0ff81c16d",
+      "sha256": "c5b00abb0b9fb42e",
       "path": "skills/evolve-skill/SKILL.md"
     },
     "execute-plan": {
       "description": "Batch-execute tasks from the active epic capsule sequentially, with a human checkpoint after each step. Use when user has an approved plan and wants step-by-step oversight.",
-      "sha256": "15c4aee322c85a85",
+      "sha256": "b9220a690d306675",
       "path": "skills/execute-plan/SKILL.md"
     },
     "extract-design": {
       "description": "\"Extract a Google DESIGN.md file from an HTML prototype (claude.ai/design or any styled page) using Puppeteer, producing machine-readable tokens and AI-generated prose. Use when the user has an HTML prototype and wants a DESIGN.md to anchor their project's visual identity, or when seed-conventions has just scaffolded a new project.\"",
-      "sha256": "2ac934109a199b54",
+      "sha256": "d8eb26b996536c8f",
       "path": "skills/extract-design/SKILL.md"
     },
     "find-way": {
       "description": "Plan a large effort as a shared map of decision tickets on an issue tracker, resolving them one at a time until the way is clear. Use when an idea is too big for one session, needs structured exploration before implementation, or requires mapping decisions before building.",
-      "sha256": "6328572be5f8e18f",
+      "sha256": "b89313af11349513",
       "path": "skills/find-way/SKILL.md"
     },
     "fix-bug": {
-      "description": "Bug fix orchestrator — active_flow fix_bug; reads specs/bugs/BUG-*.md; chains investigate-bug, develop-tdd, validate-fix. Use when user reports a defect.",
-      "sha256": "575a3ce60745c5c3",
+      "description": "Bug fix chain — investigate-bug, kickoff-branch, develop-tdd, validate-fix, release-branch. Use when user reports a defect.",
+      "sha256": "4dbeeb445720acc4",
       "path": "skills/fix-bug/SKILL.md"
     },
     "gate-trace": {
       "description": "\"Deterministic traceability quality gate — reads coverage matrix + blind-spot data, applies decision rules with oracle confidence downgrade, emits PASS/CONCERNS/FAIL/WAIVED verdict. Use before release-branch to gate merges on traceability.\"",
-      "sha256": "75408d5c7aeabe58",
+      "sha256": "724d55f71fa6eb00",
       "path": "skills/gate-trace/SKILL.md"
     },
     "generate-allure-report": {
       "description": "\"Generate Allure-ready reports from bigpowers YAML metadata. Reads execution-status.yaml, release-plan.yaml, epic capsules, task YAMLs, cycle-times.yaml, and bug registry to produce allure-results/junit-results.xml, categories.json, and executor.json. Use when preparing progress dashboards, integrating with Allure TestOps, or generating CI reports.\"",
-      "sha256": "2db68825f8c3cf4e",
+      "sha256": "442c5ac58e20beea",
       "path": "skills/generate-allure-report/SKILL.md"
     },
     "grill-me": {
       "description": "Interactive assumption-surfacing Q&A that stress-tests a plan through relentless questioning until every decision is resolved. Use when user wants to challenge a plan, validate decisions from conversation/context, or mentions \"grill me\". For doc-grounded variant, use grill-with-docs.",
-      "sha256": "fd2bf0223ed3d067",
+      "sha256": "3376d838826656f2",
       "path": "skills/grill-me/SKILL.md"
     },
     "grill-with-docs": {
       "description": "Doc-grounded variant of grill-me — stress-tests plan assumptions by fetching and citing real library or API documentation. Every challenge must cite a real URL. Use when the plan depends on a specific library or external API.",
-      "sha256": "50ea44bc07cf1f9a",
+      "sha256": "514043f36b092410",
       "path": "skills/grill-with-docs/SKILL.md"
     },
     "guard-git": {
       "description": "Block dangerous git commands (push, force push, reset --hard, clean, branch -D, checkout/restore .) and enforce Conventional Commits & Branch Protection before an AI agent runs them. Installs hook scripts for Claude Code, Cursor, Cursor CLI, and Gemini CLI; documents Google Antigravity Terminal deny lists. Use when the user wants git safety hooks, to block git push or destructive git in agents, or to mirror the same policy across AI coding tools.",
-      "sha256": "9870604b5eba2ba6",
+      "sha256": "7c289ee07f9ac51a",
       "path": "skills/guard-git/SKILL.md"
     },
     "harden-vps": {
       "description": "\"Harden a production Linux VPS for your application across three layers — application (systemd hardening, monitoring alerts, backup automation), Ubuntu OS (UFW firewall, fail2ban SSH, unattended-upgrades, SSH hardening), and VPS provider (health checks, daily backups, monthly snapshots). Use when the user wants to secure a production server, harden a VPS, audit server security, or mentions production hardening, VPS security, or harden the server.\"",
-      "sha256": "0e649ed6bab5da69",
+      "sha256": "53fc85b4cd36b6ea",
       "path": "skills/harden-vps/SKILL.md"
     },
     "hook-commits": {
       "description": "Set up pre-commit hooks with lint-staged (Prettier), type checking, and tests in the current repo. Use when user wants to add pre-commit hooks, set up Husky, configure lint-staged, or add commit-time formatting/typechecking/testing.",
-      "sha256": "a381621dd4e55732",
+      "sha256": "362f7fa009327e80",
       "path": "skills/hook-commits/SKILL.md"
     },
     "inspect-quality": {
       "description": "Interactive QA session where user reports bugs or issues conversationally, and the agent logs them to specs/bugs/registry.yaml with a structured audit schema. Explores the codebase in the background for context and domain language. Use when user wants to report bugs, do QA, or mentions \"QA session\".",
-      "sha256": "ec53ba5140c160bf",
+      "sha256": "ebd900f3856fc16b",
       "path": "skills/inspect-quality/SKILL.md"
     },
     "investigate-bug": {
       "description": "Investigate a bug or issue by exploring the codebase to find root cause, then write a TDD-based fix plan to specs/bugs/BUG-*.md. Use when user reports a bug, wants to investigate a problem, mentions \"triage\", or wants to plan a fix.",
-      "sha256": "b842fd329d1f7741",
+      "sha256": "3431eb0cdd6d08c8",
       "path": "skills/investigate-bug/SKILL.md"
     },
     "kickoff-branch": {
-      "description": "Create an isolated Git worktree/branch or Jujutsu workspace, then verify a clean test baseline before code. Use when starting a feature or task.",
-      "sha256": "eb70800142e4d22e",
+      "description": "Create an isolated Git branch, then verify a clean test baseline before code. Use when starting a feature or task.",
+      "sha256": "c464942aa536f8e6",
       "path": "skills/kickoff-branch/SKILL.md"
     },
     "maintain-wiki": {
       "description": "\"Agent-maintained OKF wiki — INGEST source docs, LINT for issues, QUERY across concept pages. Run as part of build-epic Step 8 and verify-work Phase 3.\"",
-      "sha256": "b0458541fb892d98",
+      "sha256": "a322ac2c484eae28",
       "path": "skills/maintain-wiki/SKILL.md"
     },
     "map-codebase": {
       "description": "\"Derives the tech-stack doc from scratch by scanning the codebase — analyzes stack, architecture, and gray areas (error handling, API shapes) and persists findings into specs/tech-architecture/tech-stack.md. Run when the tech doc doesn't exist yet; use survey-context to consume it once it does.\"",
-      "sha256": "164a37daf15d1870",
+      "sha256": "685c61f8c2194067",
       "path": "skills/map-codebase/SKILL.md"
     },
     "migrate-spec": {
       "description": "Detect GSD, spec-kit, or BMAD spec artifacts and transform them into bigpowers YAML layout (state.yaml, release-plan.yaml, epics/, requirements/, plans/, ADRs). Use when migrating foreign spec docs.",
-      "sha256": "d9a659bc69e9132b",
+      "sha256": "63733f05402a8fab",
       "path": "skills/migrate-spec/SKILL.md"
     },
     "model-domain": {
       "description": "Grilling session that challenges your plan against the existing domain model, sharpens terminology, and updates specs/tech-architecture/tech-stack.md and specs/adr/ inline as decisions crystallise. Use when user wants to stress-test a plan against their project's domain language and documented decisions.",
-      "sha256": "3422060619190611",
+      "sha256": "2a3ab363bf4dee1f",
       "path": "skills/model-domain/SKILL.md"
     },
     "orchestrate-project": {
       "description": "Meta-skill that enforces the 6-phase core loop (discover → elaborate → plan → build → verify → release) with hard gates. Use to coordinate multi-phase projects with guaranteed quality checkpoints. One-time command for the entire project lifecycle.",
-      "sha256": "3f2de7806cf6e062",
+      "sha256": "b257c3e1057cf30c",
       "path": "skills/orchestrate-project/SKILL.md"
     },
     "organize-workspace": {
       "description": "Scans the active workspace for disposable artifacts—logs, caches, stale build output, and stray draft markdown—and proposes consolidation of scattered assets. Produces a reviewable list, asks for explicit confirmation before any delete or move, and optionally revises .gitignore. Use when the user says \"clean my room\", \"organize workspace\", \"workspace cleanup\", \"remove temp files\", \"organize assets\", \"gitignore\", or wants a safe tidy pass.",
-      "sha256": "68636092c449c566",
+      "sha256": "3ae96abca43e619c",
       "path": "skills/organize-workspace/SKILL.md"
     },
     "plan-refactor": {
       "description": "Create a detailed refactor plan with tiny commits via user interview, then save it as specs/REFACTOR_LATEST.md. Use when user wants to plan a refactor, create a refactoring RFC, or break a refactor into safe incremental steps.",
-      "sha256": "beb3e11b8b4ec28e",
+      "sha256": "500d8b1f2ab6b98c",
       "path": "skills/plan-refactor/SKILL.md"
     },
     "plan-release": {
       "description": "\"RELEASE-INDEX BUILDER — Sequence elaborated epics into specs/release-plan.yaml with WSJF ordering and BCP baselines. NOT a planning-spine substitute: it does not scope work (scope-work) or write story tasks (plan-work). Use after elaborate-spec when the user wants a versioned release index of epics.\"",
-      "sha256": "e6967a2307cb3451",
+      "sha256": "e3263323259333e7",
       "path": "skills/plan-release/SKILL.md"
     },
     "plan-tests": {
       "description": "\"Design a risk-scaled test architecture for an epic before implementation begins. Produces prioritized scenarios, test level distribution, and fixture plans based on TEA and bigpowers principles.\"",
-      "sha256": "49b7faa629a4fef8",
+      "sha256": "37f1ca499ffc4e99",
       "path": "skills/plan-tests/SKILL.md"
     },
     "plan-work": {
       "description": "\"PLANNING SPINE STEP 3 of 3 — Plan the work: write detailed implementation tasks into the active epic capsule (specs/epics/eNN-slug/). Produces countable-story-format .md specs and runnable -tasks.yaml files. Use after slice-tasks (step 2). Not a substitute for scope-work (step 1) or slice-tasks (step 2).\"",
-      "sha256": "41123eb48310885a",
+      "sha256": "038b5c3f6d723ac6",
       "path": "skills/plan-work/SKILL.md"
     },
     "publish-package": {
       "description": "\"Package registry publishing for npm, crates.io, PyPI, and Homebrew. Verifies prerequisites, runs the publish command, confirms success, and surfaces actionable error hints on failure.\"",
-      "sha256": "60e741c771bd548e",
+      "sha256": "03cd675cb5acb164",
       "path": "skills/publish-package/SKILL.md"
     },
     "quick-fix": {
-      "description": "\"Streamlined fast-path for trivial data-only fixes — no TDD, no branching ceremony. Collapses 6 skills into 2 for changes that are purely data with no logic risk. Aborts with fallback to investigate-bug if guardrails trigger.\"",
-      "sha256": "5631a3980b214748",
+      "description": "\"Streamlined fast-path for trivial data-only fixes — no TDD, no preflight/worktree ceremony. Collapses 6 skills into 2 for changes that are purely data with no logic risk. Aborts with fallback to investigate-bug if guardrails trigger.\"",
+      "sha256": "a7d4e4e982ef7124",
       "path": "skills/quick-fix/SKILL.md"
     },
     "release-branch": {
-      "description": "Make the merge/PR/keep/discard decision for a feature branch, verify coverage gates, create the PR with gh, and clean up the worktree. Use when a feature is done and ready to ship, or when user says \"release\", \"merge\", or \"open a PR\".",
-      "sha256": "c7d2f6f68a602686",
+      "description": "Make the merge/PR/keep/discard decision for a feature branch, verify coverage gates, create the PR with gh, and delete the branch. Use when a feature is done and ready to ship, or when user says \"release\", \"merge\", or \"open a PR\".",
+      "sha256": "c4ce6143a6636724",
       "path": "skills/release-branch/SKILL.md"
     },
     "request-review": {
       "description": "Dispatch a fresh reviewer agent with a clean context to critique the code after audit-code passes. The reviewer has no shared state with the coding agent and gives a genuine second opinion. Use after audit-code passes, before committing, or when user wants an independent code review.",
-      "sha256": "6c361e4d64d09fcb",
+      "sha256": "1653c3d4b5d1f0aa",
       "path": "skills/request-review/SKILL.md"
     },
     "research-first": {
       "description": "Look-before-build — search registries, repo, existing skills, and web for prior art before implementing. Appends Prior Art to the spec. Use after survey-context and before elaborate-spec, when adding dependencies, or when the task may already be solved.",
-      "sha256": "0f745362b846d66e",
+      "sha256": "017b94371d69cb8b",
       "path": "skills/research-first/SKILL.md"
     },
     "reset-baseline": {
       "description": "Restore the project to a known clean state between agent runs or experiments. Use between benchmark runs, after a failed spike, or when user wants a clean working tree.",
-      "sha256": "9c95d9305b2e6e46",
+      "sha256": "d3ea34f298515de7",
       "path": "skills/reset-baseline/SKILL.md"
     },
     "respond-review": {
       "description": "Act on a reviewer agent's feedback systematically — categorize findings, apply fixes, verify tests still pass. Use after request-review returns a report, or when user wants to work through code review findings.",
-      "sha256": "b644ec8cc00f8654",
+      "sha256": "59d891e1e74e692c",
       "path": "skills/respond-review/SKILL.md"
     },
     "run-benchmark": {
       "description": "Run skill quality benchmarks from specs/benchmarks/ definitions — N-run with/without-skill delta grading, train/validation split, pass@k + benchmark.json reports. Use before and after evolve-skill to prove quality changes are improvements, not regressions.",
-      "sha256": "0f47ed3ef681a6c6",
+      "sha256": "2ca4a92c7820f7bd",
       "path": "skills/run-benchmark/SKILL.md"
     },
     "run-evals": {
       "description": "Eval-Driven Development — define capability and regression evals before building; code graders use verify commands, model graders use explicit rubrics; log pass@k. Use before develop-tdd on new features, or when measuring agent capability over runs.",
-      "sha256": "e12239a924703ac4",
+      "sha256": "cc95c10728274f33",
       "path": "skills/run-evals/SKILL.md"
     },
     "run-planning": {
       "description": "\"DISCOVER-PHASE ADVANCER — Drive the discover-phase checklist (specs/planning-status.yaml) through survey-context → scope-work → research-first → elaborate-spec → plan-release → slice-tasks. NOT a duplicate of plan-work or the planning spine; it orchestrates the pre-coding discover phase only.\"",
-      "sha256": "13142ae3dd257e43",
+      "sha256": "61243c38e536bbac",
       "path": "skills/run-planning/SKILL.md"
     },
     "scope-work": {
       "description": "\"PLANNING SPINE STEP 1 of 3 — Scope the work: define what is in and out of scope and save as specs/product/SCOPE_LATEST.yaml. Use before slice-tasks or plan-release on any new initiative. Not a substitute for slice-tasks (step 2) or plan-work (step 3).\"",
-      "sha256": "bdd82f5bb8273d52",
+      "sha256": "b606339c7a2fcea3",
       "path": "skills/scope-work/SKILL.md"
     },
     "search-skills": {
       "description": "Find the right bigpowers skill from natural-language intent using a local lexical index over SKILL.md frontmatter. Use when unsure which skill to invoke, or at start of research-first.",
-      "sha256": "dddf35e722ecc8c7",
+      "sha256": "95be793db026f4e8",
       "path": "skills/search-skills/SKILL.md"
     },
     "security-review": {
       "description": ">",
-      "sha256": "f807f14a06956c69",
+      "sha256": "9105a9c45eeb92df",
       "path": "skills/security-review/SKILL.md"
     },
     "seed-conventions": {
-      "description": "Generate CLAUDE.md and CONVENTIONS.md for a brand-new project through a brief interview, and create the specs/ directory with evolved bigpowers structure (product/, tech-architecture/, verifications/, epics/archive/). Entry point for greenfield projects. Use when starting a new project from scratch, when user asks to set up AI agent conventions, or when there is no CLAUDE.md yet.",
-      "sha256": "42e9158302256150",
+      "description": "Generate AGENTS.md (with CLAUDE.md and GEMINI.md symlinks) and CONVENTIONS.md for a brand-new project through a brief interview, and create the specs/ directory with evolved bigpowers structure (product/, tech-architecture/, verifications/, epics/archive/). Entry point for greenfield projects. Use when starting a new project from scratch, when user asks to set up AI agent conventions, or when there is no AGENTS.md or CLAUDE.md yet.",
+      "sha256": "e25207e2e5126784",
       "path": "skills/seed-conventions/SKILL.md"
     },
     "session-state": {
       "description": "Track implementation decisions and progress in specs/state.yaml to prevent context rot. Use at the start of a session to load context, and whenever a significant decision is made or a milestone is reached.",
-      "sha256": "17c64db90d3b7787",
+      "sha256": "7e7f3db163deb4b7",
       "path": "skills/session-state/SKILL.md"
     },
     "setup-environment": {
       "description": "Pre-install dependencies and configure tools before development work begins. Use at session start on a fresh clone, before kickoff-branch, or when user says setup environment or install deps.",
-      "sha256": "d90e387293fbf5e8",
+      "sha256": "7095030175e10b24",
       "path": "skills/setup-environment/SKILL.md"
     },
     "simple-english": {
       "description": "Write or rewrite technical text with the rules of ASD-STE100 Simplified Technical English so the result is clear, unambiguous, and free of AI slop. Use for documentation, READMEs, runbooks, procedures, error messages, release notes, incident reports, and API guides. Also use when the user says \"STE\", \"Simplified Technical English\", \"ASD-STE100\", \"de-slop\", \"make this readable\", \"write for non-native readers\", or asks for docs that translate well. Enforces the 53 rules of the standard (Issue 9) with a deterministic lint gate.",
-      "sha256": "cf00ab6711592958",
+      "sha256": "5296a78edbe0c992",
       "path": "skills/simple-english/SKILL.md"
     },
     "simulate-agents": {
       "description": "Run Mock User and Auditor agents against a feature in fresh contexts before human review. Use after verify-work, before request-review, when user wants pre-review simulation.",
-      "sha256": "92d078bef7b00482",
+      "sha256": "60605f90624cfc10",
       "path": "skills/simulate-agents/SKILL.md"
     },
     "slice-tasks": {
       "description": "\"PLANNING SPINE STEP 2 of 3 — Slice the work: break a scoped PRD into vertical-slice stories in specs/epics/. Use after scope-work (step 1), before plan-work (step 3). Not a substitute for scope-work or plan-work.\"",
-      "sha256": "9dd2d11fec09bbd7",
+      "sha256": "0493d7e3ef51a8e2",
       "path": "skills/slice-tasks/SKILL.md"
     },
     "smoke-test": {
       "description": "\"Post-deploy health-check against a live URL. Validates HTTP status, response content, and critical endpoints. Runnable standalone OR as the final step of the deploy skill.\"",
-      "sha256": "dca4dbe29b9990a8",
+      "sha256": "7b07a0609171908d",
       "path": "skills/smoke-test/SKILL.md"
     },
     "spike-prototype": {
       "description": "Throw-away prototype for unknown problem spaces. Output is learning notes in specs/archive/spikes/SPIKE-<name>.md, not production code. Use when the domain or technology is unexplored, when estimates are impossible without experimentation, or when user says \"spike\", \"prototype\", or \"proof of concept\".",
-      "sha256": "cd425dfa2283ec83",
+      "sha256": "11cf42d5d026de3d",
       "path": "skills/spike-prototype/SKILL.md"
     },
     "stocktake-skills": {
       "description": "Sequential subagent batch audit of the bigpowers skill catalog — Quick Scan (changed only) or Full (all skills). Use during sustain phase, before a major release, or when catalog drift is suspected.",
-      "sha256": "27a1888f278576b2",
+      "sha256": "909be36814de63fe",
       "path": "skills/stocktake-skills/SKILL.md"
     },
     "survey-context": {
       "description": "Per-task context bootstrap — reads existing specs/ and tech-architecture docs to map the current lifecycle phase and suggest the next skill. Use at the start of any task, when returning after a break, or when unsure what to do next. For deriving a tech-stack doc from scratch, use map-codebase first.",
-      "sha256": "b2d5956596076b24",
+      "sha256": "1d7f1bd7e663651b",
       "path": "skills/survey-context/SKILL.md"
     },
     "terse-mode": {
       "description": "Fallback ultra-compressed communication mode. Cuts token usage ~75% by dropping filler, articles, and pleasantries while keeping full technical accuracy. Use ONLY when context is critically long and compressing output is necessary to continue. Not a strategy — token discipline comes from code shape (small functions, unique names, headless tests), not terser prompts. Use when user says \"caveman mode\", \"terse mode\", \"less tokens\", \"be brief\", or invokes /terse-mode.",
-      "sha256": "bf71c5af01695568",
+      "sha256": "0c556bd8eb4abb0d",
       "path": "skills/terse-mode/SKILL.md"
     },
     "trace-requirement": {
       "description": "Link story IDs from specs/release-plan.yaml + epic capsule directories to the implementing code and tests. Produces specs/TRACEABILITY_LATEST.md. Use when you want to verify coverage of a release plan, audit which stories are implemented, or find \"dark\" stories with no code.",
-      "sha256": "f5ba83f6d3224a3e",
+      "sha256": "01722eee459aba4f",
       "path": "skills/trace-requirement/SKILL.md"
     },
     "using-bigpowers": {
       "description": "One-time bootstrap that introduces the bigpowers skills system, the PMBOK lifecycle arc, and tells you which skill to call first for your situation. Use when starting with bigpowers for the first time, when user asks \"where do I start?\", or when the skills system needs to be explained.",
-      "sha256": "e490c786005c3035",
+      "sha256": "29574f8b1b60c214",
       "path": "skills/using-bigpowers/SKILL.md"
     },
     "validate-contracts": {
       "description": "\"Assert data shape consistency across system boundaries — live API responses against JSON Schema, key-set comparison across layers, data shape validation for migrations and exports. Catches silent data corruption before deploy.\"",
-      "sha256": "aeb727f3525368f8",
+      "sha256": "ca08ad17170b36ad",
       "path": "skills/validate-contracts/SKILL.md"
     },
     "validate-fix": {
       "description": "Prove a fix works before declaring done — re-run the failing test, run the full suite, typecheck, lint, and harden against recurrence. Use after implementing a bug fix, when user says \"is this fixed?\", or before closing an investigation.",
-      "sha256": "d7fac868ccbf5dbe",
+      "sha256": "2cdd4927794a50b9",
       "path": "skills/validate-fix/SKILL.md"
     },
     "verify-work": {
-      "description": "Multi-phase UAT gate — cold-start smoke, build, typecheck, lint, tests, step-by-step manual verification, gaps-closure loop. Use after execute-plan or develop-tdd, before audit-code.",
-      "sha256": "b395c44051f4ac3c",
+      "description": "Multi-phase UAT gate — cold-start smoke, build, typecheck, lint, tests, step-by-step manual verification, gaps-closure loop. Use after develop-tdd, before audit-code.",
+      "sha256": "87a4258721e36cca",
       "path": "skills/verify-work/SKILL.md"
     },
     "visual-dashboard": {
       "description": "Start a browser-based dashboard that visualizes architecture, implementation plans, and project status. Persists artifacts in .bigpowers/dashboard/. Reads specs/state.yaml, release-plan.yaml, epics, and planning-status via HTTP API or opencode panel.",
-      "sha256": "acc9ae092aaa3940",
+      "sha256": "2daa6e961c36adc7",
       "path": "skills/visual-dashboard/SKILL.md"
     },
     "wire-ci": {
       "description": "\"CI pipeline setup with bundled, forge-neutral templates and local validation. Detects the forge from the git remote, generates workflows for supported forges, and skips honestly for the rest. The CI equivalent of wire-observability.\"",
-      "sha256": "8bf2fad8cd8d8cb4",
+      "sha256": "4f3b57427f3f4518",
       "path": "skills/wire-ci/SKILL.md"
     },
     "wire-observability": {
       "description": "Add structured JSON logging, observability commands, and idempotent setup scripts to a project. Use when a project needs production-readiness instrumentation, when user wants structured logging, or as a production-readiness gate at any phase of development.",
-      "sha256": "26652f83c6b7aa5f",
+      "sha256": "d4bb0ee8aca32876",
       "path": "skills/wire-observability/SKILL.md"
     },
     "write-document": {
       "description": "Write, organize, and sync high-integrity technical documents using the BMAD methodology. Ensures every document is Bold, Minimal, Actionable, and Durable. Use when creating architectural docs, technical guides, or organizing the specs/ directory.",
-      "sha256": "ba77d9b85deb0d0f",
+      "sha256": "aa796d95664acab2",
       "path": "skills/write-document/SKILL.md"
     }
   }

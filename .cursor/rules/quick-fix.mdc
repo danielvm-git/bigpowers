@@ -1,5 +1,5 @@
 ---
-description: "Streamlined fast-path for trivial data-only fixes — no TDD, no branching ceremony. Collapses 6 skills into 2 for changes that are purely data with no logic risk. Aborts with fallback to investigate-bug if guardrails trigger."
+description: "Streamlined fast-path for trivial data-only fixes — no TDD, no preflight/worktree ceremony. Collapses 6 skills into 2 for changes that are purely data with no logic risk. Aborts with fallback to investigate-bug if guardrails trigger."
 alwaysApply: false
 ---
 
@@ -11,9 +11,9 @@ Fast-track for trivial data-only fixes that do not require the full bug-fix chai
 
 When a bug fix is purely data — an add-missing-key, a typo correction, a config value update — the standard 6-skill chain (investigate-bug → diagnose-root → develop-tdd → kickoff-branch → verify-work → release-branch) is wasteful overhead. Quick-fix collapses it to 2 skills: **quick-fix** then **release-branch**.
 
-## Discovered gate failures (e51s04)
+## Discovered gate failures
 
-A **Preflight**, **golden suite**, or **baseline red** failure discovered during unrelated work is valid quick-fix entry when the root cause is a data-only gap (missing key, typo, stale config) — **no user-reported bug required**. If guardrails abort (logic change, >1 file, >5 lines), fall back to `fix-bug` instead of narrating and continuing.
+A **Preflight**, **golden suite**, or **baseline red** failure discovered during unrelated work is valid quick-fix entry when the root cause is a data-only gap (missing key, typo, stale config) — **no user-reported bug required**. If guardrails abort (logic change, >1 file, >5 lines), fall back to `investigate-bug` instead of narrating and continuing.
 
 ## Entry Criteria (ALL must be true)
 
@@ -46,20 +46,9 @@ If ANY guardrail triggers, **abort immediately** and suggest `investigate-bug` i
 Only 2 skills needed for eligible fixes:
 
 ```
-quick-fix  →  apply change, run one-line verify, commit with fix:
-release-branch  →  merge and ship (existing skill)
+quick-fix  →  branch, apply change, run one-line verify, commit with fix:
+release-branch  →  open PR and merge (existing skill)
 ```
-
-**Skipped skills (with justification):**
-
-| Skipped skill | Why skipped |
-|---------------|-------------|
-| `investigate-bug` | Root cause is obvious (data gap, not logic error) |
-| `diagnose-root` | No isolation needed — the data point is the root cause |
-| `develop-tdd` | No logic to test — single assertion proves correctness |
-| `kickoff-branch` | Change is so small it does not warrant a separate worktree |
-
-> Justification is included in the `fix:` commit body so the audit trail is preserved.
 
 ## Process
 
@@ -67,11 +56,19 @@ release-branch  →  merge and ship (existing skill)
 
 Run the entry criteria checklist above. If any criterion fails → abort, suggest `investigate-bug`.
 
-### 2. Apply the fix
+### 2. Branch
+
+Create the branch directly — no kickoff preflight or worktree ceremony:
+
+```bash
+git checkout -b fix/<slug>
+```
+
+### 3. Apply the fix
 
 Make the data change — add the missing key, fix the typo, update the value. Keep it to ≤5 lines in 1 file.
 
-### 3. Verify
+### 4. Verify
 
 Run the single-assertion verify command. Example:
 
@@ -79,23 +76,16 @@ Run the single-assertion verify command. Example:
 grep -q "Bosnia" src/flags.js && echo "FIX VERIFIED" || echo "FIX FAILED"
 ```
 
-### 4. Commit
+### 5. Commit
 
 ```bash
 git add <file>
 git commit -m "fix(<scope>): <description>"
-git commit --amend -m "fix(<scope>): <description>
-
-Skipped skills (justified for data-only change):
-- investigate-bug: root cause is a data gap, not a logic error
-- diagnose-root: the missing data point is the root cause
-- develop-tdd: single assertion proves correctness
-- kickoff-branch: change is too small for a separate worktree"
 ```
 
-### 5. Release
+### 6. Release
 
-Invoke `release-branch` to merge and ship.
+Invoke `release-branch` to open the PR and merge.
 
 
 ## Example
@@ -108,6 +98,6 @@ And no logic depends on the missing entry (purely a data gap)
 When the agent invokes quick-fix
 Then the missing entry is added to the dictionary
 And a one-line verify confirms the key exists: grep -q "Bosnia" src/flags.js
-And a fix: commit is created with the skipped-skills rationale in the body
+And a fix: commit is created
 And the change is ready for release-branch
 ```

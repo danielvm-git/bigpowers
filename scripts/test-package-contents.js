@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 // story: BUG-2026-12-08-tier1-scripts-need-python
+// story: BUG-2026-12-19-npm-skill-docs-links-dangle
+// story: e86s03 e86s04
 // Gate: the npm package ships every script a consumer project needs and none of
 // the maintainer-only Tier 2 tests (specs/SCRIPTS_LEAN_MAP_LATEST.md, step 3).
 //
@@ -25,13 +27,16 @@ check-stale-locks cleanup-worktrees wait-for-ci generate-allure-report validate-
 verify-adversarial verify-tdd-red-commit run-story-verify wire-ci migrate-version
 check-spec-version-gap`.split(/\s+/).map((n) => `scripts/${n}.sh`);
 
-// Never shipped: the Tier 2 tests and probes.
+// Never shipped: the Tier 2 tests and probes, and the A/B eval harness (Python, maintainer only).
 const FORBIDDEN = [/^tests\//, /^scripts\/test-/, /^scripts\/golden-/, /^scripts\/run-golden-suite\.sh$/,
-  /^scripts\/(mcp-smoke|omp-guard-probe|omp-smoke)\.ts$/];
+  /^scripts\/(mcp-smoke|omp-guard-probe|omp-smoke)\.ts$/,
+  /^scripts\/(run-ab-eval|ab-sandbox)\.sh$/, /^scripts\/lib\/ab[-_]/, /__pycache__/];
 
 // Mentioned by shipped files but not required. Each one is guarded or only named in a comment.
 const OPTIONAL = new Set([
   'scripts/yaml-tools.py', // comment in lib/bp-yaml.js: the file it replaced
+  'scripts/test-guard-git-normalize.js', // comment in hooks/ and lib/git-argv.js: the gate that compares them
+  'scripts/test-guard-git-normalize.sh', // the same gate, under its old name, in extensions/omp-hooks.ts
   'scripts/golden-g12-status-consistency.sh', // comment in sync-status-from-epics.sh
 ]);
 
@@ -84,15 +89,36 @@ function closure(entries) {
   return { seen, missing };
 }
 
+// A relative link in a shipped SKILL.md must land on a packed file. check-skill-links passes in
+// the repo, where docs/ exists, and still dangles in an npm install when .npmignore drops its target (#258).
+function dangling(packed) {
+  const { linkRe, isNonRelative, stripCodeSpans } = require('./lib/link-utils');
+  const out = [];
+  for (const f of packed) {
+    if (!/^(\.pi\/)?skills\/[^/]+\/SKILL\.md$/.test(f)) continue;
+    const text = stripCodeSpans(fs.readFileSync(path.join(ROOT, f), 'utf8'));
+    for (const m of text.matchAll(linkRe())) {
+      const target = m[2].split('#')[0];
+      if (!target || isNonRelative(target)) continue;
+      const dest = path.posix.normalize(path.posix.join(path.posix.dirname(f), target));
+      if (!packed.has(dest) && ![...packed].some((p) => p.startsWith(`${dest}/`))) out.push(`${f}: link not packed -> ${dest}`);
+    }
+  }
+  return out;
+}
+
 function main() {
   const packed = packedFiles();
-  const entries = [...TIER1, ...walk('bin').filter((f) => f.endsWith('.js')), 'scripts/mcp-server.js', ...walk('scripts/hooks')];
+  const entries = [...TIER1, ...walk('bin').filter((f) => f.endsWith('.js')), 'scripts/mcp-server.js', ...walk('scripts/hooks'),
+    ...walk('hooks'), 'extensions/omp-hooks.ts', 'scripts/lib/secret-scan.js'];
   const { seen, missing } = closure(entries);
   const problems = [];
 
   for (const f of packed) if (FORBIDDEN.some((re) => re.test(f))) problems.push(`ships Tier 2 file: ${f}`);
   for (const f of seen) if (!packed.has(f) && !OPTIONAL.has(f)) problems.push(`needed but not packed: ${f}`);
   for (const f of missing) if (!OPTIONAL.has(f)) problems.push(`referenced but missing from the repo: ${f}`);
+
+  problems.push(...dangling(packed));
 
   if (problems.length) {
     console.error(`package-contents: ${problems.length} problem(s)`);

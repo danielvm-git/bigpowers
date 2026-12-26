@@ -1,4 +1,3 @@
-// story: e80s05
 // Positive fixture: IDOR / missing tenant scoping (must be flagged).
 //
 // Modelled on a real-world bug family (BUG-129/130/133/135/136/140/143): the

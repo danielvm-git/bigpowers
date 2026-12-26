@@ -1,11 +1,11 @@
-# story: e86s01 e86s02 e86s03 e86s04 e86s05
+# story: e86s01 e86s02 e86s03 e86s04
 id: e86
 title: Hooks Enforce — Turn Prose Nevers into Checks
 wsjf: 4.2
-bcps: 98
+bcps: 83
 capsule_dir: epics/e86-hooks-enforce
 mode: capsule
-status: in_progress
+status: done
 sliced: '2026-10-30'
 wsjf_rationale: BV 8 + TC 5 + RR 8 / Job 5 ≈ 4.2
 source: >-
@@ -18,6 +18,14 @@ playbook_plays:
 - P8 feedback loop
 - P11 approval gates
 value_engineering: specs/VALUE-ENGINEERING-playbook-compat.md
+cut_stories:
+- id: e86s05
+  title: Catalog freeze is enforced, not advisory
+  bcps: 15
+  cut_on: '2026-12-20'
+  reason: >-
+    It guards the catalog freeze, and e56 (Reclassify Catalog) ends that freeze. Recommended in
+    specs/VALUE-ENGINEERING-playbook-compat.md §9 decision 2. Recover from git history if e56 is dropped.
 stories:
 - id: e86s01
   title: Generated paths are blocked at edit time
@@ -45,7 +53,8 @@ stories:
   playbook_coverage_points: 0.25
   description: >-
     Edit and Write to the P0 [no-generated-edits] paths are denied at edit time with a remediation hint
-    (run sync-skills.sh), and the CI drift diff adds website/src/content/docs.
+    (run sync-skills.sh), and stale website/src/content/docs pages cannot reach main (untracked since
+    BUG-2026-12-20-website-docs-drift-unchecked; the site build writes them).
   files:
   - hooks/pre-tool-use.sh
   - .github/workflows/test-build-release.yml
@@ -85,7 +94,7 @@ stories:
   verify: bash scripts/test-test-lock-hook.sh
 - id: e86s03
   title: Secrets are blocked before commit
-  status: todo
+  status: done
   bcps: 22
   bcp_13d:
     dimensions:
@@ -113,13 +122,20 @@ stories:
     false positives.
   files:
   - hooks/pre-tool-use.sh
+  - hooks/pre/bash.sh
+  - extensions/omp-hooks.ts
+  - scripts/lib/secret-scan.js
+  - scripts/lib/secret-patterns.js
+  - scripts/lib/command-gates.sh
   - .bigpowers/secret-allowlist
   - skills/hook-commits/SKILL.md
   tasks: e86s03-tasks.yaml
-  verify: bash scripts/run-story-verify.sh e86s03
+  verify: >-
+    bash scripts/test-secret-hook.sh
+    && grep -q 'secret-allowlist' skills/hook-commits/SKILL.md
 - id: e86s04
   title: Production deploys ask before running
-  status: todo
+  status: done
   bcps: 21
   bcp_13d:
     dimensions:
@@ -146,38 +162,12 @@ stories:
     get a deny that names the approval route. The decision is logged.
   files:
   - hooks/pre-tool-use.sh
+  - hooks/pre/bash.sh
+  - extensions/omp-hooks.ts
+  - scripts/lib/deploy-gate.js
+  - scripts/lib/command-gates.sh
   - skills/deploy/SKILL.md
   tasks: e86s04-tasks.yaml
-  verify: bash scripts/run-story-verify.sh e86s04
-- id: e86s05
-  title: Catalog freeze is enforced, not advisory
-  status: todo
-  bcps: 15
-  bcp_13d:
-    dimensions:
-      D1_business_rules: 3
-      D2_interface_elements: 2
-      D3_boundaries: 1
-      D5_solution_variabilities: 3
-      D6_domain_entities: 2
-      D8_background_processes: 3
-      D10_audits: 1
-    cms: 4
-    counted_by: claude-opus-5-5 (planning session)
-    rubric: ciandt-oss/bcp-agent 13D rubric (src/bcp/prompts/thirteen), counted by element table
-    counted_on: '2026-10-30'
-    calibration: none — recount with the e85 procedure
-  risk: P2
-  delta: MODIFIED
-  depends_on:
-  - e83s04
-  value_rank: 21
-  playbook_coverage_points: 0
-  description: >-
-    A new skills/<name>/ directory without a freeze-exception marker is denied at write time until e56
-    merges; content edits stay allowed.
-  files:
-  - hooks/pre-tool-use.sh
-  - scripts/check-catalog-drift.sh
-  tasks: e86s05-tasks.yaml
-  verify: bash scripts/run-story-verify.sh e86s05
+  verify: >-
+    bash scripts/test-deploy-ask-hook.sh claude
+    && bash scripts/test-deploy-ask-hook.sh gemini

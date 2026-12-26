@@ -1,0 +1,12 @@
+story_id: e80s04
+epic_id: e80
+verified_at: '2026-12-22T10:47:26Z'
+risk: P1
+mode: capsule
+note: 'Backfill: the verify command was re-run after the story was done. stdout holds the last lines.'
+terminal_verdict:
+  command: bash scripts/verify-generalize-sweep.sh --self-test
+  exit_code: 0
+  stdout: |-
+    PASS: specs/verifications/fixtures/generalize-sweep-selftest.json
+    verify-generalize-sweep: self-test OK

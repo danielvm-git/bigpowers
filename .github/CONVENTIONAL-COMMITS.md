@@ -58,7 +58,7 @@ docs: update README with new examples
 fix(craft-skill): handle edge case in validation
 ```
 
-Semantic-release parses all and creates CHANGELOG.md
+Semantic-release parses all and writes the GitHub release notes
 
 ## Tips
 

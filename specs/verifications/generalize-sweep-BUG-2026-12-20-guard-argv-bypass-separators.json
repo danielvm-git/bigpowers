@@ -1,0 +1,8 @@
+{
+  "defect_class": "command-guard-matches-text-not-argv",
+  "grep_pattern": "git reset --hard|push --force|git clean -f",
+  "match_count": 9,
+  "sweep_scope": "scripts/hooks skills/guard-git/scripts",
+  "patched_in_pr": ["scripts/lib/git-argv.js", "extensions/omp-hooks.ts", "hooks/pre-tool-use.sh", "hooks/pre/bash.sh"],
+  "tracked_issues": ["other-host guards (Cline, CodeBuddy, Codex, Hermes, Kilocode, Qwen, Trae and Windsurf, and the shared core that Cursor and Gemini use) still match literal substrings; see e94s04 Known limits"]
+}

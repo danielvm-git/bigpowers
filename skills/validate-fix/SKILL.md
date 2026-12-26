@@ -1,10 +1,7 @@
 ---
-# story: e80s01
-# story: e80s04
-# story: e45s08
 name: validate-fix
 model: haiku
-effort: standard
+metadata: {bigpowers-effort: standard}
 description: Prove a fix works before declaring done — re-run the failing test, run the full suite, typecheck, lint, and harden against recurrence. Use after implementing a bug fix, when user says "is this fixed?", or before closing an investigation.
 ---
 
@@ -14,7 +11,7 @@ description: Prove a fix works before declaring done — re-run the failing test
 
 Prove the fix works. "I think it works" is not evidence. Run the suite, show the output, then harden against recurrence.
 
-> **Two-commit red/green policy (e45s08)** — Bug fixes follow the same two-commit discipline as `develop-tdd`: first commit adds/adjusts the failing test (`test(<scope>): …`), second commit applies the fix (`fix(<scope>): …`). Do not squash RED and GREEN before review.
+> **Two-commit red/green policy** — Bug fixes follow the same two-commit discipline as `develop-tdd`: first commit adds/adjusts the failing test (`test(<scope>): …`), second commit applies the fix (`fix(<scope>): …`). Do not squash RED and GREEN before review.
 
 ## Checklist
 
@@ -31,7 +28,7 @@ Prove the fix works. "I think it works" is not evidence. Run the suite, show the
 
 ```bash
 # Run all tests — no filtering
-<full test command from CLAUDE.md>
+<full test command from AGENTS.md>
 ```
 
 - [ ] All tests pass (zero regressions)
@@ -67,7 +64,7 @@ For every bug fixed, add at least one prevention layer:
 - [ ] At least one hardening mechanism added
 - [ ] Hardening mechanism is tested
 
-### 5b. Generalize-fix (HARD GATE — e80s04 / GH #98)
+### 5b. Generalize-fix (HARD GATE)
 
 Sweep the **defect class** across the codebase after local hardening — see [REFERENCE-generalize-fix.md](REFERENCE-generalize-fix.md).
 
@@ -77,7 +74,7 @@ Sweep the **defect class** across the codebase after local hardening — see [RE
 
 ### 6. Update the bug file and registry.yaml
 
-Find the most recent `specs/bugs/BUG-*.md` file and append the resolution:
+Use the active bug file — the `specs/bugs/BUG-*.md` created by `investigate-bug` for this fix (the one named in the current fix branch / bug file being worked on), not simply the most recent file — and append the resolution:
 
 ```markdown
 ## Resolution
@@ -99,7 +96,7 @@ Also update the corresponding row in `specs/bugs/registry.yaml`: set `status` to
 
 Mechanical verification (tests passing) is only half the fix. You must prove **behavioral correctness**.
 
-- [ ] Manually demonstrate the fixed behavior (e.g., via `run_shell_command` or `web_fetch`)
+- [ ] Manually demonstrate the fixed behavior (e.g., via `bash` or `web_fetch_exa`)
 - [ ] Compare the output/state against the "Expected Behavior" in the bug file
 - [ ] Show the user evidence of the behavior, not just the test logs
 
@@ -110,7 +107,7 @@ Mechanical verification (tests passing) is only half the fix. You must prove **b
 - **Never mark the task done if any test is still failing**
 - **The verify command from specs/bugs/BUG-*.md or the active epic task `verify` field must pass**
 
-Suggest next skill: `audit-code` → `commit-message`.
+Suggest next skill: `audit-code` → `release-branch`.
 
 ## Verify
 

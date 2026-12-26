@@ -5,15 +5,13 @@ description: "Dispatch a fresh reviewer agent with a clean context to critique t
 disable-model-invocation: true
 ---
 
-<!-- story: e45s28 -->
-
 # Request Review
 
 Dispatch fresh reviewer agents with clean contexts. Reviewers have no shared state — they find what the coding agent missed.
 
 ## Target (argument)
 
-If an argument was passed after `/request-review` (e.g. `/request-review abc1234` or `/request-review HEAD~3..HEAD`), use it as the diff target when building the reviewer brief:
+If an argument was passed after `/skill:request-review` (e.g. `/skill:request-review abc1234` or `/skill:request-review HEAD~3..HEAD`), use it as the diff target when building the reviewer brief:
 
 ```bash
 git diff <arg>        # range: abc..def, HEAD~3..HEAD
@@ -28,14 +26,14 @@ If no argument was given, review uncommitted working-tree changes.
 
 **Run `audit-code` first.** Don't waste reviewer attention on hygiene issues you could have caught yourself.
 
-## Santa Method — Dual-Blind AND Gate (e45s07)
+## Santa Method — Dual-Blind AND Gate
 
 Use **two independent reviewers** (Reviewer A and Reviewer B) with **no shared context** between them or the coding agent.
 
 | Parameter | Value |
 |-----------|-------|
 | Reviewers | 2 (mandatory) |
-| `MAX_REVIEW_ITERATIONS` | **5** (hard cap — e45s28; iteration 6 forbidden) |
+| `MAX_REVIEW_ITERATIONS` | **5** (hard cap; iteration 6 forbidden) |
 | Pass rule | **AND-gate** — both reviewers must pass independently |
 | Blindness | Neither reviewer sees the other's report until both complete |
 
@@ -57,15 +55,15 @@ Write a self-contained brief for each reviewer. Include:
 
 - What was built (feature description, not implementation)
 - Which files changed (the diff context)
-- What `specs/` artifacts are relevant (active `epics/eNN-*.yaml`, `requirements/SCOPE_LATEST.yaml`, `bugs/BUG-*.md`)
+- What `specs/` artifacts are relevant (active `epics/eNN-*.yaml`, `specs/product/SCOPE_LATEST.yaml`, `bugs/BUG-*.md`)
 - What CONVENTIONS.md requires
 - What the verify command is
 - What you're most uncertain about (where you want fresh eyes)
 - **Security focus** — If the epic has a `specs/security/epics/<id>/THREAT_MODEL.md`, include the relevant vulnerability categories as reviewer focal points. Also include the false-positive exclusion rules so the reviewer avoids known-safe patterns. Tag the review as `security-sensitive: true` if THREAT_MODEL risk is HIGH+.
 
-### 2. Fan-out parallel reviewers (e45s17)
+### 2. Fan-out parallel reviewers
 
-Beyond the mandatory dual-blind pair (e45s07), optionally dispatch **N dimension-specific subagents in one message** — one check per agent for broader coverage (OpenAI Codex `code-review-*` pattern):
+Beyond the mandatory dual-blind pair, optionally dispatch **N dimension-specific subagents in one message** — one check per agent for broader coverage (OpenAI Codex `code-review-*` pattern):
 
 | Agent | Focus |
 |-------|-------|
@@ -78,7 +76,7 @@ Santa Method still applies: each agent is blind; AND-gate uses Reviewer A + B sc
 
 ### 2b. Dispatch both reviewer agents (parallel)
 
-Use the Agent tool twice with completely fresh contexts. Each prompt must be self-contained — no references to "our conversation" or "what we discussed."
+Use the `subagent` tool (pi-subagents extension) twice with completely fresh contexts. Each prompt must be self-contained — no references to "our conversation" or "what we discussed."
 
 ```
 You are code reviewer [A|B]. Review the following code changes independently.
@@ -116,9 +114,11 @@ When reviewers return:
 
 ### 4. Hand off to respond-review
 
-Pass combined findings to `respond-review` to categorize and apply fixes. Increment iteration counter. Re-dispatch both reviewers until AND-gate passes or iteration 3 exhausted.
+Pass combined findings to `respond-review` to categorize and apply fixes. Increment iteration counter. Re-dispatch both reviewers until AND-gate passes or iteration 5 exhausted.
 
-Report to user: "Review round [N/3]. Reviewer A: [score], Reviewer B: [score]. AND-gate: [PASS|FAIL]."
+Report to user: "Review round [N/5]. Reviewer A: [score], Reviewer B: [score]. AND-gate: [PASS|FAIL]."
+
+**Next skill:** when the AND-gate passes, the next step is `release-branch` (via `respond-review` to apply any should-fix findings first).
 
 ## Verify
 

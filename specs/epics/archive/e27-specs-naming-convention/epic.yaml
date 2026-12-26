@@ -14,5 +14,5 @@ stories:
   - id: e27s01
     title: "Rename generated specs-root files to _LATEST.md in all source skills"
     bcps: 7
-    status: not-started
+    status: done
     spec: e27s01-tasks.yaml

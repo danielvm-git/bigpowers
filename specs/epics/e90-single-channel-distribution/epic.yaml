@@ -1,8 +1,8 @@
 id: e90
 title: "Single-channel distribution driven by one target manifest"
-status: active
-wsjf: 7.5
-bcps: 10
+status: done
+wsjf: 8.0
+bcps: 12
 mode: capsule
 wsjf_rationale: >
   BV 6 + TC 5 + RR 5 / Job 2 ≈ 8. Five channels shipped the same catalog to four
@@ -45,7 +45,7 @@ stories:
     tags: ["story: e90s02"]
   - id: e90s03
     title: distribution-targets.yaml schema + validation
-    status: todo
+    status: done
     bcps: 2
     description: >
       Add the manifest schema (hosts: pi/claude/cursor/gemini/antigravity/…, each
@@ -57,7 +57,7 @@ stories:
     tags: ["story: e90s03"]
   - id: e90s04
     title: route sync-skills / install.sh / bin/setup.js through the manifest
-    status: todo
+    status: done
     bcps: 3
     description: >
       All three code paths derive their targets from distribution-targets.yaml and
@@ -66,11 +66,11 @@ stories:
       - scripts/sync-skills.sh
       - scripts/install.sh
       - bin/setup.js
-    verify: bash scripts/run-verification-gates.sh
+    verify: bash tests/test-install-from-manifest.sh && bash scripts/test-install-hub.sh
     tags: ["story: e90s04"]
   - id: e90s05
     title: exclusive-per-host setup with conflict refusal
-    status: todo
+    status: done
     bcps: 3
     description: >
       bigpowers setup is exclusive per host: installing for pi removes/refuses the
@@ -78,5 +78,5 @@ stories:
     files:
       - bin/setup.js
       - scripts/install.sh
-    verify: bash tests/test-install-helpers.sh
+    verify: bash tests/test-install-from-manifest.sh
     tags: ["story: e90s05"]

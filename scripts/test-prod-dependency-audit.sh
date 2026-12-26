@@ -15,8 +15,8 @@
 #   GOLDEN_SKIP_GATES=prod-dependency-audit bash scripts/run-verification-gates.sh
 # ...which records the gate as SKIPPED in the report rather than green.
 #
-# Dev-tree advisories are out of scope: they are concentrated in the npm bundle
-# inside @semantic-release/npm and need major release-tool upgrades
+# Dev-tree advisories are out of scope: the ones left sit in the dependencies bundled
+# inside the npm package that @semantic-release/npm uses, and need a fixed npm release
 # (BUG-2026-11-03-dev-dependency-advisories).
 #
 # Usage: bash scripts/test-prod-dependency-audit.sh

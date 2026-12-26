@@ -1,0 +1,9 @@
+story_id: e52s01
+epic_id: e52
+verified_at: '2026-12-22T10:50:17Z'
+mode: capsule
+note: 'Backfill: the verify command was re-run after the story was done. stdout holds the last lines.'
+terminal_verdict:
+  command: grep -q 'mcp-adapter.json' docs/references/bigpowers-mcp.md
+  exit_code: 0
+  stdout: ''

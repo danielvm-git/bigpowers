@@ -1,0 +1,26 @@
+story_id: e90s04
+epic_id: e90
+verified_at: '2026-12-21T20:51:23Z'
+risk: P2
+mode: capsule
+terminal_verdict:
+  command: bash tests/test-install-from-manifest.sh
+  exit_code: 0
+  stdout: >
+    ok  : every install-owned host resolves to its manifest path (17 hosts,
+    aliases agy/kilo)
+
+    ok  : install.sh --dry-run walks the manifest hosts: claude gemini
+    antigravity pi hermes zcode mimo qwen codebuddy cline kilocode trae windsurf
+    opencode copilot cursor codex 
+
+    ok  : install.sh refuses a manifest host it has no installer for
+
+    ok  : sync-skills.sh refuses a manifest that drifts from the installer
+
+    OK: install-from-manifest (tests/test-install-from-manifest.sh)
+commands:
+  - cmd: bash scripts/validate-distribution-targets.sh
+    result: PASS
+    stdout: |
+      validate-distribution-targets: OK (17 hosts, one owner and one path each)

@@ -1,7 +1,7 @@
 ---
 name: seed-conventions
 model: sonnet
-description: "Generate CLAUDE.md and CONVENTIONS.md for a brand-new project through a brief interview, and create the specs/ directory with evolved bigpowers structure (product/, tech-architecture/, verifications/, epics/archive/). Entry point for greenfield projects. Use when starting a new project from scratch, when user asks to set up AI agent conventions, or when there is no CLAUDE.md yet."
+description: "Generate AGENTS.md (with CLAUDE.md and GEMINI.md symlinks) and CONVENTIONS.md for a brand-new project through a brief interview, and create the specs/ directory with evolved bigpowers structure (product/, tech-architecture/, verifications/, epics/archive/). Entry point for greenfield projects. Use when starting a new project from scratch, when user asks to set up AI agent conventions, or when there is no AGENTS.md or CLAUDE.md yet."
 disable-model-invocation: true
 ---
 
@@ -11,6 +11,7 @@ disable-model-invocation: true
 <!-- story: e51s02 -->
 <!-- story: e45s21 -->
 <!-- story: e79s03 -->
+<!-- story: e84s02 -->
 
 
 # Seed Conventions
@@ -20,11 +21,19 @@ Bootstrap a new project with the AI agent conventions it needs. Run this once at
 
 ## What this creates
 
-- `CLAUDE.md` — Claude Code session config (project-specific)
+Seed writes the AGENTS.md spine by default. One instruction file serves every harness.
+
+- `AGENTS.md` — canonical project instructions for every agent (default)
+- `CLAUDE.md` — symlink to `AGENTS.md` (default). Claude Code 2.1.277+ reads `AGENTS.md` directly; the symlink covers older versions and Bedrock sessions before 2.1.281
+- `GEMINI.md` — symlink to `AGENTS.md` (default)
 - `CONVENTIONS.md` — shared rules for all AI agents
 - `specs/` — the specs directory where all planning output will live
-- `AGENTS.md` — for OpenCode and other agents (optional)
-- `GEMINI.md` — for Gemini CLI (optional)
+
+**Opt-out:** `--claude-only` writes a standalone `CLAUDE.md` from the legacy agent config template and no `AGENTS.md` spine. Use it only when the user asks for it.
+
+**Existing project:** when a `CLAUDE.md` already exists, follow [REFERENCE.md](REFERENCE.md) § Migrate an existing CLAUDE.md. DO NOT touch prose outside the bigpowers fences.
+
+**Warn on `CLAUDE.local.md`:** a `CLAUDE.local.md` without a `CLAUDE.md` makes Claude Code skip `AGENTS.md`. See [REFERENCE.md](REFERENCE.md) § CLAUDE.local.md warning.
 
 ## Interview
 
@@ -39,7 +48,7 @@ Ask the user these questions (one at a time, wait for each answer):
 5. **Conventions** — "Any naming, file organization, or patterns all agents must follow?"
 6. **Never-do list** — "What are the hard stops? Things an agent must never touch?"
 7. **Defensive code categories** — "Which apply? (Rate limit / Retry / Circuit breaker / Timeout / Graceful degradation)"
-8. **Local tool wiring (optional)** — "Wire bigpowers for project-local tools? (Cursor, OpenCode, Cline, Aider, Codex CLI)" If yes, generate AGENTS.md spine artifacts per [REFERENCE.md](REFERENCE.md) §Local tool wiring and §AGENTS.md spine. If no, skip — standard seed output unchanged (no AGENTS.md spine unless opted in).
+8. **Local tool wiring (optional)** — "Wire bigpowers for project-local tools? (Cursor, OpenCode, Cline, Aider, Codex CLI)" If yes, add the per-tool companions in [REFERENCE.md](REFERENCE.md) §Local tool wiring. If no, skip them. The AGENTS.md spine is written either way.
 
 ## Agentic STE for generated prose (e79s03)
 
@@ -56,9 +65,9 @@ After generation, run `bash scripts/validate-agentic-ste.sh --strict CLAUDE.md C
 ## Generate files
 
 After the interview, generate each file using the templates in [REFERENCE.md](REFERENCE.md):
-- `AGENTS.md` — from `docs/templates/AGENTS.md` Reach Template (canonical spine source)
-- `CLAUDE.md` — symlink to `AGENTS.md` (copy fallback on Windows when symlink fails)
-- `GEMINI.md` — symlink to `AGENTS.md` when Gemini wiring opted in
+- `AGENTS.md` — from `docs/templates/AGENTS.md` Reach Template (canonical spine source), by default
+- `CLAUDE.md` — symlink to `AGENTS.md` (copy fallback on Windows when symlink fails); a standalone file only with `--claude-only`
+- `GEMINI.md` — symlink to `AGENTS.md`
 - `opencode.json` — with `"instructions": ["AGENTS.md"]` when OpenCode opted in
 - `.aider.conf.yml` — with `read: AGENTS.md` when Aider opted in
 - `CONVENTIONS.md` — bigpowers standard template + project defensive code categories
@@ -110,19 +119,21 @@ Never rewrite the whole file.
 
 Emit these fences in `AGENTS.md` (and therefore `CLAUDE.md` symlink) from `docs/templates/AGENTS.md`. User prose outside fences is sacred.
 
-- [ ] CLAUDE.md exists and is populated
+- [ ] AGENTS.md exists and is populated; CLAUDE.md and GEMINI.md link to it (or CLAUDE.md alone with `--claude-only`)
+- [ ] No lone CLAUDE.local.md hides AGENTS.md (warned if found)
 - [ ] CONVENTIONS.md exists and includes specs/ output convention
 - [ ] specs/product/ exists with SCOPE_LATEST.yaml, VISION_LATEST.yaml, GLOSSARY_LATEST.yaml
 - [ ] specs/tech-architecture/ exists with tech-stack.md, security.md, test.md, design.md
 - [ ] specs/verifications/ exists
 - [ ] specs/epics/archive/ exists
 - [ ] specs/bugs/registry.yaml exists
-- [ ] Confirm with user: "Does CLAUDE.md accurately describe your project?"
+- [ ] Confirm with user: "Does AGENTS.md accurately describe your project?"
 
 ---
 
 # story: e51s02 e37s01 e37s03 e37s14
 # story: e45s21
+# story: e84s02
 # Seed Conventions — Reference Templates
 
 ## Navigation
@@ -130,25 +141,27 @@ Emit these fences in `AGENTS.md` (and therefore `CLAUDE.md` symlink) from `docs/
 | Lines | Section |
 |-------|---------|
 | 1 | Title |
-| 5–29 | Navigation |
-| 30–53 | Fenced markers (e45s21) |
-| 54–65 | AGENTS.md spine (Reach Template — e37s01) |
-| 66–77 | Agent config template (legacy — prefer AGENTS.md spine) |
-| 78–81 | Project |
-| 82–91 | Commands |
-| 92–94 | Architecture |
-| 95–98 | Conventions |
-| 99–104 | Never |
-| 105–114 | Agent Rules |
-| 115–123 | opencode.json template |
-| 124–133 | Aider — `.aider.conf.yml` bridge (e37s03) |
-| 134–146 | Codex CLI — project-local `.codex/config.toml` + AGENTS.md (e37s14) |
-| 147–156 | CONVENTIONS.md |
-| 157–160 | Stack profile fragments |
-| 161–164 | Local tool wiring (optional interview step 8) |
-| 165–173 | Cursor — project-local `.cursor/rules` symlink |
-| 174–187 | OpenCode — project-local `opencode.json` + `AGENTS.md` |
-| 188–190 | When to offer |
+| 6–32 | Navigation |
+| 33–56 | Fenced markers (e45s21) |
+| 57–68 | AGENTS.md spine (Reach Template — e37s01) |
+| 69–76 | Migrate an existing CLAUDE.md |
+| 77–87 | CLAUDE.local.md warning |
+| 88–99 | Agent config template (legacy — prefer AGENTS.md spine) |
+| 100–103 | Project |
+| 104–113 | Commands |
+| 114–116 | Architecture |
+| 117–120 | Conventions |
+| 121–126 | Never |
+| 127–136 | Agent Rules |
+| 137–145 | opencode.json template |
+| 146–155 | Aider — `.aider.conf.yml` bridge (e37s03) |
+| 156–168 | Codex CLI — project-local `.codex/config.toml` + AGENTS.md (e37s14) |
+| 169–178 | CONVENTIONS.md |
+| 179–182 | Stack profile fragments |
+| 183–186 | Local tool wiring (optional interview step 8) |
+| 187–195 | Cursor — project-local `.cursor/rules` symlink |
+| 196–209 | OpenCode — project-local `opencode.json` + `AGENTS.md` |
+| 210–212 | When to offer |
 
 ## Fenced markers (e45s21)
 
@@ -179,12 +192,31 @@ Seed these marker IDs in generated `AGENTS.md`:
 Canonical source: copy from `docs/templates/AGENTS.md` in the bigpowers repo (Reach Template).
 Do not invent structure ad hoc — the template includes multi-agent preamble, Preflight, Test/Lint/Build sections.
 
-When local tool wiring is opted in:
+Seed writes the spine by default (e84s02):
 1. Copy Reach Template → project root `AGENTS.md`, fill interview placeholders
-2. `ln -sf AGENTS.md CLAUDE.md` (or content copy on Windows when symlink fails)
-3. Write `opencode.json` with `"instructions": ["AGENTS.md"]`
+2. `ln -sf AGENTS.md CLAUDE.md` and `ln -sf AGENTS.md GEMINI.md` (content copy on Windows when symlink fails)
+3. When OpenCode wiring is opted in, write `opencode.json` with `"instructions": ["AGENTS.md"]`
 
-When user **opts out** of local tool wiring, do not emit AGENTS.md spine artifacts.
+With `--claude-only`, skip the spine: write a standalone `CLAUDE.md` from the legacy template below.
+
+### Migrate an existing CLAUDE.md
+
+When the project already has a regular-file `CLAUDE.md` and no `AGENTS.md`:
+1. `git mv CLAUDE.md AGENTS.md` — the user's prose moves unchanged.
+2. Replace only the content between `<!-- BEGIN bigpowers:… -->` / `<!-- END bigpowers:… -->` pairs; append missing fences at file end.
+3. `ln -s AGENTS.md CLAUDE.md`; add the `GEMINI.md` link the same way.
+4. When both files exist as regular files, do not merge them. Report both paths and ask the user which one is canonical.
+
+### CLAUDE.local.md warning
+
+Claude Code's default Project instructions mode, `claude-md-or-agents-md`, reads `AGENTS.md` only when no
+`CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` exists in the working directory or above it.
+A lone `CLAUDE.local.md` therefore hides `AGENTS.md`. When seed finds one without a `CLAUDE.md` link, warn:
+
+> `CLAUDE.local.md` stops Claude Code from reading `AGENTS.md`. Keep the `CLAUDE.md` symlink, or set
+> Project instructions to `claude-md-and-agents-md` in `/config`.
+
+The `CLAUDE.md` symlink that seed writes avoids the problem: Claude Code then reads `CLAUDE.md` (the spine) plus `CLAUDE.local.md`.
 
 ## Agent config template (legacy — prefer AGENTS.md spine)
 

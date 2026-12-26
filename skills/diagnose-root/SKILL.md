@@ -2,14 +2,14 @@
 name: diagnose-root
 description: Run 4-phase root cause analysis — reproduce, isolate, hypothesize, verify. Use when a bug is confirmed but root cause is unclear, after investigate-bug, or when user mentions root cause analysis.
 model: sonnet
-effort: standard
+metadata: {bigpowers-effort: standard}
 ---
 
 # Diagnose Root
 
-**Boundary**: Canonical, reusable 4-phase RCA engine. Invoked by `investigate-bug` (as step 2 of the end-to-end flow) and by `fix-bug` (when no bug file exists). Does not write the bug file — that is `investigate-bug`'s responsibility.
+**Boundary**: Canonical, reusable 4-phase RCA engine. Invoked by `investigate-bug` (as step 2 of the end-to-end flow). Does not write the bug file — that is `investigate-bug`'s responsibility.
 
-Four phases — do not skip. Update the active `specs/bugs/BUG-*.md` file at each phase.
+Four phases — do not skip. If an active `specs/bugs/BUG-*.md` file exists, update it at each phase; otherwise report findings for `investigate-bug` to write into the bug file.
 
 ## Phases
 

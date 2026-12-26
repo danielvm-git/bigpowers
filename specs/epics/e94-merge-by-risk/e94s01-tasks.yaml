@@ -1,0 +1,76 @@
+story_id: e94s01
+title: Every PR gets a merge tier from the files it changes
+status: passing
+bcps: 8
+depends_on: []
+spec: e94s01-risk-classifier.md
+tasks:
+- id: 1
+  description: 'RED: write test-classify-pr-risk.sh with file-list fixtures: hooks/ is high, an unknown
+    path is high, a rename out of a high path is high, a generated-only change is low, docs-only is low,
+    skills plus tests is medium, 100 or more files (truncated list) is high, a read error is high'
+  verify: bash scripts/test-classify-pr-risk.sh 2>&1 | grep -q FAIL
+  risk: P1
+  status: passing
+  allure:
+    severity: high
+    categories:
+    - classifier
+    - merge-by-risk
+- id: 2
+  description: 'Write specs/risk-paths.yaml: ordered rules (first match wins), default high, and an ignore
+    list of generated paths'
+  verify: node -e "const y=require('js-yaml').load(require('fs').readFileSync('specs/risk-paths.yaml','utf8'));if(y.default!=='high'||!y.rules.length||!y.ignore.length)process.exit(1)"
+  risk: P1
+  status: passing
+  allure:
+    severity: high
+    categories:
+    - classifier
+    - merge-by-risk
+- id: 3
+  description: 'GREEN: scripts/classify-pr-risk.sh with --files-from -, --range and --pr N; prints JSON
+    with tier, reasons per file and ignored files; any error prints tier high with reason classify_error'
+  verify: bash scripts/test-classify-pr-risk.sh && printf 'docs/a.md\n' | bash scripts/classify-pr-risk.sh
+    --files-from - | jq -e '.tier=="low"'
+  risk: P1
+  status: passing
+  allure:
+    severity: high
+    categories:
+    - classifier
+    - merge-by-risk
+- id: 4
+  description: The ignore list covers every path in the CI generated-artifacts drift diff, so the two
+    cannot drift apart
+  verify: bash scripts/test-classify-pr-risk.sh --drift-list
+  risk: P1
+  status: passing
+  allure:
+    severity: high
+    categories:
+    - classifier
+    - merge-by-risk
+- id: 5
+  description: Replay the last 40 merged PRs and record the tier distribution; every PR that touched hooks/
+    or .github/workflows/ must be high
+  verify: bash scripts/classify-pr-risk.sh --replay 40 --out specs/verifications/risk-replay-2026-12-20.json
+    && jq -e '[.prs[]|select(.touches_guard)|.tier]|length>0 and all(.=="high")' specs/verifications/risk-replay-2026-12-20.json
+  risk: P1
+  status: passing
+  allure:
+    severity: high
+    categories:
+    - classifier
+    - merge-by-risk
+- id: 6
+  description: 'ADR-0008: merge authority is a second axis beside P0-P3, decided from paths, fail closed,
+    with the replay numbers as evidence'
+  verify: grep -q 'fail closed' specs/adr/0008-merge-authority-follows-path-risk.md && grep -q 'P0' specs/adr/0008-merge-authority-follows-path-risk.md
+  risk: P2
+  status: passing
+  allure:
+    severity: normal
+    categories:
+    - classifier
+    - merge-by-risk

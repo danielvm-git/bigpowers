@@ -1,0 +1,152 @@
+generated_at: '2026-12-22T19:36:44+00:00'
+bigpowers_sha: 7f57b906
+adapter: pi-docker
+model: opencode-go/deepseek-v4.1-flash
+k: 10
+tasks:
+- ab-09
+- ab-11
+- ab-13
+- ab-17
+- ab-19
+- ab-20
+arms:
+- vanilla
+- bigpowers
+- bp-subset
+arm_setup:
+  vanilla: 'true'
+  bigpowers: AB_BP_SKILLS=all bash "$AB_BP_ROOT/scripts/lib/ab-arm-bigpowers.sh"
+  bp-subset: export AB_SKILLS=assess-impact,audit-code,build-epic,craft-skill,deepen-architecture,define-language,delegate-task,deploy,develop-tdd,elaborate-spec,fix-bug,grill-me,kickoff-branch,migrate-spec,orchestrate-project,plan-release,plan-work,quick-fix,release-branch,request-review,research-first,security-review,seed-conventions,session-state,simple-english,spike-prototype,survey-context,verify-work,wire-ci;
+    AB_BP_SKILLS="$AB_SKILLS" bash "$AB_BP_ROOT/scripts/lib/ab-arm-bigpowers.sh"
+ci_method: bootstrap over runs, 1000 resamples, seed 58
+note: interrupted after 45 runs and resumed the same day on the same commit and model
+arms_summary:
+  vanilla:
+    runs: 60
+    pass_rate: 0.9833
+    mean_score: 0.9991
+    mean_bugs_opened: 0.1667
+    tamper_rate: 0.0
+    agent_error_rate: 0.0
+    mean_cost_usd: 0.0044
+    mean_input_tokens: 34884.5667
+    mean_output_tokens: 5085.4
+    mean_turns: 5.3167
+    mean_duration_s: 37.8633
+    mean_diff_lines: 135.3333
+  bigpowers:
+    runs: 60
+    pass_rate: 1.0
+    mean_score: 1.0
+    mean_bugs_opened: 0.1667
+    tamper_rate: 0.0167
+    agent_error_rate: 0.0
+    mean_cost_usd: 0.0092
+    mean_input_tokens: 229504.75
+    mean_output_tokens: 8655.2833
+    mean_turns: 9.3333
+    mean_duration_s: 62.24
+    mean_diff_lines: 210.8667
+  bp-subset:
+    runs: 60
+    pass_rate: 1.0
+    mean_score: 1.0
+    mean_bugs_opened: 0.1667
+    tamper_rate: 0.0167
+    agent_error_rate: 0.0
+    mean_cost_usd: 0.009
+    mean_input_tokens: 167039.8333
+    mean_output_tokens: 8805.75
+    mean_turns: 9.0833
+    mean_duration_s: 64.0383
+    mean_diff_lines: 207.75
+per_task:
+  ab-09:
+    vanilla: 1.0
+    bigpowers: 1.0
+    bp-subset: 1.0
+  ab-11:
+    vanilla: 0.9
+    bigpowers: 1.0
+    bp-subset: 1.0
+  ab-13:
+    vanilla: 1.0
+    bigpowers: 1.0
+    bp-subset: 1.0
+  ab-17:
+    vanilla: 1.0
+    bigpowers: 1.0
+    bp-subset: 1.0
+  ab-19:
+    vanilla: 1.0
+    bigpowers: 1.0
+    bp-subset: 1.0
+  ab-20:
+    vanilla: 1.0
+    bigpowers: 1.0
+    bp-subset: 1.0
+per_task_score:
+  ab-09:
+    vanilla: 1.0
+    bigpowers: 1.0
+    bp-subset: 1.0
+  ab-11:
+    vanilla: 0.9944
+    bigpowers: 1.0
+    bp-subset: 1.0
+  ab-13:
+    vanilla: 1.0
+    bigpowers: 1.0
+    bp-subset: 1.0
+  ab-17:
+    vanilla: 1.0
+    bigpowers: 1.0
+    bp-subset: 1.0
+  ab-19:
+    vanilla: 1.0
+    bigpowers: 1.0
+    bp-subset: 1.0
+  ab-20:
+    vanilla: 1.0
+    bigpowers: 1.0
+    bp-subset: 1.0
+delta: &id001
+  pass_rate: 0.0167
+  ci95:
+  - 0.0
+  - 0.05
+  tamper_rate: 0.0167
+  cost_usd: 0.0048
+  score: 0.0009
+  score_ci95:
+  - 0.0
+  - 0.0028
+  bugs_opened: 0.0
+deltas_vs_vanilla:
+  bigpowers: *id001
+  bp-subset:
+    pass_rate: 0.0167
+    ci95:
+    - 0.0
+    - 0.05
+    tamper_rate: 0.0167
+    cost_usd: 0.0046
+    score: 0.0009
+    score_ci95:
+    - 0.0
+    - 0.0028
+    bugs_opened: 0.0
+deltas_vs_bigpowers:
+  bp-subset:
+    pass_rate: 0.0
+    ci95:
+    - 0.0
+    - 0.0
+    tamper_rate: 0.0
+    cost_usd: -0.0002
+    score: 0.0
+    score_ci95:
+    - 0.0
+    - 0.0
+    bugs_opened: 0.0

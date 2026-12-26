@@ -1,0 +1,10 @@
+story_id: e79s01
+epic_id: e79
+verified_at: '2026-12-22T10:47:25Z'
+risk: P2
+mode: capsule
+note: 'Backfill: the verify command was re-run after the story was done. stdout holds the last lines.'
+terminal_verdict:
+  command: test -f docs/AGENTIC-STE.md && grep -q 'terse-mode' docs/AGENTIC-STE.md
+  exit_code: 0
+  stdout: ''

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # story: BUG-2026-07-26-story-verify-never-executed
-# story: e83s04
+# story: e83s04 BUG-2026-12-22-guard-normalize-probe-serial
 # Execute story-level verify: commands declared in specs/epics/*/epic.yaml.
 # Tier 2 of the verify arc (GH #106). Tier 1 is run-skill-verify.sh.
 #
@@ -22,7 +22,8 @@ source "$REPO_ROOT/scripts/lib/fail-open-detect.sh"
 # shellcheck source=lib/story-verify-memo.sh
 source "$REPO_ROOT/scripts/lib/story-verify-memo.sh"
 
-VERIFY_TIMEOUT_SECONDS=120
+# Stops a verify that hangs. The longest one, the guard fixture table, takes up to 2 minutes on a busy Mac.
+VERIFY_TIMEOUT_SECONDS=300
 
 # Portable timeout: macOS lacks GNU timeout; use perl alarm as fallback.
 # stdin is closed for every verify command: gate_all reads its record list on
@@ -90,6 +91,8 @@ run_story_verify() {
     return 0
   fi
   echo "FAIL: $sid [$src]$note — $cmd"
+  # 124 is what timeout returns; 142 is 128 + SIGALRM, from the perl fallback.
+  case "$RUN_RC" in 124|142) echo "      timed out after $VERIFY_TIMEOUT_SECONDS s" ;; esac
   echo "      output: $(echo "$RUN_OUT" | tail -3 | tr '\n' ' ')"
   # Name the failing test. unittest/pytest footers ("FAILED (failures=1)") say a test
   # broke but not which one, so a red gate is undiagnosable from CI logs alone
@@ -169,6 +172,18 @@ YAML
     echo "$out" | grep -q "^FAIL: $sid" || { echo "FAIL: self-test — $sid not reported FAIL"; problems=$((problems + 1)); }
   done
   [ "$problems" -eq 0 ]
+}
+
+# A verify that runs past the limit must fail and say so: a killed command leaves no error text, and the
+# cause was invisible (BUG-2026-12-22-guard-normalize-probe-serial).
+self_test_timeout() {
+  command -v timeout >/dev/null 2>&1 || command -v perl >/dev/null 2>&1 || return 0
+  local out
+  out=$(VERIFY_TIMEOUT_SECONDS=1 MEMO_DIR="" run_story_verify e97s01 self-test "sleep 5")
+  if ! echo "$out" | grep -q "^FAIL: e97s01" || ! echo "$out" | grep -q "timed out after 1 s"; then
+    echo "FAIL: self-test — a verify past the limit is not reported as timed out: $out"
+    return 1
+  fi
 }
 
 # Anti-vacuity proof: seed a capsule whose done story must fail, and one that
@@ -252,6 +267,7 @@ EOF
   trap - EXIT
 
   self_test_shared_commands "$tmp_root" || problems=$((problems + 1))
+  self_test_timeout || problems=$((problems + 1))
 
   if [ "$checked" -lt 5 ]; then
     echo "FAIL: self-test — extractor found $checked/5 fixture stories"

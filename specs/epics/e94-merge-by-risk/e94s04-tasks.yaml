@@ -1,0 +1,74 @@
+story_id: e94s04
+title: An agent cannot reach a merge except through merge-pr.sh
+status: passing
+bcps: 8
+depends_on:
+- e94s02
+spec: e94s04-merge-guard.md
+tasks:
+- id: 1
+  description: 'RED: fixture rows for the separator bypass (git) and for every gh merge spelling, plus
+    allowed look-alikes; test-merge-guard-hook.sh for the hook envelopes and the node-missing fallback'
+  verify: node scripts/test-guard-git-normalize.js 2>&1 | grep -q FAIL
+  risk: P0
+  status: passing
+  allure:
+    severity: critical
+    categories:
+    - hook
+    - merge-by-risk
+- id: 2
+  description: 'GREEN in scripts/lib/git-argv.js: operators become separate tokens, shell -c and eval
+    payloads are expanded, gh merge rules deny with a message that names scripts/merge-pr.sh'
+  verify: node scripts/lib/git-argv.js --command 'git status;git push --force' | grep -q block && node
+    scripts/lib/git-argv.js --command 'gh pr merge 1' | grep -q merge-pr.sh
+  risk: P0
+  status: passing
+  allure:
+    severity: critical
+    categories:
+    - hook
+    - merge-by-risk
+- id: 3
+  description: The same rules in extensions/omp-hooks.ts, so the shell and TS verdicts agree on every
+    fixture row
+  verify: node scripts/test-guard-git-normalize.js
+  risk: P0
+  status: passing
+  allure:
+    severity: critical
+    categories:
+    - hook
+    - merge-by-risk
+- id: 4
+  description: hooks/pre-tool-use.sh and hooks/pre/bash.sh run the classifier for any command with gh,
+    and the no-node fallback blocks the literal gh pr merge
+  verify: bash scripts/test-merge-guard-hook.sh
+  risk: P0
+  status: passing
+  allure:
+    severity: critical
+    categories:
+    - hook
+    - merge-by-risk
+- id: 5
+  description: land-branch.sh classifies the branch from the policy on origin/main; a high one needs a
+    TTY and a typed confirmation, so an agent without a TTY stops
+  verify: bash scripts/test-land-branch-risk.sh
+  risk: P0
+  status: passing
+  allure:
+    severity: critical
+    categories:
+    - hook
+    - merge-by-risk
+- id: 6
+  description: Resolve BUG-2026-12-20-guard-argv-bypass-separators with a generalize sweep of other tokenizers
+  verify: bash scripts/verify-generalize-sweep.sh specs/verifications/generalize-sweep-BUG-2026-12-20-guard-argv-bypass-separators.json
+  risk: P1
+  status: passing
+  allure:
+    severity: high
+    categories:
+    - hook
+    - merge-by-risk

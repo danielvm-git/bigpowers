@@ -77,7 +77,7 @@ function parseSkill(skillMdPath) {
   return {
     name: get('name', ''),
     description: get('description', ''),
-    effort: get('effort', 'standard'),
+    effort: get('metadata', null)?.['bigpowers-effort'] ?? get('effort', 'standard'),
     model: get('model', ''),
     // Pi-native flag (FORK-003): kept out of the system prompt when true;
     // only the pi adapter renders it back into frontmatter.

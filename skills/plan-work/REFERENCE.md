@@ -18,7 +18,7 @@
 | 95–114 | Verify step format rules |
 | 115–116 | Sub-operations |
 | 117–127 | Risk Assignment Heuristics |
-| 128–143 | Requirement delta tags (e45s29) |
+| 128–143 | Requirement delta tags |
 | 144–152 | Define Success |
 | 153–161 | Zoom-Out Check |
 | 162–169 | Slopcheck |
@@ -41,7 +41,7 @@ tasks:
     description: "Add login form component tests"
     verify: "npm test -- login-form.test.tsx"
     risk: P1
-    status: failing   # flip to passing only after verify exits 0 (e45s06)
+    status: failing   # flip to passing only after verify exits 0
     allure:
       severity: high              # P0→critical, P1→high, P2→normal, P3→minor
       categories:
@@ -125,7 +125,7 @@ Every task and story MUST be assigned a `risk:` level (P0, P1, P2, P3). When `sp
 
 `verify-work` scales its UAT depth based on this field.
 
-### Requirement delta tags (e45s29)
+### Requirement delta tags
 
 When modifying existing behavior in story spec § Requirements:
 

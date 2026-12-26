@@ -63,7 +63,11 @@ stories:
   - scripts/test-dashboard-cockpit-api.sh
   - tests/fixtures/cockpit-project/
   tasks: e49s01-tasks.yaml
-  verify: bash scripts/run-story-verify.sh e49s01
+  verify: >-
+    node skills/visual-dashboard/scripts/test-cockpit-model.cjs
+    && node skills/visual-dashboard/scripts/test-cockpit-model.cjs --determinism
+    && bash scripts/test-dashboard-cockpit-api.sh
+    && bash scripts/test-dashboard-cockpit-api.sh --rows 100
 - id: e49s02
   title: 'bigpowers cockpit: runs in any project and follows its changes live'
   status: todo
@@ -100,7 +104,10 @@ stories:
   - tests/fixtures/cockpit-minimal/
   - skills/visual-dashboard/SKILL.md
   tasks: e49s02-tasks.yaml
-  verify: bash scripts/run-story-verify.sh e49s02
+  verify: >-
+    node bin/bigpowers.js cockpit --print-url --project-dir tests/fixtures/cockpit-project | grep -q '^http'
+    && node skills/visual-dashboard/scripts/test-cockpit-model.cjs --minimal
+    && bash scripts/test-dashboard-cockpit-api.sh --live
 - id: e49s03
   title: Status-consistency rules and an opt-in --check for CI
   status: todo
@@ -136,7 +143,10 @@ stories:
   - bin/bigpowers.js
   - scripts/run-verification-gates.sh
   tasks: e49s03-tasks.yaml
-  verify: bash scripts/run-story-verify.sh e49s03
+  verify: >-
+    node skills/visual-dashboard/scripts/test-cockpit-model.cjs --rules status
+    && bash scripts/test-dashboard-cockpit-api.sh --check
+    && bash scripts/run-verification-gates.sh 2>&1 | grep -q 'cockpit-truth'
 - id: e49s04
   title: 'Evidence-freshness rules: tags, receipts, ledger, matrix'
   status: todo
@@ -165,7 +175,8 @@ stories:
   - skills/visual-dashboard/scripts/cockpit-model.cjs
   - skills/visual-dashboard/scripts/test-cockpit-model.cjs
   tasks: e49s04-tasks.yaml
-  verify: bash scripts/run-story-verify.sh e49s04
+  verify: >-
+    node skills/visual-dashboard/scripts/test-cockpit-model.cjs --rules freshness
 - id: e49s05
   title: Delivery charts by day, week, month and year
   status: todo
@@ -199,7 +210,10 @@ stories:
   - skills/visual-dashboard/scripts/cockpit-buckets.cjs
   - skills/visual-dashboard/scripts/test-cockpit-buckets.cjs
   tasks: e49s05-tasks.yaml
-  verify: bash scripts/run-story-verify.sh e49s05
+  verify: >-
+    node skills/visual-dashboard/scripts/test-cockpit-model.cjs --daily
+    && node skills/visual-dashboard/scripts/test-cockpit-buckets.cjs
+    && grep -q 'data-grain' skills/visual-dashboard/scripts/cockpit.html
 - id: e49s06
   title: 'Are we delivering: four goal-carrying tiles and goals.yaml'
   status: todo
@@ -233,7 +247,9 @@ stories:
   - skills/visual-dashboard/scripts/cockpit.html
   - skills/visual-dashboard/scripts/test-cockpit-tiles.cjs
   tasks: e49s06-tasks.yaml
-  verify: bash scripts/run-story-verify.sh e49s06
+  verify: >-
+    test -f skills/visual-dashboard/templates/goals.yaml && bash scripts/validate-specs-yaml.sh
+    && node skills/visual-dashboard/scripts/test-cockpit-tiles.cjs --delivering
 - id: e49s07
   title: 'What is it costing and next month: four more tiles'
   status: todo
@@ -262,7 +278,8 @@ stories:
   - skills/visual-dashboard/scripts/cockpit.html
   - skills/visual-dashboard/scripts/test-cockpit-tiles.cjs
   tasks: e49s07-tasks.yaml
-  verify: bash scripts/run-story-verify.sh e49s07
+  verify: >-
+    node skills/visual-dashboard/scripts/test-cockpit-tiles.cjs --cost
 - id: e49s08
   title: Quality view and a found_in stage on every BUG
   status: todo
@@ -296,7 +313,10 @@ stories:
   - skills/visual-dashboard/scripts/cockpit.html
   - skills/visual-dashboard/scripts/test-cockpit-tiles.cjs
   tasks: e49s08-tasks.yaml
-  verify: bash scripts/run-story-verify.sh e49s08
+  verify: >-
+    grep -q 'found_in' skills/investigate-bug/SKILL.md && grep -q 'found_in' scripts/sync-bugs-registry.sh
+    && node skills/visual-dashboard/scripts/test-cockpit-tiles.cjs --quality
+    && bash scripts/test-dashboard-cockpit-api.sh --quality
 - id: e49s09
   title: Roadmap view from value_rank and coverage points
   status: todo
@@ -326,7 +346,8 @@ stories:
   - skills/visual-dashboard/scripts/cockpit.html
   - skills/visual-dashboard/scripts/test-cockpit-tiles.cjs
   tasks: e49s09-tasks.yaml
-  verify: bash scripts/run-story-verify.sh e49s09
+  verify: >-
+    node skills/visual-dashboard/scripts/test-cockpit-tiles.cjs --roadmap
 - id: e49s10
   title: dashboard/ TUI and web reuse the same cockpit model
   status: todo
@@ -359,4 +380,6 @@ stories:
   - dashboard/src/web/server.js
   - dashboard/test/smoke.test.js
   tasks: e49s10-tasks.yaml
-  verify: bash scripts/run-story-verify.sh e49s10
+  verify: >-
+    grep -rq 'cockpit-model' dashboard/src && npm --prefix dashboard test
+    && ! grep -q 'cycle-times.yaml' dashboard/src/loaders/metrics.js dashboard/src/loaders/reader.js

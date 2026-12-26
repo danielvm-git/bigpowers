@@ -63,39 +63,39 @@ stories:
     title: "Define OKF schema for spec-migration and migration-registry; create initial registry with m1-m2"
     spec: e44s01-registry-and-schema.md
     tasks: e44s01-tasks.yaml
-    status: todo
+    status: done
 
   - id: e44s02
     bcp: 2
     title: "Create scripts/check-spec-version-gap.sh — fingerprint + stamp-based version detection"
     spec: e44s02-detection-engine.md
     tasks: e44s02-tasks.yaml
-    status: todo
+    status: done
 
   - id: e44s03
     bcp: 4
     title: "Create scripts/migrate-version.sh — one-shot ordered migration engine with triple safety net"
     spec: e44s03-migration-engine.md
     tasks: e44s03-tasks.yaml
-    status: todo
+    status: done
 
   - id: e44s04
     bcp: 2
     title: "Verification gates + migration report generation + CLAUDE.md/CONVENTIONS.md staleness check"
     spec: e44s04-verify-and-report.md
     tasks: e44s04-tasks.yaml
-    status: todo
+    status: done
 
   - id: e44s05
     bcp: 1
     title: "Integrate check_spec_version_gap into survey-context; wire handoff signal"
     spec: e44s05-survey-context-integration.md
     tasks: e44s05-tasks.yaml
-    status: todo
+    status: done
 
   - id: e44s06
     bcp: 2
     title: "Golden test fixtures (v1.x, v2.0.0, v2.20) + roundtrip validation; wire as G-06 golden story"
     spec: e44s06-golden-fixtures.md
     tasks: e44s06-tasks.yaml
-    status: todo
+    status: done

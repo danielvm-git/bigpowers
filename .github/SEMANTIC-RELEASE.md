@@ -10,8 +10,6 @@ Package: [bigpowers on npm](https://www.npmjs.com/package/bigpowers)
 npm install --save-dev semantic-release \
   @semantic-release/commit-analyzer \
   @semantic-release/release-notes-generator \
-  @semantic-release/changelog \
-  @semantic-release/git \
   @semantic-release/github \
   @semantic-release/npm
 ```
@@ -22,10 +20,17 @@ Already in package.json devDependencies.
 
 `.releaserc.json` handles:
 - Conventional commit parsing
-- Automatic changelog generation
+- Release notes on the GitHub release
 - Git tag creation
 - GitHub release creation
 - npm publication (`@semantic-release/npm`)
+
+The release does **not** commit back to `main`. The ruleset of `main` requires green status checks and
+has no bypass for GitHub Actions, so a release commit (which has no checks) would be rejected
+(`BUG-2026-12-21-release-commit-blocked-by-required-checks`). The version is stamped into
+`package.json` and its mirrors in the CI workspace only, so the npm package carries it; the version
+fields on `main` keep the last committed value. The tag and the GitHub release are the record.
+`scripts/test-release-config-no-push.sh` fails if a plugin that writes to the branch comes back.
 
 ## Tokens Setup
 
@@ -61,7 +66,7 @@ git push origin main
 GitHub Actions automatically:
 1. Analyzes commits
 2. Bumps version (semver)
-3. Generates changelog
+3. Writes the release notes
 4. Creates git tag
 5. Publishes to npm
 6. Creates GitHub Release
@@ -149,4 +154,4 @@ Versions follow semver with conventional commits:
 - `1.1.0` → new features + fixes
 - `2.0.0` → breaking changes
 
-Check CHANGELOG.md for all releases.
+See the GitHub releases for all versions (`CHANGELOG.md` stops at the last release that committed it).

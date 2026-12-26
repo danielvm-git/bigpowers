@@ -62,7 +62,7 @@ cat > "$OLD_SKILL_MD" <<STUBEOF
 ---
 name: ${OLD_NAME}
 model: haiku
-effort: light
+metadata: {bigpowers-effort: light}
 description: "TOMBSTONE — renamed/merged to ${NEW_NAME}. This stub resolves for one release then is removed."
 ---
 

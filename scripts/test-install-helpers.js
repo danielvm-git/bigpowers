@@ -51,7 +51,9 @@ try {
   );
 
   const setupSrc = fs.readFileSync(path.join(ROOT, 'bin/setup.js'), 'utf8');
-  assert.ok(/id:\s*'pi'/.test(setupSrc), 'bin/setup.js TOOLS must include pi');
+  const catalogue = require(path.join(ROOT, 'scripts', 'lib', 'setup-catalogue')).setupCatalogue(ROOT);
+  assert.ok(catalogue.TOOLS.some((t) => t.id === 'pi') && catalogue.SUPPORTED_IDS.has('pi'),
+    'setup catalogue must list and support pi');
   assert.ok(!/const ALL_ID/.test(setupSrc), 'dead ALL_ID constant must be removed');
 
   // The global Claude git guard (block-dangerous-git.sh + lib/) is no longer
@@ -256,10 +258,10 @@ try {
   // this bug (silent no-op reported as success).
   const helpersSrc = fs.readFileSync(path.join(ROOT, 'scripts', 'lib', 'install-helpers.js'), 'utf8');
   const uninstallBody = helpersSrc.slice(helpersSrc.indexOf('function uninstallTool'));
-  const setupText = fs.readFileSync(path.join(ROOT, 'bin/setup.js'), 'utf8');
-  const supportedLine = setupText.match(/const SUPPORTED_IDS = new Set\(\[([^\]]*)\]\)/);
-  assert.ok(supportedLine, 'SUPPORTED_IDS must be declarable from bin/setup.js');
-  const supportedIds = supportedLine[1].match(/'([^']+)'/g).map((s) => s.replace(/'/g, ''));
+  // e90s04: setup's supported set comes from distribution-targets.yaml via setup-catalogue.
+  const { SUPPORTED_IDS } = require(path.join(ROOT, 'scripts', 'lib', 'setup-catalogue')).setupCatalogue(ROOT);
+  const supportedIds = [...SUPPORTED_IDS];
+  assert.ok(supportedIds.length > 0, 'setup-catalogue must report supported tools');
   for (const id of supportedIds) {
     assert.ok(
       new RegExp(`case '${id}':`).test(uninstallBody),

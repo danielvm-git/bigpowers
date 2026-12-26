@@ -1,10 +1,7 @@
 ---
-# story: e51s04
-# story: e45s18
-# story: e45s31
 name: audit-code
 model: haiku
-effort: standard
+metadata: {bigpowers-effort: standard}
 description: Self-review checklist for the coding agent to run before dispatching a reviewer. Checks CONVENTIONS.md compliance, Boy Scout Rule, test coverage, types, and SOLID. Produces a pass/fail checklist. Use before request-review, before committing, or when user asks for a code quality check.
 ---
 
@@ -35,17 +32,6 @@ bash scripts/bp-churn-rank.sh --since 90.days --limit 15
 ```
 
 Apply the full checklist to churn-ranked files in descending order. Files with zero recent commits but large diffs still get reviewed; churn only sets priority, not scope.
-
-## Modes
-
-- Default: full checklist
-- --quick: Run only Supply Chain and Test Coverage. Use for changes under 50 LOC.
-- --gate: Non-interactive mode for automated CI gating (used by build-epic step 6). Exit with non-zero status code (`exit 1`) on ANY checklist failure; `exit 0` only if ALL items pass. Produces a compact pass/fail summary to stderr. On failure, list every ✗ item with reason.
-- --parallel: Run checklist sections in **isolated git worktrees** (e45s18) so concurrent checks cannot corrupt each other's working tree:
-
-```bash
-bash scripts/lib/parallel-review-worktrees.sh audit-code
-```
 
 ## Checklist
 
@@ -134,7 +120,14 @@ Report the checklist with ✓ / ✗ per item. For each ✗, describe what needs 
 If all items pass: suggest running `request-review` for an independent second opinion.
 If any items fail: fix them before proceeding.
 
-In `--gate` mode, print one summary line per checklist section (`PASS Supply Chain` / `FAIL Provenance (2 items)`). Exit `0` only if all PASS. Write full report to `specs/verifications/AUDIT-<epic>-<story>.md`.
+Write the audit result to `specs/AUDIT_LATEST.md`, including:
+
+```text
+VERDICT: PASS|FAIL
+audited_range: { base: <merge-base-sha>, head: <audited-head-sha>, commits: <count> }
+```
+
+Re-run the audit after the final commit before release.
 
 ## Verify
 
@@ -142,9 +135,6 @@ In `--gate` mode, print one summary line per checklist section (`PASS Supply Cha
 
 ## Handoff
 
-Gate: READY -> next: commit-message
-Writes: state.yaml handoff.next_skill = commit-message
+Gate: READY -> next: release-branch
+Writes: state.yaml handoff.next_skill = release-branch
 
-<!-- story: e01s02 -->
-<!-- story: e06s03 -->
-<!-- story: e07s01 -->
