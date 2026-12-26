@@ -1237,3 +1237,9 @@ bugs:
     approach: "G-12 check 6 fails when active_epic is done, with a self-test case; state.yaml corrected."
     risk_level: "low"
     commit_message: "fix(gates): fail when state.yaml names a done epic as active"
+  - id: BUG-2026-12-26-merge-pr-gh-stderr-hint
+    status: resolved
+    severity: high
+    scope: release gate
+    title: "merge-pr.sh dies with a jq parse error under gh >= 2.105 because the agent hint on stderr is folded into the JSON it reads"
+    file: bugs/BUG-2026-12-26-merge-pr-gh-stderr-hint.md
