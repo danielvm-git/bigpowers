@@ -83,8 +83,23 @@
   3. **REFACTOR** — Clean up; confirm still PASS
   4. Repeat for each `[BCP N]` task
 - **Rules:** Public interfaces only; vertical slices only; F.I.R.S.T
-- **Writes:** `state.yaml handoff.next_skill: verify-work`
-- **Gate:** READY (all BCP tasks GREEN, all verify: commands pass) → next: `verify-work`
+- **Writes:** `state.yaml handoff.next_skill: audit-ui` (the story changed UI) or `verify-work`
+- **Gate:** READY (all BCP tasks GREEN, all verify: commands pass) → next: `audit-ui`, or `verify-work` when no UI changed
+
+---
+
+## Step 4b — audit-ui
+
+- **Trigger:** `/audit-ui` (skipped with `ui_review: waived` when the story changed no UI)
+- **How:**
+  1. Code checks on the diff's added lines (`scan-diff.sh`)
+  2. Render the changed routes at every width and theme (`probe-ui.mjs`); fresh-context screenshot review
+  3. Report P0/P1/P2 findings with a fix each to `specs/verifications/eNNsYY-ui-review.md`
+  4. Owner verdicts; accepted findings become `eNNsYYuN` tasks; fixes and tests in the repo's style
+  5. Re-render with the protected-inventory compare until no P0 is open (at most 3 rounds)
+- **Developer action required:** Verdict on each finding
+- **Writes:** `state.yaml handoff.next_skill: verify-work`, `handoff.ui_review: closed | waived`
+- **Gate:** CLOSED (no open P0, every finding has a verdict, audit-ui tasks passing) → next: `verify-work`
 
 ---
 

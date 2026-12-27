@@ -1,0 +1,36 @@
+diff --git a/src/app/invoices/page.tsx b/src/app/invoices/page.tsx
+index 1111111..2222222 100644
+--- a/src/app/invoices/page.tsx
++++ b/src/app/invoices/page.tsx
+@@ -10,0 +11,9 @@ export function InvoicesPage() {
++  <div className="bg-slate-500 text-[13px] w-screen">
++    <span style={{ color: "#3a3a3a" }}>Acme Kft.</span>
++    <button className="outline-none focus:ring transition-all">Save</button>
++    <input type="number" tabIndex={2} />
++    <aside className="z-[999]">Jane Doe</aside>
++  </div>
++++counter;
++  <p>Lorem ipsum</p>
++  <Badge tone="neutral" />
+diff --git a/src/app/invoices/page.css b/src/app/invoices/page.css
+index 3333333..4444444 100644
+--- a/src/app/invoices/page.css
++++ b/src/app/invoices/page.css
+@@ -1,0 +2,5 @@
++.row { z-index: 40; font-size: 13px; }
++.row:focus { outline: none; }
++.panel { width: 100vw; transition: height 200ms; }
++.chip { background: rgba(0, 0, 0, 0.4); }
++.rate { content: "99.99%"; }
+diff --git a/src/app/invoices/page.test.tsx b/src/app/invoices/page.test.tsx
+index 5555555..6666666 100644
+--- a/src/app/invoices/page.test.tsx
++++ b/src/app/invoices/page.test.tsx
+@@ -4,0 +5 @@
++  expect(el).toHaveStyle({ color: "#3a3a3a" });
+diff --git a/src/api/invoice.ts b/src/api/invoice.ts
+index 7777777..8888888 100644
+--- a/src/api/invoice.ts
++++ b/src/api/invoice.ts
+@@ -1,0 +2 @@
++const SEPARATOR = "#fff";

@@ -1,0 +1,76 @@
+# audit-ui configuration (FORK-014). Copy to specs/tech-architecture/ui-review.yaml,
+# fill it from the repo, and show the render block to the owner before the first probe.
+# Field reference: the audit-ui skill's REFERENCE.md, section 1.
+version: 1
+
+# Which changed files count as UI. Regexes over repo-relative paths.
+ui_paths:
+  include: ['^src/', '^app/']
+  exclude: ['\.test\.', '\.spec\.', '/__tests__/', '\.stories\.']
+  extensions: 'css|scss|less|tsx|jsx|vue|svelte|html|astro'
+
+# The design library, highest authority first. Remove what the repo does not have.
+design_sources:
+  - path: specs/tech-architecture/DESIGN_LATEST.md   # written by extract-design
+  # - path: specs/designs/design-system.md
+  #   sections: ['D8', 'D14', 'D15', '30']          # read only these headings
+  #   note: 'the Direction section wins over the older sections'
+  # - path: src/components/ui/
+  #   kind: component-library
+  # - route: /design-system
+  #   kind: reference-page
+  # - glob: 'specs/designs/{story}-*'                # the story's own mockups and copy sheets
+
+# Route regex to Design Read; first match wins.
+# Profiles: product-ui | marketing | email | internal.
+surfaces:
+  - match: '^/$'
+    profile: marketing
+    read: 'marketing · <who chooses the product> · <mood>'
+  - match: '.*'
+    profile: product-ui
+    read: 'product-ui · <who works in the app> · <mood>'
+
+# Rules switched off for a route, each with its recorded reason.
+exemptions: []
+#  - match: '^/ops'
+#    rules: [U-CLR-3, U-CLR-4]
+#    reason: 'internal operator tool, recorded exception'
+
+# Changed path prefix to the routes it renders; sample values for dynamic segments.
+route_map: {}
+#  'src/app/invoices/': ['/invoices', '/invoices/INV-2026-0042']
+route_samples: {}
+#  '[id]': 'INV-2026-0042'
+
+render:
+  base_url: http://localhost:3000   # the address the probe reaches; some repos forbid 127.0.0.1
+  start: 'npm run dev'              # audit-ui asks the owner when the app is not running
+  widths: [320, 375, 768, 1024, 1440]
+  themes: [light]                   # add dark when the product ships a dark theme
+  theme_attr: ''                    # data-theme | class | '' (colour-scheme media query only)
+  storage_state: ''                 # Playwright storage state of a signed-in session
+  auth_command: ''                  # the command that writes storage_state
+  runner: local                     # local | docker
+  docker_image: mcr.microsoft.com/playwright:v1.63.0-jammy
+  sample_routes: []                 # sibling routes for the house-style comparison
+  artifacts_dir: .audit-ui          # gitignored: screenshots and probe.json per round
+
+code_checks:
+  base_ref: origin/main
+  exclude: ['globals\.css$', 'tokens\.css$']   # token definition files
+  rules_file: ''                    # extra house rules, scan-diff TSV columns: id prio match unless message
+
+# Raise a rule's priority for this repo. A WCAG-backed P0 never drops.
+priority_overrides: {}
+#  U-TXT-2: P1
+
+tests:
+  unit: 'npm test -- {files}'
+  e2e: ''
+  preflight: 'npm test && npm run lint && npm run build'
+  style_examples: []                # existing tests whose style new and changed tests copy
+
+# Optional local copies of design packs a repo runs itself (audit-ui never downloads them).
+packs: {}
+#  hallmark: /path/to/hallmark/skills/hallmark

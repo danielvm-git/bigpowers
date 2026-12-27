@@ -192,7 +192,7 @@ function renderAll(records, adapters, repoRoot, deps = {}) {
 const CRITICAL_PATH_SKILLS = new Set([
   'survey-context', 'elaborate-spec', 'model-domain', 'define-language',
   'design-interface', 'plan-work', 'plan-release', 'slice-tasks',
-  'kickoff-branch', 'develop-tdd', 'verify-work', 'audit-code',
+  'kickoff-branch', 'develop-tdd', 'audit-ui', 'verify-work', 'audit-code',
   'commit-message', 'release-branch', 'security-review',
   'assess-impact', 'investigate-bug', 'validate-fix', 'dispatch-agents',
   'request-review', 'respond-review', 'hook-commits', 'guard-git',

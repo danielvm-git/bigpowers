@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>audit-ui positive fixture</title>
+<!-- FORK-014: every block below breaks one rendered rule on purpose; probe-ui.mjs --self-test
+     expects each rule ID to fire. Rule IDs: ../references/RULES-UNIVERSAL.md -->
+<style>
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #1b1b1b; background: #fff; }
+  .bar { position: sticky; top: 0; background: #f3f3f3; padding: 8px; }
+  .sub { position: sticky; top: 0; background: #e9e9e9; padding: 8px; }
+  .wrap { position: relative; padding: 16px; min-height: 150px; }
+  .cover { position: absolute; left: 16px; top: 16px; width: 280px; height: 110px; background: #2b5; }
+  .wide { width: 900px; background: #eee; }
+  .amount { width: 60px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .narrow-btn { width: 70px; }
+  .faint { color: #c8c8c8; }
+  .field { border: 1px solid #f0f0f0; background: #fff; }
+  .tiny { width: 14px; height: 14px; padding: 0; border: 0; background: #333; }
+  .noring:focus { outline: none; }
+  .small { font-size: 10px; }
+  .rows li { background: #fafafa; }
+  .gap-a { margin-bottom: 4px; }
+  .gap-b { margin-bottom: 20px; }
+  .card { background: #dbe7ff; padding: 2px; width: 240px; }
+  /* 17 characters fit in 20ch; WCAG 1.4.12 spacing pushes them to about 21.5ch. */
+  .spacing { width: 20ch; font-family: monospace; overflow: hidden; white-space: nowrap; }
+  .misaligned { display: flex; flex-direction: column; }
+  .misaligned p { margin: 4px 0; }
+</style>
+</head>
+<body>
+<div class="bar">Header bar</div>
+<div class="sub">Second sticky bar</div>
+<main>
+  <h1>Invoices</h1>
+  <h3>Skipped heading level</h3>
+  <div class="wrap">
+    <p>Text that a box paints over</p>
+    <button>Covered action</button>
+    <div class="cover"></div>
+  </div>
+  <div class="wide">Wider than a phone viewport</div>
+  <p class="amount">Total 1 234 567 Ft</p>
+  <button class="narrow-btn">Issue the corrected invoice</button>
+  <p class="faint">Low contrast sentence on white paper</p>
+  <label for="f1">Buyer</label> <input id="f1" class="field" value="Minta Bt.">
+  <input placeholder="Search invoices">
+  <span><button class="tiny" aria-label="first"></button><button class="tiny" aria-label="second"></button></span>
+  <button class="icon"><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6"></circle></svg></button>
+  <img src="missing-image.png" alt="Missing picture" width="40" height="40">
+  <button class="noring">No focus ring</button>
+  <div aria-hidden="true"><a href="#x">Hidden but focusable</a></div>
+  <p class="small">Ten pixel running text is hard to read here</p>
+  <ul class="rows">
+    <li class="row gap-a">First row</li>
+    <li class="row gap-a">Second row</li>
+    <li class="row gap-b">Third row</li>
+    <li class="row gap-a">Fourth row</li>
+  </ul>
+  <div class="card">Cramped text in a filled box, pressed to its edge</div>
+  <p class="spacing">Sum 12 345 678 Ft</p>
+  <div class="misaligned"><p>Line one</p><p style="margin-left: 2px">Line two</p><p>Line three</p></div>
+</main>
+<script>throw new Error('fixture: uncaught error');</script>
+</body>
+</html>

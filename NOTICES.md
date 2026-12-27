@@ -1,7 +1,7 @@
 # Third-Party Notices
 
-This file credits the upstream sources that the `simple-english` skill absorbs
-and synthesizes. The bigpowers repository is MIT-licensed (see [LICENSE](LICENSE),
+This file credits the upstream sources that the `simple-english` and `audit-ui`
+skills absorb and synthesize. The bigpowers repository is MIT-licensed (see [LICENSE](LICENSE),
 © 2026 Daniel VM). The works below retain their original copyright notices under
 their MIT licenses.
 
@@ -60,3 +60,25 @@ reproduced or distributed in this repository.
 No tool can guarantee ASD-STE100 compliance. Final approval rests with the
 writer. The official standard is a free download at
 https://asd-ste100.org.
+
+## skills/audit-ui — UI review rules (FORK-014)
+
+The `audit-ui` rule catalogue restates rules, thresholds and measurement ideas
+from three design packs, read at fixed pins. No pack text or code is
+reproduced: the rule files and the scripts are written for this repository.
+The per-rule mapping and what was left out live in
+`skills/audit-ui/references/SOURCES.md`.
+
+### Inspiration only (no text or code reproduced)
+
+- Hallmark — https://github.com/Nutlope/hallmark at `04977e15`. License: MIT —
+  Copyright (c) 2026 Hallmark contributors. Informed: the Floor / Reflex /
+  Finish tiers, the product-screen gates, the covered-text and capture
+  methods, the fresh-context review, the redesign record.
+- modern-web-guidance — https://github.com/GoogleChrome/modern-web-guidance at
+  `2b4aa13a`. License: Apache-2.0. Informed: the WCAG-anchored thresholds and
+  the behaviour rules (focus, targets, reflow, text spacing, truncation).
+- anti-slop-frontend — npm `@blackbelt-technology/anti-slop-frontend@0.11.0`,
+  adapted from https://github.com/Leonxlnx/taste-skill at `18dfc928`. License:
+  MIT — Copyright (c) 2026 Leonxlnx. Informed: the Design Read profile switch,
+  the universal tells, the diff-scoped literal count, the redesign protocol.

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>audit-ui negative fixture</title>
+<!-- FORK-014: a small, correct product screen. probe-ui.mjs --self-test expects no
+     finding at any priority here; a hit means a rule has become noisy. -->
+<style>
+  :root { --ink: #1b1b1b; --muted: #555; --line: #767676; --focus: #1f5fbf; --paper: #fff; }
+  body { margin: 0; font: 1rem/1.5 system-ui, sans-serif; color: var(--ink); background: var(--paper); }
+  header { padding: 1rem; border-bottom: 1px solid var(--line); }
+  header a { display: inline-block; padding: 0.625rem 0; }
+  main { padding: 1rem; max-width: 40rem; }
+  label { display: block; margin-bottom: 0.25rem; }
+  input { box-sizing: border-box; width: 100%; min-height: 2.75rem; padding: 0 0.75rem; font: inherit; border: 1px solid var(--line); border-radius: 6px; }
+  button { min-height: 2.75rem; min-width: 2.75rem; padding: 0 1rem; font: inherit; color: #fff; background: #1f5fbf; border: 0; border-radius: 6px; }
+  :is(a, button, input):focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+  li { padding: 0.75rem 1rem; background: #f1f3f5; border-radius: 6px; }
+  .muted { color: var(--muted); }
+</style>
+</head>
+<body>
+<header><a href="#main">Invoices</a></header>
+<main id="main">
+  <h1>Invoices</h1>
+  <p class="muted">Three invoices are waiting for the buyer's payment.</p>
+  <label for="q">Search</label>
+  <input id="q" name="q" placeholder="e.g. Minta Bt.">
+  <ul>
+    <li>Minta Bt., 48 260 Ft</li>
+    <li>Kert Kft., 7 115 Ft</li>
+    <li>Szabó és Társa, 132 904 Ft</li>
+  </ul>
+  <h2>Next step</h2>
+  <p>Send a reminder, or <a href="#help">read how reminders work</a>.</p>
+  <button type="button">Send reminder</button>
+</main>
+</body>
+</html>

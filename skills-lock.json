@@ -21,6 +21,11 @@
       "sha256": "4c8dae89d3e3b6bc",
       "path": "skills/audit-plan/SKILL.md"
     },
+    "audit-ui": {
+      "description": "Reviews the UI a story built, new pages and edited screens, by rendering them and checking them against the repo design library, the house style of sibling pages when no library exists, and universal layout and accessibility rules (nothing covered, clipped or overflowing, even spacing, contrast, focus, tap targets), plus marketing rules on marketing pages. Combines code checks on the diff, rendered measurements and a fresh-context screenshot review into a prioritized report (P0 broken, P1 inconsistent, P2 polish) with a fix per finding, then applies the fixes the owner approves and updates the story's tests in the repo's own style. Use after develop-tdd on a story that changed UI, before verify-work, or when the user asks for a UI, design, layout or visual review.",
+      "sha256": "22674c7624404e8f",
+      "path": "skills/audit-ui/SKILL.md"
+    },
     "build-epic": {
       "description": "Eight-step epic build cycle — reads state.yaml, execution-status.yaml, and one epic capsule; updates status via bp-yaml-set or direct edit. Resume mode runs one step per invocation. Use instead of ad-hoc execute-plan for release work.",
       "sha256": "a348d277cd1de7d4",
@@ -78,7 +83,7 @@
     },
     "develop-tdd": {
       "description": "Test-driven development with red-green-refactor loop using vertical slices. Use for features (epic tasks) or bugs (specs/bugs/BUG-*.md).",
-      "sha256": "d331c105cde6342a",
+      "sha256": "159282e0f0559602",
       "path": "skills/develop-tdd/SKILL.md"
     },
     "diagnose-root": {
@@ -348,7 +353,7 @@
     },
     "survey-context": {
       "description": "Per-task context bootstrap — reads existing specs/ and tech-architecture docs to map the current lifecycle phase and suggest the next skill. Use at the start of any task, when returning after a break, or when unsure what to do next. For deriving a tech-stack doc from scratch, use map-codebase first.",
-      "sha256": "1d7f1bd7e663651b",
+      "sha256": "be35045356785d71",
       "path": "skills/survey-context/SKILL.md"
     },
     "terse-mode": {
@@ -377,8 +382,8 @@
       "path": "skills/validate-fix/SKILL.md"
     },
     "verify-work": {
-      "description": "Multi-phase UAT gate — cold-start smoke, build, typecheck, lint, tests, step-by-step manual verification, gaps-closure loop. Use after develop-tdd, before audit-code.",
-      "sha256": "87a4258721e36cca",
+      "description": "Multi-phase UAT gate — cold-start smoke, build, typecheck, lint, tests, step-by-step manual verification, gaps-closure loop. Use after audit-ui (or after develop-tdd when the story changed no UI), before audit-code.",
+      "sha256": "058d403b946c9277",
       "path": "skills/verify-work/SKILL.md"
     },
     "visual-dashboard": {

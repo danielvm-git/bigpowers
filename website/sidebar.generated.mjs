@@ -299,6 +299,10 @@ export const generatedSidebar = [
 				"collapsed": true,
 				"items": [
 					{
+						"label": "audit-ui",
+						"slug": "skills/audit-ui"
+					},
+					{
 						"label": "compose-workflow",
 						"slug": "skills/compose-workflow"
 					},

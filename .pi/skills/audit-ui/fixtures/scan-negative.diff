@@ -1,0 +1,20 @@
+diff --git a/src/app/invoices/page.tsx b/src/app/invoices/page.tsx
+index 1111111..2222222 100644
+--- a/src/app/invoices/page.tsx
++++ b/src/app/invoices/page.tsx
+@@ -10,0 +11,6 @@ export function InvoicesPage() {
++  <div className="bg-surface text-foreground w-full">
++    <span className="text-muted-foreground">Minta Bt.</span>
++    <button className="outline-none focus-visible:outline-2 transition-colors">Save</button>
++    <input inputMode="decimal" autoComplete="off" />
++    <a href="#nyugta">Nyugta</a>
++  </div>
+diff --git a/src/app/invoices/page.css b/src/app/invoices/page.css
+index 3333333..4444444 100644
+--- a/src/app/invoices/page.css
++++ b/src/app/invoices/page.css
+@@ -1,0 +2,4 @@
++.row { z-index: var(--z-raised); font-size: 0.875rem; }
++.row:focus-visible { outline: 2px solid var(--focus-ring); }
++.panel { width: 100%; transition: transform 200ms, opacity 200ms; }
++.chip { background: var(--surface-muted); }

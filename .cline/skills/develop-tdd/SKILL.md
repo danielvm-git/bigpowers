@@ -55,7 +55,7 @@ GREEN:  Write minimal code to pass → test passes → commit: feat(<scope>): ..
 REFACTOR (optional): clean up → commit: refactor(<scope>): ...
 ```
 
-> **Two-commit red/green policy (HARD GATE)** — Each behavior cycle requires **two separate commits**: (1) test-only commit that fails in CI (RED), then (2) implementation commit that makes it pass (GREEN). Never combine test + fix in one commit. Before proceeding, run the mechanical RED isolation check:
+> **Two-commit red/green policy (HARD GATE)** — Each behavior cycle requires **two separate commits**. First, a test-only commit that fails in CI (RED). Second, an implementation commit that makes it pass (GREEN). Never combine test + fix in one commit. Before proceeding, run the mechanical RED isolation check:
 
 ```bash
 bash scripts/verify-tdd-red-commit.sh
@@ -67,7 +67,7 @@ Show `git log -2 --oneline` **and** the script output as evidence. If the test-o
 
 ### 3. Incremental Loop
 
-> **Snapshot-before-transition:** Before each RED → GREEN or GREEN → REFACTOR transition, create a checkpoint so a failed transition can be rolled back cleanly:
+> **Snapshot-before-transition:** Create a checkpoint before each RED → GREEN or GREEN → REFACTOR transition. A failed transition then rolls back cleanly:
 
 ```bash
 bash scripts/bp-yaml-snapshot.sh specs/state.yaml   # if state changed this cycle
@@ -80,7 +80,7 @@ For each remaining behavior: RED → GREEN → REFACTOR (optional). One test at 
 
 ### 4. Visual Slices (UI alternate workflow)
 
-For UI components where behavioral unit testing is brittle: extract logic into a Controller/ViewModel/Hook (pure TDD), then use Visual Slices for the View layer. See [REFERENCE.md](REFERENCE.md) for the full Visual Slices procedure.
+For UI components where behavioral unit testing is brittle, extract logic into a Controller/ViewModel/Hook (pure TDD). Use Visual Slices for the View layer. See [REFERENCE.md](REFERENCE.md) for the full Visual Slices procedure. Leave visual polish to `audit-ui`, which reviews the rendered screens after this skill.
 
 ### 5. Refactor
 
@@ -92,7 +92,7 @@ After every behavior cycle, run the verify command from the active epic task. Sh
 
 ### 7. Manual Verification Handover
 
-Once all tests pass: locate the Verification Script in the active epic capsule, present it to the user step-by-step, and wait for confirmation of behavioral correctness.
+Once all tests pass, locate the Verification Script in the active epic capsule. Present it to the user step-by-step. Wait for confirmation of behavioral correctness.
 
 
 ### 6a. CI dry-run sub-step
@@ -118,8 +118,8 @@ If this cycle modified files in `.github/workflows/`, run the CI dry-run procedu
 
 ## Handoff
 
-Gate: READY -> next: verify-work
-Writes: state.yaml handoff.next_skill = verify-work
+Gate: READY -> next: audit-ui when the story changed UI files; otherwise verify-work
+Writes: state.yaml handoff.next_skill = audit-ui | verify-work
 
 ## Verify
 

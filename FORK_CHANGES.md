@@ -129,3 +129,34 @@ the flag (`/berszi guard on|off`, re-read on every factory run, so
 `/reload` applies a toggle). The guard used to block `gh pr merge`
 in every repo pi-berszi runs in, including repos that never use
 bigpowers; the flag makes the guard a per-machine choice.
+
+## FORK-014 — audit-ui: review and iterate the built UI before verify-work
+
+- **Status:** active
+- **Files:** `skills/audit-ui/` (new, visible: 23 visible skills),
+  `skills/develop-tdd/SKILL.md` (handoff), `skills/verify-work/SKILL.md`
+  (step 4d UI review gate, description), `skills/survey-context/SKILL.md`,
+  `scripts/check-skill-size.sh`, `scripts/lib/srp-engine.js`,
+  `scripts/validate-doctrine.sh` (critical-path lists),
+  `docs/references/workflow-steps.md` (Step 4b), `docs/WORKFLOW-SOP-v2.md`,
+  `NOTICES.md`, regenerated renders.
+- **Why:** the lifecycle delivered behaviour (backend, wired frontend) and
+  nothing watched the rendered UI. Planning visual work inside develop-tdd is
+  wasteful: UI iteration starts from seeing the built screen. `audit-ui` runs
+  after develop-tdd: code checks on the diff's added lines (`scan-diff.sh`), a
+  rendered probe at every width and theme (`probe-ui.mjs`: covered text,
+  overflow, truncation, contrast, focus walk, targets, names, house style,
+  protected inventory), a fresh-context screenshot review, a P0/P1/P2 report,
+  owner verdicts, fixes in `preserve` mode, and tests updated in the repo's
+  own style. verify-work blocks until the report says `verdict: pass` or
+  `waived`. Rules restate Hallmark, modern-web-guidance and anti-slop-frontend
+  in our own words (`references/SOURCES.md`); the probe was calibrated on
+  GOV.UK (zero P0/P1) and tailwindcss.com.
+- **Wiring side effect:** develop-tdd and verify-work were edited, so they
+  now pass `validate-agentic-ste.sh --strict` (6 long sentences split).
+- **Not wired:** the hidden `build-epic` / `orchestrate-project` cycles and the
+  generated `specs/conventions-wiki/` mandate list (its CONVENTIONS source no
+  longer exists).
+- **Catalog freeze:** the SKILL.md carries a `freeze-exception` marker; the
+  skill is unrelated to the upstream e54-e59 migration.
+- **Upstream PR:** candidate once proven on a fork project (ebilling).
