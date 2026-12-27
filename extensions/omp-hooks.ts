@@ -3,10 +3,10 @@
 // bigpowers — Single OMP extension entry exposing source skills through the
 // bigpowers_skill LLM tool and enforcing safety policy guards. Pi prompt
 // templates own slash-command registration so each workflow appears once.
-import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
+import { getAgentDir, type ExtensionAPI, type ExtensionContext } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
 import { execFileSync, execSync } from "node:child_process";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, normalize, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -2577,6 +2577,25 @@ async function injectSkillPrompt(
 // Extension factory
 // ---------------------------------------------------------------------------
 
+/**
+ * FORK-013: per-machine guard opt-out. The guard used to be unconditional
+ * in every repo pi-berszi runs in, including repos that never use
+ * bigpowers. The guard now installs only when this flag file is absent.
+ * pi-berszi owns the flag (its `guard` feature writes/removes it); the
+ * flag is re-read on every factory run, so `/reload` applies a toggle.
+ */
+export function guardDisabledPath(): string {
+  return join(getAgentDir(), "bigpowers-guard.disabled");
+}
+
+export function guardDisabled(): boolean {
+  try {
+    return existsSync(guardDisabledPath());
+  } catch {
+    return false;
+  }
+}
+
 export default function bigpowers(pi: ExtensionAPI) {
   // NOTE: Do not call action methods (setLabel, sendUserMessage, setModel, …)
   // in the factory body. pi installs throwing stubs for them during extension
@@ -2693,7 +2712,11 @@ export default function bigpowers(pi: ExtensionAPI) {
     ctx.ui.notify(`bigpowers: ${count} skills loaded`, "info");
   });
 
-  pi.on("tool_call", async (event, ctx) => {
+  // FORK-013: skip the guard handler entirely when the per-machine flag
+  // file is present. Skills and the bigpowers_skill tool still load;
+  // only the bash guard is disabled. Re-evaluated on every factory run.
+  if (!guardDisabled()) {
+    pi.on("tool_call", async (event, ctx) => {
     if (event.toolName !== "bash") return;
     const { command } = event.input as { command?: unknown };
     if (!command) return;
@@ -2709,4 +2732,5 @@ export default function bigpowers(pi: ExtensionAPI) {
       return { block: true, reason: "BLOCKED: the git guard gave no verdict on this command. Use a simpler command or ask the user." };
     }
   });
+  }
 }

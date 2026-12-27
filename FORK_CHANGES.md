@@ -118,3 +118,14 @@ lock, update `state.yaml` handoff, record cycle time — one
 post-merge spec-only PR ritual (88 in ebilling, median 4.1 min after
 merge). `lead_time_minutes` now measures first-commit → PR creation
 (accepted approximation).
+
+## FORK-013 — Per-machine guard opt-out via flag file
+
+`extensions/omp-hooks.ts` no longer installs its `tool_call` guard
+handler unconditionally. When `<agent dir>/bigpowers-guard.disabled`
+exists, the factory skips only the bash guard; skills and the
+`bigpowers_skill` tool still load. pi-berszi's `guard` feature owns
+the flag (`/berszi guard on|off`, re-read on every factory run, so
+`/reload` applies a toggle). The guard used to block `gh pr merge`
+in every repo pi-berszi runs in, including repos that never use
+bigpowers; the flag makes the guard a per-machine choice.
