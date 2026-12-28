@@ -46,8 +46,12 @@ parse_args() {
 
 read_pr() {
   local view
-  view="$(gh pr view "$PR" --json baseRefName,headRefOid,state,isDraft,url 2>&1)" \
-    || blocked "cannot read PR #$PR: ${view%%$'\n'*}"
+  # stdout only. gh >= 2.105 prints a multi-line "gh event listen" hint on stderr when it detects an
+  # agent caller, and jq cannot read text in front of the JSON: folded in with 2>&1, every run died
+  # with a parse error (exit 5) before any verdict. gh's own error text is still written to stderr,
+  # right above the BLOCKED line.
+  view="$(gh pr view "$PR" --json baseRefName,headRefOid,state,isDraft,url)" \
+    || blocked "cannot read PR #$PR"
   BASE="$(jq -r '.baseRefName' <<<"$view")"; HEAD_SHA="$(jq -r '.headRefOid' <<<"$view")"
   URL="$(jq -r '.url' <<<"$view")"
   [ "$(jq -r '.state' <<<"$view")" = OPEN ] || blocked "PR #$PR is not open"

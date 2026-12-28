@@ -36,6 +36,7 @@ case "$1 $2" in
   "pr view")
     c="$(counter views "$3")"
     f="$FX/view-$3.$c.json"; [ -f "$f" ] || f="$FX/view-$3.json"   # view-N.<call>.json overrides one call
+    [ ! -f "$FX/hint-$3" ] || cat "$FX/hint-$3" >&2                  # gh >= 2.105: the agent hint, on stderr
     cat "$f" 2>/dev/null || { echo "no such pull request" >&2; exit 1; } ;;
   "pr checks")
     c="$(counter polls "$3")"
@@ -274,6 +275,21 @@ echo "-- usage"
 run abc;                                  expect "a non-numeric PR is a usage error" 64 no
 run;                                      expect "no PR is a usage error" 64 no
 run 8 --nope;                             expect "an unknown flag is a usage error" 64 no
+
+echo "-- stderr hints (gh >= 2.105)"
+# gh >= 2.105 prints a multi-line "gh event listen" hint on stderr when it detects an agent caller
+# (AI_AGENT, CLAUDECODE, ...); the JSON stays on stdout. Folded into the variable with 2>&1, the hint
+# came first and jq could not read it: every run died with a parse error before any verdict.
+HINT='hint: if you need to wait for this pull request to be reviewed, merged, or closed before continuing, use this instead of polling:
+    gh event listen --resource https://github.com/o/r/pull/50 --event com.github.pull_request.state.changed.v1
+  - It prints the first event as a JSON line on stdout and exits; run it again to wait for the next one.'
+pr 50 pass docs/x.md; printf '%s\n' "$HINT" > "$FX/hint-50"
+run 50 $FAST;                           expect "a hint on stderr before the JSON does not break the read" 0 yes
+expect_out "the tier is read despite the hint" "tier: low"
+printf '%s\n' "$HINT" > "$FX/hint-99"
+run 99;                                expect "an unreadable PR with a hint is still exit 1" 1 no
+expect_out "gh's own error text is still shown" "no such pull request"
+printf '%s\n' "$OUT" | grep -q "parse error" && bad "no jq parse error is printed" "$OUT" || ok "no jq parse error is printed"
 
 checks_gate_tests
 ci_lock_tests
