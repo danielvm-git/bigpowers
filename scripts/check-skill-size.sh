@@ -28,6 +28,7 @@ CRITICAL_PATH=(
   "define-success"
   "kickoff-branch"
   "develop-tdd"
+  "audit-ux"
   "audit-ui"
   "execute-plan"
   "build-epic"

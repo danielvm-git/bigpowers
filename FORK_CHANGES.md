@@ -160,3 +160,40 @@ bigpowers; the flag makes the guard a per-machine choice.
 - **Catalog freeze:** the SKILL.md carries a `freeze-exception` marker; the
   skill is unrelated to the upstream e54-e59 migration.
 - **Upstream PR:** candidate once proven on a fork project (ebilling).
+
+## FORK-015 — audit-ux: walk and stress-test the built screens as a persona
+
+- **Status:** active
+- **Files:** `skills/audit-ux/` (new, visible: 24 visible skills),
+  `skills/develop-tdd/SKILL.md` (handoff to audit-ux), `skills/audit-ui/SKILL.md`
+  (description: after audit-ux), `skills/verify-work/SKILL.md` (step 4d needs
+  both reports; UAT starts from the audit-ux recording), `skills/survey-context/SKILL.md`,
+  `skills/scope-work/SKILL.md` (`serves[]` persona IDs), `scripts/check-skill-size.sh`,
+  `scripts/lib/srp-engine.js`, `scripts/validate-doctrine.sh` (critical-path lists),
+  `scripts/generate-skill-index.sh` (Verify phase), `docs/references/workflow-steps.md`
+  (Step 4a), `docs/WORKFLOW-SOP-v2.md`, `NOTICES.md`, regenerated renders.
+- **Why:** audit-ui judges how one screen looks; nothing walked the built flows
+  as a user, beyond the acceptance criteria. `audit-ux` runs after develop-tdd
+  and before audit-ui. It bootstraps personas (1 to 3) and its config, checks
+  readiness, and writes a budgeted plan (60 agent steps, 15 machine minutes by
+  default) that the owner approves. The agent walks the happy paths with
+  `walk.mjs` (a step driver that records), answering four cognitive-walkthrough
+  questions per step. `replay.mjs` replays the recording in 17 passes: fuzz
+  (test values per field type, Hungarian formats and checksummed tax numbers
+  and IBANs), flow (double submit, refresh, leaving a changed form, expired
+  session, signed-out bookmark), fault (12 injected API failures and the seven
+  error checks), volume (0, 3, 300 records), crawl, role, keyboard, mobile,
+  log, odd data, states, collation, sibling comparison, slow device, wording,
+  business-error recipes, effort counts. The report holds P0/P1/P2 findings and
+  proposals grounded in walk evidence (34 patterns, such as save-and-new); the
+  owner's proposal verdicts go to a decisions log so a rejected idea never
+  returns. verify-work blocks until the UX report says `verdict: pass` or
+  `waived`.
+- **Proof:** `scripts/check.mjs` (fast, the `→ verify:`) and
+  `replay.mjs --self-test` against `fixtures/app`, a test app in a bad and a
+  good variant: every pass flags its rules on bad and stays silent on good.
+- **Wiring side effect:** scope-work was edited, so it now passes
+  `validate-agentic-ste.sh --strict` (2 long sentences split).
+- **Catalog freeze:** the SKILL.md carries a `freeze-exception` marker.
+- **Upstream PR:** candidate once proven on a fork project (ebilling).
+

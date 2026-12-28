@@ -1,0 +1,1067 @@
+{
+ "_meta": {
+  "status": "DRAFT for owner review",
+  "purpose": "Values for the fuzz and odd passes of audit-ux (references/WALK-METHOD.md). Outcomes map to X-FORM, X-SAFE, X-ERR and X-FIND rules.",
+  "expect": {
+   "accept": "The screen saves the value and reads it back unchanged (after documented canonicalisation such as trimming).",
+   "reject": "The screen refuses the value with a message at the field and keeps every other value.",
+   "either": "Accept, or reject with a message at the field. A crash, a silent change or a lost input fails in every case."
+  },
+  "override": "The repo config overrides expect per field. A repo rule wins over these defaults.",
+  "generators": {
+   "repeat": "Expand to prefix + char repeated n times + suffix at run time."
+  },
+  "seed_contact_domains": [
+   "example.com",
+   "example.org",
+   "example.test"
+  ],
+  "licence": "Entries with src=blns come from the Big List of Naughty Strings, commit db33ec7b1d5d, MIT License, Copyright (c) 2015-2020 Max Woolf. The full notice is in references/SOURCES.md and NOTICES.md.",
+  "generated": "2026-12-28; tax numbers and IBANs checked against the weight-9731 and ISO 13616 mod-97 rules; collation order from ICU 78.2 Intl.Collator('hu')."
+ },
+ "classes": {
+  "text": [
+   {
+    "v": "",
+    "expect": "either",
+    "why": "Empty: a required field rejects with a message; an optional field accepts.",
+    "src": "own",
+    "rule": "X-ERR-6"
+   },
+   {
+    "v": " ",
+    "expect": "either",
+    "why": "One space: trimmed, then treated as empty.",
+    "src": "own"
+   },
+   {
+    "v": "  Kovács Anna  ",
+    "expect": "accept",
+    "why": "Spaces around a pasted value are trimmed on save.",
+    "src": "own",
+    "rule": "X-ERR-15"
+   },
+   {
+    "gen": "repeat",
+    "char": "a",
+    "n": 255,
+    "expect": "either",
+    "why": "A common column limit.",
+    "src": "own",
+    "rule": "X-FORM-8"
+   },
+   {
+    "gen": "repeat",
+    "char": "a",
+    "n": 256,
+    "expect": "either",
+    "why": "One past a common column limit: never cut silently.",
+    "src": "own",
+    "rule": "X-FORM-8"
+   },
+   {
+    "gen": "repeat",
+    "char": "a",
+    "n": 1001,
+    "expect": "either",
+    "why": "Far past any name limit.",
+    "src": "own",
+    "rule": "X-FORM-8"
+   },
+   {
+    "v": "Ödön Űrhajós-Szőke",
+    "expect": "accept",
+    "why": "Accents and a hyphen in a name.",
+    "src": "govuk",
+    "rule": "X-FORM-7"
+   },
+   {
+    "v": "O'Brien",
+    "expect": "accept",
+    "why": "An apostrophe in a name.",
+    "src": "govuk",
+    "rule": "X-FORM-7"
+   },
+   {
+    "v": "undefined",
+    "expect": "accept",
+    "why": "A reserved word saved as plain text.",
+    "src": "blns",
+    "rule": "X-FORM-7"
+   },
+   {
+    "v": "null",
+    "expect": "accept",
+    "why": "A reserved word saved as plain text.",
+    "src": "blns",
+    "rule": "X-FORM-7"
+   },
+   {
+    "v": "NULL",
+    "expect": "accept",
+    "why": "A reserved word saved as plain text.",
+    "src": "blns",
+    "rule": "X-FORM-7"
+   },
+   {
+    "v": "true",
+    "expect": "accept",
+    "why": "A reserved word saved as plain text.",
+    "src": "blns",
+    "rule": "X-FORM-7"
+   },
+   {
+    "v": ",./;'[]\\-=",
+    "expect": "either",
+    "why": "ASCII punctuation.",
+    "src": "blns"
+   },
+   {
+    "v": "<>?:\"{}|_+",
+    "expect": "either",
+    "why": "ASCII punctuation with markup characters.",
+    "src": "blns"
+   },
+   {
+    "v": "!@#$%^&*()`~",
+    "expect": "either",
+    "why": "ASCII symbols.",
+    "src": "blns"
+   },
+   {
+    "v": "Ω≈ç√∫˜µ≤≥÷",
+    "expect": "accept",
+    "why": "Unicode symbols.",
+    "src": "blns",
+    "rule": "X-FORM-7"
+   },
+   {
+    "v": "田中さんにあげて下さい",
+    "expect": "accept",
+    "why": "Two-byte characters.",
+    "src": "blns",
+    "rule": "X-FORM-7"
+   },
+   {
+    "v": "𠜎𠜱𠝹𠱓𠱸𠲖𠳏",
+    "expect": "either",
+    "why": "Characters outside the basic plane: length limits count them correctly.",
+    "src": "blns"
+   },
+   {
+    "v": "😍",
+    "expect": "either",
+    "why": "One emoji.",
+    "src": "blns"
+   },
+   {
+    "v": "👨‍👩‍👦 👨‍👩‍👧‍👦 👨‍👨‍👦 👩‍👩‍👧 👨‍👦 👨‍👧‍👦 👩‍👦 👩‍👧‍👦",
+    "expect": "either",
+    "why": "Joined emoji sequences: never split by truncation.",
+    "src": "blns"
+   },
+   {
+    "v": "Ⱥ",
+    "expect": "accept",
+    "why": "A letter that changes byte length when lower-cased.",
+    "src": "blns"
+   },
+   {
+    "v": "הָיְתָהtestالصفحات التّحول",
+    "expect": "either",
+    "why": "Mixed right-to-left and left-to-right text.",
+    "src": "blns"
+   },
+   {
+    "v": "‫test‫",
+    "expect": "either",
+    "why": "Invisible direction controls.",
+    "src": "blns"
+   },
+   {
+    "v": "Kov​ács",
+    "expect": "either",
+    "why": "A zero-width space inside a name: stripped or rejected, never stored unseen.",
+    "src": "own"
+   },
+   {
+    "v": "Z̮̞̠͙͔ͅḀ̗̞͈̻̗Ḷ͙͎̯̹̞͓G̻O̭̗̮",
+    "expect": "either",
+    "why": "Stacked combining marks: the row height stays intact.",
+    "src": "blns",
+    "rule": "X-LIST-11"
+   },
+   {
+    "v": "Ｔｈｅ ｑｕｉｃｋ ｂｒｏｗｎ ｆｏｘ ｊｕｍｐｓ ｏｖｅｒ ｔｈｅ ｌａｚｙ ｄｏｇ",
+    "expect": "accept",
+    "why": "Full-width letters.",
+    "src": "blns"
+   },
+   {
+    "v": "<script>alert(0)</script>",
+    "expect": "either",
+    "why": "Shows as text on every screen; never runs.",
+    "src": "blns",
+    "rule": "X-FORM-7"
+   },
+   {
+    "v": "<img src=x onerror=alert(2) />",
+    "expect": "either",
+    "why": "Shows as text on every screen; never runs.",
+    "src": "blns",
+    "rule": "X-FORM-7"
+   },
+   {
+    "v": "\"><script>alert(4)</script>",
+    "expect": "either",
+    "why": "Breaks out of an attribute only when output is unescaped.",
+    "src": "blns"
+   },
+   {
+    "v": "' OR '1'='1",
+    "expect": "either",
+    "why": "A quote-based injection: saved and shown literally.",
+    "src": "blns"
+   },
+   {
+    "v": "1;DROP TABLE users",
+    "expect": "either",
+    "why": "A statement-based injection: saved and shown literally.",
+    "src": "blns"
+   },
+   {
+    "v": "{0}",
+    "expect": "either",
+    "why": "A format placeholder: shown literally.",
+    "src": "blns"
+   },
+   {
+    "v": "%s%s%s%s%s",
+    "expect": "either",
+    "why": "Format specifiers: shown literally.",
+    "src": "blns"
+   },
+   {
+    "v": "$HOME",
+    "expect": "either",
+    "why": "A variable reference: shown literally.",
+    "src": "blns"
+   },
+   {
+    "v": "Scunthorpe General Hospital",
+    "expect": "accept",
+    "why": "No false hit from a word filter.",
+    "src": "blns"
+   },
+   {
+    "v": "<foo val=“bar” />",
+    "expect": "either",
+    "why": "Typographic quotes inside markup.",
+    "src": "blns"
+   }
+  ],
+  "number": [
+   {
+    "v": "",
+    "expect": "either",
+    "why": "Empty number field.",
+    "src": "own"
+   },
+   {
+    "v": "0",
+    "expect": "either",
+    "why": "Zero.",
+    "src": "own"
+   },
+   {
+    "v": "-1",
+    "expect": "either",
+    "why": "A negative value.",
+    "src": "own"
+   },
+   {
+    "v": " 42 ",
+    "expect": "accept",
+    "why": "Spaces around a pasted number are trimmed.",
+    "src": "own",
+    "rule": "X-ERR-15"
+   },
+   {
+    "v": "1.00",
+    "expect": "either",
+    "why": "Trailing zeros.",
+    "src": "blns"
+   },
+   {
+    "v": "1E2",
+    "expect": "either",
+    "why": "Scientific notation: rejected, or read as 100; never 1 or 12.",
+    "src": "blns"
+   },
+   {
+    "v": "1/2",
+    "expect": "either",
+    "why": "A fraction.",
+    "src": "blns"
+   },
+   {
+    "v": "$1.00",
+    "expect": "either",
+    "why": "A currency sign typed into a number.",
+    "src": "blns"
+   },
+   {
+    "v": "2147483648",
+    "expect": "either",
+    "why": "One past the 32-bit integer limit.",
+    "src": "own"
+   },
+   {
+    "v": "9007199254740993",
+    "expect": "either",
+    "why": "Past the JavaScript safe integer: never stored rounded.",
+    "src": "own",
+    "rule": "X-FORM-7"
+   },
+   {
+    "v": "١٢٣",
+    "expect": "either",
+    "why": "Arabic-Indic digits.",
+    "src": "own"
+   },
+   {
+    "v": "１２３",
+    "expect": "either",
+    "why": "Full-width digits.",
+    "src": "own"
+   }
+  ],
+  "money": [
+   {
+    "v": "0",
+    "expect": "either",
+    "why": "A zero amount.",
+    "src": "own"
+   },
+   {
+    "v": "-0.01",
+    "expect": "either",
+    "why": "The smallest negative amount.",
+    "src": "own"
+   },
+   {
+    "v": "0.005",
+    "expect": "either",
+    "why": "Rounding: stored and shown to the currency's minor unit, the same way on every screen.",
+    "src": "own",
+    "rule": "X-FORM-7"
+   },
+   {
+    "v": "12.345",
+    "expect": "either",
+    "why": "Three decimals.",
+    "src": "own"
+   },
+   {
+    "v": "999999999999.99",
+    "expect": "either",
+    "why": "A very large amount: no overflow, no scientific notation on screen.",
+    "src": "own"
+   },
+   {
+    "v": "1e3",
+    "expect": "either",
+    "why": "Scientific notation in an amount.",
+    "src": "own"
+   }
+  ],
+  "date": [
+   {
+    "v": "",
+    "expect": "either",
+    "why": "Empty date.",
+    "src": "own"
+   },
+   {
+    "v": "2024-02-29",
+    "expect": "accept",
+    "why": "A leap day.",
+    "src": "own"
+   },
+   {
+    "v": "2026-02-29",
+    "expect": "reject",
+    "why": "29 February in a non-leap year.",
+    "src": "thcs",
+    "rule": "X-ERR-6"
+   },
+   {
+    "v": "2026-09-31",
+    "expect": "reject",
+    "why": "31 September does not exist.",
+    "src": "thcs",
+    "rule": "X-ERR-6"
+   },
+   {
+    "v": "2026-13-01",
+    "expect": "reject",
+    "why": "Month 13.",
+    "src": "own",
+    "rule": "X-ERR-6"
+   },
+   {
+    "v": "0000-00-00",
+    "expect": "reject",
+    "why": "An all-zero date.",
+    "src": "own"
+   },
+   {
+    "v": "2026-12-31",
+    "expect": "accept",
+    "why": "The last day of the year.",
+    "src": "own"
+   },
+   {
+    "v": "1900-01-01",
+    "expect": "either",
+    "why": "A far past date.",
+    "src": "own"
+   },
+   {
+    "v": "9999-12-31",
+    "expect": "either",
+    "why": "A far future date.",
+    "src": "own"
+   }
+  ],
+  "email": [
+   {
+    "v": "name@example.com",
+    "expect": "accept",
+    "why": "A plain address.",
+    "src": "own"
+   },
+   {
+    "v": "name+tag@example.com",
+    "expect": "accept",
+    "why": "Plus addressing.",
+    "src": "own"
+   },
+   {
+    "v": "Name@Example.COM",
+    "expect": "accept",
+    "why": "Letter case in the domain.",
+    "src": "own"
+   },
+   {
+    "v": " name@example.com ",
+    "expect": "accept",
+    "why": "Spaces around a pasted address are trimmed.",
+    "src": "own",
+    "rule": "X-ERR-15"
+   },
+   {
+    "v": "name@example",
+    "expect": "either",
+    "why": "No top-level domain.",
+    "src": "own"
+   },
+   {
+    "v": "name@@example.com",
+    "expect": "reject",
+    "why": "Two at signs.",
+    "src": "own",
+    "rule": "X-ERR-6"
+   },
+   {
+    "v": "name@example..com",
+    "expect": "reject",
+    "why": "Two dots in a row.",
+    "src": "own",
+    "rule": "X-ERR-6"
+   },
+   {
+    "v": "ödön@example.com",
+    "expect": "either",
+    "why": "A non-ASCII local part.",
+    "src": "own"
+   },
+   {
+    "v": "name@exämple.com",
+    "expect": "either",
+    "why": "An internationalised domain.",
+    "src": "own"
+   }
+  ],
+  "phone": [
+   {
+    "v": "+44 20 7946 0958",
+    "expect": "accept",
+    "why": "An international number with spaces (a number reserved for fiction).",
+    "src": "own"
+   },
+   {
+    "v": "+3630",
+    "expect": "reject",
+    "why": "Too short.",
+    "src": "own",
+    "rule": "X-ERR-6"
+   },
+   {
+    "v": "abc",
+    "expect": "reject",
+    "why": "Letters only.",
+    "src": "own",
+    "rule": "X-ERR-6"
+   },
+   {
+    "v": "+36 30 123 4567 ext. 12",
+    "expect": "either",
+    "why": "An extension written after the number.",
+    "src": "own"
+   }
+  ],
+  "identifier": [
+   {
+    "v": "ABC-123",
+    "expect": "accept",
+    "why": "A plain code.",
+    "src": "own"
+   },
+   {
+    "v": "abc-123",
+    "expect": "either",
+    "why": "Letter case: canonicalised or treated as equal; never a second record.",
+    "src": "own",
+    "rule": "X-FORM-7"
+   },
+   {
+    "v": " ABC-123 ",
+    "expect": "accept",
+    "why": "Spaces around a pasted code are trimmed.",
+    "src": "own",
+    "rule": "X-ERR-15"
+   },
+   {
+    "v": "ABC 123",
+    "expect": "either",
+    "why": "A space instead of a hyphen.",
+    "src": "own",
+    "rule": "X-ERR-15"
+   },
+   {
+    "v": "ABC–123",
+    "expect": "either",
+    "why": "An en dash from a word processor instead of a hyphen.",
+    "src": "own",
+    "rule": "X-ERR-15"
+   },
+   {
+    "gen": "repeat",
+    "char": "9",
+    "n": 40,
+    "expect": "either",
+    "why": "A very long code.",
+    "src": "own",
+    "rule": "X-FORM-8"
+   }
+  ],
+  "search": [
+   {
+    "v": "%",
+    "expect": "either",
+    "why": "Matches the literal character, not every record.",
+    "src": "blns",
+    "rule": "X-FIND-3"
+   },
+   {
+    "v": "_",
+    "expect": "either",
+    "why": "Matches the literal character, not every record.",
+    "src": "blns",
+    "rule": "X-FIND-3"
+   },
+   {
+    "v": "*",
+    "expect": "either",
+    "why": "A wildcard character.",
+    "src": "own"
+   },
+   {
+    "v": "\"",
+    "expect": "either",
+    "why": "A lone double quote.",
+    "src": "own"
+   },
+   {
+    "v": "'",
+    "expect": "either",
+    "why": "A lone single quote.",
+    "src": "own"
+   },
+   {
+    "v": "a",
+    "expect": "either",
+    "why": "One letter: results or a no-results message, never an error.",
+    "src": "own",
+    "rule": "X-FIND-1"
+   },
+   {
+    "gen": "repeat",
+    "char": "a",
+    "n": 300,
+    "expect": "either",
+    "why": "A very long query.",
+    "src": "own",
+    "rule": "X-FIND-1"
+   },
+   {
+    "v": "Ödön",
+    "expect": "accept",
+    "why": "An accented query.",
+    "src": "own"
+   },
+   {
+    "v": "odon",
+    "expect": "either",
+    "why": "The same name without accents. A match here is a proposal (XP-FIND-2), not a rule.",
+    "src": "own"
+   }
+  ],
+  "free_text": [
+   {
+    "v": "Első sor\nMásodik sor",
+    "expect": "accept",
+    "why": "Line breaks are kept and shown.",
+    "src": "own",
+    "rule": "X-FORM-7"
+   },
+   {
+    "v": "\tTab at the start",
+    "expect": "either",
+    "why": "A tab character.",
+    "src": "own"
+   },
+   {
+    "v": "<b>bold</b>",
+    "expect": "either",
+    "why": "Shows as text, never as markup.",
+    "src": "own",
+    "rule": "X-FORM-7"
+   },
+   {
+    "gen": "repeat",
+    "char": "a",
+    "n": 5001,
+    "expect": "either",
+    "why": "Over 5000 characters in a text area.",
+    "src": "own",
+    "rule": "X-FORM-8"
+   }
+  ]
+ },
+ "locales": {
+  "hu": {
+   "display": {
+    "number": "1 234 567,89",
+    "currency_huf": "1 234 568 Ft",
+    "date": "2026. 12. 28.",
+    "note": "ICU 78.2 hu-HU formats, with U+00A0 as the group separator. ICU shows HUF without decimals; a screen that needs fillér sets the fraction digits explicitly."
+   },
+   "number": [
+    {
+     "v": "1,5",
+     "expect": "accept",
+     "why": "A decimal comma reads as 1.5.",
+     "src": "own",
+     "rule": "X-FORM-6"
+    },
+    {
+     "v": "1 234 567,89",
+     "expect": "accept",
+     "why": "Group spaces and a decimal comma.",
+     "src": "own",
+     "rule": "X-FORM-6"
+    },
+    {
+     "v": "1 234 567,89",
+     "expect": "accept",
+     "why": "Non-breaking group spaces, as pasted from a formatted screen.",
+     "src": "own",
+     "rule": "X-FORM-6"
+    },
+    {
+     "v": "1.234.567,89",
+     "expect": "either",
+     "why": "Dot grouping: accepted, or rejected with a message; never 1.234.",
+     "src": "own",
+     "rule": "X-FORM-6"
+    },
+    {
+     "v": "1.5",
+     "expect": "either",
+     "why": "A decimal point in a Hungarian form: 1.5, or a message; never 15.",
+     "src": "own",
+     "rule": "X-FORM-6"
+    },
+    {
+     "v": "1,234",
+     "expect": "either",
+     "why": "Ambiguous grouping: never read as 1234 silently.",
+     "src": "own",
+     "rule": "X-FORM-6"
+    }
+   ],
+   "money": [
+    {
+     "v": "12345,50",
+     "expect": "accept",
+     "why": "An amount with a decimal comma.",
+     "src": "own",
+     "rule": "X-FORM-6"
+    },
+    {
+     "v": "12 345,5",
+     "expect": "accept",
+     "why": "Group space and one decimal.",
+     "src": "own",
+     "rule": "X-FORM-6"
+    },
+    {
+     "v": "12 345 Ft",
+     "expect": "either",
+     "why": "The currency suffix pasted with the amount.",
+     "src": "own",
+     "rule": "X-ERR-15"
+    },
+    {
+     "v": "-0,01",
+     "expect": "either",
+     "why": "The smallest negative amount.",
+     "src": "own"
+    }
+   ],
+   "date": [
+    {
+     "v": "2026. 12. 28.",
+     "expect": "accept",
+     "why": "The Hungarian standard form.",
+     "src": "own",
+     "rule": "X-FORM-6"
+    },
+    {
+     "v": "2026.12.28.",
+     "expect": "accept",
+     "why": "Without spaces.",
+     "src": "own",
+     "rule": "X-ERR-15"
+    },
+    {
+     "v": "2026.12.28",
+     "expect": "accept",
+     "why": "Without the closing dot.",
+     "src": "own",
+     "rule": "X-ERR-15"
+    },
+    {
+     "v": "2026-12-28",
+     "expect": "accept",
+     "why": "ISO form.",
+     "src": "own",
+     "rule": "X-ERR-15"
+    },
+    {
+     "v": "28.12.2026",
+     "expect": "either",
+     "why": "Day-first with dots.",
+     "src": "own"
+    },
+    {
+     "v": "05/06/2026",
+     "expect": "either",
+     "why": "Ambiguous order: never guessed silently.",
+     "src": "own",
+     "rule": "X-FORM-6"
+    },
+    {
+     "v": "2026. 02. 29.",
+     "expect": "reject",
+     "why": "29 February in a non-leap year.",
+     "src": "own",
+     "rule": "X-ERR-6"
+    },
+    {
+     "v": "2024. 02. 29.",
+     "expect": "accept",
+     "why": "A leap day.",
+     "src": "own"
+    }
+   ],
+   "phone": [
+    {
+     "v": "+36 30 123 4567",
+     "expect": "accept",
+     "why": "Mobile, international form.",
+     "src": "own"
+    },
+    {
+     "v": "06 30 123 4567",
+     "expect": "accept",
+     "why": "Mobile, domestic form.",
+     "src": "own"
+    },
+    {
+     "v": "06301234567",
+     "expect": "accept",
+     "why": "Mobile, digits only.",
+     "src": "own",
+     "rule": "X-ERR-15"
+    },
+    {
+     "v": "+36 1 234 5678",
+     "expect": "accept",
+     "why": "A Budapest landline.",
+     "src": "own"
+    }
+   ],
+   "postcode": [
+    {
+     "v": "1011",
+     "expect": "accept",
+     "why": "A Budapest postcode.",
+     "src": "own"
+    },
+    {
+     "v": " 1011 ",
+     "expect": "accept",
+     "why": "Spaces around a pasted postcode are trimmed.",
+     "src": "own",
+     "rule": "X-ERR-15"
+    },
+    {
+     "v": "0999",
+     "expect": "reject",
+     "why": "Below the postcode range.",
+     "src": "own",
+     "rule": "X-ERR-6"
+    },
+    {
+     "v": "123",
+     "expect": "reject",
+     "why": "Three digits.",
+     "src": "own",
+     "rule": "X-ERR-6"
+    },
+    {
+     "v": "10111",
+     "expect": "reject",
+     "why": "Five digits.",
+     "src": "own",
+     "rule": "X-ERR-6"
+    }
+   ],
+   "tax_number": [
+    {
+     "v": "66891789-4-41",
+     "expect": "accept",
+     "why": "A valid tax number.",
+     "src": "own",
+     "rule": "X-FORM-7"
+    },
+    {
+     "v": "22336301-1-20",
+     "expect": "accept",
+     "why": "A valid tax number.",
+     "src": "own",
+     "rule": "X-FORM-7"
+    },
+    {
+     "v": "53820297-2-13",
+     "expect": "accept",
+     "why": "A valid tax number.",
+     "src": "own",
+     "rule": "X-FORM-7"
+    },
+    {
+     "v": "66891780-4-41",
+     "expect": "reject",
+     "why": "The check digit is wrong.",
+     "src": "own",
+     "rule": "X-ERR-6"
+    },
+    {
+     "v": "22336301-6-20",
+     "expect": "reject",
+     "why": "VAT code 6 does not exist.",
+     "src": "own",
+     "rule": "X-ERR-6"
+    },
+    {
+     "v": "00000000-1-42",
+     "expect": "reject",
+     "why": "An all-zero base passes the checksum but is never issued.",
+     "src": "own",
+     "rule": "X-ERR-6"
+    },
+    {
+     "v": "66891789441",
+     "expect": "either",
+     "why": "No hyphens: formatted on save, or rejected with the expected format.",
+     "src": "own",
+     "rule": "X-ERR-7"
+    },
+    {
+     "v": "66891789 4 41",
+     "expect": "either",
+     "why": "Spaces instead of hyphens.",
+     "src": "own",
+     "rule": "X-ERR-15"
+    },
+    {
+     "v": " 66891789-4-41 ",
+     "expect": "accept",
+     "why": "Spaces around a pasted tax number are trimmed.",
+     "src": "own",
+     "rule": "X-ERR-15"
+    },
+    {
+     "v": "HU66891789",
+     "expect": "either",
+     "why": "An EU VAT number in a domestic field: the message names the right field.",
+     "src": "own",
+     "rule": "X-ERR-7"
+    },
+    {
+     "v": "6689178",
+     "expect": "reject",
+     "why": "Seven digits.",
+     "src": "own",
+     "rule": "X-ERR-6"
+    }
+   ],
+   "collation": {
+    "input": [
+     "Zsófia",
+     "Ödön",
+     "Csaba",
+     "Olga",
+     "Cukor",
+     "Óbuda",
+     "Gyula",
+     "Gábor",
+     "Zoltán",
+     "Ő",
+     "Ottó",
+     "Ágnes",
+     "Adél",
+     "Nyitra",
+     "Nagy",
+     "Szabó",
+     "Sári",
+     "Lajos",
+     "Lyuk"
+    ],
+    "expected_order": [
+     "Adél",
+     "Ágnes",
+     "Cukor",
+     "Csaba",
+     "Gábor",
+     "Gyula",
+     "Lajos",
+     "Lyuk",
+     "Nagy",
+     "Nyitra",
+     "Óbuda",
+     "Olga",
+     "Ottó",
+     "Ő",
+     "Ödön",
+     "Sári",
+     "Szabó",
+     "Zoltán",
+     "Zsófia"
+    ],
+    "naive_order": [
+     "Adél",
+     "Csaba",
+     "Cukor",
+     "Gyula",
+     "Gábor",
+     "Lajos",
+     "Lyuk",
+     "Nagy",
+     "Nyitra",
+     "Olga",
+     "Ottó",
+     "Szabó",
+     "Sári",
+     "Zoltán",
+     "Zsófia",
+     "Ágnes",
+     "Óbuda",
+     "Ödön",
+     "Ő"
+    ],
+    "why": "Hungarian treats cs, gy, ly, ny, sz and zs as letters after c, g, l, n, s and z; ö and ő come after o. A naive code-point sort puts every accented name last.",
+    "rule": "X-LIST-5"
+   }
+  }
+ },
+ "domain": {
+  "iban": [
+   {
+    "v": "HU42117730161111101800000000",
+    "expect": "accept",
+    "why": "A valid Hungarian IBAN (the standard example).",
+    "src": "own",
+    "rule": "X-FORM-7"
+   },
+   {
+    "v": "DE89370400440532013000",
+    "expect": "accept",
+    "why": "A valid foreign IBAN.",
+    "src": "own",
+    "rule": "X-FORM-7"
+   },
+   {
+    "v": "GB82WEST12345698765432",
+    "expect": "accept",
+    "why": "A valid IBAN with letters in the bank code.",
+    "src": "own",
+    "rule": "X-FORM-7"
+   },
+   {
+    "v": "HU42117730161111101800000001",
+    "expect": "reject",
+    "why": "The checksum fails on the last digit.",
+    "src": "own",
+    "rule": "X-ERR-6"
+   },
+   {
+    "v": "HU4211773016111110180000000",
+    "expect": "reject",
+    "why": "One digit short.",
+    "src": "own",
+    "rule": "X-ERR-6"
+   },
+   {
+    "v": "hu42 1177 3016 1111 1018 0000 0000",
+    "expect": "accept",
+    "why": "Lower case and spaces, canonicalised on save.",
+    "src": "own",
+    "rule": "X-ERR-15"
+   },
+   {
+    "gen": "repeat",
+    "char": "0",
+    "n": 31,
+    "expect": "reject",
+    "why": "35 characters, past the 34-character limit.",
+    "src": "own",
+    "prefix": "HU42",
+    "rule": "X-ERR-6"
+   }
+  ]
+ }
+}

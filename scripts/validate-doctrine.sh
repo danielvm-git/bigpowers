@@ -121,7 +121,7 @@ fi
 
 # ── Epic 5: Critical-path skills document a handoff target ─────────────────────
 echo "--- [Epic 5] critical-path handoff targets ---"
-CRITICAL_HANDOFF=(survey-context plan-work develop-tdd audit-ui verify-work audit-code release-branch kickoff-branch commit-message)
+CRITICAL_HANDOFF=(survey-context plan-work develop-tdd audit-ux audit-ui verify-work audit-code release-branch kickoff-branch commit-message)
 MISSING_HANDOFF=()
 for s in "${CRITICAL_HANDOFF[@]}"; do
   if [[ ! -f "$s/SKILL.md" && ! -f "skills/$s/SKILL.md" ]]; then continue; fi

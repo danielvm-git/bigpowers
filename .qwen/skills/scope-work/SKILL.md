@@ -36,10 +36,11 @@ Turn the current conversation into a bounded PRD at `specs/product/SCOPE_LATEST.
    - `constraints` — tech, time, resource boundaries
    - `success_criteria` — observable outcomes that prove the scope is delivered
    - `references` — links to related specs, ADRs, or documents
+   - `serves[]` — persona IDs from `specs/product/PERSONAS.yaml` (1 to 3 personas). Draft the file with the owner when it is missing; audit-ux walks as these personas
 
-4. **Lightweight trade-off analysis** — For each `out_of_scope` item, note *why* it's excluded (deferred, not valuable, too risky, depends on external factor). This protects against "what about X?" questions later.
+4. **Lightweight trade-off analysis** — For each `out_of_scope` item, note *why* it is excluded. Reasons: deferred, not valuable, too risky, or an external dependency. This protects against "what about X?" questions later.
 
-5. **Run `research-first`** if external dependencies are proposed — verify the dependency exists, is maintained, and fits the scope before committing to it.
+5. **Run `research-first`** when the scope proposes external dependencies. Verify each one exists, is maintained, and fits the scope before committing to it.
 
 > **HARD GATE** — Every `in_scope` item must map to a future epic/story ID or explicit deferred note in `out_of_scope`. If an item can't be mapped, the scope is too vague — refine before proceeding.
 

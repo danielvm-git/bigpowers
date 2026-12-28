@@ -1,7 +1,7 @@
 ---
 name: audit-ui
 model: sonnet
-description: "Reviews the UI a story built, new pages and edited screens, by rendering them and checking them against the repo design library, the house style of sibling pages when no library exists, and universal layout and accessibility rules (nothing covered, clipped or overflowing, even spacing, contrast, focus, tap targets), plus marketing rules on marketing pages. Combines code checks on the diff, rendered measurements and a fresh-context screenshot review into a prioritized report (P0 broken, P1 inconsistent, P2 polish) with a fix per finding, then applies the fixes the owner approves and updates the story's tests in the repo's own style. Use after develop-tdd on a story that changed UI, before verify-work, or when the user asks for a UI, design, layout or visual review."
+description: "Reviews the UI a story built, new pages and edited screens, by rendering them and checking them against the repo design library, the house style of sibling pages when no library exists, and universal layout and accessibility rules (nothing covered, clipped or overflowing, even spacing, contrast, focus, tap targets), plus marketing rules on marketing pages. Combines code checks on the diff, rendered measurements and a fresh-context screenshot review into a prioritized report (P0 broken, P1 inconsistent, P2 polish) with a fix per finding, then applies the fixes the owner approves and updates the story's tests in the repo's own style. Use after audit-ux (or after develop-tdd when no user-facing behaviour changed) on a story that changed UI, before verify-work, or when the user asks for a UI, design, layout or visual review."
 disable-model-invocation: true
 ---
 
@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 # Audit UI
 
-develop-tdd delivers working behaviour. audit-ui looks at what that behaviour renders.
+develop-tdd delivers working behaviour, and audit-ux walks it. audit-ui looks at what that behaviour renders.
 UI iteration starts from seeing the built screen, so this step runs after the build and before verify-work.
 
 > **HARD GATE** — Render the changed screens before any verdict. No running app means stop and ask the owner.

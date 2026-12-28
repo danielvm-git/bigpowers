@@ -83,8 +83,24 @@
   3. **REFACTOR** — Clean up; confirm still PASS
   4. Repeat for each `[BCP N]` task
 - **Rules:** Public interfaces only; vertical slices only; F.I.R.S.T
-- **Writes:** `state.yaml handoff.next_skill: audit-ui` (the story changed UI) or `verify-work`
-- **Gate:** READY (all BCP tasks GREEN, all verify: commands pass) → next: `audit-ui`, or `verify-work` when no UI changed
+- **Writes:** `state.yaml handoff.next_skill: audit-ux` (the story changed UI) or `verify-work`
+- **Gate:** READY (all BCP tasks GREEN, all verify: commands pass) → next: `audit-ux`, or `verify-work` when no UI changed
+
+---
+
+## Step 4a — audit-ux
+
+- **Trigger:** `/audit-ux` (skipped with `ux_review: waived` when no user-facing behaviour changed)
+- **How:**
+  1. Bootstrap missing setup (personas, `ux:` config, decisions log) and run the readiness check
+  2. Write a budgeted UX plan (persona, happy paths, unhappy samples, machine passes); the owner approves it
+  3. The agent walks the happy paths with `walk.mjs`, answering four walkthrough questions per step
+  4. `replay.mjs` replays the recording: test values, interruptions, faults, volumes, roles, keyboard, phone
+  5. Report findings P0/P1/P2 and proposals to `specs/verifications/eNNsYY-ux-review.md`; owner verdicts
+  6. Accepted items become `eNNsYYxN` tasks; fixes and tests in the repo's style; re-check (at most 3 rounds)
+- **Developer action required:** Approve the plan; verdict on each finding and proposal
+- **Writes:** `state.yaml handoff.ux_review: closed | waived`, `handoff.next_skill: audit-ui`
+- **Gate:** CLOSED (no open P0, every item has a verdict, audit-ux tasks passing) → next: `audit-ui`
 
 ---
 

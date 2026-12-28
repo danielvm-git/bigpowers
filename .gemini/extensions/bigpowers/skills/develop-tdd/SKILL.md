@@ -81,7 +81,7 @@ For each remaining behavior: RED → GREEN → REFACTOR (optional). One test at 
 
 ### 4. Visual Slices (UI alternate workflow)
 
-For UI components where behavioral unit testing is brittle, extract logic into a Controller/ViewModel/Hook (pure TDD). Use Visual Slices for the View layer. See [REFERENCE.md](REFERENCE.md) for the full Visual Slices procedure. Leave visual polish to `audit-ui`, which reviews the rendered screens after this skill.
+For UI components where behavioral unit testing is brittle, extract logic into a Controller/ViewModel/Hook (pure TDD). Use Visual Slices for the View layer. See [REFERENCE.md](REFERENCE.md) for the full Visual Slices procedure. Leave the user walkthrough to `audit-ux` and visual polish to `audit-ui`. Both review the built screens after this skill.
 
 ### 5. Refactor
 
@@ -119,8 +119,8 @@ If this cycle modified files in `.github/workflows/`, run the CI dry-run procedu
 
 ## Handoff
 
-Gate: READY -> next: audit-ui when the story changed UI files; otherwise verify-work
-Writes: state.yaml handoff.next_skill = audit-ui | verify-work
+Gate: READY -> next: audit-ux when the story changed UI files; otherwise verify-work
+Writes: state.yaml handoff.next_skill = audit-ux | verify-work
 
 ## Verify
 

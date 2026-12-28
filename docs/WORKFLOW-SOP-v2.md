@@ -65,6 +65,7 @@ Step 1  survey-context    ← stamps story_start timestamp
 Step 2  plan-work         ← writes [BCP N] tasks + verify: commands
 Step 3  kickoff-branch    ← creates worktree + feature branch
 Step 4  develop-tdd       ← RED → GREEN → REFACTOR (vertical slices)
+Step 4a audit-ux          ← walk the built screens as a persona, machine passes, owner verdicts, fixes + tests
 Step 4b audit-ui          ← render the built UI, owner verdicts, fixes + tests (waived when no UI changed)
 Step 5  verify-work       ← UAT gate (developer confirms behavioral correctness)
 Step 6  audit-code        ← quality gate ≥ 94%
@@ -114,7 +115,8 @@ Each critical-path skill writes `state.yaml handoff.next_skill` on exit. Run `/s
 survey-context    → plan-work
 plan-work         → kickoff-branch
 kickoff-branch    → develop-tdd
-develop-tdd       → audit-ui (UI changed) | verify-work
+develop-tdd       → audit-ux (UI changed) | verify-work
+audit-ux          → audit-ui
 audit-ui          → verify-work
 verify-work       → audit-code
 audit-code        → commit-message

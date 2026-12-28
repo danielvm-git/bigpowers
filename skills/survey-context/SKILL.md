@@ -78,7 +78,7 @@ Based on the phase and state, recommend the most useful next step:
 - **If in Scope phase**: Suggest `scope-work` next.
 - **If in Plan phase and on `main`**: Suggest `kickoff-branch` next.
 - **If in Build phase**: Suggest `develop-tdd` for the active story.
-- **If in Verify phase and the story changed UI**: Suggest `audit-ui` until `specs/verifications/<story>-ui-review.md` says `verdict: pass`.
+- **If in Verify phase and the story changed UI**: Suggest `audit-ux` until `<story>-ux-review.md` says `verdict: pass`. Then suggest `audit-ui` until `<story>-ui-review.md` says `verdict: pass`.
 - **If in Verify phase**: Suggest `verify-work` (UAT).
 - **If a Bug overlay is present**: Suggest `investigate-bug` next.
 

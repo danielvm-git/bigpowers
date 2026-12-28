@@ -1,0 +1,50 @@
+# PERSONAS.yaml — the people audit-ux walks as (DRAFT template).
+# Copy to specs/product/PERSONAS.yaml and fill in. Keep 1 to 3 personas:
+# more personas multiply every walk and blur each judgment.
+#
+# Each initiative's scope lists the personas it serves:
+#   specs/product/SCOPE_LATEST.yaml -> serves: [P1, P2]
+# audit-ux walks a story as ONE primary persona; a second persona is used
+# only for a targeted check (for example a read-only walk).
+#
+# Field -> what audit-ux uses it for
+#   app_role             which test account the walk signs in with
+#   expertise            how the walkthrough questions are answered
+#   volume, frequency    which data volumes matter; whether bulk and
+#                        efficiency patterns apply
+#   device, context      which replay is primary (desktop keyboard or
+#                        touch at 375 px)
+#   top_tasks            the happy paths
+#   tolerances, pains    how proposals rank
+#   source               where the evidence for this persona lives
+
+version: 1
+personas:
+  - id: P1
+    name: "<short name, e.g. Solo entrepreneur>"
+    app_role: "<role in the app, e.g. owner>"
+    expertise:
+      domain: regular        # new | regular | expert  (knowledge of the business task)
+      software: new          # new | regular | expert  (comfort with this kind of app)
+    volume: "<typical records per period, e.g. 5-30 invoices a month>"
+    frequency: weekly        # daily | weekly | monthly | rarely
+    device: mobile           # primary first: mobile | desktop | both
+    context: "<where and how they work, e.g. on site, often interrupted>"
+    top_tasks:               # 3 to 5, in the persona's words
+      - "<task>"
+    tolerances: "<what they accept, e.g. tracks payments by hand; no bulk work>"
+    pains: "<what they want gone, e.g. thinking about tax reporting>"
+    source: "<doc path or research note>"
+
+  # - id: P2
+  #   name: "<e.g. Office administrator>"
+  #   app_role: "<e.g. operator>"
+  #   expertise: { domain: regular, software: regular }
+  #   volume: "<e.g. 200-500 invoices a month>"
+  #   frequency: daily
+  #   device: desktop
+  #   context: "<e.g. office desktop, keyboard-heavy, batches at month end>"
+  #   top_tasks: ["<task>"]
+  #   tolerances: "<...>"
+  #   pains: "<...>"
+  #   source: "<...>"

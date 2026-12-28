@@ -1,7 +1,7 @@
 {
   "name": "bigpowers",
   "version": "2.99.3",
-  "description": "81 agent skills synthesizing 17 years of software engineering discipline into a prescriptive methodology for solo developers",
+  "description": "82 agent skills synthesizing 17 years of software engineering discipline into a prescriptive methodology for solo developers",
   "main": "index.js",
   "scripts": {
     "setup": "node bin/setup.js",

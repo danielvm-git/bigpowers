@@ -46,8 +46,8 @@ Review answers "is the code good?"; Verify answers "does the built thing do what
 
 4b. **NFR Evidence Gate** (P0 only) — Go/no-go on Performance, Reliability, Operability against `specs/tech-architecture/eNN-TEST_PLAN_LATEST.md`. Evidence written to `specs/verifications/NFR-eNNsYY.json`. FAIL blocks gate.
 4c. **Adversarial Defect Mutation Gate (HARD GATE)** — `bash scripts/verify-adversarial.sh`. Boundary fuzzing & parameter injection against modified interfaces. Crashes or failures block PASS gate; evidence in `specs/verifications/ADVERSARIAL_LATEST.yaml`.
-4d. **UI review gate (HARD GATE)** — A story that changed UI needs `specs/verifications/eNNsYY-ui-review.md`. Its front block MUST say `verdict: pass` or `verdict: waived`. An open verdict or a missing report blocks the PASS gate. Run `audit-ui` to close it.
-5. **Step-by-step UAT** (skip if P2/P3) — one user-observable action at a time.
+4d. **UI and UX review gate (HARD GATE)** — A story that changed UI needs `specs/verifications/eNNsYY-ux-review.md` and `eNNsYY-ui-review.md`. Each front block MUST say `verdict: pass` or `verdict: waived`. An open verdict or a missing report blocks the PASS gate. Run `audit-ux` or `audit-ui` to close it.
+5. **Step-by-step UAT** (skip if P2/P3) — one user-observable action at a time. Start from the audit-ux recording of each happy path when it exists.
 6. **Gaps loop** — failures → log → `plan-work` or `develop-tdd` → re-verify. Unaddressed HIGH findings from step 4 feed into this loop alongside other quality gaps.
 
 6a. **Validation gate** — All tasks `status: passing`; evidence in `specs/verifications/`; update `execution-status.yaml`.
