@@ -1,8 +1,9 @@
 ---
+# story: e56s12
 name: orchestrate-project
 model: sonnet
 metadata: {bigpowers-effort: standard}
-description: Meta-skill that enforces the 6-phase core loop (discover → elaborate → plan → build → verify → release) with hard gates. Use to coordinate multi-phase projects with guaranteed quality checkpoints. One-time command for the entire project lifecycle.
+description: "Run a project through its six phases, advance the discover checklist, and chain skills into saved workflow recipes. Use to start or resume a whole initiative, or for a repeated skill sequence."
 ---
 
 # Orchestrate
@@ -10,6 +11,13 @@ description: Meta-skill that enforces the 6-phase core loop (discover → elabor
 
 
 The orchestrate skill coordinates projects through a prescriptive 6-phase core loop with hard gates, ensuring consistent quality and preventing scope creep.
+
+## Modes
+
+| When | Read |
+|------|------|
+| Drive the discover checklist before planning | [REFERENCE-discover.md](REFERENCE-discover.md) |
+| Save or run a recipe (`/ship`, `/tdd`, `/plan`) | [REFERENCE-recipes.md](REFERENCE-recipes.md) |
 
 ## Quick Start
 

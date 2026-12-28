@@ -1,4 +1,5 @@
 ---
+# story: e56s13
 # story: e45s07
 # story: e45s07
 # story: e45s17
@@ -13,6 +14,13 @@ description: Dispatch a fresh reviewer agent with a clean context to critique th
 # Request Review
 
 Dispatch fresh reviewer agents with clean contexts. Reviewers have no shared state — they find what the coding agent missed.
+
+## Modes
+
+| When | Read |
+|------|------|
+| Findings came back | [REFERENCE-respond.md](REFERENCE-respond.md) |
+| Simulate a user or an auditor | [REFERENCE-simulate.md](REFERENCE-simulate.md) |
 
 ## Target (argument)
 

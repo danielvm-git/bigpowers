@@ -110,4 +110,3 @@ Once the spec is clear, recommend the next step:
 - If a spike is needed first → `spike-prototype`
 - If architecture decisions are needed → `deepen-architecture` or `grill-me`
 - If the plan depends on a specific library or API → `grill-me` in docs mode
-

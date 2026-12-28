@@ -76,4 +76,3 @@ node extract-design/tests/test-extraction.js
 ```
 
 See [REFERENCE.md](REFERENCE.md) for extraction algorithms and heuristics.
-

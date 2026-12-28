@@ -1,4 +1,5 @@
 ---
+# story: e56s12
 name: wire-ci
 description: "CI pipeline setup with bundled, forge-neutral templates and local validation. Detects the forge from the git remote, generates workflows for supported forges, and skips honestly for the rest. The CI equivalent of wire-observability."
 model: sonnet
@@ -14,6 +15,12 @@ metadata: {bigpowers-effort: standard}
 > **HARD GATE** — CI that is untestable locally will break every cycle. Always run `--validate` after generating workflows and `--dry-run` before pushing.
 
 Generate, validate, and test CI workflows. Detects the forge and project type, copies a **bundled** template, and verifies locally before anything reaches CI.
+
+## Modes
+
+| When | Read |
+|------|------|
+| The same gates locally, before each commit | [REFERENCE-hooks.md](REFERENCE-hooks.md) |
 
 ## Forge resolution
 

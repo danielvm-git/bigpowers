@@ -1,4 +1,5 @@
 ---
+# story: e56s12
 name: build-epic
 # story: e18s01 e18s02 e18s03 e38s02
 model: sonnet
@@ -17,6 +18,12 @@ Orchestrates the **build** flow for a single epic: survey → plan tasks → kic
 > **HARD GATE** — Set `specs/state.yaml` `active_flow: build_epic` and `active_epic: eNN` before starting.
 >
 > **HARD GATE** — Not on `main`/`master` before step 3 (kickoff-branch).
+
+## Modes
+
+| When | Read |
+|------|------|
+| `--execute`: batch the story tasks with a human checkpoint each | [REFERENCE-execute.md](REFERENCE-execute.md) |
 
 ## Nine steps (`epic_cycle` in state.yaml)
 

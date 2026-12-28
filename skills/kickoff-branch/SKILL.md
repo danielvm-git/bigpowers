@@ -1,4 +1,5 @@
 ---
+# story: e56s12
 name: kickoff-branch
 model: haiku
 metadata: {bigpowers-effort: standard}
@@ -8,20 +9,20 @@ description: Create an isolated Git worktree/branch or Jujutsu workspace, then v
 <!-- story: e51s03 -->
 <!-- story: e20s03 -->
 <!-- story: e82s02 -->
-
-
 # Kickoff Branch
-
 > **HARD GATE** — Direct Git work on `main`/`master` or reuse of an unrelated Jujutsu change is prohibited. Create a feature branch/worktree or Jujutsu workspace/change.
 >
 > **HARD GATE** — Do NOT proceed with development until **Preflight** passes on the default branch. Red Preflight blocks branch creation and all forward work — invoke `quick-fix` or `fix-bug` per CONVENTIONS § Discovered Defects.
 
 Create an isolated Git worktree or Jujutsu workspace before code. **Preflight must be green** first — solo-default owns the whole tree.
 
+## Modes
+| When | Read |
+|------|------|
+| Fresh clone or missing dependencies | [REFERENCE-setup.md](REFERENCE-setup.md) |
+
 ## Process
-
 ### 1. Confirm task name
-
 Ask if not already known: "What's the name of this feature or task?" Use it as the branch name slug (kebab-case, max 40 chars).
 
 ### 2. Select the VCS procedure

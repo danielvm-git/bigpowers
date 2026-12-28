@@ -1,9 +1,10 @@
 ---
+# story: e56s13
 name: simple-english
 model: sonnet
 metadata: {bigpowers-effort: standard}
 phase: Sustain
-description: Write or rewrite technical text with the rules of ASD-STE100 Simplified Technical English so the result is clear, unambiguous, and free of AI slop. Use for documentation, READMEs, runbooks, procedures, error messages, release notes, incident reports, and API guides. Also use when the user says "STE", "Simplified Technical English", "ASD-STE100", "de-slop", "make this readable", "write for non-native readers", or asks for docs that translate well. Enforces the 53 rules of the standard (Issue 9) with a deterministic lint gate.
+description: "Write, edit and rewrite documents in simple English, with a lint script. Use to write a README or guide, tighten a document, or make docs easier to read."
 ---
 
 # Simple English
@@ -15,6 +16,13 @@ description: Write or rewrite technical text with the rules of ASD-STE100 Simpli
 > **HARD GATE** — Do NOT claim STE compliance. State that final approval rests with the writer.
 
 Write technical text with the rules of ASD-STE100 Simplified Technical English. STE removes long sentences, synonym rotation, and decorative clauses so a tired reader cannot misread an instruction.
+
+## Modes
+
+| When | Read |
+|------|------|
+| Write a new durable document | [REFERENCE-write.md](REFERENCE-write.md) |
+| Tighten an existing one | [REFERENCE-edit.md](REFERENCE-edit.md) |
 
 ## Your task
 
@@ -68,4 +76,3 @@ Common slop replacements: `leverage`/`utilize` → `use`; `in order to` → `to`
 ## Reference
 
 - [REFERENCE.md](REFERENCE.md) — full 53-rule catalog, slop substitutions, doc-type adaptations, and verification checklist.
-

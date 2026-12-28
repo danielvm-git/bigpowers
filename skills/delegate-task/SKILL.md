@@ -1,8 +1,9 @@
 ---
+# story: e56s13
 name: delegate-task
 model: sonnet
 metadata: {bigpowers-effort: standard}
-description: Delegate one complex task to a single subagent, review its work in two stages before merging back. Sequential — one agent at a time, with oversight. Use when a task is complex and requires careful review before the result is accepted. Distinct from dispatch-agents (no parallelism here; reviewer sees full diff before proceeding).
+description: "Hand work to subagents: one task with two-stage review, several independent tasks in parallel (--parallel), or a diagnosis when a run stalls. Use to delegate, to dispatch agents, or when work appears hung."
 ---
 
 <!-- story: e45s30 -->
@@ -14,6 +15,13 @@ description: Delegate one complex task to a single subagent, review its work in 
 Delegate a single complex task to a subagent with a two-stage review gate before accepting the result. Use when oversight of a single task matters more than speed.
 
 **Distinct from `dispatch-agents`:** This skill runs one subagent sequentially with a mandatory review. `dispatch-agents` runs multiple subagents in parallel without inter-task review gates.
+
+## Modes
+
+| When | Read |
+|------|------|
+| `--parallel`: independent tasks at once | [REFERENCE-parallel.md](REFERENCE-parallel.md) |
+| Work looks hung or an agent never returned | [REFERENCE-stall.md](REFERENCE-stall.md) |
 
 ## Subagent depth tiers (e45s30)
 
@@ -90,4 +98,3 @@ Check:
 ```
 
 Report the decision and rationale to the user.
-

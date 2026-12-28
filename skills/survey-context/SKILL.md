@@ -1,8 +1,9 @@
 ---
+# story: e56s13
 name: survey-context
 model: haiku
 metadata: {bigpowers-effort: standard}
-description: Per-task context bootstrap — reads existing specs/ and tech-architecture docs to map the current lifecycle phase and suggest the next skill. Use at the start of any task, when returning after a break, or when unsure what to do next. For deriving a tech-stack doc from scratch, use map-codebase first.
+description: "Read the project state and say where you are and what comes next. Use at session start, on a first run (--tour), or to map an unfamiliar codebase into the tech-stack doc (--map)."
 ---
 
 <!-- story: e82s02 -->
@@ -16,6 +17,13 @@ Read the project's current state and give a phase map + next-skill recommendatio
 > **HARD GATE** — Read specs/ files before suggesting next steps. If state.yaml is stale or contradicts the codebase, request clarification rather than assuming intent.
 
 Orchestrate-project 6 phases: Phase 1 Discover - Phase 2 Elaborate - Phase 3 Plan - Phase 4 Build - Phase 5 Verify - Phase 6 Release
+
+## Modes
+
+| When | Read |
+|------|------|
+| `--tour`: first time with bigpowers | [REFERENCE-tour.md](REFERENCE-tour.md) |
+| `--map`: there is no tech-stack doc yet | [REFERENCE-map.md](REFERENCE-map.md) |
 
 ## Process
 

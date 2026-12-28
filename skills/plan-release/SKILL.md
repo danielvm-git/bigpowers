@@ -6,14 +6,12 @@ metadata: {bigpowers-effort: standard}
 description: "Sequence epics into specs/release-plan.yaml with WSJF order and BCP baselines. Use for a release index, when a requirement arrives mid-release, or to reorder the backlog."
 ---
 # Plan Release
-
 > **HARD GATE** — Do NOT run this skill unless `elaborate-spec` has produced a clear spec or the user has already defined the feature in detail. If the problem is still fuzzy, run `elaborate-spec` first.
 > **HARD GATE** — `specs/product/SCOPE_LATEST.yaml` must exist. If missing, write it with `elaborate-spec` first.
 
 Synthesize the conversation context into `specs/release-plan.yaml` (index) and shard detail under `specs/epics/`. No new interview — only clarify if something is genuinely ambiguous.
 
 ## Modes
-
 | When | Read |
 |------|------|
 | A new requirement arrives, or epics need reordering | [REFERENCE-change.md](REFERENCE-change.md) |

@@ -1,4 +1,5 @@
 ---
+# story: e56s12
 name: release-branch
 # story: e14s01 e15s03
 model: haiku
@@ -12,20 +13,21 @@ description: Make the merge/PR/keep/discard decision for a feature branch, verif
 <!-- story: e45s39 -->
 <!-- story: e82s02 -->
 <!-- story: e20s02 -->
-
-
 # Release Branch
-
 > **HARD GATE** — Do NOT merge or release if tests fail or if coverage gates are not met. If the branch is red, return to `develop-tdd` to fix regressions or add missing tests before proceeding.
 
 Finalize a completed feature branch: verify coverage gates, integrate onto `main`, and clean up the worktree.
+
+## Modes
+| When | Read |
+|------|------|
+| Commit the work (Conventional Commits, semver effect) | [REFERENCE-commit.md](REFERENCE-commit.md) |
 
 ## Additional modes
 - `--hotfix`: Cherry-pick to main + tag. Skip PR in solo.
 - `--squash-state`: Squash `chore(state):` commits before merge.
 
 ## Integrate mode
-
 Read `specs/state.yaml` key `workflow_mode` (`team-pr` | `solo-git`). Fall back to `profiles/solo-git.md`.
 
 | Mode | When | Ship path |
@@ -36,7 +38,6 @@ Read `specs/state.yaml` key `workflow_mode` (`team-pr` | `solo-git`). Fall back 
 If unsure, prefer **solo-local**. Also read `state.yaml` `vcs.kind`: Git follows the procedures below; Jujutsu uses workspaces/bookmarks and must not call Git-only landing scripts.
 
 ## Process
-
 > **Timing:** `bash scripts/bp-timing.sh start release-branch` at invocation; `bash scripts/bp-timing.sh end release-branch` before handoff.
 
 ### 1. Final verification

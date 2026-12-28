@@ -45,4 +45,3 @@ Report: "F.I.R.S.T audit complete. X criteria passed, Y fixed."
 ## Verify
 
 → verify: `grep -q '## Tests (F.I.R.S.T' CONVENTIONS.md && grep -qE 'Self-Validating|Repeatable' skills/enforce-first/SKILL.md && echo OK`
-

@@ -1,4 +1,5 @@
 ---
+# story: e56s12
 # story: e45s15
 name: deploy
 description: "Build → verify artifact → deploy → wait → smoke deployment pipeline. Platform-agnostic (MCP or CLI), with configurable timeout, retry with exponential backoff, and integrated health-check. The deploy half of CI/CD: run after build to push to production."
@@ -7,7 +8,6 @@ metadata: {bigpowers-effort: standard}
 ---
 
 # Deploy
-
 > **HARD GATE** — Do not deploy without running tests first. Run `test` or your CI suite before this skill.
 >
 > **HARD GATE** — Use this skill from a CI/CD pipeline or post-merge on `main`/`master`. Never deploy from a feature branch.
@@ -18,8 +18,13 @@ metadata: {bigpowers-effort: standard}
 
 Orchestrate a full build-to-deployment pipeline: build the artifact, verify it exists and is non-empty, invoke a platform deploy tool (MCP or CLI), poll until the deploy completes or times out, then run a baseline smoke test against the live URL.
 
-## Pipeline Stages
+## Modes
+| When | Read |
+|------|------|
+| Check a deployed URL (smoke) | [REFERENCE-smoke.md](REFERENCE-smoke.md) |
+| The target is a package registry | [REFERENCE-publish.md](REFERENCE-publish.md) |
 
+## Pipeline Stages
 ```
 build → verify artifact → deploy → wait/retry → smoke
 ```
@@ -33,9 +38,7 @@ build → verify artifact → deploy → wait/retry → smoke
 | Smoke | `curl -sSf $DEPLOY_URL` as baseline health check | Non-200: report failure |
 
 ## Process
-
 ### 1. Detect build command
-
 Read project manifest files in order to determine the build command:
 
 | Manifest | Build command |
@@ -115,4 +118,3 @@ Before declaring deploy success, verify **three independent facts** — build ar
 ## Verify
 
 → verify: `command -v curl >/dev/null 2>&1 && test -f skills/smoke-test/SKILL.md`
-

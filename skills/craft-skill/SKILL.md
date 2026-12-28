@@ -1,16 +1,24 @@
 ---
+# story: e56s13
 # story: e45s02
 # story: e45s12
 # story: e79s02
 name: craft-skill
 model: sonnet
 metadata: {bigpowers-effort: standard}
-description: Create new bigpowers skills with proper structure, progressive disclosure, and bundled resources. Use when user wants to create, write, or build a new skill for the bigpowers lifecycle.
+description: "Write a skill and pass its validators, change one behind a benchmark (--evolve), or audit the whole catalog (--audit). Use to create, improve or review skills."
 ---
 
 # Craft Skill
 
 > **HARD GATE** — Do NOT name a skill without a two-word verb-noun pair. Do NOT merge a new skill without running `sync-skills.sh`. Generated `.cursor/rules/` and `.gemini/` artifacts MUST match the source SKILL.md.
+
+## Modes
+
+| When | Read |
+|------|------|
+| `--evolve`: change an existing skill | [REFERENCE-evolve.md](REFERENCE-evolve.md) |
+| `--audit`: take stock of the catalog | [REFERENCE-audit.md](REFERENCE-audit.md) |
 
 ## CSO Description Discipline (e45s02)
 
