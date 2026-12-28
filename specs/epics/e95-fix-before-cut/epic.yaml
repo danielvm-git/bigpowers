@@ -10,7 +10,7 @@ source: Owner-approved roadmap order, 2026-12-23. Defects in hooks, scripts and 
 stories:
 - id: e95s01
   title: Every host git guard gives the same verdict as the Claude guard
-  status: todo
+  status: done
   bcps: 8
   bcp_13d: none — planning estimate
   risk: P0
