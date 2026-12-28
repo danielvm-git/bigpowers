@@ -1,0 +1,19 @@
+story_id: e56s13
+title: Review, delegation, survey, craft and document skills are merged
+status: failing
+bcps: 5
+depends_on:
+- e56s12
+spec: e56s13-rest.md
+tasks:
+- id: 1
+  description: Review, delegation, survey, craft and document skills are merged
+  verify: bash scripts/verify-install.sh && bash scripts/sync-skills.sh && bash scripts/validate-tombstones.sh
+    && bash scripts/run-skill-verify.sh && bash scripts/golden-g13-script-orphans.sh && bash scripts/trace-stories.sh
+    --strict && npm run compliance
+  risk: P2
+  status: failing
+  allure:
+    severity: normal
+    categories:
+    - e56

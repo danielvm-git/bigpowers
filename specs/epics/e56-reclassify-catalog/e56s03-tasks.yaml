@@ -1,0 +1,20 @@
+story_id: e56s03
+title: One data file holds skill names and phases
+status: failing
+bcps: 5
+depends_on:
+- e56s01
+spec: e56s03-name-table.md
+tasks:
+- id: 1
+  description: One data file holds skill names and phases
+  verify: node --check scripts/mcp-server.js && bash scripts/generate-skill-index.sh && git diff --exit-code
+    SKILL-INDEX.md && bash scripts/sync-skills.sh && bash scripts/validate-tombstones.sh && bash scripts/run-skill-verify.sh
+    && bash scripts/golden-g13-script-orphans.sh && bash scripts/trace-stories.sh --strict && npm run
+    compliance
+  risk: P2
+  status: failing
+  allure:
+    severity: normal
+    categories:
+    - e56

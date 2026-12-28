@@ -1,0 +1,19 @@
+story_id: e56s02
+title: Stubs can point at a skill, script, rule or nowhere and stop counting as skills
+status: failing
+bcps: 8
+depends_on:
+- e56s01
+spec: e56s02-stubs.md
+tasks:
+- id: 1
+  description: Stubs can point at a skill, script, rule or nowhere and stop counting as skills
+  verify: bash scripts/test-tombstone-mechanism.sh && test ! -d skills/define-success && bash scripts/sync-skills.sh
+    && bash scripts/validate-tombstones.sh && bash scripts/run-skill-verify.sh && bash scripts/golden-g13-script-orphans.sh
+    && bash scripts/trace-stories.sh --strict && npm run compliance
+  risk: P1
+  status: failing
+  allure:
+    severity: high
+    categories:
+    - e56

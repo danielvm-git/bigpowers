@@ -1,0 +1,21 @@
+story_id: e56s12
+title: Cycle and ship skills are merged and recipes updated
+status: failing
+bcps: 6
+depends_on:
+- e56s09
+- e56s10
+- e56s11
+spec: e56s12-cycle-ship.md
+tasks:
+- id: 1
+  description: Cycle and ship skills are merged and recipes updated
+  verify: bash scripts/generate-workflow-diagrams.sh && bash scripts/check-skill-size.sh && bash scripts/sync-skills.sh
+    && bash scripts/validate-tombstones.sh && bash scripts/run-skill-verify.sh && bash scripts/golden-g13-script-orphans.sh
+    && bash scripts/trace-stories.sh --strict && npm run compliance
+  risk: P1
+  status: failing
+  allure:
+    severity: high
+    categories:
+    - e56

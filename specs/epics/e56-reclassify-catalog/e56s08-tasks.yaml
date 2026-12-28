@@ -1,0 +1,19 @@
+story_id: e56s08
+title: bigpowers guard install sets up the git guard and guard-git is stubbed
+status: failing
+bcps: 5
+depends_on:
+- e56s02
+spec: e56s08-guard-install.md
+tasks:
+- id: 1
+  description: bigpowers guard install sets up the git guard and guard-git is stubbed
+  verify: node scripts/test-guard-git-normalize.js && node scripts/test-install-helpers.js && bash scripts/sync-skills.sh
+    && bash scripts/validate-tombstones.sh && bash scripts/run-skill-verify.sh && bash scripts/golden-g13-script-orphans.sh
+    && bash scripts/trace-stories.sh --strict && npm run compliance
+  risk: P0
+  status: failing
+  allure:
+    severity: critical
+    categories:
+    - e56

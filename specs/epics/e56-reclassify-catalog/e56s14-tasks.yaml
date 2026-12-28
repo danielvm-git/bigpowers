@@ -1,0 +1,25 @@
+story_id: e56s14
+title: The finished catalog has a new baseline and the 9 kept skills without verify lines get one
+status: failing
+bcps: 3
+depends_on:
+- e56s04
+- e56s05
+- e56s06
+- e56s07
+- e56s08
+- e56s13
+spec: e56s14-close.md
+tasks:
+- id: 1
+  description: The finished catalog has a new baseline and the 9 kept skills without verify lines get
+    one
+  verify: bash scripts/check-catalog-drift.sh && bash scripts/sync-skills.sh && bash scripts/validate-tombstones.sh
+    && bash scripts/run-skill-verify.sh && bash scripts/golden-g13-script-orphans.sh && bash scripts/trace-stories.sh
+    --strict && npm run compliance
+  risk: P2
+  status: failing
+  allure:
+    severity: normal
+    categories:
+    - e56

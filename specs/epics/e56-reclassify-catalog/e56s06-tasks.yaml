@@ -1,0 +1,19 @@
+story_id: e56s06
+title: Skills that wrap a script are replaced by the script
+status: failing
+bcps: 5
+depends_on:
+- e56s02
+spec: e56s06-tools.md
+tasks:
+- id: 1
+  description: Skills that wrap a script are replaced by the script
+  verify: bash scripts/validate-contracts.sh --self-test && bash scripts/sync-skills.sh && bash scripts/validate-tombstones.sh
+    && bash scripts/run-skill-verify.sh && bash scripts/golden-g13-script-orphans.sh && bash scripts/trace-stories.sh
+    --strict && npm run compliance
+  risk: P1
+  status: failing
+  allure:
+    severity: high
+    categories:
+    - e56

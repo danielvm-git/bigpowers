@@ -1,0 +1,19 @@
+story_id: e56s07
+title: The traceability decision table is a tested program
+status: failing
+bcps: 5
+depends_on:
+- e56s02
+spec: e56s07-gate-trace.md
+tasks:
+- id: 1
+  description: The traceability decision table is a tested program
+  verify: bash scripts/run-gate-trace-verify.sh --self-test && bash scripts/sync-skills.sh && bash scripts/validate-tombstones.sh
+    && bash scripts/run-skill-verify.sh && bash scripts/golden-g13-script-orphans.sh && bash scripts/trace-stories.sh
+    --strict && npm run compliance
+  risk: P1
+  status: failing
+  allure:
+    severity: high
+    categories:
+    - e56

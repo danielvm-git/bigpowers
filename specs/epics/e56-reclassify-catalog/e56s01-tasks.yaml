@@ -1,0 +1,16 @@
+story_id: e56s01
+title: A/B run records the go decision for the 29-skill cut
+status: passing
+bcps: 3
+depends_on: []
+spec: e56s01-ab-run.md
+tasks:
+- id: 1
+  description: A/B run records the go decision for the 29-skill cut
+  verify: grep -q 'bp-subset' specs/benchmarks/reports/AB-*cut29.yaml
+  risk: P2
+  status: passing
+  allure:
+    severity: normal
+    categories:
+    - e56

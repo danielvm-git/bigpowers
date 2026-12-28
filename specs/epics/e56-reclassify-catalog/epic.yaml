@@ -1,11 +1,10 @@
 id: e56
 title: "Reclassify Catalog — Purify Skill to Mean Only Procedure"
 wsjf: 3.8
-bcps: 0
-bcps_projected: 13
+bcps: 67
 capsule_dir: epics/e56-reclassify-catalog
 mode: capsule
-status: scoped
+status: in_progress
 elaborated: 2026-07-22
 elaboration: planning-context.yaml
 depends_on: [e53, e54, e55]
@@ -27,52 +26,160 @@ note: >
   that put e53 first despite being the newest addition. depends_on includes e53 explicitly
   (not just transitively via e54/e55) because this epic's safety mechanism — the
   tombstone-alias script — is e53s02's direct deliverable, used here for the first time.
-  Provisional epic — NOT YET SCOPED. bcps: 0 / bcps_projected: 13 per the same B9 discipline
-  as e55. Run elaborate-spec before slicing real stories.
+  Sliced 2026-12-28 from CUT-LIST_LATEST.md section 5. Sizes are 6-step BCP estimates.
 # Tooling dependency: scripts/snapshot-catalog-baseline.sh freezes the live catalog into a
 # dated baseline for this epic's reclassification diff. Tagged `bp-manual-utility` and run
 # manually until this epic starts — promote it to a wired gate step when work here begins,
 # rather than letting the next stocktake rediscover it as an orphan.
-stories: []
-planned_stories:
-  - working_title: "Classify all 80 skills as procedure, rule, or tool"
-    bcp_estimate: 3
-    description: >
-      Read every skills/*/SKILL.md against bigspec's B3 definition ("a skill is a procedure —
-      a repeatable, verb-noun workflow"). Produce a classification table: KEEP-as-procedure,
-      MOVE-to-constitution (rule), MOVE-to-kernel (deterministic tool, e.g. guard-git,
-      hook-commits — architecture.md §5 names these explicitly as the kind of thing that
-      isn't a skill). Read-only audit against e54s01's frozen baseline; no renames yet.
-    backward_compat: >
-      Read-only audit. Zero risk to current users — nothing changes on disk.
-  - working_title: "Migrate rule-classified content into constitution.md (e55)"
-    bcp_estimate: 3
-    description: >
-      For each skill classified as a rule in the prior story, extract its actual rule content
-      into the matching B0-B10 block of e55's constitution.md, then tombstone the old skill
-      name via e53s02's scripts/tombstone-skill.sh, pointing at the constitution section
-      instead of a replacement skill.
-    backward_compat: >
-      Every tombstoned skill name still resolves for one release (e53s02's own guarantee) —
-      a follower invoking a skill that became a pure rule sees a stub explaining where the
-      rule now lives, not a broken reference.
-  - working_title: "Migrate tool-classified content into scripts/ kernel"
-    bcp_estimate: 3
-    description: >
-      For each skill classified as a deterministic tool, confirm equivalent scripts/
-      tooling exists or write it, then tombstone the old skill name pointing at the script.
-    backward_compat: >
-      Same tombstone guarantee as above — one release of resolution before the old name
-      is expected to fully retire.
-  - working_title: "Merge/rename remaining procedures toward the ~28-29 target"
-    bcp_estimate: 4
-    description: >
-      For skills that stay skills but overlap or should merge (per architecture.md §5's
-      movement groupings: meta/bootstrap, frame, specify, plan, build, prove, sustain), use
-      tombstone-skill.sh for each rename/merge. This is the largest single story in the
-      epic — likely worth its own further slicing via plan-work once e56 is actually
-      elaborated, given the number of individual renames involved.
-    backward_compat: >
-      Every single rename/merge goes through the tombstone mechanism, no exceptions — this
-      is the story where "users should be able to keep using bigpowers as we go" is tested
-      hardest, since it's the highest-volume set of renames in the whole migration.
+stories:
+- id: e56s01
+  title: A/B run records the go decision for the 29-skill cut
+  status: done
+  bcps: 3
+  risk: P2
+  delta: ADDED
+  depends_on: []
+  tasks: e56s01-tasks.yaml
+  verify: grep -q 'bp-subset' specs/benchmarks/reports/AB-*cut29.yaml
+- id: e56s02
+  title: Stubs can point at a skill, script, rule or nowhere and stop counting as skills
+  status: todo
+  bcps: 8
+  risk: P1
+  delta: MODIFIED
+  depends_on:
+  - e56s01
+  tasks: e56s02-tasks.yaml
+  verify: bash scripts/test-tombstone-mechanism.sh && test ! -d skills/define-success
+- id: e56s03
+  title: One data file holds skill names and phases
+  status: todo
+  bcps: 5
+  risk: P2
+  delta: MODIFIED
+  depends_on:
+  - e56s01
+  tasks: e56s03-tasks.yaml
+  verify: node --check scripts/mcp-server.js && bash scripts/generate-skill-index.sh && git diff --exit-code
+    SKILL-INDEX.md
+- id: e56s04
+  title: Off-mission skills are removed
+  status: todo
+  bcps: 2
+  risk: P2
+  delta: REMOVED
+  depends_on:
+  - e56s02
+  - e56s03
+  tasks: e56s04-tasks.yaml
+  verify: grep -q TOMBSTONE skills/harden-vps/SKILL.md
+- id: e56s05
+  title: Three rules live in the constitution, not in skills
+  status: todo
+  bcps: 3
+  risk: P2
+  delta: MODIFIED
+  depends_on:
+  - e56s02
+  tasks: e56s05-tasks.yaml
+  verify: grep -qi 'health check' constitution.md
+- id: e56s06
+  title: Skills that wrap a script are replaced by the script
+  status: todo
+  bcps: 5
+  risk: P1
+  delta: MODIFIED
+  depends_on:
+  - e56s02
+  tasks: e56s06-tasks.yaml
+  verify: bash scripts/validate-contracts.sh --self-test
+- id: e56s07
+  title: The traceability decision table is a tested program
+  status: todo
+  bcps: 5
+  risk: P1
+  delta: MODIFIED
+  depends_on:
+  - e56s02
+  tasks: e56s07-tasks.yaml
+  verify: bash scripts/run-gate-trace-verify.sh --self-test
+- id: e56s08
+  title: bigpowers guard install sets up the git guard and guard-git is stubbed
+  status: todo
+  bcps: 5
+  risk: P0
+  delta: MODIFIED
+  depends_on:
+  - e56s02
+  tasks: e56s08-tasks.yaml
+  verify: node scripts/test-guard-git-normalize.js && node scripts/test-install-helpers.js
+- id: e56s09
+  title: Four bug skills are one fix-bug
+  status: todo
+  bcps: 5
+  risk: P1
+  delta: MODIFIED
+  depends_on:
+  - e56s02
+  - e56s03
+  tasks: e56s09-tasks.yaml
+  verify: bash scripts/verify-generalize-sweep.sh --self-test
+- id: e56s10
+  title: Discovery and interview skills are merged
+  status: todo
+  bcps: 6
+  risk: P2
+  delta: MODIFIED
+  depends_on:
+  - e56s02
+  - e56s03
+  tasks: e56s10-tasks.yaml
+  verify: node scripts/check-skill-links.js && bash tests/test-artifact-assertions.sh
+- id: e56s11
+  title: Planning skills are merged into plan-work and plan-release
+  status: todo
+  bcps: 6
+  risk: P1
+  delta: MODIFIED
+  depends_on:
+  - e56s02
+  - e56s03
+  tasks: e56s11-tasks.yaml
+  verify: bash scripts/audit-compliance.sh specs/verifications/features
+- id: e56s12
+  title: Cycle and ship skills are merged and recipes updated
+  status: todo
+  bcps: 6
+  risk: P1
+  delta: MODIFIED
+  depends_on:
+  - e56s09
+  - e56s10
+  - e56s11
+  tasks: e56s12-tasks.yaml
+  verify: bash scripts/generate-workflow-diagrams.sh && bash scripts/check-skill-size.sh
+- id: e56s13
+  title: Review, delegation, survey, craft and document skills are merged
+  status: todo
+  bcps: 5
+  risk: P2
+  delta: MODIFIED
+  depends_on:
+  - e56s12
+  tasks: e56s13-tasks.yaml
+  verify: bash scripts/verify-install.sh
+- id: e56s14
+  title: The finished catalog has a new baseline and the 9 kept skills without verify lines get one
+  status: todo
+  bcps: 3
+  risk: P2
+  delta: MODIFIED
+  depends_on:
+  - e56s04
+  - e56s05
+  - e56s06
+  - e56s07
+  - e56s08
+  - e56s13
+  tasks: e56s14-tasks.yaml
+  verify: bash scripts/check-catalog-drift.sh
