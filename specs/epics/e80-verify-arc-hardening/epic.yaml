@@ -48,10 +48,8 @@ stories:
       - scripts/validate-contracts.sh
       - scripts/generate-skill-index.sh
     verify: >-
-      grep -q 'phase: verify' skills/smoke-test/SKILL.md &&
-      grep -q 'phase: verify' skills/validate-contracts/SKILL.md &&
-      bash scripts/run-skill-verify.sh skills/smoke-test &&
-      bash scripts/run-skill-verify.sh skills/validate-contracts
+      bash scripts/run-skill-verify.sh deploy &&
+      bash scripts/validate-contracts.sh --self-test
     tags:
       - "story: e80s02"
   - id: e80s03

@@ -8,7 +8,7 @@ depends_on: [e80s01]
 tasks:
   - id: 1
     description: Inline process bodies, phase verify, validate-contracts.sh, SKILL-INDEX verify arc.
-    verify: "grep -q 'phase: verify' skills/smoke-test/SKILL.md && bash scripts/run-skill-verify.sh smoke-test && bash scripts/run-skill-verify.sh validate-contracts"
+    verify: "bash scripts/run-skill-verify.sh deploy && bash scripts/validate-contracts.sh --self-test"
     risk: P1
     security: none
     status: done

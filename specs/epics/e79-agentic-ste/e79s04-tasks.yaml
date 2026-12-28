@@ -13,7 +13,7 @@ tasks:
       Extend stocktake-skills batch audit to flag hedge words and oversized
       sentences. Flag debt only; no full-catalog rewrite. Tag # story: e79s04.
     verify: >-
-      grep -qE 'AGENTIC-STE|hedge' skills/stocktake-skills/SKILL.md &&
+      grep -qE 'AGENTIC-STE|hedge' skills/craft-skill/REFERENCE-audit.md &&
       echo OK
     risk: P2
     security: none

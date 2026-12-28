@@ -128,11 +128,11 @@ stories:
   - scripts/lib/secret-patterns.js
   - scripts/lib/command-gates.sh
   - .bigpowers/secret-allowlist
-  - skills/hook-commits/SKILL.md
+  - skills/wire-ci/REFERENCE-hooks.md
   tasks: e86s03-tasks.yaml
   verify: >-
     bash scripts/test-secret-hook.sh
-    && grep -q 'secret-allowlist' skills/hook-commits/SKILL.md
+    && grep -q 'secret-allowlist' skills/wire-ci/REFERENCE-hooks.md
 - id: e86s04
   title: Production deploys ask before running
   status: done

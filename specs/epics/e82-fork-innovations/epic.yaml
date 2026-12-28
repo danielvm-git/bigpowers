@@ -75,7 +75,7 @@ stories:
   - id: e82s02
     title: Jujutsu-aware lifecycle skills (commit-message, kickoff-branch, release-branch, survey-context)
     status: done
-    verify: grep -l 'vcs.kind' skills/commit-message/SKILL.md skills/kickoff-branch/SKILL.md skills/release-branch/SKILL.md skills/survey-context/SKILL.md | wc -l | grep -qx ' *4' && grep -q 'jj bookmark set' skills/release-branch/SKILL.md
+    verify: grep -l 'vcs.kind' skills/release-branch/REFERENCE-commit.md skills/kickoff-branch/SKILL.md skills/release-branch/SKILL.md skills/survey-context/SKILL.md | wc -l | grep -qx ' *4' && grep -q 'jj bookmark set' skills/release-branch/SKILL.md
     wsjf: 6.5
     size: 2
     tags: [MODIFIED]
@@ -91,8 +91,8 @@ stories:
     depends_on: [e82s01]
     tasks:
       - id: t01
-        description: Update skills/commit-message/SKILL.md — read vcs.kind, branch on jj vs git commands
-        verify: grep -q 'vcs.kind\|jj commit\|jj status' skills/commit-message/SKILL.md
+        description: Update skills/release-branch/REFERENCE-commit.md — read vcs.kind, branch on jj vs git commands
+        verify: grep -q 'vcs.kind\|jj commit\|jj status' skills/release-branch/REFERENCE-commit.md
       - id: t02
         description: Update skills/kickoff-branch/SKILL.md — add jj workspace add isolation path
         verify: grep -q 'jj workspace add\|vcs.kind' skills/kickoff-branch/SKILL.md

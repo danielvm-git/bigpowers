@@ -60,7 +60,7 @@ stories:
       Extend stocktake-skills batch audit to flag hedge words and oversized
       sentences across the skill catalog. Flag existing debt; do not rewrite catalog.
     files:
-      - skills/stocktake-skills/SKILL.md
-    verify: grep -q 'AGENTIC-STE\|hedge' skills/stocktake-skills/SKILL.md
+      - skills/craft-skill/REFERENCE-audit.md
+    verify: grep -q 'AGENTIC-STE\|hedge' skills/craft-skill/REFERENCE-audit.md
     tags:
       - "story: e79s04"

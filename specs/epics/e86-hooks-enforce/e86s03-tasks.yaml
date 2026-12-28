@@ -10,6 +10,6 @@ tasks:
   status: done
 - id: 2
   description: Allowlist file honoured and documented in hook-commits
-  verify: grep -q 'secret-allowlist' skills/hook-commits/SKILL.md
+  verify: grep -q 'secret-allowlist' skills/wire-ci/REFERENCE-hooks.md
   risk: P1
   status: done
