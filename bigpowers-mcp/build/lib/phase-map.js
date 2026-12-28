@@ -12,7 +12,6 @@ export const PHASE_MAP = {
     "grill-with-docs": "Design",
     "deepen-architecture": "Design",
     "design-interface": "Design",
-    "define-success": "Design",
     "scope-work": "Plan",
     "slice-tasks": "Plan",
     "plan-work": "Plan",

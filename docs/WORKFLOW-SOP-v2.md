@@ -83,7 +83,7 @@ See [`docs/references/workflow-steps.md`](references/workflow-steps.md) for full
 | Gate fails (quality < 94%) | Do NOT advance. Fix issues, re-run `audit-code`. Never lower threshold. |
 | UAT step fails | Return to `develop-tdd` for that BCP. Do not mark story done. |
 | Session interrupted mid-story | Run `/survey-context` — reads `state.yaml epic_cycle` and resumes at `handoff.next_skill`. |
-| Task is ambiguous (no verify command) | Do not write the task. Run `define-success` first. |
+| Task is ambiguous (no verify command) | Do not write the task. Define success criteria in `plan-work` first. |
 | Story blocked by external dependency | Document in `state.yaml handoff.open_decisions`. Pause; work next WSJF story. |
 | New requirement arrives mid-build | Run `change-request` to insert into `release-plan.yaml`. Finish current story first. |
 | sync-skills.sh fails on `.gemini/` | Sandbox-only issue. Run on host machine where `.gemini/` is writable. |

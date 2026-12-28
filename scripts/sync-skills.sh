@@ -108,7 +108,7 @@ OKF_FLAG=""
 node "$REPO_ROOT/scripts/lib/srp-engine.js" --all $OKF_FLAG
 
 # Count generated skills
-skill_count=$(find "$CURSOR_RULES" -maxdepth 1 -name "*.mdc" | wc -l | tr -d ' ')
+skill_count=$(iterate_live_skills | wc -l | tr -d ' ')
 
 # story: BUG-2026-11-26-agy-plugin-install
 # Emit native Antigravity plugin manifest before --distribute-only exit so

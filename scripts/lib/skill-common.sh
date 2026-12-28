@@ -119,6 +119,20 @@ parse_frontmatter_okf() {
   return 0
 }
 
+# is_tombstone — true when a SKILL.md is a retired-name stub (e56s02). A stub is not a skill:
+# counts, indexes and verify runs skip it.
+is_tombstone() {
+  grep -q '^description: "TOMBSTONE' "$1" 2>/dev/null
+}
+
+# iterate_live_skills — like iterate_skills, without the stubs
+iterate_live_skills() {
+  local dir
+  while IFS= read -r dir; do
+    is_tombstone "$dir/SKILL.md" || echo "$dir"
+  done < <(iterate_skills)
+}
+
 # iterate_skills — list skill directories containing SKILL.md, stable sorted order
 iterate_skills() {
   resolve_repo_root 2>/dev/null || true

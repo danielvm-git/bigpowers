@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # story: e53s02
+# story: e56s02
 # test-tombstone-mechanism.sh — exercises tombstone-skill.sh and
 # validate-tombstones.sh end-to-end against throwaway fixtures.
 #
@@ -52,8 +53,12 @@ fi
 
 # --- Scenario: tombstone-skill.sh generates a stub ---
 mkdir -p "$FIXTURE_DIR"
+mkdir -p "skills/${FIXTURE_NEW}"
+printf -- '---\nname: %s\ndescription: target\n---\n' "$FIXTURE_NEW" > "skills/${FIXTURE_NEW}/SKILL.md"
+echo "<!-- story: e00s02 -->" > "${FIXTURE_DIR}/REFERENCE.md"
 cat > "${FIXTURE_DIR}/SKILL.md" <<'FIXTUREEOF'
 # story: e00s00
+<!-- story: e00s01 -->
 ---
 name: test-tombstone-fixture
 description: throwaway fixture for test-tombstone-mechanism.sh
@@ -61,7 +66,7 @@ description: throwaway fixture for test-tombstone-mechanism.sh
 Fixture body.
 FIXTUREEOF
 
-bash scripts/tombstone-skill.sh "$FIXTURE_OLD" "$FIXTURE_NEW"
+bash scripts/tombstone-skill.sh "$FIXTURE_OLD" "$FIXTURE_NEW" --prune
 
 if grep -q "TOMBSTONE" "${FIXTURE_DIR}/SKILL.md"; then
   ta_pass "tombstone-skill.sh replaced SKILL.md with a stub"
@@ -69,10 +74,12 @@ else
   ta_fail "SKILL.md was not replaced with a tombstone stub"
 fi
 
-if grep -q "story: e00s00" "${FIXTURE_DIR}/SKILL.md"; then
-  ta_pass "tombstone-skill.sh preserved the old story tag"
+if grep -q "story: e00s00" "${FIXTURE_DIR}/SKILL.md" \
+  && grep -q "story: e00s01" "${FIXTURE_DIR}/SKILL.md" \
+  && grep -q "story: e00s02" "${FIXTURE_DIR}/SKILL.md" && [[ ! -e "${FIXTURE_DIR}/REFERENCE.md" ]]; then
+  ta_pass "tombstone-skill.sh kept comment, HTML and pruned-file story tags"
 else
-  ta_fail "story tag was not preserved in the stub"
+  ta_fail "a story tag was lost, or --prune kept a file"
 fi
 
 if [[ -f "$TOMBSTONES_FILE" ]] && grep -q "$FIXTURE_OLD" "$TOMBSTONES_FILE"; then
@@ -82,7 +89,7 @@ else
 fi
 
 # --- Scenario: fresh tombstone resolves cleanly ---
-if bash scripts/validate-tombstones.sh 2>&1 | ta_strip_ansi | grep -q "OK: ${FIXTURE_OLD}"; then
+if bash scripts/validate-tombstones.sh 2>&1 | ta_strip_ansi | grep -q "OK: ${FIXTURE_OLD} resolves to skill ${FIXTURE_NEW}"; then
   ta_pass "validate-tombstones.sh confirms the fresh stub resolves"
 else
   ta_fail "validate-tombstones.sh did not confirm the fresh stub"
@@ -95,6 +102,7 @@ d = yaml.safe_load(open('$TOMBSTONES_FILE')) or {'tombstones': []}
 for t in d['tombstones']:
     if t['old_name'] == '$FIXTURE_OLD':
         t['created_at_version'] = '0.0.0'
+        t['created_at'] = '2000-01-01T00:00:00Z'
 yaml.dump(d, open('$TOMBSTONES_FILE', 'w'), default_flow_style=False)
 "
 
@@ -102,6 +110,39 @@ if bash scripts/validate-tombstones.sh 2>&1 | ta_strip_ansi | grep -qi "EXPIRED:
   ta_pass "validate-tombstones.sh flags a tombstone whose expiry window has passed"
 else
   ta_fail "expired tombstone was not flagged"
+fi
+
+# --- Scenario: a young stub survives a major bump (e56s02) ---
+python3 -c "
+import yaml, datetime as dt
+d = yaml.safe_load(open('$TOMBSTONES_FILE'))
+for t in d['tombstones']:
+    t['created_at'] = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+yaml.dump(d, open('$TOMBSTONES_FILE', 'w'), default_flow_style=False)
+"
+if bash scripts/validate-tombstones.sh 2>&1 | ta_strip_ansi | grep -q "OK: ${FIXTURE_OLD}"; then
+  ta_pass "a stub younger than 60 days is not expired by a major bump"
+else
+  ta_fail "a young stub was expired"
+fi
+
+# --- Scenario: script, rule and removed targets (e56s02) ---
+for spec in "--script scripts/validate-tombstones.sh" "--rule CONVENTIONS.md#tests-first" "--removed"; do
+  mkdir -p "$FIXTURE_DIR"
+  printf -- '---\nname: %s\ndescription: x\n---\n' "$FIXTURE_OLD" > "${FIXTURE_DIR}/SKILL.md"
+  rm -f "$TOMBSTONES_FILE"
+  # shellcheck disable=SC2086
+  if bash scripts/tombstone-skill.sh "$FIXTURE_OLD" $spec >/dev/null \
+    && bash scripts/validate-tombstones.sh | ta_strip_ansi | grep -q "OK: ${FIXTURE_OLD}"; then
+    ta_pass "stub resolves for ${spec%% *}"
+  else
+    ta_fail "stub did not resolve for ${spec%% *}"
+  fi
+done
+if bash scripts/tombstone-skill.sh "$FIXTURE_OLD" --script scripts/no-such.sh >/dev/null 2>&1; then
+  ta_fail "a missing script target was accepted"
+else
+  ta_pass "a missing script target is refused"
 fi
 
 # --- Scenario: rejects path-traversal / invalid skill names (threat model CWE-22) ---

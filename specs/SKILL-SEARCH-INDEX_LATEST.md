@@ -15,7 +15,6 @@ Regenerate: `bash scripts/build-skill-index.sh`
 | craft-skill | sonnet | Create new bigpowers skills with proper structure, progressive disclosure, and bundled resources. Use when user wants to create, write, or build a new skill for the bigpowers lifecycle. |
 | deepen-architecture | sonnet | Find deepening opportunities in a codebase, informed by the domain language in specs/tech-architecture/tech-stack.md and the decisions in specs/adr/. Use when the user wants to improve architecture, f |
 | define-language | sonnet | Extract a DDD-style ubiquitous language glossary from the current conversation, flagging ambiguities and proposing canonical terms. Saves to specs/UBIQUITOUS_LANGUAGE_LATEST.md. Use when user wants to |
-| define-success | haiku | "TOMBSTONE — renamed/merged to plan-work. This stub resolves for one release then is removed." |
 | delegate-task | sonnet | Delegate one complex task to a single subagent, review its work in two stages before merging back. Sequential — one agent at a time, with oversight. Use when a task is complex and requires careful r |
 | deploy | sonnet | "Build → verify artifact → deploy → wait → smoke deployment pipeline. Platform-agnostic (MCP or CLI), with configurable timeout, retry with exponential backoff, and integrated health-check. Th |
 | design-interface | opus | Generate multiple radically different interface designs for a module using parallel sub-agents, then compare trade-offs. Based on "Design It Twice" from A Philosophy of Software Design. Use when user  |

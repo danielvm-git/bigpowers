@@ -21,6 +21,7 @@ render_skill() {
       echo "name: $IR_NAME"
       [[ -n "$IR_MODEL" ]] && echo "model: $IR_MODEL"
       echo "description: \"$IR_DESC_ESCAPED\""
+      [[ "$IR_DESC_ESCAPED" == TOMBSTONE* ]] && echo "disable-model-invocation: true"
       echo "---"
       echo ""
       echo "${IR_BODY_SKILL:-$IR_BODY}"

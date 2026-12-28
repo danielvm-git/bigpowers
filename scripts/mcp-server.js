@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// bigpowers MCP server — exposes 80 skills as MCP tools via stdio transport
+// bigpowers MCP server — exposes 79 skills as MCP tools via stdio transport
 // Zero dependencies — raw JSON-RPC over stdio (newline-delimited, per MCP spec)
 
 'use strict';
@@ -11,33 +11,8 @@ const ROOT = path.resolve(__dirname, '..');
 const SKILLS_LOCK = path.join(ROOT, 'skills-lock.json');
 const STATE_YAML = path.join(ROOT, 'specs', 'state.yaml');
 
-// Phase map — mirrors generate-skill-index.sh PHASE_MAP
-const PHASE_MAP = {
-  'survey-context': 'Discover', 'research-first': 'Discover', 'search-skills': 'Discover',
-  'using-bigpowers': 'Discover', 'map-codebase': 'Discover', 'elaborate-spec': 'Discover',
-  'model-domain': 'Design', 'define-language': 'Design', 'grill-me': 'Design',
-  'grill-with-docs': 'Design', 'deepen-architecture': 'Design', 'design-interface': 'Design',
-  'define-success': 'Design',
-  'scope-work': 'Plan', 'slice-tasks': 'Plan', 'plan-work': 'Plan', 'plan-release': 'Plan',
-  'plan-refactor': 'Plan', 'assess-impact': 'Plan', 'change-request': 'Plan',
-  'run-planning': 'Plan', 'seed-conventions': 'Plan',
-  'develop-tdd': 'Build', 'kickoff-branch': 'Build', 'execute-plan': 'Build',
-  'build-epic': 'Build', 'spike-prototype': 'Build', 'craft-skill': 'Build',
-  'quick-fix': 'Build', 'setup-environment': 'Build', 'wire-observability': 'Build',
-  'wire-ci': 'Build', 'publish-package': 'Build', 'align-grid': 'Build',
-  'orchestrate-project': 'Build', 'guard-git': 'Build', 'hook-commits': 'Build',
-  'deploy': 'Build', 'smoke-test': 'Build', 'validate-contracts': 'Build',
-  'verify-work': 'Verify', 'validate-fix': 'Verify', 'audit-code': 'Verify',
-  'enforce-first': 'Verify', 'run-evals': 'Verify', 'investigate-bug': 'Verify',
-  'diagnose-root': 'Verify', 'fix-bug': 'Verify', 'inspect-quality': 'Verify',
-  'request-review': 'Verify', 'respond-review': 'Verify', 'trace-requirement': 'Verify',
-  'release-branch': 'Release', 'commit-message': 'Release',
-  'session-state': 'Sustain', 'terse-mode': 'Sustain', 'compose-workflow': 'Sustain',
-  'delegate-task': 'Sustain', 'dispatch-agents': 'Sustain', 'edit-document': 'Sustain',
-  'evolve-skill': 'Sustain', 'migrate-spec': 'Sustain', 'organize-workspace': 'Sustain',
-  'reset-baseline': 'Sustain', 'simulate-agents': 'Sustain', 'stocktake-skills': 'Sustain',
-  'write-document': 'Sustain',
-};
+// story: e56s03 — phases come from the one name table.
+const SKILL_TABLE = require('./lib/skill-table.json');
 
 function loadSkillsCatalog() {
   const lock = JSON.parse(fs.readFileSync(SKILLS_LOCK, 'utf8'));
@@ -45,7 +20,7 @@ function loadSkillsCatalog() {
     name,
     description: meta.description,
     path: meta.path,
-    phase: PHASE_MAP[name] || 'Other',
+    phase: SKILL_TABLE[name]?.phase || 'Other',
   }));
 }
 

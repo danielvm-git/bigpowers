@@ -60,7 +60,7 @@ fi
 
 # ── Epic 1: Skill count consistency ───────────────────────────────────────────
 echo "--- [Epic 1] skill count consistency ---"
-LIVE_COUNT=$(ls -d skills/*/SKILL.md 2>/dev/null | wc -l | tr -d ' ')
+LIVE_COUNT=$(grep -L '^description: "TOMBSTONE' skills/*/SKILL.md 2>/dev/null | wc -l | tr -d ' ')
 # Fallback: count root-level skill dirs if skills/ doesn't exist (pre-e29 layout)
 if [[ "$LIVE_COUNT" -eq 0 ]]; then
   LIVE_COUNT=$(ls -d */SKILL.md 2>/dev/null | wc -l | tr -d ' ')
@@ -125,6 +125,7 @@ CRITICAL_HANDOFF=(survey-context plan-work develop-tdd verify-work audit-code re
 MISSING_HANDOFF=()
 for s in "${CRITICAL_HANDOFF[@]}"; do
   if [[ ! -f "$s/SKILL.md" && ! -f "skills/$s/SKILL.md" ]]; then continue; fi
+  if grep -q '^description: "TOMBSTONE' "skills/${s}/SKILL.md" 2>/dev/null; then continue; fi
   if ! grep -qiE "handoff|next_skill|next:" "${s}/SKILL.md" "skills/${s}/SKILL.md" 2>/dev/null; then
     MISSING_HANDOFF+=("$s")
   fi

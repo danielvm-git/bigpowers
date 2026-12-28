@@ -66,6 +66,8 @@ run_skill() {
   local skill_md="$1"
   local skill
   skill=$(dirname "$skill_md")
+  # A retired-name stub has nothing to verify and must not count as a skip.
+  grep -q '^description: "TOMBSTONE' "$skill_md" && return
 
   # bash 3.2 (macOS default shell) has no `mapfile`. Read the lines portably —
   # regression guard for the class of BUG-2026-07-02T103911 (`declare -A`).

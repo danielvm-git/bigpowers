@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # story: e13s02
+# story: e56s03
 # generate-skill-index.sh — Auto-generate SKILL-INDEX.md from skills-lock.json + SKILL.md frontmatter
 # This file is called by sync-skills.sh. Output is SKILL-INDEX.md at repo root.
 # DO NOT edit SKILL-INDEX.md manually — it is auto-generated.
@@ -18,7 +19,7 @@ fi
 
 # Phase categorization — maps each skill to a lifecycle phase
 # Primary: reads phase: from SKILL.md frontmatter (self-maintaining)
-# Fallback: hardcoded case statement for bash 3.2 compatibility
+# Fallback: scripts/lib/skill-table.json
 phase_of() {
   local skill_name="$1"
   local skill_file="$REPO_ROOT/skills/$skill_name/SKILL.md"
@@ -33,23 +34,8 @@ phase_of() {
     fi
   fi
 
-  # Fallback: hardcoded case statement
-  case "$skill_name" in
-    # Discover
-    survey-context|research-first|search-skills|using-bigpowers|map-codebase|elaborate-spec|audit-plan) echo "Discover" ;;
-    # Design
-    model-domain|define-language|grill-me|grill-with-docs|deepen-architecture|design-interface|define-success) echo "Design" ;;
-    # Plan
-    scope-work|slice-tasks|plan-work|plan-release|plan-refactor|assess-impact|change-request|run-planning|seed-conventions) echo "Plan" ;;
-    # Build
-    develop-tdd|kickoff-branch|execute-plan|build-epic|spike-prototype|craft-skill|quick-fix|setup-environment|wire-observability|wire-ci|publish-package|align-grid|orchestrate-project|guard-git|hook-commits|deploy|smoke-test|validate-contracts|extract-design) echo "Build" ;;
-    # Verify
-    verify-work|validate-fix|audit-code|enforce-first|run-evals|investigate-bug|diagnose-root|fix-bug|inspect-quality|request-review|respond-review|trace-requirement|security-review|diagnose-stall|gate-trace|generate-allure-report|plan-tests) echo "Verify" ;;
-    # Release
-    release-branch|commit-message) echo "Release" ;;
-    # Sustain
-    session-state|edit-document|write-document|organize-workspace|reset-baseline|stocktake-skills|evolve-skill|run-benchmark|terse-mode|delegate-task|dispatch-agents|simulate-agents|compose-workflow|migrate-spec|visual-dashboard|harden-vps|maintain-wiki) echo "Sustain" ;;
-  esac
+  # Fallback: the one name table (e56s03)
+  jq -r --arg n "$skill_name" '.[$n].phase // empty' "$REPO_ROOT/scripts/lib/skill-table.json"
 }
 
 # Phase order for display
@@ -127,7 +113,7 @@ DESC_COL_WIDTH=56
   echo 'survey-context → research-first → elaborate-spec → map-codebase'
   echo '                         ↓'
   echo '  model-domain / define-language / grill-me / grill-with-docs'
-  echo '  design-interface / deepen-architecture / define-success'
+  echo '  design-interface / deepen-architecture'
   echo '                         ↓'
   echo '  scope-work → assess-impact → change-request → slice-tasks'
   echo '  → plan-work / plan-refactor / plan-release / seed-conventions'

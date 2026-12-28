@@ -66,7 +66,7 @@ Example: "specs/epics/eNN-*.yaml shard not found. Create it with plan-work befor
 ```
 
 **Hard gates in Bigpowers 2.0:**
-- HARD_GATE: define-success (plan-work)
+- HARD_GATE: success criteria (plan-work)
 - HARD_GATE: zoom-out mandate (plan-work, for existing modules)
 - HARD_GATE: quality threshold 94% (request-review)
 - HARD_GATE: loop-until-green (validate-fix)

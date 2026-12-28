@@ -60,7 +60,7 @@ See [`orchestration-state.md`](orchestration-state.md) for state.yaml tracking d
 **Activities:** `plan-work` → every step gets a runnable verify: → define success criteria
 
 **Gates:**
-- HARD_GATE: `define-success` (if ambiguous)
+- HARD_GATE: `plan-work` success criteria (if ambiguous)
 - HARD_GATE: zoom-out mandate (if modifying existing modules)
 - Transition gate (epics shard with verify: commands exists)
 - Quality gate: request-review ≥94%; slopcheck: [SUS]/[SLOP] verdicts

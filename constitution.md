@@ -59,7 +59,7 @@ edits stay surgical — touching only what the task requires.
 
 - Session Start read order, "minimum code", "one clarifying question beats a wrong assumption" — `CLAUDE.md`
 - Think First, Zoom-Out Strategy, Surgical Edits — `docs/PRINCIPLES.md` §3
-- Zoom-out mandate, `define-success` hard gate, "we'll decide during code" red flag — `docs/references/orchestration.md`, `docs/references/workflow-steps.md`
+- Zoom-out mandate, `plan-work` success-criteria hard gate, "we'll decide during code" red flag — `docs/references/orchestration.md`, `docs/references/workflow-steps.md`
 - Tidy First?, tracer bullets, good-enough software — `docs/references/kent-beck.md`, `docs/references/pragmatic-programmer.md`
 - System 1 vs System 2 thinking, model-escalation cost-benefit — `docs/references/thinking-models.md`
 - Domain probes (`grill-me`), model-domain invariant grilling — `docs/references/domain-probes.md`, `docs/references/ddd.md`

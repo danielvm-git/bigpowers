@@ -1,13 +1,23 @@
-# story: e53s02 e84s01
+# story: e53s02 e84s01 e56s02
 # Tombstone Aliases
 
-Every skill rename or merge ships a tombstone alias for one release, so consumers referencing the old name don't break immediately.
+A retired skill name keeps working through a stub until version 3.0.0, and for at least 60 days.
 
 ## Mechanism
 
-1. Run `bash scripts/tombstone-skill.sh <old-name> <new-name-or-merge-target>` when renaming or merging a skill. It replaces `skills/<old-name>/SKILL.md` with a stub pointing at the new name/location, preserves the old skill's `# story: eNNsNN` tags for traceability, and registers the mapping in `specs/tombstones.yaml` (old name, new name/target, creation timestamp, and `created_at_version`).
-2. Run `bash scripts/validate-tombstones.sh` to confirm every registered tombstone's stub still resolves, and to flag any tombstone whose `created_at_version` is in a different minor/major release train (major.minor) than current version. Patch-only bumps within the same minor version do not expire a tombstone.
-3. Update `docs/references/model-profiles.md` skill-count annotations alongside real uses of `tombstone-skill.sh`. A tombstone stub is still a `skills/*/SKILL.md` file and increments the live skill count.
+1. Move what is worth keeping out of the old folder, then run one of:
+   - `bash scripts/tombstone-skill.sh <old> <new-skill>` for a merge or rename.
+   - `bash scripts/tombstone-skill.sh <old> --script <path>` when a script does the job.
+   - `bash scripts/tombstone-skill.sh <old> --rule <doc.md#anchor>` when it is a rule.
+   - `bash scripts/tombstone-skill.sh <old> --removed` when nothing replaces it.
 
-### Rejected Names
-Both old and new name must be a bare kebab-case skill name (`^[a-z][a-z0-9-]*$`). `tombstone-skill.sh` refuses invalid path characters before touching the filesystem.
+   Add `--prune` to delete the folder's other files. The stub keeps every story tag of the folder
+   and sets `disable-model-invocation: true`, so hosts that honor it do not list it to the model.
+2. Run `bash scripts/validate-tombstones.sh`. It checks that each stub and its target exist, and
+   flags a stub as expired after the next major version once 60 days have passed.
+3. A stub is not a skill: the counts, the index, the lockfile and the verify run skip it.
+
+## Rejected Names
+
+A skill name must be bare kebab-case (`^[a-z][a-z0-9-]*$`). A script or rule target must be a
+file inside the repository. The script refuses anything else before touching the filesystem.

@@ -3,6 +3,7 @@
 # validate-tombstones.sh — confirm each registered tombstone's stub still
 # resolves, and flag any whose one-release expiry window has passed.
 #
+# story: e56s02
 # Usage: bash scripts/validate-tombstones.sh
 
 set -euo pipefail
@@ -25,19 +26,27 @@ if [[ ! -f "$TOMBSTONES_FILE" ]]; then
 fi
 
 CURRENT_VERSION=$(jq -r '.version' package.json 2>/dev/null)
+MIN_AGE_DAYS=60
 
-# A "release" for tombstone-expiry purposes is a minor/major version bump.
-# This repo ships via semantic-release on every merge to main (multiple
-# patch releases per day) — comparing full semver strings would expire
-# every tombstone within minutes instead of giving consumers the one-release
-# migration window CONVENTIONS.md promises.
-release_train() { echo "$1" | cut -d. -f1-2; }
+# A stub lives until the next major release after it was made, and at least 60 days.
+is_expired() { # $1 = created_at_version, $2 = created_at
+  [[ -n "$1" && -n "$2" ]] || return 1
+  [[ "${CURRENT_VERSION%%.*}" -gt "${1%%.*}" ]] || return 1
+  CREATED_AT="$2" MIN_AGE_DAYS="$MIN_AGE_DAYS" python3 -c "
+import os, sys, datetime as dt
+made = dt.datetime.fromisoformat(os.environ['CREATED_AT'].replace('Z', '+00:00'))
+age = dt.datetime.now(dt.timezone.utc) - made
+sys.exit(0 if age.days >= int(os.environ['MIN_AGE_DAYS']) else 1)
+"
+}
 
 ROWS=$(python3 -c "
 import yaml
-d = yaml.safe_load(open('$TOMBSTONES_FILE')) or {'tombstones': []}
-for t in d.get('tombstones', []) or []:
-    print(f\"{t['old_name']}\t{t['new_name_or_merge_target']}\t{t.get('created_at_version', '')}\")
+d = yaml.safe_load(open('$TOMBSTONES_FILE')) or {}
+for t in d.get('tombstones') or []:
+    f = [t['old_name'], t.get('target_kind') or 'skill', t.get('new_name_or_merge_target') or '-',
+         t.get('created_at_version') or '', str(t.get('created_at') or '')]
+    print('|'.join(f))
 ")
 
 if [[ -z "$ROWS" ]]; then
@@ -45,38 +54,49 @@ if [[ -z "$ROWS" ]]; then
   exit 0
 fi
 
-while IFS=$'\t' read -r old_name new_name created_version; do
+target_ok() { # $1 = kind, $2 = target
+  case "$1" in
+    skill) [[ "$2" =~ $NAME_PATTERN && -f "skills/$2/SKILL.md" ]] && ! is_tombstone "skills/$2/SKILL.md" ;;
+    script|rule) [[ "$2" != *..* && -f "${2%%#*}" ]] ;;
+    removed) [[ "$2" == "-" ]] ;;
+    *) return 1 ;;
+  esac
+}
+
+while IFS='|' read -r old_name kind target created_version created_at; do
   [[ -z "$old_name" ]] && continue
 
-  # Threat-model mitigation (specs/security/epics/e53/THREAT_MODEL.md): apply
-  # the same kebab-case validation tombstone-skill.sh applies before writing
-  # entries, since these names come back out of specs/tombstones.yaml here
-  # and are used to construct a filesystem path.
-  if [[ ! "$old_name" =~ $NAME_PATTERN || ! "$new_name" =~ $NAME_PATTERN ]]; then
-    echo -e "${RED}FAIL${NC}: '${old_name}' -> '${new_name}' — not a valid skill name (must match ${NAME_PATTERN})"
+  # Threat-model mitigation (specs/security/epics/e53/THREAT_MODEL.md): names
+  # come back out of the ledger here and are used to build filesystem paths.
+  if [[ ! "$old_name" =~ $NAME_PATTERN ]]; then
+    echo -e "${RED}FAIL${NC}: '${old_name}' — not a valid skill name (must match ${NAME_PATTERN})"
     FAIL=1
     continue
   fi
 
   stub="skills/${old_name}/SKILL.md"
-
   if [[ ! -f "$stub" ]]; then
-    echo -e "${RED}FAIL${NC}: ${old_name} -> ${new_name} — stub missing at ${stub}"
+    echo -e "${RED}FAIL${NC}: ${old_name} — stub missing at ${stub}"
     FAIL=1
     continue
   fi
-  if ! grep -q "TOMBSTONE" "$stub"; then
+  if ! is_tombstone "$stub"; then
     echo -e "${RED}FAIL${NC}: ${old_name} — stub exists but is not a tombstone"
     FAIL=1
     continue
   fi
-
-  if [[ -n "$created_version" && "$(release_train "$created_version")" != "$(release_train "$CURRENT_VERSION")" ]]; then
-    echo -e "${YELLOW}EXPIRED${NC}: ${old_name} -> ${new_name} — created at ${created_version}, now ${CURRENT_VERSION}; remove the stub"
+  if ! target_ok "$kind" "$target"; then
+    echo -e "${RED}FAIL${NC}: ${old_name} — ${kind} target '${target}' does not resolve"
+    FAIL=1
     continue
   fi
 
-  echo -e "${GREEN}OK${NC}: ${old_name} -> ${new_name} resolves"
+  if is_expired "$created_version" "$created_at"; then
+    echo -e "${YELLOW}EXPIRED${NC}: ${old_name} — created at ${created_version}, now ${CURRENT_VERSION}; remove the stub and its ledger row"
+    continue
+  fi
+
+  echo -e "${GREEN}OK${NC}: ${old_name} resolves to ${kind} ${target}"
 done <<< "$ROWS"
 
 exit "$FAIL"

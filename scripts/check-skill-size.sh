@@ -17,34 +17,12 @@ report_oversize() {
   ERRORS=$((ERRORS + 1))
 }
 
-# Critical-path skills with 150-line cap
-CRITICAL_PATH=(
-  "survey-context"
-  "run-planning"
-  "scope-work"
-  "slice-tasks"
-  "plan-work"
-  "plan-release"
-  "define-success"
-  "kickoff-branch"
-  "develop-tdd"
-  "execute-plan"
-  "build-epic"
-  "verify-work"
-  "audit-code"
-  "request-review"
-  "release-branch"
-  "orchestrate-project"
-  "investigate-bug"
-  "diagnose-root"
-  "fix-bug"
-  "session-state"
-  "seed-conventions"
-  "migrate-spec"
-  "elaborate-spec"
-  "grill-me"
-  "grill-with-docs"
-)
+# Critical-path skills with the 150-line cap come from the one name table (e56s03).
+# story: e56s03
+CRITICAL_PATH=()
+while IFS= read -r name; do CRITICAL_PATH+=("$name"); done \
+  < <(jq -r 'to_entries[] | select(.value.size_cap == 150) | .key' "$(dirname "$0")/lib/skill-table.json")
+[[ ${#CRITICAL_PATH[@]} -gt 0 ]] || { echo "FAIL: skill-table.json lists no 150-line skill" >&2; exit 1; }
 
 # Check all */SKILL.md files
 for skill_file in "$SKILLS_ROOT"/*/SKILL.md; do

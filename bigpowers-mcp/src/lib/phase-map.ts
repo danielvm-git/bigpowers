@@ -12,7 +12,6 @@ export const PHASE_MAP: Record<string, string> = {
   "grill-with-docs": "Design",
   "deepen-architecture": "Design",
   "design-interface": "Design",
-  "define-success": "Design",
   "scope-work": "Plan",
   "slice-tasks": "Plan",
   "plan-work": "Plan",

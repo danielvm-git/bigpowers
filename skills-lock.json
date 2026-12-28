@@ -56,11 +56,6 @@
       "sha256": "08ca174333b1fba0",
       "path": "skills/define-language/SKILL.md"
     },
-    "define-success": {
-      "description": "\"TOMBSTONE — renamed/merged to plan-work. This stub resolves for one release then is removed.\"",
-      "sha256": "cbe16b74dddaa26c",
-      "path": "skills/define-success/SKILL.md"
-    },
     "delegate-task": {
       "description": "Delegate one complex task to a single subagent, review its work in two stages before merging back. Sequential — one agent at a time, with oversight. Use when a task is complex and requires careful review before the result is accepted. Distinct from dispatch-agents (no parallelism here; reviewer sees full diff before proceeding).",
       "sha256": "6ba1b35bed7be513",

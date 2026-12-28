@@ -15,7 +15,8 @@ render_skill() {
   local cursor_file="${CURSOR_RULES:-.cursor/rules}/$IR_NAME.mdc"
   {
     echo "---"
-    echo "description: \"$IR_DESC_ESCAPED\""
+    # A retired name has no description, so Cursor does not offer it to the model (e56s02).
+    [[ "$IR_DESC_ESCAPED" == TOMBSTONE* ]] || echo "description: \"$IR_DESC_ESCAPED\""
     echo "alwaysApply: false"
     echo "---"
     echo ""

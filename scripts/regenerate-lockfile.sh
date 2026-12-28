@@ -16,7 +16,7 @@ while IFS= read -r skill_dir; do
   relpath="${skill_dir#$REPO_ROOT/}/SKILL.md"
   records+=("$(jq -n --arg name "$name" --arg desc "$description" --arg sha "$sha256" --arg path "$relpath" \
     '{($name): {description: $desc, sha256: $sha, path: $path}}')")
-done < <(iterate_skills)
+done < <(iterate_live_skills)
 jq -n --argjson skills "$(printf '%s\n' "${records[@]}" | jq -s 'add')" '{version: 1, skills: $skills}' > "$LOCKFILE"
 count=$(jq '.skills | length' "$LOCKFILE")
 echo "regenerate-lockfile: $count skills written to skills-lock.json"
