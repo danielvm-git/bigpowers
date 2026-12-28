@@ -100,7 +100,7 @@ async function main() {
 
   // --- Validate inputs ---
   if (!args.source) {
-    log.user('Usage: node extract-design/scripts/extract.js --source <file|url> [--name "Name"] [--lint-only]');
+    log.user('Usage: node scripts/extract-design/scripts/extract.js --source <file|url> [--name "Name"] [--lint-only]');
     process.exit(1);
   }
 

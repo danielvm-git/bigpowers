@@ -35,7 +35,9 @@ being read in full up front; `verify:` commands are one-line and runnable.
 - Context Routing (load by glob, not the full doc tree) — `CLAUDE.md`
 - Token Economy, high-density skill descriptions — `docs/PRINCIPLES.md` §5, `docs/references/akita.md`
 - Full progressive-disclosure framework, `bts_map`/`bts_compress`/`sqz`/`rtk` tooling — `docs/references/context-engineering.md`
-- `terse-mode` past ~20 turns — `CONVENTIONS.md` §Risk Tiers (`terse-when-heavy`)
+- **Terse replies** (e56s05): when context is critically long or the user asks, drop filler and keep
+  technical terms, code and errors exact. Go back to full sentences for security warnings,
+  irreversible actions and anything where fragments could be misread.
 
 ## B1 · Agent-Grade Craftsmanship
 
@@ -50,6 +52,12 @@ Boy Scout Rule, Law of Demeter, error messages that carry a remediation hint.
 - Grep-ability, structured observability, remediation hints — `docs/PRINCIPLES.md` §5, `docs/references/akita.md`
 - SOLID, DRY, refactoring catalog, seams for testability — `docs/references/sandi-metz.md`, `docs/references/fowler.md`, `docs/references/uncle-bob.md`, `docs/references/feathers.md`, `docs/references/pragmatic-programmer.md`, `docs/references/rich-hickey.md`
 - Conventional Commits message mechanics — `docs/references/git-integration.md`
+
+- **Observability** (e56s05): before the first deploy, a project has structured JSON logs (level,
+  timestamp, message, context), a health check command, and setup scripts that are safe to run
+  twice. Never log secrets, tokens or personal data.
+- **Test quality** (e56s05): tests are F.I.R.S.T. — `CONVENTIONS.md` §Tests. Every failing
+  criterion is fixed and the suite re-run before the work is called done.
 
 ## B2 · Think-First Behavior
 

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # story: e80s02
 # story: BUG-2026-12-08-tier1-scripts-need-python
-# Contract validation runner for validate-contracts skill.
+# story: e56s06
+# Contract validation runner: fails on a divergence and on a type it cannot check.
 # Supports key-set mode (sources.reference vs sources.target JSON key comparison).
 # Usage: bash scripts/validate-contracts.sh <contract.yaml> [--self-test]
 set -euo pipefail
@@ -26,6 +27,11 @@ YAML
   fi
   echo '{"a":1,"b":2,"c":3}' > "$dir/target.json"
   bash "$0" "$dir/keyset.yaml"
+  echo 'schema: response.json' > "$dir/unknown.yaml"
+  if bash "$0" "$dir/unknown.yaml"; then
+    echo "FAIL: an unsupported contract type passed"
+    exit 1
+  fi
   echo "validate-contracts: self-test OK"
 }
 
@@ -56,5 +62,5 @@ if grep -q '^sources:' "$CONTRACT"; then
   exit 0
 fi
 
-echo "SKIP: unsupported contract type in $CONTRACT"
-exit 0
+echo "FAIL: unsupported contract type in $CONTRACT — only key-set contracts (a sources: block) are checked"
+exit 1

@@ -50,3 +50,13 @@ Retry with backoff (3 attempts, 1s/2s/4s), Timeout (30s page load, 10s pseudo-st
 - DESIGN.md spec is alpha. Skill pins to current spec.
 - Puppeteer is heavy (~300MB Chrome). Document requirement clearly.
 - Prose quality depends on AI heuristics. grill-me is the validation gate.
+
+## Running it
+
+```bash
+node scripts/extract-design/scripts/extract.js --source ./prototype.html [--name "My System"]
+node scripts/extract-design/scripts/extract.js --lint-only
+node scripts/extract-design/tests/test-extraction.js
+```
+
+Output: `specs/tech-architecture/DESIGN_LATEST.md`.

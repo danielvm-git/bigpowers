@@ -1,25 +1,17 @@
 #!/usr/bin/env bash
 # story: e80s01
-# Pre-flight runner for gate-trace skill verify — ensures critic inputs exist.
+# story: e56s07
+# The release gate on traceability: build the inputs, run the completeness critic, then decide.
 # Usage: bash scripts/run-gate-trace-verify.sh [--self-test]
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO_ROOT"
 
-self_test() {
-  local tmp="$REPO_ROOT/specs/verifications/fixtures/gate-trace-selftest"
-  mkdir -p "$tmp"
-  echo '{"stories":{},"coverage_pct":85,"oracle_stats":{"heuristic_ratio":0.2}}' > "$tmp/traceability-matrix.json"
-  echo '{"gaps":[]}' > "$tmp/blind-spots.json"
-  test -f scripts/lib/completeness-critic.sh
-  grep -q 'R1' skills/gate-trace/SKILL.md
-  grep -q 'completeness-critic' skills/gate-trace/SKILL.md
-  echo "run-gate-trace-verify: self-test OK"
-}
-
 if [[ "${1:-}" == "--self-test" ]]; then
-  self_test
+  test -f scripts/lib/completeness-critic.sh
+  node scripts/gate-trace.js --self-test
+  echo "run-gate-trace-verify: self-test OK"
   exit 0
 fi
 
@@ -31,5 +23,8 @@ if [[ ! -f specs/traceability-matrix.json ]]; then
   exit 1
 fi
 
-bash scripts/lib/completeness-critic.sh
-echo "run-gate-trace-verify: OK"
+# A critic BLOCKER overrides any PASS verdict (e45s05).
+critic=0
+bash scripts/lib/completeness-critic.sh || critic=$?
+node scripts/gate-trace.js
+[[ "$critic" -eq 0 ]] || { echo "gate-trace: FAIL — the completeness critic reported a BLOCKER"; exit 1; }
