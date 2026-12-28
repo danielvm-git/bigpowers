@@ -3,7 +3,7 @@
 [![Test Build Release](https://github.com/danielvm-git/bigpowers/actions/workflows/test-build-release.yml/badge.svg)](https://github.com/danielvm-git/bigpowers/actions/workflows/test-build-release.yml)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 ![npm version](https://img.shields.io/npm/v/bigpowers.svg)
-![Skills](https://img.shields.io/badge/skills-79-brightgreen.svg)
+![Skills](https://img.shields.io/badge/skills-31-brightgreen.svg)
 
 **Agent skills synthesizing 17 years of software engineering discipline — from Clean Code to AI-native architecture — into a single, prescriptive methodology for solo developers.**
 
@@ -50,7 +50,7 @@ This README is a guided path, not a wall of reference. Start where you are:
 | Wire it into pi or MCP | [pi Support](#-pi-support) and [MCP Server](#-mcp-server-model-context-protocol) |
 | Contribute or hack on it | [Development](#-development) and [Contributing](#-contributing) |
 
-After installing, ask your agent to run the `using-bigpowers` skill — it is the one-time bootstrap that explains the lifecycle and tells you which skill to call first for your situation.
+After installing, ask your agent to run the `survey-context --tour` skill — it is the one-time bootstrap that explains the lifecycle and tells you which skill to call first for your situation.
 
 ---
 
@@ -130,8 +130,8 @@ ONE TIME    seed-conventions  (CLAUDE.md, .claude/, .gemini/, agents/, skill syn
 ONCE/PROJECT orchestrate-project
               │
               ├─ Ph1 DISCOVER   survey-context, research-first, elaborate-spec
-              ├─ Ph2 ELABORATE  model-domain, grill-me, define-language, deepen-architecture
-              ├─ Ph3 PLAN       scope-work, slice-tasks, plan-work → release-plan.yaml (BCP baseline)
+              ├─ Ph2 ELABORATE  grill-me, define-language, deepen-architecture
+              ├─ Ph3 PLAN       plan-release, plan-work → release-plan.yaml (BCP baseline)
               ├─ Ph4 BUILD      build-epic × N stories
               │
               │  Per story — 8-step build-epic cycle:
@@ -141,10 +141,10 @@ ONCE/PROJECT orchestrate-project
               │   4. develop-tdd      ← RED → GREEN → REFACTOR
               │   5. verify-work      ← UAT gate
               │   6. audit-code       ← quality gate ≥ 94%
-              │   7. commit-message   ← Conventional Commits + semver
+              │   7. release-branch   ← Conventional Commits + semver
               │   8. release-branch   ← land to main; writes story_end + cycle-times.yaml
               │
-              ├─ Ph5 VERIFY     run-evals, verify-work (project-level)
+              ├─ Ph5 VERIFY     verify-work (project-level)
               └─ Ph6 RELEASE    semantic-release → v1.0.0 MVP tag
 ```
 

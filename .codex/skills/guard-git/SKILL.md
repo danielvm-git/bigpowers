@@ -83,11 +83,11 @@ heredocs). The formats are in `scripts/lib/secret-patterns.js`; each needs a fix
 part, so `ghp_xxxx`, a documented example or a PEM header without a key passes. A plain `password = "..."` is not
 matched.
 
-False positives go into `.bigpowers/secret-allowlist` with the user's consent (format: the `hook-commits` skill).
+False positives go into `.bigpowers/secret-allowlist` with the user's consent (format: the `wire-ci` skill).
 When the scan cannot run, the commit is blocked with the cause.
 
 **Not seen:** a commit that a script or a git alias makes, `git merge --continue` and similar, and commands inside
-`git submodule foreach`. The pre-commit step of `hook-commits` covers those. Secrets already in history need a
+`git submodule foreach`. The pre-commit step of `wire-ci` covers those. Secrets already in history need a
 history scanner.
 
 ## Production deploys

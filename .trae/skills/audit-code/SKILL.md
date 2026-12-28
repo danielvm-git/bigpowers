@@ -95,7 +95,7 @@ bash scripts/lib/parallel-review-worktrees.sh audit-code
 - [ ] Every new function has at least one test
 - [ ] Every bug fix has a regression test
 - [ ] Tests verify behavior through public interfaces (not implementation details)
-- [ ] Tests are F.I.R.S.T compliant (per CONVENTIONS.md §Tests; use `enforce-first` if unsure)
+- [ ] Tests are F.I.R.S.T compliant (per CONVENTIONS.md §Tests; use `CONVENTIONS.md §Tests` if unsure)
 
 ### SOLID and Heuristics
 
@@ -134,12 +134,12 @@ In `--gate` mode, print one summary line per checklist section (`PASS Supply Cha
 
 ## Verify
 
-→ verify: `test -f CONVENTIONS.md && test -d skills/enforce-first && test -d skills/request-review`
+→ verify: `test -f CONVENTIONS.md && grep -q "## Tests" CONVENTIONS.md && test -d skills/request-review`
 
 ## Handoff
 
-Gate: READY -> next: commit-message
-Writes: state.yaml handoff.next_skill = commit-message
+Gate: READY -> next: release-branch
+Writes: state.yaml handoff.next_skill = release-branch
 
 <!-- story: e01s02 -->
 <!-- story: e06s03 -->

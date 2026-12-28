@@ -109,7 +109,7 @@ tracked as a follow-up against `big-docs`, not against this repo.
 
 **Consequence for wiki:** GitHub's Wiki feature is not used at all (separate
 `repo.wiki.git`, no PR review, guaranteed drift, and it would be a parallel mirror).
-The `maintain-wiki` INGEST/LINT mechanism is kept — it implements the llm-wiki
+The `scripts/generate-epics-wiki.sh` INGEST/LINT mechanism is kept — it implements the llm-wiki
 bookkeeping pattern (`index.md` catalog + `log.md` append-only journal) entirely
 inside `docs/`, rendered via Pages, no separate platform.
 

@@ -8,7 +8,7 @@ Every skill name must be a **two-word verb-noun pair**:
 - Pronounceable in any language, searchable, no noise words, no encodings
 - Exception precedent: `grill-me` — kept for recognizability
 
-Good: `survey-context`, `audit-code`, `validate-fix`
+Good: `survey-context`, `audit-code`, `fix-bug`
 Bad: `context-surveyor`, `code-auditing-skill`, `fix-validator`
 
 Any new naming exception requires an entry in CONVENTIONS.md before the skill is published.

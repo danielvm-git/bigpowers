@@ -14,7 +14,7 @@ description: "Hand work to subagents: one task with two-stage review, several in
 
 Delegate a single complex task to a subagent with a two-stage review gate before accepting the result. Use when oversight of a single task matters more than speed.
 
-**Distinct from `dispatch-agents`:** This skill runs one subagent sequentially with a mandatory review. `dispatch-agents` runs multiple subagents in parallel without inter-task review gates.
+**Distinct from `delegate-task --parallel`:** This skill runs one subagent sequentially with a mandatory review. `delegate-task --parallel` runs multiple subagents in parallel without inter-task review gates.
 
 ## Modes
 

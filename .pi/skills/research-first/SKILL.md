@@ -14,7 +14,7 @@ description: "Look-before-build — search registries, repo, existing skills, an
 ## Process
 
 1. Read `specs/product/SCOPE_LATEST.yaml`, `specs/release-plan.yaml + epic shards`, and the current task statement.
-2. Search in order: this repo → bigpowers skills (`search-skills`) → package registries → web docs.
+2. Search in order: this repo → bigpowers skills (`scripts/build-skill-index.sh`) → package registries → web docs.
 3. **Check opensrc cache** — if the task integrates an external library, run `bash scripts/bp-opensrc-check.sh` (or `npx opensrc search <pkg>`) to find locally-cached source. Read the `src/` directory for API shapes before writing any integration code.
 4. For each candidate: note name, URL/path, fit (adopt | extend | compose | build).
 5. Append `## Prior Art` to `requirements/SCOPE_LATEST.yaml` notes or the active epic story.

@@ -188,12 +188,12 @@ bigpowers uses BCP as its **complexity-sizing unit** in the build-epic cycle:
 - BCP/hr is computed from git-derived effort (e40 Metrics Integrity)
 
 BCP Plus extends this with non-functional complexity — relevant to bigpowers skills that touch NFR concerns:
-- `wire-observability` (structured logging, health checks → Quality Attributes)
+- `constitution.md B1` (structured logging, health checks → Quality Attributes)
 - `security-review` (data-flow analysis, injection detection → Security & Compliance)
 - `wire-ci` (CI pipeline → Quality Attributes)
-- `deploy` + `smoke-test` (deployment reliability → Quality Attributes)
-- `validate-contracts` (API/data shape checks → integration complexity)
-- `design-interface` (UI/UX complexity → Interface Elements, UX & Accessibility)
+- `deploy` (deployment reliability → Quality Attributes)
+- `scripts/validate-contracts.sh` (API/data shape checks → integration complexity)
+- `deepen-architecture` (UI/UX complexity → Interface Elements, UX & Accessibility)
 
 The `big-counter` project (separate repo) implements BCP Plus as a Python package with:
 - **Element Router** (ADR-0001): single-pass canonical extraction with dimension tagging

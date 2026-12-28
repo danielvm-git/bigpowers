@@ -16,7 +16,7 @@ Provide a deterministic, auditable, enterprise-ready software delivery lifecycle
 
 **In scope:** New features, bug fixes (`fix-bug`), refactors with a spec, projects of any size.
 
-**Out of scope:** Emergency hotfixes (use `release-branch --hotfix`), pure research spikes (`spike-prototype`), multi-team orchestration (`dispatch-agents`), one-off document edits.
+**Out of scope:** Emergency hotfixes (use `release-branch --hotfix`), pure research spikes (`spike-prototype`), multi-team orchestration (`delegate-task --parallel`), one-off document edits.
 
 ---
 
@@ -31,7 +31,7 @@ Provide a deterministic, auditable, enterprise-ready software delivery lifecycle
 | TDD implementation (`develop-tdd`) | Agent | Developer |
 | UAT sign-off (`verify-work`) | **Developer** | Developer |
 | Code audit (`audit-code`) | Agent | Developer |
-| Commit + land (`commit-message` + `release-branch`) | Agent | Developer |
+| Commit + land (`release-branch`) | Agent | Developer |
 | Metrics logging (`cycle-times.yaml`) | Agent (automated) | Developer |
 | MVP release (`semantic-release`) | Agent | Developer |
 
@@ -79,15 +79,15 @@ See [`docs/references/workflow-steps.md`](references/workflow-steps.md) for full
 
 | Scenario | What to Do |
 |----------|-----------|
-| Bug found mid-story | Pause story (`state.yaml` preserves position). Run `/fix-bug` → `investigate-bug` → `develop-tdd` → `validate-fix`. Resume at `handoff.next_skill`. |
+| Bug found mid-story | Pause story (`state.yaml` preserves position). Run `/fix-bug` → `fix-bug --diagnose` → `develop-tdd` → `fix-bug`. Resume at `handoff.next_skill`. |
 | Gate fails (quality < 94%) | Do NOT advance. Fix issues, re-run `audit-code`. Never lower threshold. |
 | UAT step fails | Return to `develop-tdd` for that BCP. Do not mark story done. |
 | Session interrupted mid-story | Run `/survey-context` — reads `state.yaml epic_cycle` and resumes at `handoff.next_skill`. |
 | Task is ambiguous (no verify command) | Do not write the task. Define success criteria in `plan-work` first. |
 | Story blocked by external dependency | Document in `state.yaml handoff.open_decisions`. Pause; work next WSJF story. |
-| New requirement arrives mid-build | Run `change-request` to insert into `release-plan.yaml`. Finish current story first. |
+| New requirement arrives mid-build | Run `plan-release` to insert into `release-plan.yaml`. Finish current story first. |
 | sync-skills.sh fails on `.gemini/` | Sandbox-only issue. Run on host machine where `.gemini/` is writable. |
-| Need to parallel-ship two stories | Use `dispatch-agents` inside `develop-tdd`. Never split the 8-step cycle across simultaneous stories on same worktree. |
+| Need to parallel-ship two stories | Use `delegate-task --parallel` inside `develop-tdd`. Never split the 8-step cycle across simultaneous stories on same worktree. |
 
 ---
 

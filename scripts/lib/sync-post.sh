@@ -16,7 +16,7 @@ sync_post_gemini_version_mismatch() {
 sync_post_run() {
   local skill_count="${1:-0}"
   local opencode_count="${2:-0}"
-  local pkg_version pkg_desc readme readme_tmp trace_mdc manifest ext_ver pkg_ver validate_script
+  local pkg_version pkg_desc readme readme_tmp manifest ext_ver pkg_ver validate_script
 
   pkg_version=$(jq -r '.version' "$REPO_ROOT/package.json")
   pkg_desc=$(jq -r '.description' "$REPO_ROOT/package.json")
@@ -123,13 +123,7 @@ sync_post_run() {
 }
 
 sync_post_regression_guards() {
-  local trace_mdc manifest ext_ver pkg_ver validate_script
-
-  trace_mdc="$REPO_ROOT/.cursor/rules/trace-requirement.mdc"
-  if [[ -f "$trace_mdc" ]] && ! grep -q 'release-plan.yaml + epic' "$trace_mdc"; then
-    echo "sync-skills: FAIL — '+' missing from trace-requirement; use sed -E for whitespace collapse" >&2
-    exit 1
-  fi
+  local manifest ext_ver pkg_ver validate_script
 
   manifest="$REPO_ROOT/.gemini/extensions/bigpowers/gemini-extension.json"
   if [[ -f "$manifest" ]]; then

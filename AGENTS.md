@@ -73,8 +73,8 @@ Pre-merge: `npm run compliance && bash scripts/run-verification-gates.sh`. If BC
 
 ## Token Management & Toolchain
 
-- Context discipline: Write (short functions 4-20 lines), Select (`bts map`, `survey-context`), Compress (`sqz compress`, `rtk`), Isolate (`kickoff-branch`, `dispatch-agents`). See `docs/references/context-engineering.md`.
-- Auto-Terse: Switch to `terse-mode` when session exceeds ~20 turns or context is heavy.
+- Context discipline: Write (short functions 4-20 lines), Select (`bts map`, `survey-context`), Compress (`sqz compress`, `rtk`), Isolate (`kickoff-branch`, `delegate-task --parallel`). See `docs/references/context-engineering.md`.
+- Auto-Terse: Switch to `constitution.md B0` when session exceeds ~20 turns or context is heavy.
 - Context compaction: Summarize state every 10 turns into a short, high-density note.
 - Stream stability: Continuous output in chunks of ~200 lines without pausing.
 - Mechanical backstop (e45s03): `scripts/hooks/token-mgmt-pre-tool-use.sh` blocks oversized tool calls.

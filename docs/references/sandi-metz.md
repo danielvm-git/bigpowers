@@ -51,9 +51,9 @@ These rules are intentionally strict — following them forces you to decompose 
 | Metz Concept | bigpowers Skill | How it's embodied |
 |---|---|---|
 | SOLID in practice | `audit-code` | Checks for SRP violations, large classes, and tight coupling |
-| Message-level testing | `enforce-first` | Validates tests verify behavior at the right boundary (F.I.R.S.T) |
-| Dependency injection | `plan-refactor` | Extracts seams for dependency injection before behavioral changes |
-| Small classes/methods | `investigate-bug` | Extracts classes and methods at seams for testability |
+| Message-level testing | `CONVENTIONS.md §Tests` | Validates tests verify behavior at the right boundary (F.I.R.S.T) |
+| Dependency injection | `plan-work --refactor` | Extracts seams for dependency injection before behavioral changes |
+| Small classes/methods | `fix-bug --diagnose` | Extracts classes and methods at seams for testability |
 
 ---
 

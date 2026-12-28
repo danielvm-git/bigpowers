@@ -57,21 +57,21 @@ Human-readable source of truth for verification depth. Compile: `bash scripts/co
 - **[no-generated-edits]**: Never edit `.cursor/rules/`, `.gemini/`, or `website/src/content/docs/` directly. (`sync-skills.sh`)
 
 ### P1 — High (fix before merge)
-- **[conventional-commits]**: All commits follow Conventional Commits; semantic-release owns version bumps. (`commit-message`, `release-branch`)
+- **[conventional-commits]**: All commits follow Conventional Commits; semantic-release owns version bumps. (`release-branch`)
 - **[verify-per-story]**: Every story/task has runnable `verify:` commands; `verify-work` confirms before done. (`plan-work`, `verify-work`)
-- **[test-on-change]**: New functions and bug fixes include tests; regressions get regression tests. (`develop-tdd`, `validate-fix`)
+- **[test-on-change]**: New functions and bug fixes include tests; regressions get regression tests. (`develop-tdd`, `fix-bug`)
 - **[branch-protection]**: No direct work on `main`/`master`; feature branches via `kickoff-branch`. (`guard-git`)
 - **[merge-by-risk]**: The agent merges a PR only through `scripts/merge-pr.sh`: low and medium after every check has finished green on the head commit, high handed to a human. The tier comes from the changed paths in `specs/risk-paths.yaml` and fails closed. (`release-branch`, `guard-git`)
 
 ### P2 — Medium (address in same epic or next)
-- **[plan-tests-waiver]**: P2/P3-dominant epics may set `test_plan: waived` in `state.yaml`. (`plan-tests`)
+- **[plan-tests-waiver]**: P2/P3-dominant epics may set `test_plan: waived` in `state.yaml`. (`plan-work --tests`)
 - **[file-size-cap]**: Source files under 300 lines unless listed in § File-Size Exceptions. (`audit-code`)
 - **[handoff-signaling]**: Critical-path skills write `handoff.next_skill` to `state.yaml`. (`session-state`)
-- **[delta-requirements]**: Behavior changes require `ADDED`/`MODIFIED`/`REMOVED`/`RENAMED` tags in requirement specs. (`plan-work`, `change-request`)
+- **[delta-requirements]**: Behavior changes require `ADDED`/`MODIFIED`/`REMOVED`/`RENAMED` tags in requirement specs. (`plan-work`, `plan-release`)
 
 ### P3 — Low (best effort)
 - **[boy-scout]**: Leave touched files at least as clean as found. (`audit-code`)
-- **[terse-when-heavy]**: Switch to `terse-mode` when context exceeds ~20 turns. (`terse-mode`)
+- **[terse-when-heavy]**: Switch to `constitution.md B0` when context exceeds ~20 turns. (`constitution.md B0`)
 - **[skill-naming]**: Verb-noun kebab-case under `skills/`; documented exceptions only. (`craft-skill`)
 
 ## specs/ — All Planning Output Goes Here

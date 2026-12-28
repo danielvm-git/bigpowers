@@ -23,9 +23,9 @@ Updates `specs/planning-status.yaml` as discover-phase skills complete. This is 
 
 ## Workflows (default keys)
 
-- `survey-context` → `elaborate-spec` → `research-first` → `elaborate-spec` (optional) → `plan-release` → `slice-tasks`
+- `survey-context` → `elaborate-spec` → `research-first` → `elaborate-spec` (optional) → `plan-release` → `plan-work`
 
-The keys are names in `planning-status.yaml` (`scope-work` and `slice-tasks` keep their historic names). Each maps to a skill invocation. Optional keys can be skipped; required keys must complete before the phase advances.
+The keys are names in `planning-status.yaml` (`elaborate-spec` and `plan-work` keep their historic names). Each maps to a skill invocation. Optional keys can be skipped; required keys must complete before the phase advances.
 
 ## Process
 
@@ -50,11 +50,11 @@ if written:
 
 3. **Invoke the matching skill** — Run the skill that matches the workflow key:
    - `survey-context` — where are we?
-   - `scope-work` — `elaborate-spec` writes the scope file
+   - `elaborate-spec` — `elaborate-spec` writes the scope file
    - `research-first` — what already exists?
    - `elaborate-spec` — refine the idea (optional)
    - `plan-release` — sequence epics by WSJF
-   - `slice-tasks` — `plan-work` cuts vertical slices
+   - `plan-work` — `plan-work` cuts vertical slices
 
 4. **Mechanical artifact assertion before status update (HARD GATE — Issue #183):**
    Before marking any workflow key `status: done`, run:

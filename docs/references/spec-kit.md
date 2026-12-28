@@ -36,7 +36,7 @@
 
 **Key differentiator:** Persona-driven development with dedicated roles for each lifecycle phase; TEA (Test Architecture Enterprise) module for risk-based verification depth.
 
-**Bigpowers relation:** bigpowers adopted BMAD's persona concept (skills act as specialized roles — `design-interface` = architect, `develop-tdd` = developer, `enforce-first` = tester) and the risk-based verification model via `security-review` and `assess-impact`. The `docs/references/bmad.md` file covers the full BMAD v6/TEA intersection.
+**Bigpowers relation:** bigpowers adopted BMAD's persona concept (skills act as specialized roles — `deepen-architecture` = architect, `develop-tdd` = developer, `CONVENTIONS.md §Tests` = tester) and the risk-based verification model via `security-review` and `assess-impact`. The `docs/references/bmad.md` file covers the full BMAD v6/TEA intersection.
 
 ## GSD (General Spec-Driven Framework)
 
@@ -46,7 +46,7 @@
 
 **Key differentiator:** Quality-level progression model — teams advance through test maturity levels rather than a binary pass/fail gate.
 
-**Bigpowers relation:** bigpowers incorporated GSD's quality-level concept into the `audit-code` checklist (tiered gates: --quick, --gate, full) and the golden suite's progressive compliance model. The `enforce-first` skill mirrors GSD's test quality rubric approach.
+**Bigpowers relation:** bigpowers incorporated GSD's quality-level concept into the `audit-code` checklist (tiered gates: --quick, --gate, full) and the golden suite's progressive compliance model. The `CONVENTIONS.md §Tests` skill mirrors GSD's test quality rubric approach.
 
 ## Bigpowers
 

@@ -142,7 +142,7 @@ If Preflight is red, **stop** — route to `quick-fix` or `fix-bug`. Fix before 
 
 ### 5. Confirm readiness
 
-Report: `✓ Preflight green` + branch + worktree. Suggest next: `develop-tdd` or `execute-plan`.
+Report: `✓ Preflight green` + branch + worktree. Suggest next: `develop-tdd` or `build-epic --execute`.
 
 ## Handoff
 

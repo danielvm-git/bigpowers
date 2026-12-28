@@ -24,8 +24,8 @@
 - **Trigger:** `/orchestrate-project --mode standard`
 - **How:**
   1. DISCOVER — `survey-context` reads codebase; `elaborate-spec` refines requirements
-  2. ELABORATE — `model-domain`, `grill-me`, `define-language` produce domain understanding
-  3. PLAN — `scope-work`, `slice-tasks`, `plan-work` produce `specs/release-plan.yaml`
+  2. ELABORATE — `grill-me --domain`, `grill-me`, `define-language` produce domain understanding
+  3. PLAN — `elaborate-spec`, `plan-work` produce `specs/release-plan.yaml`
 - **Output:**
   - `specs/state.yaml` (active_flow: build_epic)
   - `specs/release-plan.yaml` (BCP baseline, WSJF-ordered)
@@ -114,13 +114,13 @@
   5. Tests only through public interfaces
   6. Run `npm run compliance` → must be ≥ 94%
 - **Writes:** `state.yaml handoff.next_skill: commit-message`
-- **Gate:** Quality ≥ 94% (hard) → next: `commit-message`
+- **Gate:** Quality ≥ 94% (hard) → next: `release-branch`
 
 ---
 
 ## Step 7 — commit-message
 
-- **Trigger:** `/commit-message`
+- **Trigger:** `release-branch`
 - **How:**
   1. Review working tree diff
   2. Draft `<type>(<scope>): <desc>` (Conventional Commits)
@@ -153,7 +153,7 @@
 
 ## Phase 5–6: verify + release (once per project)
 
-- **Phase 5 VERIFY:** `run-evals` for capability measurement + `verify-work` for full regression UAT
+- **Phase 5 VERIFY:** `plan-work --evals` for capability measurement + `verify-work` for full regression UAT
 - **Phase 6 RELEASE:** `npm run release` (semantic-release) to tag the MVP version
   - All `feat:` commits accumulate as minor bumps
   - Developer explicitly declares MVP by allowing the `1.0.0` tag

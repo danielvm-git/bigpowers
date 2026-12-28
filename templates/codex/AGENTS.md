@@ -19,4 +19,4 @@ This is the global Codex CLI starter; for project-specific context run `seed-con
 
 - Codex is **instruction-file-only** — no slash skills.
 - Project wiring: opt in during `seed-conventions` for `.codex/config.toml` + root `AGENTS.md`.
-- Docs: `skills/using-bigpowers/SKILL.md` § Codex CLI.
+- Docs: `skills/survey-context/REFERENCE-tour.md` § Codex CLI.

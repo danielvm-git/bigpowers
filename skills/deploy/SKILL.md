@@ -12,7 +12,7 @@ metadata: {bigpowers-effort: standard}
 >
 > **HARD GATE** — Use this skill from a CI/CD pipeline or post-merge on `main`/`master`. Never deploy from a feature branch.
 >
-> **HARD GATE** — The deploy skill orchestrates deployment; the `smoke-test` skill validates post-deploy health. Chain them: `deploy → smoke-test`.
+> **HARD GATE** — Deploying is not done until the smoke stage passes ([REFERENCE-smoke.md](REFERENCE-smoke.md)).
 
 > **HARD GATE** — A production deploy needs the user's yes. Where the bigpowers hook is installed it asks (Claude Code, pi) or denies (Cursor, Gemini). On a deny, stop and ask the user; never rephrase the command to get past it. See [REFERENCE.md](REFERENCE.md#production-approval).
 
@@ -104,7 +104,7 @@ See [REFERENCE.md](REFERENCE.md)
 
 See [REFERENCE.md](REFERENCE.md)
 
-For comprehensive health-checking, chain to the `smoke-test` skill:
+For comprehensive health-checking, run the smoke stage ([REFERENCE-smoke.md](REFERENCE-smoke.md)):
 
 ```bash
 # After deploy success
@@ -117,4 +117,4 @@ Before declaring deploy success, verify **three independent facts** — build ar
 
 ## Verify
 
-→ verify: `command -v curl >/dev/null 2>&1 && test -f skills/smoke-test/SKILL.md`
+→ verify: `command -v curl >/dev/null 2>&1 && test -f skills/deploy/REFERENCE-smoke.md`

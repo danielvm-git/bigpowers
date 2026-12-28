@@ -54,7 +54,7 @@ Use **two independent reviewers** (Reviewer A and Reviewer B) with **no shared c
 
 1. Dispatch Reviewer A and Reviewer B in parallel with identical briefs but separate contexts.
 2. Collect both reports. Each categorizes findings: must-fix / should-fix / consider.
-3. **AND-gate:** If **either** reviewer has must-fix findings → FAIL round. Run `respond-review`, fix, re-dispatch both reviewers.
+3. **AND-gate:** If **either** reviewer has must-fix findings → FAIL round. Run `request-review`, fix, re-dispatch both reviewers.
 4. If both pass (zero must-fix, score ≥ 94% each) → review complete.
 5. After **5** iterations without dual pass → **stop**; report "Review cap exhausted (5/5). Human decision required." Do not merge.
 
@@ -85,7 +85,7 @@ Beyond the mandatory dual-blind pair (e45s07), optionally dispatch **N dimension
 | R-security | Injection, auth, secrets (when `security-sensitive`) |
 | R-design | Simpler alternatives, API shape |
 
-Santa Method still applies: each agent is blind; AND-gate uses Reviewer A + B scores. Fan-out agents feed findings into `respond-review` but do not replace the dual-blind pair.
+Santa Method still applies: each agent is blind; AND-gate uses Reviewer A + B scores. Fan-out agents feed findings into `request-review` but do not replace the dual-blind pair.
 
 ### 2b. Dispatch both reviewer agents (parallel)
 
@@ -123,11 +123,11 @@ When reviewers return:
 - Compute quality score per reviewer: `100 × (total_items − must_fix − should_fix) / total_items`
 - **AND-gate check:** both scores ≥ 94% and zero must-fix from **both**?
 
-> **HARD GATE** — If either score < 94% or either has must-fix → FAIL round. Run `respond-review` first. The 94% threshold also applies to `npm run compliance` (scripts/audit-compliance.sh).
+> **HARD GATE** — If either score < 94% or either has must-fix → FAIL round. Run `request-review` first. The 94% threshold also applies to `npm run compliance` (scripts/audit-compliance.sh).
 
-### 4. Hand off to respond-review
+### 4. Work through the findings
 
-Pass combined findings to `respond-review` to categorize and apply fixes. Increment iteration counter. Re-dispatch both reviewers until AND-gate passes or iteration 3 exhausted.
+Pass combined findings to `request-review` to categorize and apply fixes. Increment iteration counter. Re-dispatch both reviewers until AND-gate passes or iteration 3 exhausted.
 
 Report to user: "Review round [N/3]. Reviewer A: [score], Reviewer B: [score]. AND-gate: [PASS|FAIL]."
 

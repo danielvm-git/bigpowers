@@ -58,9 +58,9 @@ ONCE/PROJECT orchestrate-project --mode standard
 | Existing project, new task | `survey-context` |
 | Vague idea that needs shaping | `elaborate-spec` |
 | Plan exists, ready to implement | `kickoff-branch` → `develop-tdd` |
-| Bug to fix | `investigate-bug` |
+| Bug to fix | `fix-bug --diagnose` |
 | Code ready for review | `audit-code` |
-| Shipping a feature | `commit-message` → `release-branch` |
+| Shipping a feature | `release-branch` |
 | Solo dev, PRs feel heavy | Enable `profiles/solo-git.md` → `specs/WORKFLOW-solo-git.md` → land via `scripts/land-branch.sh` |
 
 ## Solo Git profile
@@ -68,7 +68,7 @@ ONCE/PROJECT orchestrate-project --mode standard
 If you work alone and do not want PR ceremony every task:
 
 1. Read [profiles/solo-git.md](../profiles/solo-git.md).
-2. Register with `compose-workflow` → `specs/WORKFLOW-solo-git.md`.
+2. Register with `orchestrate-project` → `specs/WORKFLOW-solo-git.md`.
 3. Ship with `release-branch` in **solo-local** mode (`land-branch.sh`), not `gh pr create`.
 
 You still use worktrees, protected `main`, and verification gates — only the integrate step changes.
@@ -102,7 +102,7 @@ For the legacy HTTP cockpit: `visual-dashboard` → `GET /api/status?projectDir=
 - **verify: every step.** Every epic task must have `verify: <runnable command>`. Evidence over claims.
 - **BCP accounting.** Every task in `plan-work` is labeled `[BCP N]`. The total is the story's scope unit. `release-branch` auto-logs BCP/hr to `specs/metrics/cycle-times.yaml`.
 - **next_skill signaling.** Every critical-path skill writes `handoff.next_skill` to `state.yaml`. Run `survey-context` after any interruption to resume exactly where you left off.
-- **The full catalog is auto-generated.** See [`specs/SKILL-SEARCH-INDEX_LATEST.md`](../specs/SKILL-SEARCH-INDEX_LATEST.md) (regenerate with `bash scripts/build-skill-index.sh`); find the right skill with `search-skills`. Full SOP at `docs/WORKFLOW-SOP-v2.md`.
+- **The full catalog is auto-generated.** See [`specs/SKILL-SEARCH-INDEX_LATEST.md`](../specs/SKILL-SEARCH-INDEX_LATEST.md) (regenerate with `bash scripts/build-skill-index.sh`); find the right skill with `scripts/build-skill-index.sh`. Full SOP at `docs/WORKFLOW-SOP-v2.md`.
 
 ## After this
 

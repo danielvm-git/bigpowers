@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # When I run plan-tests
-# Evidence: plan-tests is a registered, invocable skill with a documented Core Workflow
-if grep -q "^name: plan-tests" skills/plan-work/REFERENCE-tests.md \
+# Evidence: plan-work offers the --tests mode and its reference documents a Core Workflow
+if grep -q -- '--tests' skills/plan-work/SKILL.md \
    && grep -q "## Core Workflow" skills/plan-work/REFERENCE-tests.md; then
   exit 0
 fi
-echo "skills/plan-work/REFERENCE-tests.md is missing its name frontmatter or Core Workflow section"
+echo "plan-work does not document the --tests mode with a Core Workflow"
 exit 1

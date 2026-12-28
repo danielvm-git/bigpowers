@@ -160,7 +160,7 @@ Threshold: 94% required → This fails, must fix the API key
 3. **Reviewer:** Uses this checklist + heuristics
 4. **Reviewer:** Computes quality score
 5. **Score ≥94%?** Approve, merge  
-6. **Score <94%?** Return to coder via `respond-review`
+6. **Score <94%?** Return to coder via `request-review`
 7. **Coder:** Fixes issues, re-submits
 
 ---

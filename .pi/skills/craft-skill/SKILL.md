@@ -1,12 +1,19 @@
 ---
 name: craft-skill
 model: sonnet
-description: "Create new bigpowers skills with proper structure, progressive disclosure, and bundled resources. Use when user wants to create, write, or build a new skill for the bigpowers lifecycle."
+description: "Write a skill and pass its validators, change one behind a benchmark (--evolve), or audit the whole catalog (--audit). Use to create, improve or review skills."
 ---
 
 # Craft Skill
 
 > **HARD GATE** — Do NOT name a skill without a two-word verb-noun pair. Do NOT merge a new skill without running `sync-skills.sh`. Generated `.cursor/rules/` and `.gemini/` artifacts MUST match the source SKILL.md.
+
+## Modes
+
+| When | Read |
+|------|------|
+| `--evolve`: change an existing skill | [REFERENCE-evolve.md](../../../skills/craft-skill/REFERENCE-evolve.md) |
+| `--audit`: take stock of the catalog | [REFERENCE-audit.md](../../../skills/craft-skill/REFERENCE-audit.md) |
 
 ## CSO Description Discipline (e45s02)
 
@@ -31,7 +38,7 @@ Skill-body instructional prose MUST follow [AGENTIC-STE.md](../../../docs/AGENTI
 | Voice | Imperative, active |
 | Directive terms | MUST, MUST NOT, NEVER, ALWAYS, DO, DO NOT |
 | Banned modals | should, might, could, may, consider, try, generally, typically |
-| Scope | SKILL.md body only — not YAML `description`, not `terse-mode` output |
+| Scope | SKILL.md body only — not YAML `description`, not `constitution.md B0` output |
 
 > **HARD GATE** — Do NOT merge a new or edited skill until `bash scripts/validate-agentic-ste.sh --strict skills/<name>/SKILL.md` exits 0. Fix violations before `sync-skills.sh`.
 
@@ -106,6 +113,104 @@ After drafting, verify:
 
 ---
 
+# `--audit`: check the whole catalog
+
+The validators do the checking; this is the order and the report.
+
+> **HARD GATE** — **HARD GATE** — Skill inventory must be current. Missing HARD GATEs, stale descriptions, or broken verify commands are defects, not cosmetic. Fix them in `craft-skill --evolve`.
+
+Audit SKILL.md catalog for drift, stale triggers, missing HARD GATEs, and INDEX mismatches.
+
+## Modes
+
+| Mode | Scope |
+|------|-------|
+| **Quick Scan** | Skills changed since last tag or in current diff |
+| **Full** | All skills per SKILL-INDEX.md + catalog audit |
+| **--verify** | Run `bash scripts/run-skill-verify.sh` and append health results to the stocktake report |
+
+## Process
+
+0. **Catalog validator (code-enforced)** — run `bash scripts/validate-skill-catalog.sh`. Any FAIL is a critical finding before manual review. Add `--archive` to list zero-usage skills from `metrics.skill_timings` for auto-archiving candidates (move to `specs/epics/archive/` or delete after user confirms).
+0b. **Agentic STE audit (e79s04)** — run `bash scripts/validate-agentic-ste.sh --audit skills/`. Flag hedge words and sentences over 20 words per [AGENTIC-STE.md](../../../docs/AGENTIC-STE.md). Record WARN lines in the stocktake report as **STE debt** — do NOT rewrite the full catalog in one pass. Route critical repeat offenders to `craft-skill --evolve`.
+1. Run `bash scripts/audit-catalog.sh` to verify pi/skills ↔ source SKILL.md sync. Mismatch is a critical finding.
+2. Run mode; for each skill check: exists, verb-noun, &lt;300 lines total, HARD GATE present, INDEX row matches.
+3. Write `specs/STOCKTAKE-<date>.md` with findings table (skill, issue, severity).
+4. **Effectiveness report (--full mode only):** Read `specs/state.yaml` `metrics.skill_timings` and report:
+   - Top 5 most-used skills (by calls, total_seconds)
+   - Skills with zero calls (potential dead weight)
+   - Skills with high average time (candidates for `craft-skill --evolve`)
+5. Critical findings → `plan-work` story; cosmetic → `craft-skill --evolve` candidate.
+6. **--verify mode:** Run `bash scripts/run-skill-verify.sh` and append a `## Verify Health` section to the stocktake report: `"N/68 PASS, M FAIL, K SKIP"`. FAIL skills are critical findings and go straight to `plan-work`.
+
+### Skill timing data (`metrics.skill_timings`)
+
+In `--full` mode, read `specs/state.yaml` `metrics.skill_timings` for per-skill usage stats:
+
+```yaml
+metrics:
+  skill_timings:
+    survey-context:
+      calls: 12
+      total_seconds: 180
+      avg_seconds: 15.0
+    develop-tdd:
+      calls: 30
+      total_seconds: 5400
+      avg_seconds: 180.0
+```
+
+Timing data is populated by `scripts/bp-timing.sh start|end <skill>` calls within critical-path skills.
+
+# Stocktake checklist
+
+- [ ] SKILL.md exists at repo root `&lt;name&gt;/SKILL.md`
+- [ ] Listed in SKILL-INDEX.md with correct phase
+- [ ] `description` includes "Use when..."
+- [ ] At least one HARD GATE callout
+- [ ] specs/ output documented if applicable
+- [ ] No edit to `.cursor/rules/` or `.gemini/` (generated only)
+
+---
+
+# `--evolve`: change a skill behind a benchmark
+
+For a change to an existing skill.
+
+> **HARD GATE** — No skill change ships without benchmark score ≥ pre-change baseline. Learning is measured and versioned — never implicit.
+
+## Loop
+
+1. **Regression gate** — Run `bash scripts/run-verification-gates.sh` to catch mechanical regressions (compliance, sync pipeline, size budget) before spending time on benchmark evals. If golden suite fails, fix regressions first — they are pre-requisites for any capability improvement.
+2. **Establish baseline** — Run `scripts/run-ab-eval.sh <skill> --baseline`. If no definition exists at `specs/benchmarks/<skill>.yaml`, create one following `specs/benchmarks/SCHEMA.md` first. Save report path in `state.yaml`. If `specs/benchmarks/reports/BASELINE-<skill>.yaml` already exists, skip this step.
+
+3. **Identify gap** — Read the baseline report (`specs/benchmarks/reports/BASELINE-<skill>.yaml`). Find scenarios with `result: FAIL` or low `pass_at_k`. This is the measurable gap.
+
+4. **`plan-work`** — Write a minimal change proposal targeting the failing scenarios. Include verify commands.
+
+5. **Edit** via `craft-skill` / direct SKILL.md edit; run `bash scripts/sync-skills.sh`.
+
+6. **Re-run benchmark** — `scripts/run-ab-eval.sh <skill>`. Compare new `pass_at_k` against baseline.
+   - **IMPROVED or STABLE** → advance to step 6.
+   - **REGRESSION** (`new pass_at_k < baseline`) → revert the change and loop back to step 3.
+
+7. **Record decision** — Write `specs/adr/NNNN-evolve-<skill>.md` with before/after `pass_at_k` scores. Update `session-state`.
+
+# Evolve Skill — ADR snippet
+
+```markdown
+## ADR-XXXX: Evolve &lt;skill-name&gt;
+
+**Status:** Accepted
+**Benchmark:** before X% / after Y%
+**Change:** one-sentence summary
+**Evidence:** path/to/benchmark-report.md
+```
+
+Benchmark repo: `bigpowers-benchmark` — resolve the local clone on this machine; clone it from wherever your fork lives if absent. Never assume a hard-coded absolute path or a specific owner.
+
+---
+
 # Craft Skill — Reference
 
 ## Naming Rules (full)
@@ -116,7 +221,7 @@ Every skill name must be a **two-word verb-noun pair**:
 - Pronounceable in any language, searchable, no noise words, no encodings
 - Exception precedent: `grill-me` — kept for recognizability
 
-Good: `survey-context`, `audit-code`, `validate-fix`
+Good: `survey-context`, `audit-code`, `fix-bug`
 Bad: `context-surveyor`, `code-auditing-skill`, `fix-validator`
 
 Any new naming exception requires an entry in CONVENTIONS.md before the skill is published.

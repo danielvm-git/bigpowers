@@ -50,7 +50,7 @@ The traceability gate is a three-tier pipeline that ensures every story in the b
 
 1. `trace-stories.sh --json` generates the coverage matrix.
 2. `check-blind-spots.sh` consumes the matrix to produce blind-spot findings.
-3. `gate-trace` consumes both artifacts to produce a gate verdict.
+3. `scripts/run-gate-trace-verify.sh` consumes both artifacts to produce a gate verdict.
 
 Tiers 1 and 2 can run independently; Tier 3 requires both inputs.
 
@@ -68,7 +68,7 @@ Story-to-code trace links are resolved via a three-tier oracle, in order of conf
 
 ### Oracle Confidence Downgrade
 
-The `gate-trace` skill applies confidence downgrades based on the heuristic link ratio:
+The `scripts/run-gate-trace-verify.sh` skill applies confidence downgrades based on the heuristic link ratio:
 
 | Heuristic Ratio (Tier 2 + Tier 3 links) | Downgrade |
 |----------------------------------------|-----------|
@@ -102,7 +102,7 @@ This ensures the gate is honest — when the agent is guessing (relying on heuri
 
 ## Gate Decision Rules
 
-`gate-trace` applies rules in priority order (first match wins):
+`scripts/run-gate-trace-verify.sh` applies rules in priority order (first match wins):
 
 | Rule | Condition | Verdict |
 |------|-----------|---------|
@@ -138,7 +138,7 @@ The `--strict` flag on `trace-stories.sh` fails the CI job if any P0 story has 0
 
 ### release-branch (Pre-Merge Gate)
 
-The `release-branch` skill invokes `gate-trace` as step 2b before creating a PR or merging. FAIL blocks the merge; CONCERNS requires a human override in `state.yaml`.
+The `release-branch` skill invokes `scripts/run-gate-trace-verify.sh` as step 2b before creating a PR or merging. FAIL blocks the merge; CONCERNS requires a human override in `state.yaml`.
 
 ### verify-work (Pre-Verification Gate)
 
@@ -171,11 +171,11 @@ Open `specs/blind-spots.json`. Each finding includes:
 4. Add `story: eNNsNN` tags to the implementing code files.
 5. Re-run `bash scripts/trace-stories.sh --json`.
 6. Re-run `bash scripts/check-blind-spots.sh`.
-7. Re-run `gate-trace` to confirm PASS.
+7. Re-run `scripts/run-gate-trace-verify.sh` to confirm PASS.
 
 ### Overriding a CONCERNS Verdict
 
-When `gate-trace` returns CONCERNS:
+When `scripts/run-gate-trace-verify.sh` returns CONCERNS:
 1. Review the rationale — understand what non-critical issues exist.
 2. Add to `specs/state.yaml` under `handoff.context`:
    ```yaml

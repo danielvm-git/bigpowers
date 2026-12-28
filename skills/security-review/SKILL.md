@@ -97,8 +97,8 @@ This skill maps to **BCP Plus dimension 12 (Security & Compliance)**. When BCP P
 | `plan-release` | +2 WSJF risk boost for HIGH+ risk epics |
 | `audit-code` | Checklist: "diff scanned — no unaddressed HIGH findings" |
 | `request-review` | Inject threat model categories + false-positive rules into reviewer prompt |
-| `investigate-bug` | Security-impact assessment in RCA (NONE→CRITICAL) |
-| `validate-fix` | Recurrence hardening check for security bugs |
+| `fix-bug --diagnose` | Security-impact assessment in RCA (NONE→CRITICAL) |
+| `fix-bug` | Recurrence hardening check for security bugs |
 | `verify-work` | Phase 5 — blocks on HIGH findings ≥ 8 confidence |
 | `release-branch` | Hard gate — blocks merge if unresolved HIGH findings |
 

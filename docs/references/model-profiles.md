@@ -21,7 +21,6 @@
 |-------|-------|--------|-----------|
 | `survey-context` | **Haiku** | 100K | Just reading code, extracting facts |
 | `grill-me` | **Sonnet** | 200K | Asking clarifying questions, requires creativity |
-| `model-domain` | **Sonnet** | 200K | Understanding domain; medium complexity |
 
 ### Elaboration Phase
 | Skill | Model | Budget | Rationale |
@@ -34,53 +33,36 @@
 | Skill | Model | Budget | Rationale |
 |-------|-------|--------|-----------|
 | `plan-work` | **Opus** | 250K | Complex planning; needs to anticipate issues |
-| `trace-requirement` | **Haiku** | 100K | Tracing through code; deterministic |
 | `assess-impact` | **Sonnet** | 200K | Blast radius analysis; moderate complexity |
 
 ### Build Phase
 | Skill | Model | Budget | Rationale |
 |-------|-------|--------|-----------|
 | `develop-tdd` | **Sonnet** | 200K | Implementation; TDD-driven |
-| `execute-plan` | **Haiku** | 100K | Step-by-step execution of plan |
-| `plan-refactor` | **Sonnet** | 200K | Code restructuring; careful |
-| `diagnose-root` | **Sonnet** | 200K | Problem-solving; needs analysis |
 
 ### Verification Phase
 | Skill | Model | Budget | Rationale |
 |-------|-------|--------|-----------|
 | `verify-work` | **Haiku** | 100K | UAT checklist; step-by-step |
-| `run-evals` | **Sonnet** | 200K | Eval design and pass@k |
-| `validate-fix` | **Haiku** | 100K | Running tests; boolean result |
 
 ### Review Phase
 | Skill | Model | Budget | Rationale |
 |-------|-------|--------|-----------|
 | `audit-code` | **Haiku** | 100K | Checklist validation; rule-based |
 | `request-review` | **Opus** | 250K | Holistic code review |
-| `respond-review` | **Sonnet** | 200K | Categorize and apply feedback |
-| `trace-requirement` | **Haiku** | 100K | Deterministic trace |
 
 ### Bug Phase
 | Skill | Model | Budget | Rationale |
 |-------|-------|--------|-----------|
-| `investigate-bug` | **Sonnet** | 200K | RCA |
-| `diagnose-root` | **Sonnet** | 200K | 4-phase root cause |
-| `validate-fix` | **Haiku** | 100K | Re-run suite |
 
 ### Sustain & Utility (v3.0.0)
 | Skill | Model | Rationale |
 |-------|-------|-----------|
-| `stocktake-skills` | Sonnet | Catalog audit |
-| `evolve-skill` | Opus | Benchmark-gated evolution |
-| `search-skills` | Haiku | Lexical index lookup |
-| `compose-workflow` | Sonnet | Workflow recipes |
-| `simulate-agents` | Sonnet | Mock user + auditor |
 | `research-first` | Sonnet | Prior art search |
 | `scope-work` / `slice-tasks` | Sonnet | Planning artefacts |
-| `grill-with-docs` | Opus | Doc-grounded grill |
 | `setup-environment` / `reset-baseline` | Haiku | Mechanical prep |
 
-Full list: every SKILL.md declares `model:` — verify with `grep -rl '^model:' */SKILL.md | wc -l` (expect 79).
+Full list: every SKILL.md declares `model:` — verify with `grep -rl '^model:' */SKILL.md | wc -l` (expect 31).
 
 ### Release Phase
 | Skill | Model | Budget | Rationale |
@@ -239,85 +221,37 @@ Start: Task assigned
 <!-- AUTO-GENERATED-CATALOG: begin — do not edit manually; run scripts/generate-reference-tables.sh -->
 | Skill | Model |
 |-------|-------|
-| `skills/align-grid` | **Sonnet** |
 | `skills/assess-impact` | **Sonnet** |
 | `skills/audit-code` | **Haiku** |
-| `skills/audit-plan` | **Sonnet** |
 | `skills/build-epic` | **Sonnet** |
-| `skills/change-request` | **Sonnet** |
-| `skills/commit-message` | **Haiku** |
-| `skills/compose-workflow` | **Sonnet** |
 | `skills/craft-skill` | **Sonnet** |
 | `skills/deepen-architecture` | **Sonnet** |
 | `skills/define-language` | **Sonnet** |
 | `skills/delegate-task` | **Sonnet** |
 | `skills/deploy` | **Sonnet** |
-| `skills/design-interface` | **Opus** |
 | `skills/develop-tdd` | **Sonnet** |
-| `skills/diagnose-root` | **Sonnet** |
-| `skills/diagnose-stall` | **Haiku** |
-| `skills/dispatch-agents` | **Sonnet** |
-| `skills/edit-document` | **Sonnet** |
 | `skills/elaborate-spec` | **Opus** |
-| `skills/enforce-first` | **Haiku** |
-| `skills/evolve-skill` | **Opus** |
-| `skills/execute-plan` | **Haiku** |
-| `skills/extract-design` | **Sonnet** |
-| `skills/find-way` | **Sonnet** |
 | `skills/fix-bug` | **Sonnet** |
-| `skills/gate-trace` | **Haiku** |
-| `skills/generate-allure-report` | **Sonnet** |
 | `skills/grill-me` | **Sonnet** |
-| `skills/grill-with-docs` | **Opus** |
 | `skills/guard-git` | **Haiku** |
-| `skills/harden-vps` | **Haiku** |
-| `skills/hook-commits` | **Haiku** |
-| `skills/inspect-quality` | **Sonnet** |
-| `skills/investigate-bug` | **Sonnet** |
 | `skills/kickoff-branch` | **Haiku** |
-| `skills/maintain-wiki` | **Haiku** |
-| `skills/map-codebase` | **Sonnet** |
 | `skills/migrate-spec` | **Sonnet** |
-| `skills/model-domain` | **Sonnet** |
 | `skills/orchestrate-project` | **Sonnet** |
-| `skills/organize-workspace` | **Haiku** |
-| `skills/plan-refactor` | **Sonnet** |
 | `skills/plan-release` | **Sonnet** |
-| `skills/plan-tests` | **Opus** |
 | `skills/plan-work` | **Opus** |
-| `skills/publish-package` | **Sonnet** |
 | `skills/quick-fix` | **Sonnet** |
 | `skills/release-branch` | **Haiku** |
 | `skills/request-review` | **Opus** |
 | `skills/research-first` | **Sonnet** |
-| `skills/reset-baseline` | **Haiku** |
-| `skills/respond-review` | **Sonnet** |
-| `skills/run-benchmark` | **Haiku** |
-| `skills/run-evals` | **Sonnet** |
-| `skills/run-planning` | **Sonnet** |
-| `skills/scope-work` | **Sonnet** |
-| `skills/search-skills` | **Haiku** |
 | `skills/security-review` | **Sonnet** |
 | `skills/seed-conventions` | **Sonnet** |
 | `skills/session-state` | **Haiku** |
-| `skills/setup-environment` | **Haiku** |
 | `skills/simple-english` | **Sonnet** |
-| `skills/simulate-agents` | **Sonnet** |
-| `skills/slice-tasks` | **Sonnet** |
-| `skills/smoke-test` | **Sonnet** |
 | `skills/spike-prototype` | **Sonnet** |
-| `skills/stocktake-skills` | **Sonnet** |
 | `skills/survey-context` | **Haiku** |
-| `skills/terse-mode` | **Haiku** |
-| `skills/trace-requirement` | **Haiku** |
-| `skills/using-bigpowers` | **Sonnet** |
-| `skills/validate-contracts` | **Sonnet** |
-| `skills/validate-fix` | **Haiku** |
 | `skills/verify-work` | **Haiku** |
 | `skills/visual-dashboard` | **Sonnet** |
 | `skills/wire-ci` | **Sonnet** |
-| `skills/wire-observability` | **Sonnet** |
-| `skills/write-document` | **Sonnet** |
 
-Total: **79** skills — verify with `find . skills -maxdepth 2 -name SKILL.md 2>/dev/null | grep -v '.git\|.cursor\|.gemini\|.pi' | sort -u | wc -l`
+Total: **31** skills — verify with `find . skills -maxdepth 2 -name SKILL.md 2>/dev/null | grep -v '.git\|.cursor\|.gemini\|.pi' | sort -u | wc -l`
 <!-- AUTO-GENERATED-CATALOG: end -->

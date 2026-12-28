@@ -36,7 +36,7 @@ TEA treats non-functional requirements (NFR) as primary gates. The NFR evidence 
 ### What bigpowers IS adopting (e46 e46s02-s04)
 *   **Risk scaling (P0-P3):** Integrated into `plan-work` to scale the depth of verification in `verify-work`.
 *   **NFR Evidence Gate:** Integrated as an explicit UAT gate in `verify-work` for P0 stories.
-*   **Test-Design Artifact:** Producing an upstream `eNN-TEST_PLAN_LATEST.md` with structured `SC-eNNsYY-P*-NN` scenario IDs, enforced by traceability gates (`gate-trace`).
+*   **Test-Design Artifact:** Producing an upstream `eNN-TEST_PLAN_LATEST.md` with structured `SC-eNNsYY-P*-NN` scenario IDs, enforced by traceability gates (`scripts/run-gate-trace-verify.sh`).
 
 ### What bigpowers is NOT adopting
 *   **Per-workflow `checklist.md`:** bigpowers already manages discover-phase workflows via `specs/planning-status.yaml`.

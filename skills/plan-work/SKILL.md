@@ -94,7 +94,7 @@ Print CRITICAL / HIGH / MED findings. **CRITICAL or HIGH blocks code generation*
 | **Validation** | Story marked done | All tasks `status: passing`; verify evidence in `specs/verifications/` |
 | **Reopen-don't-refile** | Regression on shipped story | Reopen existing story/bug — do not create duplicate capsule entries |
 
-After writing capsule tasks, suggest `kickoff-branch` (if not already on a feature branch) then `build-epic`, `execute-plan`, or `develop-tdd`.
+After writing capsule tasks, suggest `kickoff-branch` (if not already on a feature branch) then `build-epic`, `build-epic --execute`, or `develop-tdd`.
 
 ## Verify
 

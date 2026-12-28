@@ -6,11 +6,11 @@ description: "Streamlined fast-path for trivial data-only fixes — no TDD, no b
 
 # Quick Fix
 
-> **HARD GATE** — ALL entry criteria must pass before invoking quick-fix. If any guardrail triggers during execution, abort immediately and fall back to `investigate-bug`. Do NOT use quick-fix for logic changes, multi-file edits, or diffs > 5 lines.
+> **HARD GATE** — ALL entry criteria must pass before invoking quick-fix. If any guardrail triggers during execution, abort immediately and fall back to `fix-bug --diagnose`. Do NOT use quick-fix for logic changes, multi-file edits, or diffs > 5 lines.
 
 Fast-track for trivial data-only fixes that do not require the full bug-fix chain.
 
-When a bug fix is purely data — an add-missing-key, a typo correction, a config value update — the standard 6-skill chain (investigate-bug → diagnose-root → develop-tdd → kickoff-branch → verify-work → release-branch) is wasteful overhead. Quick-fix collapses it to 2 skills: **quick-fix** then **release-branch**.
+When a bug fix is purely data — an add-missing-key, a typo correction, a config value update — the standard chain (fix-bug → develop-tdd → kickoff-branch → release-branch) is wasteful overhead. Quick-fix collapses it to 2 skills: **quick-fix** then **release-branch**.
 
 ## Discovered gate failures (e51s04)
 
@@ -30,7 +30,7 @@ Before invoking quick-fix, evaluate every item in this checklist:
 
 ## Guardrails (HARD ABORT — all must pass)
 
-If ANY guardrail triggers, **abort immediately** and suggest `investigate-bug` instead:
+If ANY guardrail triggers, **abort immediately** and suggest `fix-bug --diagnose` instead:
 
 | Guardrail | Check |
 |-----------|-------|
@@ -40,7 +40,7 @@ If ANY guardrail triggers, **abort immediately** and suggest `investigate-bug` i
 | **Complex verify** | The verify command is more than one pipeline |
 | **Test breakage** | Running `npm test` or equivalent breaks any existing test |
 
-> **Fallback:** If any guardrail triggers, tell the user: *"This fix exceeds quick-fix guardrails. Use `investigate-bug` for the full TDD bug-fix chain instead."*
+> **Fallback:** If any guardrail triggers, tell the user: *"This fix exceeds quick-fix guardrails. Use `fix-bug --diagnose` for the full TDD bug-fix chain instead."*
 
 ## Fast-Path Workflow
 
@@ -55,8 +55,8 @@ release-branch  →  merge and ship (existing skill)
 
 | Skipped skill | Why skipped |
 |---------------|-------------|
-| `investigate-bug` | Root cause is obvious (data gap, not logic error) |
-| `diagnose-root` | No isolation needed — the data point is the root cause |
+| `fix-bug --diagnose` | Root cause is obvious (data gap, not logic error) |
+| `fix-bug --diagnose` | No isolation needed — the data point is the root cause |
 | `develop-tdd` | No logic to test — single assertion proves correctness |
 | `kickoff-branch` | Change is so small it does not warrant a separate worktree |
 
@@ -66,7 +66,7 @@ release-branch  →  merge and ship (existing skill)
 
 ### 1. Evaluate entry criteria
 
-Run the entry criteria checklist above. If any criterion fails → abort, suggest `investigate-bug`.
+Run the entry criteria checklist above. If any criterion fails → abort, suggest `fix-bug --diagnose`.
 
 ### 2. Apply the fix
 
@@ -88,8 +88,8 @@ git commit -m "fix(<scope>): <description>"
 git commit --amend -m "fix(<scope>): <description>
 
 Skipped skills (justified for data-only change):
-- investigate-bug: root cause is a data gap, not a logic error
-- diagnose-root: the missing data point is the root cause
+- fix-bug: root cause is a data gap, not a logic error
+- fix-bug: the missing data point is the root cause
 - develop-tdd: single assertion proves correctness
 - kickoff-branch: change is too small for a separate worktree"
 ```

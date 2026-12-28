@@ -1,7 +1,7 @@
 ---
 name: verify-work
 model: haiku
-description: "Multi-phase UAT gate — cold-start smoke, build, typecheck, lint, tests, step-by-step manual verification, gaps-closure loop. Use after execute-plan or develop-tdd, before audit-code."
+description: "Multi-phase UAT gate — cold-start smoke, build, typecheck, lint, tests, step-by-step manual verification, gaps-closure loop. Use after build-epic or develop-tdd, before audit-code."
 ---
 
 <!-- story: e02s01 e46s03 -->

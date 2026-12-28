@@ -51,8 +51,8 @@ the cost — often by 60-90%.
 **How bigpowers applies it:**
 - `bts_compress` pipes any text through `sqz` for semantic compression
 - `rtk` (Rust Token Killer) compresses build/test/git output by 60-99%
-- `edit-document` restructures documents for density without losing integrity
-- `terse-mode` cuts communication token usage by ~75%
+- `simple-english` restructures documents for density without losing integrity
+- `constitution.md B0` cuts communication token usage by ~75%
 
 ### 4. Isolate
 
@@ -63,7 +63,7 @@ partitioning work into independent units with explicit handoffs.
 boundaries, explicit handoff contracts, and no hidden dependencies.
 
 **How bigpowers applies it:**
-- `dispatch-agents` fans out parallel tasks with disjoint file scopes
+- `delegate-task --parallel` fans out parallel tasks with disjoint file scopes
 - `delegate-task` gives a subagent only the files relevant to its task
 - `kickoff-branch` creates isolated worktrees so agents don't conflict
 - `session-state` records decisions so the next agent can cold-start without replaying history

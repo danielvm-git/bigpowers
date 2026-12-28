@@ -43,7 +43,7 @@ Skill-body instructional prose MUST follow [AGENTIC-STE.md](../../docs/AGENTIC-S
 | Voice | Imperative, active |
 | Directive terms | MUST, MUST NOT, NEVER, ALWAYS, DO, DO NOT |
 | Banned modals | should, might, could, may, consider, try, generally, typically |
-| Scope | SKILL.md body only — not YAML `description`, not `terse-mode` output |
+| Scope | SKILL.md body only — not YAML `description`, not `constitution.md B0` output |
 
 > **HARD GATE** — Do NOT merge a new or edited skill until `bash scripts/validate-agentic-ste.sh --strict skills/<name>/SKILL.md` exits 0. Fix violations before `sync-skills.sh`.
 

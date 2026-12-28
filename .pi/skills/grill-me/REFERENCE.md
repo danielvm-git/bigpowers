@@ -61,3 +61,11 @@ When all major assumptions have been validated against docs, report:
 - Which assumptions were confirmed ✓
 - Which were corrected ✗ + what the correct approach is
 - Which remain uncertain → recommend `spike-prototype`
+
+## Question templates
+
+- "Docs at [URL] show signature `foo(bar?: Baz)`. Your plan calls `foo(bar, baz)` — which is correct?"
+- "The changelog at [URL] deprecates X in v3. Your plan still uses X — migrate or pin version?"
+- "Error handling in [URL] throws `NetworkError`. Your plan catches `Error` only — is that sufficient?"
+
+If docs contradict the plan, the plan loses until it is updated. Unresolved items block `plan-work`.

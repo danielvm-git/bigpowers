@@ -7,24 +7,24 @@ the repo read-only and reports PASS / FAIL / N-A per item, with the skill to run
 
 | # | Phase | Skill | Output that proves it ran |
 |---|-------|-------|---------------------------|
-| 0 | Bootstrap | `using-bigpowers` | Skills installed (`bigpowers setup`) |
+| 0 | Bootstrap | `survey-context --tour` | Skills installed (`bigpowers setup`) |
 | 1 | Initiate | `seed-conventions` | `CLAUDE.md`/`AGENTS.md`, `CONVENTIONS.md`, `specs/` tree |
-| 2 | Initiate | `setup-environment` | Deps installed, clean baseline |
-| 3 | Initiate | `guard-git` + `hook-commits` + `wire-ci` (adopt the portfolio template pair, see section G) | Protected `main`, pre-commit hooks, CI + deploy workflows |
+| 2 | Initiate | `kickoff-branch` | Deps installed, clean baseline |
+| 3 | Initiate | `guard-git` + `wire-ci` (adopt the portfolio template pair, see section G) | Protected `main`, pre-commit hooks, CI + deploy workflows |
 | 4 | Discover | `survey-context` | `specs/state.yaml` handoff set |
 | 5 | Discover | `research-first` (then `elaborate-spec`) | Prior art, rough idea turned into a spec |
-| 6 | Design | `grill-me` / `grill-with-docs`, `model-domain`, `define-language` | `UBIQUITOUS_LANGUAGE_LATEST.md`, `specs/adr/*`, `tech-stack.md` |
-| 7 | Design | `map-codebase` (brownfield only), `design-interface`, `deepen-architecture` | `tech-stack.md` filled |
-| 8 | Plan | `scope-work` (spine 1/3) | `specs/product/SCOPE_LATEST.yaml`, `VISION_LATEST.yaml` |
-| 9 | Plan | `slice-tasks` (spine 2/3) | Stories in `specs/epics/eNN-*/` |
+| 6 | Design | `grill-me`, `grill-me --domain`, `define-language` | `UBIQUITOUS_LANGUAGE_LATEST.md`, `specs/adr/*`, `tech-stack.md` |
+| 7 | Design | `survey-context --map` (brownfield only), `deepen-architecture` | `tech-stack.md` filled |
+| 8 | Plan | `elaborate-spec` (spine 1/3) | `specs/product/SCOPE_LATEST.yaml`, `VISION_LATEST.yaml` |
+| 9 | Plan | `plan-work` (spine 2/3) | Stories in `specs/epics/eNN-*/` |
 | 10 | Plan | `plan-release` | `specs/release-plan.yaml` (WSJF order) |
 | 11 | Plan | `plan-work` (spine 3/3) | `-tasks.yaml` with `verify:` per task, story tags |
-| 12 | Plan | `plan-tests` + `security-review` (threat model) | `eNN-TEST_PLAN_LATEST.md`, `SECURITY_PLAN_LATEST.md` |
+| 12 | Plan | `plan-work --tests` + `security-review` (threat model) | `eNN-TEST_PLAN_LATEST.md`, `SECURITY_PLAN_LATEST.md` |
 | 13 | Plan | `assess-impact` (non-trivial changes) | `specs/IMPACT_LATEST.md` |
 | 14 | Gate | `orchestrate-project` (standard mode) | `project_cycle` in `state.yaml`, gates green |
 | 15 | Build | `kickoff-branch` then `build-epic` (`develop-tdd` inside) | Worktree, clean baseline, red test first |
 
-Optional: `wire-observability`, `visual-dashboard`, `compose-workflow` (solo-git profile).
+Optional: `constitution.md B1`, `visual-dashboard`, `orchestrate-project` (solo-git profile).
 
 Why this order: conventions and guard rails come before any spec (so every later artifact
 is checked); the planning spine is strictly scope, slice, plan; tests and threat model
@@ -150,24 +150,24 @@ Never overwrite an existing `CLAUDE.md`, `CONVENTIONS.md`, or `specs/` file; mer
 
 | # | Phase | Skill | Output that proves it ran |
 |---|-------|-------|---------------------------|
-| 0 | Bootstrap | `using-bigpowers` | Skills installed |
-| 1 | Intake | `audit-plan` (if a foreign plan/PRD exists) | READY / NOT READY report |
+| 0 | Bootstrap | `survey-context --tour` | Skills installed |
+| 1 | Intake | `elaborate-spec --audit` (if a foreign plan/PRD exists) | READY / NOT READY report |
 | 2 | Intake | `migrate-spec` (only if GSD, spec-kit, or BMAD artifacts exist) | bigpowers YAML layout, merged, not clobbered |
-| 3 | Baseline | `setup-environment` then `reset-baseline` | Deps installed, clean tree, recorded test baseline |
-| 4 | Discover | `map-codebase` | `specs/tech-architecture/tech-stack.md` derived from code |
+| 3 | Baseline | `kickoff-branch` then `reset-baseline` | Deps installed, clean tree, recorded test baseline |
+| 4 | Discover | `survey-context --map` | `specs/tech-architecture/tech-stack.md` derived from code |
 | 5 | Discover | `survey-context` | `state.yaml` handoff, lifecycle phase identified |
 | 6 | Initiate | `seed-conventions` (merge mode) | `CONVENTIONS.md`, agent file, `specs/` tree, existing rules preserved |
-| 7 | Initiate | `guard-git` + `hook-commits` + `wire-ci` (adopt the portfolio template pair, see section G) | Hooks and CI added without breaking existing ones |
-| 8 | Design | `define-language`, `model-domain` | Glossary from real code vocabulary; ADRs recording decisions already in force |
+| 7 | Initiate | `guard-git` + `wire-ci` (adopt the portfolio template pair, see section G) | Hooks and CI added without breaking existing ones |
+| 8 | Design | `define-language`, `grill-me --domain` | Glossary from real code vocabulary; ADRs recording decisions already in force |
 | 9 | Design | `deepen-architecture` | Refactor candidates (not applied yet) |
-| 10 | Plan | `scope-work`, `slice-tasks`, `plan-release`, `plan-work` | Scope limited to the change, stories, tasks with `verify:` |
+| 10 | Plan | `elaborate-spec`, `plan-work`, `plan-release`, `plan-work` | Scope limited to the change, stories, tasks with `verify:` |
 | 11 | Plan | `assess-impact` (mandatory here) | `specs/IMPACT_LATEST.md` blast radius |
-| 12 | Plan | `plan-tests` + `security-review` | Characterization-test plan, threat model |
-| 13 | Plan | `plan-refactor` (if restructuring) | `specs/REFACTOR_LATEST.md`, tiny commits |
+| 12 | Plan | `plan-work --tests` + `security-review` | Characterization-test plan, threat model |
+| 13 | Plan | `plan-work --refactor` (if restructuring) | `specs/REFACTOR_LATEST.md`, tiny commits |
 | 14 | Gate | `orchestrate-project` | `project_cycle` set |
 | 15 | Build | `kickoff-branch` then `build-epic` | Worktree, green baseline, red test first |
 
-Optional: `inspect-quality` to log existing bugs to `specs/bugs/registry.yaml`, `wire-observability`.
+Optional: `fix-bug --log-only` to log existing bugs to `specs/bugs/registry.yaml`, `constitution.md B1`.
 
 ## Brownfield prompt
 

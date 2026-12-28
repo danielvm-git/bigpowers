@@ -47,4 +47,4 @@ Turn the current conversation into a bounded PRD at `specs/product/SCOPE_LATEST.
 
 ## Output
 
-`specs/product/SCOPE_LATEST.yaml` — the bounded PRD. Subsequent skills (`plan-work`, `plan-work`) reference this as the source of truth for what to build.
+`specs/product/SCOPE_LATEST.yaml` — the bounded PRD. Subsequent skills (`plan-work`) reference this as the source of truth for what to build.

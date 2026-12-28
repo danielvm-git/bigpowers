@@ -48,10 +48,10 @@ This data-first approach produces simpler systems because information has no lif
 
 | Hickey Concept | bigpowers Skill | How it's embodied |
 |---|---|---|
-| Simple over easy | `plan-refactor` | Refactors extract and disentangle before behavioral changes |
+| Simple over easy | `plan-work --refactor` | Refactors extract and disentangle before behavioral changes |
 | Avoid complecting | `deepen-architecture` | Identifies where concerns are complected and suggests decomposition |
 | Information-first design | `define-language` | Extracts a DDD-style ubiquitous language from the codebase |
-| Independent composition | `dispatch-agents` | Parallel agents operate on disjoint scopes |
+| Independent composition | `delegate-task --parallel` | Parallel agents operate on disjoint scopes |
 
 ---
 

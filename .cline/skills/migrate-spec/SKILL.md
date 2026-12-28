@@ -258,7 +258,7 @@ These GSD artifacts are not migrated — they are execution records, not plannin
 | 71–84 | Artifact Locations |
 | 85–94 | `spec.md` → `specs/product/SCOPE_LATEST.yaml` + `specs/tech-architecture/TECH_STACK_LATEST.md` |
 | 95–105 | `plan.md` → `specs/tech-architecture/TECH_STACK_LATEST.md` + `specs/release-plan.yaml` + `specs/epics/` |
-| 106–114 | `tasks.md` → `specs/epics/` (via slice-tasks) |
+| 106–114 | `tasks.md` → `specs/epics/` (via plan-work) |
 | 115–120 | `.specify/` state |
 | 121–122 | BMAD → bigpowers Mapping |
 | 123–141 | Artifact Locations |
@@ -351,7 +351,7 @@ Transform:
 - Phased approach / milestones → `release-plan.yaml` epic entries
 - Implementation steps → `epics/eNN-*.yaml` task list with `verify:`
 
-### `tasks.md` → `specs/epics/` (via slice-tasks)
+### `tasks.md` → `specs/epics/` (via plan-work)
 
 spec-kit tasks are atomic, verifiable in isolation — same principle as bigpowers `verify:` mandate.
 
@@ -462,7 +462,7 @@ Optional enhancements to offer the user after migration. Present as checkboxes.
 
 ### ADR format (bigpowers)
 
-Use `model-domain/ADR-FORMAT.md`. Only create when all three apply: hard to reverse, surprising without context, result of a real trade-off.
+Use `grill-me/ADR-FORMAT.md`. Only create when all three apply: hard to reverse, surprising without context, result of a real trade-off.
 
 ```markdown
 # ADR-NNNN: {Title}
@@ -833,11 +833,11 @@ Full mapping tables: [REFERENCE-GSD.md](./REFERENCE-GSD.md) (GSD) · [REFERENCE.
 | GSD `METHODOLOGY.md` | `specs/tech-architecture/tech-stack.md` |
 | spec-kit `spec.md` | `specs/product/SCOPE_LATEST.yaml` + `specs/tech-architecture/tech-stack.md` |
 | spec-kit `plan.md` | `specs/tech-architecture/tech-stack.md` + `specs/release-plan.yaml` + `specs/epics/` |
-| spec-kit `tasks.md` | `specs/epics/ (see slice-tasks)` |
+| spec-kit `tasks.md` | `specs/epics/ (see plan-work)` |
 | BMAD `prd.md` | `specs/product/SCOPE_LATEST.yaml` |
 | BMAD `architecture.md` | `specs/tech-architecture/tech-stack.md` + `specs/adr/` |
 | BMAD `epic-*.md` | `specs/release-plan.yaml + epic shards` |
-| BMAD `story-*.md` | `specs/epics/ (see slice-tasks)` |
+| BMAD `story-*.md` | `specs/epics/ (see plan-work)` |
 | BMAD `project-context.md` | `CLAUDE.md` (append project-specific section) |
 | BMAD `decision-log.md` | `specs/adr/` (one ADR per logged decision) |
 

@@ -143,7 +143,7 @@ exactly where it stopped.
 - Token Management (Write/Select/Compress/Isolate, effort classification) — `CLAUDE.md`
 - Session Governance via `state.yaml`/`release-plan.yaml` — `docs/PRINCIPLES.md` §6
 - Model-escalation to fresh-context subagents — `docs/references/thinking-models.md`
-- Handoff-contract principle, `dispatch-agents`/`delegate-task` scoped file access, `kickoff-branch` worktree isolation, `agent-locks.yaml` concurrency — `docs/references/context-engineering.md`
+- Handoff-contract principle, `delegate-task --parallel`/`delegate-task` scoped file access, `kickoff-branch` worktree isolation, `agent-locks.yaml` concurrency — `docs/references/context-engineering.md`
 - `state.yaml` tracking, resume-via-survey-context, stale-lock detection — `docs/references/gsd.md`, `docs/references/semantic-context-bridge.md`
 
 ## B8 · Self-Describing Artifacts
@@ -203,7 +203,7 @@ target (with-skill vs without-skill delta, pass@k + token cost) as what
 
 - Request-review checklist / quality-score gate as today's closest analog — `docs/references/code-review.md`
 - Human-in-the-loop UAT mandate after every story — `docs/references/spec-kit.md`
-- `run-evals` + regression UAT phase, `specs/EVALS-<feature>.md` — `docs/references/workflow-steps.md`, `docs/references/workflow-artifacts.md`
+- `plan-work --evals` + regression UAT phase, `specs/EVALS-<feature>.md` — `docs/references/workflow-steps.md`, `docs/references/workflow-artifacts.md`
 
 ---
 

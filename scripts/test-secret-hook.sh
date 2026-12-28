@@ -181,7 +181,7 @@ cp "$REPO/.git/index" "$TMP/index"; echo garbage > "$REPO/.git/index"
 omp "$COMMIT"; blocks "the extension blocks when the scan cannot run" "secret scan could not run"
 cp "$TMP/index" "$REPO/.git/index"
 
-echo "-- as a git pre-commit step (skills/hook-commits)"
+echo "-- as a git pre-commit step (skills/wire-ci/REFERENCE-hooks.md)"
 CODE=0; OUT="$(cd "$REPO/sub" && node "$SCRIPT_DIR/lib/secret-scan.js" --staged 2>&1)" || CODE=$?
 if [ "$CODE" -eq 1 ]; then case "$OUT" in *"app.js:1 github-token"*) ok "--staged exits 1 on a staged secret" ;; *) bad "--staged exits 1 on a staged secret" ;; esac; else bad "--staged exits 1 on a staged secret"; fi
 case "$OUT" in *"$BODY"*) LEAKS=$((LEAKS + 1)) ;; esac

@@ -11,7 +11,7 @@ Apply Agentic STE to instructional prose in:
 - `CLAUDE.md` / `AGENTS.md` agent-managed fenced blocks
 - `CONVENTIONS.md` agent-facing rules
 
-**Out of scope:** YAML frontmatter, code blocks, tables, URLs, story tags, and **`terse-mode`** (output compression under context pressure). Do not conflate input-precision rules with terse-mode.
+**Out of scope:** YAML frontmatter, code blocks, tables, URLs, story tags, and **`constitution.md B0`** (output compression under context pressure). Do not conflate input-precision rules with terse-mode.
 
 ## Approved directive vocabulary (Rule 2)
 

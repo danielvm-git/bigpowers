@@ -13,19 +13,19 @@ Detailed documentation for the `orchestrate-project` meta-skill.
 ### PHASE 2: ELABORATE
 - **Goal**: Research solutions and lock architectural design.
 - **Deliverables**: Prior art in scope YAML, ADRs in `specs/adr/`.
-- **Skills**: `grill-me`, `model-domain`, `define-language`, `deepen-architecture`, `design-interface`.
+- **Skills**: `grill-me`, `define-language`, `deepen-architecture`.
 - **Gate**: Quality ≥94% (via `request-review`) + Confirm ("Are decisions locked?").
 
 ### PHASE 3: PLAN
 - **Goal**: Write a verifiable implementation plan with success criteria.
 - **Deliverables**: `release-plan.yaml`, `epics/eNN-*.yaml` with `verify:` per task.
-- **Skills**: `scope-work`, `slice-tasks`, `plan-work`.
+- **Skills**: `elaborate-spec`, `plan-work`.
 - **Gate**: Quality (request-review ≥94%) + slopcheck [SUS]/[SLOP].
 
 ### PHASE 4: BUILD
 - **Goal**: Execute the plan story-by-story using the 8-step `build-epic` cycle with TDD and vertical slices.
 - **Deliverables**: Code; `execution-status.yaml` updated per story; `specs/metrics/cycle-times.yaml` row per story.
-- **Skills**: `build-epic` (conductor) → per-story: `survey-context`, `plan-work`, `kickoff-branch`, `develop-tdd`, `verify-work`, `audit-code`, `commit-message`, `release-branch`.
+- **Skills**: `build-epic` (conductor) → per-story: `survey-context`, `plan-work`, `kickoff-branch`, `develop-tdd`, `verify-work`, `audit-code`, `release-branch`.
 - **BCP tracking**: `plan-release` sizes each story in Business Complexity Points (BCP) before the build queue; `plan-work` confirms and writes the size to `state.yaml` as `epic_cycle.story_bcps`. See `docs/references/bcp.md` for the canonical sizing method.
 - **Timestamps**: `survey-context` stamps `metrics.story_start`; `release-branch` stamps `metrics.story_end` and writes BCP/hr to `specs/metrics/cycle-times.yaml`.
 - **next_skill**: Each critical-path skill writes `handoff.next_skill` to `state.yaml`. Agents resume by reading `state.yaml` — no guessing.
@@ -35,13 +35,13 @@ Detailed documentation for the `orchestrate-project` meta-skill.
 ### PHASE 5: VERIFY
 - **Goal**: Validate success criteria and ensure production readiness.
 - **Deliverables**: UAT evidence, eval results.
-- **Skills**: `run-evals`, `verify-work`, `audit-code`, `request-review` (optional).
+- **Skills**: `plan-work --evals`, `verify-work`, `audit-code`, `request-review` (optional).
 - **Gate**: Verification Script confirmed; `verify-work` not on `main`/`master`.
 
 ### PHASE 6: RELEASE (Integrate)
 - **Goal**: Ship to `main` with full traceability.
 - **Deliverables**: Release tag (vX.Y.Z), release notes via semantic-release.
-- **Skills**: `commit-message`, `release-branch`.
+- **Skills**: `release-branch`.
 - **Git arc**:
   1. Plan on `main` (Discover / Plan)
   2. `kickoff-branch` → worktree + feature branch + clean baseline

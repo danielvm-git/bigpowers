@@ -40,3 +40,7 @@ BUG        fix-bug
 | Ready to ship | `release-branch` |
 
 Working alone without pull requests: read [profiles/solo-git.md](../../profiles/solo-git.md); `release-branch` then lands with `scripts/land-branch.sh`.
+
+## Tools that read AGENTS.md
+
+**Cline** reads it natively. **Aider** opts in with `read: AGENTS.md` in `.aider.conf.yml` ([Aider-AI/aider](https://github.com/Aider-AI/aider)). **Codex CLI** can take a `.codex/config.toml` from `seed-conventions`, and `install.sh` writes `~/.codex/AGENTS.md`.

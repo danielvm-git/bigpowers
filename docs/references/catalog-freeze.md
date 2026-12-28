@@ -27,3 +27,4 @@ A change genuinely unrelated to the migration can suppress its drift warning by 
 
 ## Re-baselines
 - 2026-11-07 (e83s04): five post-freeze breaks (define-success tombstone, simple-english added, smoke-test and validate-contracts phase set, context7-mcp removed) were resolved by a fresh `snapshot-catalog-baseline.sh` run. The 2026-07-23 file stays as the frozen e56 starting point; the drift check reads the newest baseline.
+- 2026-12-28 (e56): the freeze ends with the catalog cut to 29 procedures (guard-git and visual-dashboard leave with their own stories). A new baseline is taken at e56s14.

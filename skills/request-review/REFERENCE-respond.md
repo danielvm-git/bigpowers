@@ -64,4 +64,4 @@ Skipped (consider): #5 — agreed with user to defer
 All tests pass.
 ```
 
-Suggest next skill: `commit-message`.
+Suggest next skill: `release-branch`.

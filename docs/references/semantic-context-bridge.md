@@ -41,7 +41,7 @@ It provides four mechanisms that give agents structured access to project contex
 - **Script:** `scripts/check-spec-drift.sh`
 - **Input:** `specs/traceability-matrix.json` (from scripts/trace-stories.sh)
 - **Output:** `specs/drift-report.json` with suspect/broken links
-- **Verdict:** `gate-trace` downgrades PASS → CONCERNS when suspect links exist
+- **Verdict:** `scripts/run-gate-trace-verify.sh` downgrades PASS → CONCERNS when suspect links exist
 - **Provenance:** Karpathy — evidence over claims
 
 ### 4. OKF Wiki Bundle (e39s04–e39s07)

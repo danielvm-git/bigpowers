@@ -17,16 +17,16 @@ All files live under `specs/` except where noted.
 | `.gemini/extensions/bigpowers/` | `seed-conventions` via sync | `sync-skills.sh` | Gemini CLI skill artifacts |
 | `.cursor/rules/` | `seed-conventions` via sync | `sync-skills.sh` | Cursor agent skill artifacts |
 | `specs/state.yaml` | `orchestrate-project` | Every skill | Session state, active epic/story/step, metrics |
-| `specs/release-plan.yaml` | `orchestrate-project` Ph 3 | `change-request` | BCP baseline, WSJF-ordered stories |
-| `specs/product/SCOPE_LATEST.yaml` | `scope-work` | `change-request` | Project boundaries |
+| `specs/release-plan.yaml` | `orchestrate-project` Ph 3 | `plan-release` | BCP baseline, WSJF-ordered stories |
+| `specs/product/SCOPE_LATEST.yaml` | `elaborate-spec` | `plan-release` | Project boundaries |
 | `specs/product/VISION_LATEST.yaml` | `elaborate-spec` | Developer | Product vision |
 | `specs/tech-architecture/TECH_STACK_LATEST.md` | `orchestrate-project` | Developer | Architecture decisions |
 | `specs/epics/<eNN>-<name>.yaml` | `plan-work` | `plan-work` (per story) | BCP tasks + verify commands |
 | `specs/execution-status.yaml` | `release-branch` | `release-branch` | Story/epic done status |
 | `specs/metrics/cycle-times.yaml` | `release-branch` (first story) | `release-branch` (each story) | Per-story BCP/hr, cycle time |
 | `specs/metrics/README.md` | `release-branch` (first story) | — | Metrics schema documentation |
-| `specs/EVALS-<feature>.md` | `run-evals` | `run-evals` | Capability measurement results |
-| `specs/bugs/BUG-*.md` | `investigate-bug` | `validate-fix` | Bug record and resolution |
+| `specs/EVALS-<feature>.md` | `plan-work --evals` | `plan-work --evals` | Capability measurement results |
+| `specs/bugs/BUG-*.md` | `fix-bug --diagnose` | `fix-bug` | Bug record and resolution |
 | `CHANGELOG.md` | `semantic-release` | `semantic-release` | Auto-generated from Conventional Commits |
 
 ---
@@ -39,7 +39,7 @@ All files live under `specs/` except where noted.
 | Avg cycle time per story | ≤ 90 min | Mean of `cycle_minutes` across stories | `specs/metrics/cycle-times.yaml` |
 | Code quality | ≥ 94% | `npm run compliance` output | `audit-code` |
 | Test suite | 0 failures | `npm test` | `verify-work` (cold-start) |
-| Semver progression | `feat:` → minor bump | `commit-message` analysis | `semantic-release` |
+| Semver progression | `feat:` → minor bump | `release-branch` analysis | `semantic-release` |
 | Stories landed per epic | All planned BCPs | `specs/execution-status.yaml` | `release-branch` |
 
 **Monitoring:** Run `npm run dashboard` (TUI) or `npm run dashboard:web` (browser on port 7742) to watch all metrics live as stories land.
@@ -65,8 +65,8 @@ The dashboard is **read-only**. It updates automatically via `chokidar` file wat
 | Stage | Version | How reached |
 |-------|---------|-------------|
 | Pre-delivery | `0.0.0-β` | Initial state after `orchestrate-project` |
-| Per story feat | `0.N.0` | Each `feat:` commit via `commit-message` |
-| Per story fix | `0.N.P` | Each `fix:` commit via `commit-message` |
+| Per story feat | `0.N.0` | Each `feat:` commit via `release-branch` |
+| Per story fix | `0.N.P` | Each `fix:` commit via `release-branch` |
 | MVP release | `1.0.0` | Developer declares MVP; `npm run release` tags it |
 | Post-MVP feat | `1.N.0` | Each `feat:` commit after MVP |
 | Breaking change | `N.0.0` | `feat!:` or `BREAKING CHANGE:` footer |

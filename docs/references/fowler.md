@@ -48,10 +48,10 @@ Fowler (building on Kent Beck's "smells" intuition) defined a taxonomy of code s
 
 | Fowler Concept | bigpowers Skill | How it's embodied |
 |---|---|---|
-| Extract Method | `plan-refactor` | Creates refactor plans with tiny commits, each a named refactoring |
+| Extract Method | `plan-work --refactor` | Creates refactor plans with tiny commits, each a named refactoring |
 | Code-smell taxonomy | `deepen-architecture` | Identifies deepening opportunities by detecting structural smells |
 | Behavior-preserving transformations | `develop-tdd` | Red-green-refactor cycle ensures refactors don't change behavior |
-| Extract Class / Move Method | `investigate-bug` | Uses seam identification and characterization tests for safe extraction |
+| Extract Class / Move Method | `fix-bug --diagnose` | Uses seam identification and characterization tests for safe extraction |
 
 ---
 

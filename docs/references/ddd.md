@@ -58,8 +58,8 @@ This triage prevents over-investing in non-differentiating concerns while under-
 | Bounded contexts | `define-language` | Extracts context-specific terminology from the codebase |
 | Ubiquitous language | `define-language` | Produces a DDD-style glossary from code symbols and documentation |
 | Context mapping | `deepen-architecture` | Identifies where context boundaries are violated |
-| Anticorruption layer | `plan-refactor` | Plans refactors to isolate bounded contexts |
-| Strategic design | `model-domain` | Grills the plan against domain invariants and constraints |
+| Anticorruption layer | `plan-work --refactor` | Plans refactors to isolate bounded contexts |
+| Strategic design | `grill-me --domain` | Grills the plan against domain invariants and constraints |
 
 ---
 

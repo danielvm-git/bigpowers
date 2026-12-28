@@ -24,11 +24,11 @@
 | Rule | bigpowers encoding |
 |------|--------------------|
 | 2 | CLAUDE.md §Agent Rules "minimum code"; AGENTS.md template §Token Economy; CONVENTIONS.md §Code Style |
-| 3 | `slice-tasks` (vertical-slice stories); `develop-tdd` (vertical slices) |
+| 3 | `plan-work` (vertical-slice stories); `develop-tdd` (vertical slices) |
 | 4 | CONVENTIONS.md §Code Style (SRP, 300-line caps, Stepdown Rule) |
 | 5 | `research-first` prior art; AGENTS.md template §Token Economy (e81s01) |
 | 6 | AGENTS.md template §Token Economy (e81s01); `opensrc` skill reads existing dependency source |
-| 7 | `specs/adr/` ADRs; `model-domain`; `deepen-architecture` |
+| 7 | `specs/adr/` ADRs; `grill-me --domain`; `deepen-architecture` |
 | 8 | `research-first`; `docs/references/` upstream distillations (fowler, karpathy, kent-beck) |
 
 ## Production warning → bigpowers countermeasures

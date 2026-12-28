@@ -14,7 +14,7 @@ Opt-in conventions fragment for `seed-conventions`.
 ## Architecture
 
 - Layered: routes → handlers → services → repositories
-- Structured JSON logging (see `wire-observability`)
+- Structured JSON logging (see `constitution.md B1`)
 
 ## Conventions
 

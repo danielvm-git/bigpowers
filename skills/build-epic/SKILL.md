@@ -36,7 +36,7 @@ Orchestrates the **build** flow for a single epic: survey → plan tasks → kic
 | 4 | `develop-tdd` — red-green per task |
 | 5 | `verify-work` — UAT + mechanical gates |
 | 6 | `audit-code` — **non-optional gate** (pass/fail; fail → loop back to step 4) |
-| 7 | `commit-message` — Conventional Commits draft |
+| 7 | `release-branch` — Conventional Commits draft |
 | 8 | `release-branch` — PR or solo land (supports `--squash-state`) | |
 
 ## Process
@@ -60,9 +60,9 @@ Orchestrates the **build** flow for a single epic: survey → plan tasks → kic
          started_at: "2026-07-12T16:00:00-03:00"
          completed_at: "2026-07-12T18:45:00-03:00"
      ```
-9. **Traceability refresh:** Before step 8 (release-branch), run `bash scripts/trace-stories.sh` to regenerate `specs/traceability-matrix.json`, `specs/TRACEABILITY_LATEST.md`, and the `specs/codebase-wiki/` OKF bundle. Surface dark/orphan/stale findings for the just-built epic in your verify summary. If `scripts/trace-stories.sh` is missing or fails, note "trace skipped" and continue — trace failure must be visible, not silent (blocking is gate-trace's job, e38s06).
+9. **Traceability refresh:** Before step 8 (release-branch), run `bash scripts/trace-stories.sh` to regenerate `specs/traceability-matrix.json`, `specs/TRACEABILITY_LATEST.md`, and the `specs/codebase-wiki/` OKF bundle. Surface dark/orphan/stale findings for the just-built epic in your verify summary. If `scripts/trace-stories.sh` is missing or fails, note "trace skipped" and continue — trace failure must be visible, not silent (blocking is the release gate's job, e38s06).
 
-9b. **OKF wiki refresh (e39s08):** Before step 8, run maintain-wiki INGEST to refresh the OKF wiki bundle:
+9b. **OKF wiki refresh (e39s08):** Before step 8, refresh the OKF wiki bundle:
    ```bash
    bash scripts/decompose-conventions.sh
    bash scripts/generate-agent-guide.sh
@@ -75,10 +75,10 @@ Orchestrates the **build** flow for a single epic: survey → plan tasks → kic
 After step 5 (verify-work) completes successfully, step 6 runs `audit-code` automatically in `--gate` mode:
 
 1. **Run audit:** Invoke `audit-code --gate` on the complete diff for this story.
-2. **Pass (exit 0):** All checklist sections pass → run `bash scripts/lib/assert-epic-gate.sh advance` to mechanically confirm the audit pass, then advance to step 7 (commit-message). Record `epic_cycle.audit_result: pass` in `state.yaml`.
+2. **Pass (exit 0):** All checklist sections pass → run `bash scripts/lib/assert-epic-gate.sh advance` to mechanically confirm the audit pass, then advance to step 7 (commit). Record `epic_cycle.audit_result: pass` in `state.yaml`.
 3. **Fail (exit 1):** One or more checklist sections fail → **reset `epic_cycle.current_step` to `4`** (develop-tdd) and add the failing section IDs to `completed_steps` as `"1,2,3,4,5,6(fail: ...)"`. Record `epic_cycle.audit_result: fail` in `state.yaml`. Do NOT advance past step 6 until audit passes.
 4. **Audit artifact:** Full audit report saved to `specs/verifications/AUDIT-<epic>-<story>.md` regardless of pass/fail, for reviewer traceability.
-5. **Enforce F.I.R.S.T:** After audit-code passes, run `enforce-first --quick` on new/modified tests. Append F.I.R.S.T violations (if any) to the audit report. Failing F.I.R.S.T criteria trigger the same loop-back to step 4.
+5. **Enforce F.I.R.S.T:** After audit-code passes, check new and modified tests are Fast, Independent and Self-Validating (`CONVENTIONS.md` §Tests). Append F.I.R.S.T violations (if any) to the audit report. Failing F.I.R.S.T criteria trigger the same loop-back to step 4.
 
 ## --fast mode
 
@@ -91,8 +91,8 @@ Coalesces read-and-report steps to reduce token overhead. Activate with `build-e
 | Step 3 (kickoff-branch) | Step 2 | unchanged, sequential |
 | Step 4 (develop-tdd) | Step 3 | unchanged, sequential |
 | Step 5 (verify-work) | Step 4 | unchanged, sequential |
-| Step 6 (audit-code) | 5+6 together | audit + commit-message in one invocation |
-| Step 7 (commit-message) | (absorbed into 6) | — |
+| Step 6 (audit-code) | 5+6 together | audit + commit in one invocation |
+| Step 7 (commit) | (absorbed into 6) | — |
 | Step 8 (release-branch) | Step 7 | unchanged, sequential |
 
 **Total invocations:** 8 → 6 per story.

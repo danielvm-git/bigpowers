@@ -57,10 +57,10 @@ Feathers describes a systematic approach for changing legacy code:
 
 | Feathers Concept | bigpowers Skill | How it's embodied |
 |---|---|---|
-| Characterization tests | `investigate-bug` | Writes pinning tests to capture current (broken) behavior before fixing |
-| Seam identification | `investigate-bug` | Identifies object/link seams as part of bug investigation |
+| Characterization tests | `fix-bug --diagnose` | Writes pinning tests to capture current (broken) behavior before fixing |
+| Seam identification | `fix-bug --diagnose` | Identifies object/link seams as part of bug investigation |
 | Legacy code definition | `develop-tdd` | Red-green-refactor requires tests before changes — no code without tests |
-| Break dependencies | `plan-refactor` | Plans refactors to extract seams before behavioral changes |
+| Break dependencies | `plan-work --refactor` | Plans refactors to extract seams before behavioral changes |
 | Safe modification | `audit-code` | Gates changes with verification that existing behavior is preserved |
 
 ---
@@ -70,4 +70,4 @@ Feathers describes a systematic approach for changing legacy code:
 - [`kent-beck.md`](kent-beck.md) — Beck's TDD origins (characterization tests are a variant of TDD)
 - [`fowler.md`](fowler.md) — Fowler's refactoring catalog (what you do after characterization tests pass)
 - [`uncle-bob.md`](uncle-bob.md) — Martin's Clean Code (the target state you're working toward)
-- [`investigate-bug`](../../skills/investigate-bug/SKILL.md) — the bigpowers skill that operationalizes Feathers' algorithm
+- [`fix-bug --diagnose`](../../skills/investigate-bug/SKILL.md) — the bigpowers skill that operationalizes Feathers' algorithm

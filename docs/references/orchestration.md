@@ -97,7 +97,7 @@ See [`orchestration-state.md`](orchestration-state.md) for state.yaml tracking d
 
 **Outputs:** `specs/verifications/` (evidence); compliance audit report
 
-**Activities:** `validate-fix` → `audit-code` → `request-review` → collect evidence
+**Activities:** `fix-bug` → `audit-code` → `request-review` → collect evidence
 
 **Gates:**
 - Quality gate: audit-code PASS (no ✗ items)

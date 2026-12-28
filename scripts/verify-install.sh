@@ -101,12 +101,12 @@ grep -q '## Build' "$REPO_ROOT/docs/templates/AGENTS.md" && ta_pass "template: B
 echo ""
 echo "=== Cline native AGENTS.md (e37s02) ==="
 [[ -f "$REPO_ROOT/AGENTS.md" || -f "$REPO_ROOT/docs/templates/AGENTS.md" ]] && ta_pass "Cline: AGENTS.md present (native reader)" || ta_fail "Cline: AGENTS.md missing"
-grep -qi 'cline' "$REPO_ROOT/skills/using-bigpowers/SKILL.md" && ta_pass "using-bigpowers: Cline section" || ta_fail "using-bigpowers: missing Cline"
+grep -qi 'cline' "$REPO_ROOT/skills/survey-context/REFERENCE-tour.md" && ta_pass "using-bigpowers: Cline section" || ta_fail "using-bigpowers: missing Cline"
 
 echo ""
 echo "=== Aider bridge (e37s03) ==="
 grep -qi 'aider' "$REPO_ROOT/skills/seed-conventions/SKILL.md" && ta_pass "seed-conventions: Aider wiring" || ta_fail "seed-conventions: missing Aider"
-grep -qi 'Aider-AI' "$REPO_ROOT/skills/using-bigpowers/SKILL.md" && ta_pass "using-bigpowers: Aider-AI upstream" || ta_fail "using-bigpowers: missing Aider-AI"
+grep -qi 'Aider-AI' "$REPO_ROOT/skills/survey-context/REFERENCE-tour.md" && ta_pass "using-bigpowers: Aider-AI upstream" || ta_fail "using-bigpowers: missing Aider-AI"
 
 echo ""
 echo "=== Optional Codex wave (e37s04) ==="

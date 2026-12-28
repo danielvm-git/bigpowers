@@ -106,10 +106,10 @@ See the reference below
 
 ```bash
 # Verify first
-publish-package --dry-run
+deploy --publish --dry-run
 
 # Publish
-publish-package
+deploy --publish
 
 # Output:
 #   [npm] Publishing my-package v0.4.0...
@@ -120,14 +120,14 @@ publish-package
 
 ```bash
 export CARGO_REGISTRY_TOKEN=<token>
-publish-package --dry-run
-publish-package
+deploy --publish --dry-run
+deploy --publish
 ```
 
 ### Missing token scenario
 
 ```bash
-$ publish-package
+$ deploy --publish
 FAIL: NPM_TOKEN not set. Set via: export NPM_TOKEN=<token> or add to .npmrc
 ```
 
@@ -139,8 +139,8 @@ FAIL: NPM_TOKEN not set. Set via: export NPM_TOKEN=<token> or add to .npmrc
 When wired into `release-branch`, add a step after git push:
 
 ```
-6a. Run publish-package to publish to package registries
-    → verify: publish-package --dry-run && publish-package
+6a. Run deploy --publish to publish to package registries
+    → verify: deploy --publish --dry-run && deploy --publish
 ```
 
 ---
@@ -299,7 +299,7 @@ fi
 
 ```bash
 # Example output
-$ publish-package --dry-run
+$ deploy --publish --dry-run
 
 [DRY-RUN] Detected package type: npm
 [DRY-RUN] Package: my-package v0.4.0

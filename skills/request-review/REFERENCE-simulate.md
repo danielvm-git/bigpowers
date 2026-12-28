@@ -15,4 +15,4 @@ Two roles, **isolated contexts** (no shared state with BUILD agent):
 2. Spawn Mock User: step through UAT script; log failures.
 3. Spawn Auditor: run `audit-code` checklist cold.
 4. Write `specs/SIMULATION-<feature>.md` with both reports.
-5. Failed items → `respond-review` or `plan-work` gaps — do not skip human review.
+5. Failed items → `request-review` or `plan-work` gaps — do not skip human review.

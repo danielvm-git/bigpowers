@@ -7,7 +7,7 @@ For a change to an existing skill.
 ## Loop
 
 1. **Regression gate** — Run `bash scripts/run-verification-gates.sh` to catch mechanical regressions (compliance, sync pipeline, size budget) before spending time on benchmark evals. If golden suite fails, fix regressions first — they are pre-requisites for any capability improvement.
-2. **Establish baseline** — Run `run-benchmark <skill> --baseline`. If no definition exists at `specs/benchmarks/<skill>.yaml`, create one following `specs/benchmarks/SCHEMA.md` first. Save report path in `state.yaml`. If `specs/benchmarks/reports/BASELINE-<skill>.yaml` already exists, skip this step.
+2. **Establish baseline** — Run `scripts/run-ab-eval.sh <skill> --baseline`. If no definition exists at `specs/benchmarks/<skill>.yaml`, create one following `specs/benchmarks/SCHEMA.md` first. Save report path in `state.yaml`. If `specs/benchmarks/reports/BASELINE-<skill>.yaml` already exists, skip this step.
 
 3. **Identify gap** — Read the baseline report (`specs/benchmarks/reports/BASELINE-<skill>.yaml`). Find scenarios with `result: FAIL` or low `pass_at_k`. This is the measurable gap.
 
@@ -15,7 +15,7 @@ For a change to an existing skill.
 
 5. **Edit** via `craft-skill` / direct SKILL.md edit; run `bash scripts/sync-skills.sh`.
 
-6. **Re-run benchmark** — `run-benchmark <skill>`. Compare new `pass_at_k` against baseline.
+6. **Re-run benchmark** — `scripts/run-ab-eval.sh <skill>`. Compare new `pass_at_k` against baseline.
    - **IMPROVED or STABLE** → advance to step 6.
    - **REGRESSION** (`new pass_at_k < baseline`) → revert the change and loop back to step 3.
 

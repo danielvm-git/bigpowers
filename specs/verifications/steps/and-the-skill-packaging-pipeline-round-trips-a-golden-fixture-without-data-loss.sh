@@ -3,8 +3,8 @@
 # Reborn-aligned: packaging integrity (not legacy sync-preserves-plus sed regression)
 set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
-mdc="$REPO_ROOT/.cursor/rules/trace-requirement.mdc"
-needle='release-plan.yaml + epic'
+mdc="$REPO_ROOT/.cursor/rules/kickoff-branch.mdc"
+needle='branch + worktree'
 if [[ ! -f "$mdc" ]]; then
   echo "missing $mdc — run bash scripts/sync-skills.sh"
   exit 1

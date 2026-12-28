@@ -41,8 +41,8 @@ handoff:
 | Trigger | Action |
 |---------|--------|
 | Phase transition (Plan → Build → Verify) | Compact handoff; archive verbose decisions to ADR |
-| Context > 70% estimated | Run terse-mode for status only; move detail to specs/ |
-| Before `dispatch-agents` wave | `state.yaml` only channel between spawns |
+| Context > 70% estimated | Switch to terse replies for status only; move detail to specs/ |
+| Before `delegate-task --parallel` wave | `state.yaml` only channel between spawns |
 
 ## Workflow
 

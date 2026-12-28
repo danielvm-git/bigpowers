@@ -46,9 +46,9 @@ Beck's "coherent small steps" principle carries through: each tidy should be its
 | Beck Concept | bigpowers Skill | How it's embodied |
 |---|---|---|
 | Red-Green-Refactor | `develop-tdd` | Mandates red-green per task cycle with explicit refactor step |
-| Tidy First? | `plan-refactor` | Creates a refactor plan before behavioral changes, with tiny commits |
+| Tidy First? | `plan-work --refactor` | Creates a refactor plan before behavioral changes, with tiny commits |
 | XP small releases | `release-branch` | Encodes small, reviewable feature branches |
-| Fast feedback | `enforce-first` | Validates F.I.R.S.T criteria on every test suite before acceptance |
+| Fast feedback | `CONVENTIONS.md §Tests` | Validates F.I.R.S.T criteria on every test suite before acceptance |
 | Coherent small steps | `deepen-architecture` | Identifies deepening opportunities informed by tidy-first discipline |
 
 ---

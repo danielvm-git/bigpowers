@@ -108,37 +108,26 @@ DESC_COL_WIDTH=56
   echo ""
   echo '```'
   echo '[First time]'
-  echo 'using-bigpowers → orchestrate-project'
+  echo 'survey-context --tour → orchestrate-project'
   echo '                         ↓'
-  echo 'survey-context → research-first → elaborate-spec → map-codebase'
+  echo 'survey-context → research-first → elaborate-spec'
   echo '                         ↓'
-  echo '  model-domain / define-language / grill-me / grill-with-docs'
-  echo '  design-interface / deepen-architecture'
+  echo '  grill-me / define-language / deepen-architecture'
   echo '                         ↓'
-  echo '  scope-work → assess-impact → change-request → slice-tasks'
-  echo '  → plan-work / plan-refactor / plan-release / seed-conventions'
+  echo '  plan-release → assess-impact → plan-work → seed-conventions'
   echo '                         ↓'
-  echo '    kickoff-branch → guard-git / hook-commits / setup-environment'
+  echo '    kickoff-branch → wire-ci'
   echo '                         ↓'
   echo '       [Unknown domain?] spike-prototype → (learnings)'
   echo '                         ↓'
-  echo '  develop-tdd (+ enforce-first) ←→ delegate-task / dispatch-agents'
-  echo '  execute-plan / build-epic / craft-skill / align-grid'
+  echo '  develop-tdd ←→ delegate-task      build-epic / craft-skill'
   echo '                         ↓'
-  echo '              ★ VERIFY ★  verify-work → validate-contracts → smoke-test → run-evals → audit-code'
+  echo '              ★ VERIFY ★  verify-work → audit-code → request-review'
   echo '                         ↓'
-  echo '    fix-bug → investigate-bug → diagnose-root → validate-fix'
-  echo '                         ↓'
-  echo '      request-review → respond-review → trace-requirement'
-  echo '                         ↓'
-  echo '      commit-message → release-branch'
-  echo '                         ↓'
-  echo '   inspect-quality → organize-workspace → stocktake-skills'
-  echo '   → evolve-skill → edit-document / write-document / migrate-spec'
+  echo '        release-branch → deploy          [bug] fix-bug'
   echo ''
-  echo 'Transversal utilities (any phase):'
-  echo '  terse-mode, session-state, visual-dashboard, reset-baseline,'
-  echo '  search-skills, compose-workflow, simulate-agents, wire-observability'
+  echo 'Any phase:'
+  echo '  session-state, quick-fix, security-review, simple-english, migrate-spec'
   echo '```'
   echo ""
   echo "---"
@@ -155,7 +144,6 @@ DESC_COL_WIDTH=56
   echo "## Naming Convention Notes"
   echo ""
   echo "All skills follow \`verb-noun\` kebab-case (ADR-0001). Documented exceptions:"
-  echo "- \`terse-mode\` — adjective-noun; retained for clarity"
   echo "- \`visual-dashboard\` — adjective-noun; retained for clarity"
   echo ""
   echo "## How to Update"

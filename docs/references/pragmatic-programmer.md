@@ -46,7 +46,7 @@ Instead of building a system layer by layer (bottom-up) or feature by feature fr
 | DRY | `craft-skill` | Skills are the single authoritative source; artifacts are generated, not duplicated |
 | Tracer bullets | `spike-prototype` | Throwaway prototypes validate assumptions before building |
 | Broken windows | `audit-code` | Gates prevent quality decay from accumulating |
-| Orthogonality | `dispatch-agents` | Independent workstreams that don't overlap |
+| Orthogonality | `delegate-task --parallel` | Independent workstreams that don't overlap |
 | Prototype to learn | `spike-prototype` | Time-boxed experiments to answer open questions |
 
 ---

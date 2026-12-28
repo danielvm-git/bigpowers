@@ -20,7 +20,7 @@ Opt-in git integrate profile for solo developers. Keeps protected `main`, worktr
 ## Day-to-day arc
 
 1. **On main:** `survey-context` → plan skills → `kickoff-branch` (forces clean, updated `main`)
-2. **In worktree:** `develop-tdd` / `execute-plan` → `run-evals` → `verify-work` → `audit-code` → `commit-message`
+2. **In worktree:** `develop-tdd` / `build-epic --execute` → `plan-work --evals` → `verify-work` → `audit-code` → `release-branch`
 3. **Integrate:** `release-branch` (solo-local) → `scripts/land-branch.sh`
 4. **Done when:** `git branch --show-current` is `main`, feature worktree gone
 
@@ -30,7 +30,7 @@ Install via `guard-git`. Hooks block commits/pushes to `main` unless `GIT_BIGPOW
 
 ## Register in project
 
-Run `compose-workflow` or copy `specs/WORKFLOW-solo-git.md` and note in `specs/STATE.md` Active Decisions.
+Run `orchestrate-project` or copy `specs/WORKFLOW-solo-git.md` and note in `specs/STATE.md` Active Decisions.
 
 ## Never
 

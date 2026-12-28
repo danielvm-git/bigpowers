@@ -27,6 +27,6 @@ The TEA module adds risk-based test depth to the BMAD methodology:
 bigpowers adopted TEA's risk-based model through:
 - `security-review` — threat-model epic scope (Step 0 of build-epic)
 - `assess-impact` — blast-radius scoring before code (Step 2)
-- `enforce-first` — F.I.R.S.T compliance gate (per CONVENTIONS.md §Tests)
+- `CONVENTIONS.md §Tests` — F.I.R.S.T compliance gate (per CONVENTIONS.md §Tests)
 - Epic risk classification (P0-P3) in `release-plan.yaml`
-- `plan-tests` skill for P0/P1 epic test planning
+- `plan-work --tests` skill for P0/P1 epic test planning

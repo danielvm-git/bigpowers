@@ -57,7 +57,7 @@ When writing instructional lines in `CLAUDE.md`, `AGENTS.md`, or `CONVENTIONS.md
 - Do NOT use hedge modals listed in AGENTIC-STE.md Rule 3
 - Cap each instruction sentence at 20 words
 - Write imperative, active-voice lines — one instruction per line
-- Do NOT apply Agentic STE to `terse-mode` (output compression is out of scope)
+- Do NOT apply Agentic STE to `constitution.md B0` (output compression is out of scope)
 
 After generation, run `bash scripts/validate-agentic-ste.sh --strict CLAUDE.md CONVENTIONS.md` when those files exist in the target project.
 
@@ -114,7 +114,7 @@ Never rewrite the whole file.
 | `project` | seed-conventions | Project, Commands, Architecture |
 | `context-routing` | seed-conventions | Glob → sub-AGENTS.md routing table |
 | `learned-preferences` | session-state | Learned User Preferences + Workspace Facts |
-| `tooling` | setup-environment, guard-git | sqz/rtk/hook blocks installed by tooling skills |
+| `tooling` | kickoff-branch, guard-git | sqz/rtk/hook blocks installed by tooling skills |
 
 Emit these fences in `AGENTS.md` (and therefore `CLAUDE.md` symlink) from `docs/templates/AGENTS.md`. User prose outside fences is sacred.
 
