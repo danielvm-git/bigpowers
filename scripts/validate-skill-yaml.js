@@ -19,6 +19,9 @@
  *   R6  a top-level `effort:` holds a value Claude Code accepts. bigpowers' own tier lives in
  *       metadata.bigpowers-effort (ADR-0009).
  *
+ *   R7  only Agent Skills keys and the host keys bigpowers projects may stand at the top level
+ *       (ADR-0009). `disable-model-invocation` is for retired-name stubs only.
+ *
  * R4 and R5 are plain structural checks that describe the exact failure pi reports.
  * Exits 1 on any failure. Called by the sync-skills.sh post-generation guard.
  */
@@ -30,6 +33,8 @@ const { pyStrip } = require('./lib/py-compat');
 
 const SKILL_ROOTS = ['skills', '.pi/skills'];
 const HOST_EFFORT = new Set(['low', 'medium', 'high', 'xhigh', 'max']);
+// story: e91s04. `model` and `effort` stay until the Claude plugin projects them (e97).
+const ALLOWED_KEYS = new Set(['name', 'description', 'license', 'compatibility', 'metadata', 'allowed-tools', 'model', 'effort']);
 const TOP_LEVEL_KEY = /^([A-Za-z0-9_][A-Za-z0-9_.-]*):/;
 
 const loadYaml = (text) => yaml.load(text, { schema: yaml.CORE_SCHEMA });
@@ -111,6 +116,13 @@ function validateTree(root) {
       res.structure.push([skill, [`R6 effort: '${data.effort}' is not a host value (low, medium, high, xhigh, max); put the bigpowers tier in metadata.bigpowers-effort`]]);
       continue;
     }
+    // Rendered copies may carry disable-model-invocation; a source may only on a retired-name stub.
+    const stubOrCopy = root !== 'skills' || String(data.description).startsWith('TOMBSTONE');
+    const unknown = Object.keys(data).filter((k) => !ALLOWED_KEYS.has(k) && !(stubOrCopy && k === 'disable-model-invocation'));
+    if (unknown.length) {
+      res.structure.push([skill, [`R7 frontmatter key(s) not in the allowlist: ${unknown.join(', ')}; bigpowers data goes under metadata: (ADR-0009)`]]);
+      continue;
+    }
     res.passed.push(skill);
   }
   return res;
@@ -132,7 +144,7 @@ function main() {
     `Delimiter FAIL (must start with '---'): ${n.d}`,
     `Parse FAIL: ${n.p}`,
     `Semantic issues (model in desc): ${n.s}`,
-    `Structure FAIL (R4 HTML comment / R5 duplicate key / R6 effort value): ${n.st}`,
+    `Structure FAIL (R4 HTML comment / R5 duplicate key / R6 effort value / R7 unknown key): ${n.st}`,
     '');
 
   if (n.d) out.push("=== DELIMITER FAILURES (file does not start with '---') ===", ...all.delimiter.map(([s, e]) => `  ${s}: ${e}`), '');

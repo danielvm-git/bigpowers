@@ -494,8 +494,8 @@ development_status:
   e91: in_progress
   e91s01: done
   e91s02: done
-  e91s03: backlog
-  e91s04: backlog
+  e91s03: in_progress
+  e91s04: done
   e94: done
   e94s01: done
   e94s02: done
@@ -4312,7 +4312,7 @@ stories:
     tasks_passing: 0
     tasks_failing: 0
   e91s03:
-    status: backlog
+    status: in_progress
     title: migrate sources + readers to the metadata carrier
     bcps: 3
     epic: e91
@@ -4320,7 +4320,7 @@ stories:
     tasks_passing: 0
     tasks_failing: 0
   e91s04:
-    status: backlog
+    status: done
     title: 'enforce "spec keys + ''#'' comments only" in the validator'
     bcps: 1
     epic: e91

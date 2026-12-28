@@ -198,3 +198,7 @@ CONCERNS overrides should be rare and well-documented. They exist for cases wher
 - `CLAUDE.md` — Commands table entry (e38s08).
 - Market survey of 5 traceability tools (2026-07-02) — TEA heuristic blind-spot detection inspiration.
 - "The Agentic Coding Stack" article (Murat Aslan, 2026).
+
+## Story tags in skill frontmatter (e91s04)
+
+Inside a `SKILL.md` frontmatter block a story tag is a `#` comment. bigpowers data goes under `metadata:`; `scripts/validate-skill-yaml.js` (R7) rejects any other top-level key.

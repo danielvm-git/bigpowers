@@ -27,7 +27,7 @@ phase_of() {
   # Try frontmatter first (self-maintaining path)
   if [[ -f "$skill_file" ]]; then
     local phase
-    phase=$(awk '/^---$/{n++; next} n==1 && /^phase:/{gsub(/^phase:[[:space:]]*/, ""); gsub(/[[:space:]]*$/, ""); print; exit}' "$skill_file" 2>/dev/null | awk '{print toupper(substr($0,1,1)) tolower(substr($0,2))}')
+    phase=$(awk '/^---$/{n++; next} n==1 && /bigpowers-phase:/{sub(/.*bigpowers-phase:[[:space:]]*/, ""); sub(/[,}].*/, ""); gsub(/[[:space:]]*$/, ""); print; exit}' "$skill_file" 2>/dev/null | awk '{print toupper(substr($0,1,1)) tolower(substr($0,2))}')
     if [[ -n "$phase" ]]; then
       echo "$phase"
       return

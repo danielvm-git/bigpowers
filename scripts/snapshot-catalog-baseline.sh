@@ -49,7 +49,7 @@ emit_skill_row() {
   name="$(basename "$(dirname "$skill_md")")"
   parse_frontmatter_okf "$skill_md" || true
 
-  phase="$(awk '/^---/{f++} f==1 && /^phase:/{print; exit}' "$skill_md" | sed 's/^phase:[[:space:]]*//')"
+  phase="$(awk '/^---/{f++} f==1 && /bigpowers-phase:/{print; exit}' "$skill_md" | sed -E 's/.*bigpowers-phase:[[:space:]]*([A-Za-z-]+).*/\1/')"
   model="${_PF_MODEL:-}"
   effort="${_PF_EFFORT:-}"
   desc="${_PF_DESCRIPTION:-}"

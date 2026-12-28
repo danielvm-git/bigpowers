@@ -18,7 +18,7 @@
     },
     "craft-skill": {
       "description": "\"Write a skill and pass its validators, change one behind a benchmark (--evolve), or audit the whole catalog (--audit). Use to create, improve or review skills.\"",
-      "sha256": "11847f2414899b13",
+      "sha256": "ff5e0d4977ae1c44",
       "path": "skills/craft-skill/SKILL.md"
     },
     "deepen-architecture": {
@@ -128,7 +128,7 @@
     },
     "simple-english": {
       "description": "\"Write, edit and rewrite documents in simple English, with a lint script. Use to write a README or guide, tighten a document, or make docs easier to read.\"",
-      "sha256": "5f62034d672050fa",
+      "sha256": "964c882463166601",
       "path": "skills/simple-english/SKILL.md"
     },
     "spike-prototype": {

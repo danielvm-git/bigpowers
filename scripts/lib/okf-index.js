@@ -31,9 +31,12 @@ function parseConcept(text) {
     const line = pyStrip(raw);
     if (line.startsWith('name:')) c.name = afterColon(line);
     else if (line.startsWith('title:')) c.title = unquote(afterColon(line));
-    else if (line.startsWith('phase:')) c.phase = afterColon(line);
     else if (line.startsWith('model:')) c.model = afterColon(line);
-    else if (BIGPOWERS_EFFORT.test(line)) c.effort = BIGPOWERS_EFFORT.exec(line)[1];
+    else if (line.startsWith('phase:')) c.phase = afterColon(line);
+    else if (/^metadata:|^\s+bigpowers-/.test(line)) {
+      c.effort = BIGPOWERS_EFFORT.exec(line)?.[1] ?? c.effort;
+      c.phase = /\bbigpowers-phase:\s*([\w-]+)/.exec(line)?.[1] ?? c.phase;
+    }
     else if (line.startsWith('effort:')) c.effort = afterColon(line);
     else if (line.startsWith('description:')) c.description = unquote(afterColon(line));
   }

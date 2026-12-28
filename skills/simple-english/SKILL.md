@@ -2,8 +2,7 @@
 # story: e56s13
 name: simple-english
 model: sonnet
-metadata: {bigpowers-effort: standard}
-phase: Sustain
+metadata: {bigpowers-effort: standard, bigpowers-phase: Sustain}
 description: "Write, edit and rewrite documents in simple English, with a lint script. Use to write a README or guide, tighten a document, or make docs easier to read."
 ---
 

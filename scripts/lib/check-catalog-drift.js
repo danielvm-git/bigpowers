@@ -32,6 +32,9 @@ function parseLive(skillMd) {
     const tier = /\bbigpowers-effort:\s*([\w-]+)/.exec(line);
     const m = FIELD_RE.exec(tier ? `effort: ${tier[1]}` : line);
     if (m) fields[m[1]] = pyStrip(m[2]);
+    // story: e91s03 — ADR-0009 keeps the phase in the metadata map.
+    const phase = /\bbigpowers-phase:\s*([\w-]+)/.exec(line);
+    if (phase) fields.phase = phase[1];
   }
   return fields;
 }

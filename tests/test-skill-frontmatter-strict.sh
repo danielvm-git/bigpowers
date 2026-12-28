@@ -127,6 +127,23 @@ else
   bad "T6 expected failure with R6, got status=$STATUS"
 fi
 
+# T7 — only spec keys and projected host keys may stand in the block (e91s04)
+tree="$(new_tree "$WORK/t7" demo)"
+cat > "$tree/skills/demo/SKILL.md" <<'EOF'
+---
+name: demo
+phase: Build
+description: fixture
+---
+body
+EOF
+run_in "$tree"
+if [ "$STATUS" -ne 0 ] && grep -q 'R7' <<<"$OUT"; then
+  ok "T7 rejects a key outside the allowlist (R7)"
+else
+  bad "T7 expected failure with R7, got status=$STATUS"
+fi
+
 # T5 — the repository itself must be clean under the strict rules
 run_in "$REPO_ROOT"
 if [ "$STATUS" -eq 0 ]; then

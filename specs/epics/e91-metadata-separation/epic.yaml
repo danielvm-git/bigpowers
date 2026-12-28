@@ -42,7 +42,7 @@ stories:
     tags: ["story: e91s02"]
   - id: e91s03
     title: migrate sources + readers to the metadata carrier
-    status: todo
+    status: in_progress
     bcps: 3
     description: >
       Move story tags/model/effort out of bare frontmatter; update
@@ -61,7 +61,7 @@ stories:
     tags: ["story: e91s03"]
   - id: e91s04
     title: enforce "spec keys + '#' comments only" in the validator
-    status: todo
+    status: done
     bcps: 1
     description: >
       Add an allowlist rule so no non-spec key or HTML comment can enter the
