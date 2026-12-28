@@ -1,8 +1,9 @@
 ---
+# story: e56s10
 name: elaborate-spec
 model: opus
 metadata: {bigpowers-effort: standard}
-description: Refine a rough idea into a clear, detailed specification through dialogue. Does not produce code. Use when user has a vague idea, wants to think through a feature before planning, or needs to turn "I want X" into a concrete spec.
+description: "Turn a rough idea into a clear spec and scope file through dialogue, with no code. Use for a vague idea, to say what is in and out of scope, to audit a foreign plan (--audit), or to map an effort too big for one session (--map)."
 # story: e24s01
 ---
 
@@ -11,6 +12,14 @@ description: Refine a rough idea into a clear, detailed specification through di
 Turn a rough idea into a clear specification through focused dialogue. No code is written during this skill — the output is shared understanding and a refined problem statement.
 
 > **HARD GATE** — Do NOT proceed with planning or implementation until the problem space is clearly understood. Success criteria, actors, and scope must be explicit before drafting a plan.
+
+## Modes
+
+| When | Read |
+|------|------|
+| The idea is clear: write the scope file | [REFERENCE-scope.md](REFERENCE-scope.md) |
+| `--audit`: a foreign plan needs a READY or NOT READY verdict | [REFERENCE-audit.md](REFERENCE-audit.md) |
+| `--map`: too big for one session | [REFERENCE-decision-map.md](REFERENCE-decision-map.md) |
 
 ## Process
 
@@ -79,7 +88,7 @@ Ask: "Is this an accurate summary? Anything missing or wrong?"
 After the user confirms the summary in step 4, persist the key decisions:
 
 ```yaml
-# specs/planning-context.yaml — written by elaborate-spec; consumed by scope-work and slice-tasks
+# specs/planning-context.yaml — written by elaborate-spec; consumed by the scope file and plan-work
 feature_name: "<from step 1>"
 problem_statement: "<one paragraph>"
 constraints:
@@ -96,7 +105,7 @@ If `specs/planning-context.yaml` already exists, ask: `"Planning context from a 
 ### 6. Suggest next skill
 
 Once the spec is clear, recommend the next step:
-- If domain model needs work → `model-domain`
+- If domain model needs work → `grill-me --domain`
 - If ready to plan → `plan-release` (creates epic capsules with `epic.yaml` + story `.md` + `-tasks.yaml`) then `plan-work` per story
 - If a spike is needed first → `spike-prototype`
 - If architecture decisions are needed → `deepen-architecture` or `grill-me`

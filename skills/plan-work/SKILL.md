@@ -1,4 +1,5 @@
 ---
+# story: e56s11
 # story: e45s04
 # story: e45s06
 # story: e45s09
@@ -7,20 +8,27 @@
 name: plan-work
 model: opus
 metadata: {bigpowers-effort: standard}
-description: "PLANNING SPINE STEP 3 of 3 — Plan the work: write detailed implementation tasks into the active epic capsule (specs/epics/eNN-slug/). Produces countable-story-format .md specs and runnable -tasks.yaml files. Use after slice-tasks (step 2). Not a substitute for scope-work (step 1) or slice-tasks (step 2)."
+description: "Slice scoped work into vertical stories and plan each as tasks with runnable verify commands. Use before building, to plan a refactor (--refactor), a test plan (--tests) or AI evals (--evals)."
 ---
 
 <!-- story: e45s29 -->
 
 # Plan Work
 
-> **Spine position:** Step 3 — scope-work → slice-tasks → plan-work.
-
 Produce a detailed, verifiable implementation plan in the **active epic capsule directory** (`specs/epics/eNN-slug/`). Output: a story spec `.md` file (countable-story-format) and a decoupled `eNNsYY-tasks.yaml` with runnable verify commands. "I think it works" is not a step.
 
 > **HARD GATE** — Do NOT proceed with a plan until the task's success criteria are clear. If success is ambiguous, convert the task into "step → verify: `<cmd>`" pairs here before writing tasks — every task ships a runnable `verify:` or the plan is not done.
 >
 > **RECURSIVE DISCIPLINE** — This lifecycle applies to EVERY task, including updating these skills. Never skip planning because a task is "meta" or "just documentation."
+
+## Modes
+
+| When | Read |
+|------|------|
+| The epic has no stories yet: slice it first | [REFERENCE-slice.md](REFERENCE-slice.md) |
+| `--refactor`: restructure without changing behavior | [REFERENCE-refactor.md](REFERENCE-refactor.md) |
+| `--tests`: risk-tiered test plan for a P0 or P1 epic | [REFERENCE-tests.md](REFERENCE-tests.md) |
+| `--evals`: pass@k evals for AI behavior | [REFERENCE-evals.md](REFERENCE-evals.md) |
 
 ## Pre-flight
 

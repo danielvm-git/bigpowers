@@ -1,17 +1,23 @@
 ---
+# story: e56s10
 name: grill-me
 model: sonnet
 metadata: {bigpowers-effort: standard}
-description: Interactive assumption-surfacing Q&A that stress-tests a plan through relentless questioning until every decision is resolved. Use when user wants to challenge a plan, validate decisions from conversation/context, or mentions "grill me". For doc-grounded variant, use grill-with-docs.
+description: "Stress-test a plan by relentless questioning until every decision is resolved. Use when the user says grill me, wants a plan challenged against real library docs, or against the domain model (--domain)."
 ---
 
 # Grill Me
 
-> **Use this vs grill-with-docs:** `grill-me` surfaces assumptions from the conversation and context alone — no documentation fetching. Use `grill-with-docs` (the doc-grounded variant) when the plan relies on a specific library or external API and every challenge must cite a real doc URL.
-
 Two modes. Default is **Design**. Switch to **Docs** by saying "grill me with docs" or when the plan relies on a specific library or external API.
 
 > **HARD GATE** — Do NOT accept a design until every hard decision has been stress-tested. "Seems right" is not a decision. Grilling must identify and resolve tensions before build begins.
+
+## Modes
+
+| When | Read |
+|------|------|
+| The plan leans on a library or external API (docs mode) | [REFERENCE.md](REFERENCE.md) |
+| `--domain`: terms, invariants or ADRs are at stake | [REFERENCE-domain.md](REFERENCE-domain.md) |
 
 ## Design mode (default)
 

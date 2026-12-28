@@ -1,69 +1,55 @@
 ---
 # story: e51s04
+# story: e56s09
+# story: e80s01
+# story: e80s04
+# story: e45s08
 name: fix-bug
 model: sonnet
 metadata: {bigpowers-effort: standard}
-description: Bug fix orchestrator — active_flow fix_bug; reads specs/bugs/BUG-*.md; chains investigate-bug, develop-tdd, validate-fix. Use when user reports a defect.
+description: "Bug flow, from report to landed fix: log, root cause, red-green, prove, release. Use when the user reports a defect or a QA session, when a gate is red, or to ask whether a fix holds. Flags: --diagnose stops after the root cause; --log-only records reports without fixing."
 ---
 
 # Fix Bug
 
-**Boundary**: Orchestrator flow — chains `investigate-bug` (entry point + RCA via `diagnose-root`) → `develop-tdd` → `validate-fix`. Does not implement RCA or write bug files directly.
+Runs the **fix_bug** flow without mixing epic build state.
 
-Orchestrates **fix_bug** flow without mixing epic build state.
+| Mode | Does | Stops after |
+|------|------|-------------|
+| (default) | diagnose, fix, prove, land | step 4 |
+| `--diagnose` | root cause and fix plan in the bug file | step 1 |
+| `--log-only` | QA session: log each report, no fix — [REFERENCE-log.md](REFERENCE-log.md) | the registry |
 
-> **HARD GATE** — Set `specs/state.yaml` `active_flow: fix_bug` and `bug_cycle.current_step: 1` before starting.
+> **HARD GATE** — Unless `--log-only`, set `specs/state.yaml` `active_flow: fix_bug` and `bug_cycle.current_step: 1` before starting.
 
 ## Discovered gate failures (e51s04)
 
-Valid entry **without a user-reported bug** when:
+Valid entry **without a user-reported bug** when Preflight or CI is red, the golden suite or baseline is red (`bash scripts/run-verification-gates.sh` or equivalent), or a reproducible failure during unrelated work exceeds the `quick-fix` guardrails.
 
-- **Preflight** or **CI** is red at kickoff or verify-work
-- **Golden suite** or project baseline is red (`bash scripts/run-verification-gates.sh` or equivalent)
-- A reproducible gate failure during unrelated epic work exceeds quick-fix guardrails
+## Four steps (`bug_cycle` in state.yaml)
 
-Create `specs/bugs/BUG-*.md` via `investigate-bug` (or inline in fix-bug step 1) describing the gate failure, then run the standard fix_bug chain.
+| Step | What |
+|------|------|
+| 1 | Diagnose — write `specs/bugs/BUG-*.md` ([REFERENCE-diagnose.md](REFERENCE-diagnose.md)) |
+| 2 | `develop-tdd` — red-green against the bug file's verify steps |
+| 3 | Prove — [REFERENCE-prove.md](REFERENCE-prove.md) |
+| 4 | `release-branch` — PR or solo landing |
 
-## Five steps (`bug_cycle` in state.yaml)
+Track `bug_cycle.current_step`, `bug_cycle.completed_steps` and `handoff.next_skill`; on resume, continue from the current step. Clear `bug_cycle` and `active_flow` after step 4.
 
-| Step | Skill / action |
-|------|----------------|
-| 1 | `investigate-bug` — create BUG-*.md with RCA |
-| 2 | `diagnose-root` — 4-phase root cause analysis |
-| 3 | `develop-tdd` — red-green against bug file verify steps |
-| 4 | `validate-fix` — re-run failing test, full suite, lint |
-| 5 | `release-branch` — PR or solo land the fix |
+### 1. Diagnose
 
-### Checkpoint / resume
+1. Read `specs/bugs/registry.yaml` for prior bugs in the same scope or with similar symptoms.
+2. If the problem is unclear, ask ONE question: "What's the problem you're seeing?" Then investigate.
+3. State the security impact: `NONE / LOW / MEDIUM / HIGH / CRITICAL`.
+4. Four phases, none skipped, recorded in the bug file: **Reproduce** (minimal steps, environment, logs) → **Isolate** (module or function; binary-search commits or config) → **Hypothesize** (ranked, each with a test that could disprove it) → **Verify** (confirm one root cause).
 
-Track progress via `specs/state.yaml` `bug_cycle`:
-- `bug_cycle.current_step`: current step (1–5)
-- `bug_cycle.completed_steps`: completed step numbers
-- `handoff.next_skill`: skill for the current step
-- On resume, read `bug_cycle.current_step` and continue from there
+> **HARD GATE** — Do not propose a fix until Verify confirms one root cause with evidence. "It probably is X" is not verified.
 
-## Process
+5. Write the fix plan as RED-GREEN cycles and append the row to the registry.
 
-1. **Step 1 — investigate-bug:** If no `specs/bugs/BUG-*.md`, run `investigate-bug` first — it handles history check, RCA (via `diagnose-root`), fix approach, and writes the bug file. Increment `bug_cycle.current_step` to 2 on completion.
-2. **Step 2 — diagnose-root:** Run 4-phase RCA (reproduce → isolate → hypothesize → verify). Record findings in the bug file. Increment to step 3.
-3. **Step 3 — develop-tdd:** `develop-tdd` against the bug file's verify steps. Increment to step 4 on all-green.
-4. **Step 4 — validate-fix:** `validate-fix` — re-run failing test, full suite, typecheck, lint. Increment to step 5.
-5. **Step 5 — release-branch:** Land the fix via `release-branch`. Clear `bug_cycle` and `active_flow` when done.
+### 3. Prove
 
-## Bug file SoT
+> **HARD GATE** — "I think it works" is not evidence. Re-run the failing test, the full suite, typecheck and lint; add one hardening layer; sweep the whole defect class; then show the behavior itself.
 
-One markdown file per bug with frontmatter:
-
-```yaml
----
-bug_id: BUG-001
-status: open
-severity: high
-scope: api
-title: Short title
----
-```
-
-## Verify
-
-→ verify: `test -d specs/bugs && test -f scripts/run-skill-verify.sh`
+→ verify: `test -d specs/bugs && bash scripts/verify-generalize-sweep.sh --self-test`

@@ -3,11 +3,11 @@
 # Evidence: run-evals + run-benchmark + benchmark definitions for core seed skills
 set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
-evals="$REPO_ROOT/skills/run-evals/SKILL.md"
+evals="$REPO_ROOT/skills/plan-work/REFERENCE-evals.md"
 bench="$REPO_ROOT/skills/run-benchmark/SKILL.md"
 bench_dir="$REPO_ROOT/specs/benchmarks"
 if [[ ! -f "$evals" ]]; then
-  echo "missing skills/run-evals/SKILL.md"
+  echo "missing skills/plan-work/REFERENCE-evals.md"
   exit 1
 fi
 if ! grep -qi 'pass@k' "$evals"; then

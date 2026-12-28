@@ -42,3 +42,15 @@ Each sub-agent outputs:
 Present designs sequentially so the user can absorb each one, then compare them in prose. Contrast by **depth** (leverage at the interface), **locality** (where change concentrates), and **seam placement**.
 
 After comparing, give your own recommendation: which design you think is strongest and why. If elements from different designs would combine well, propose a hybrid. Be opinionated — the user wants a strong read, not a menu.
+
+## Design it twice for any module
+
+The same pattern designs a new module or API, not only a deepening candidate.
+
+> **HARD GATE** — Explore more than one design. Do not settle on the first idea.
+
+First gather: what problem it solves, who calls it, the key operations, the constraints, and what to hide.
+
+Judge the designs on interface simplicity, general versus special purpose, whether the shape allows an efficient implementation, depth, and ease of correct use against ease of misuse. Compare in prose, then combine the best parts.
+
+Do not let agents produce similar designs, skip the comparison, implement anything, or rank by implementation effort.

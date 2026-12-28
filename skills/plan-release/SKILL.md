@@ -1,15 +1,22 @@
 ---
+# story: e56s11
 name: plan-release
 model: sonnet
 metadata: {bigpowers-effort: standard}
-description: "RELEASE-INDEX BUILDER — Sequence elaborated epics into specs/release-plan.yaml with WSJF ordering and BCP baselines. NOT a planning-spine substitute: it does not scope work (scope-work) or write story tasks (plan-work). Use after elaborate-spec when the user wants a versioned release index of epics."
+description: "Sequence epics into specs/release-plan.yaml with WSJF order and BCP baselines. Use for a release index, when a requirement arrives mid-release, or to reorder the backlog."
 ---
 # Plan Release
 
 > **HARD GATE** — Do NOT run this skill unless `elaborate-spec` has produced a clear spec or the user has already defined the feature in detail. If the problem is still fuzzy, run `elaborate-spec` first.
-> **HARD GATE** — `specs/product/SCOPE_LATEST.yaml` (or legacy `specs/product/SCOPE_LATEST.yaml`) must exist. If missing, run `scope-work` first.
+> **HARD GATE** — `specs/product/SCOPE_LATEST.yaml` must exist. If missing, write it with `elaborate-spec` first.
 
 Synthesize the conversation context into `specs/release-plan.yaml` (index) and shard detail under `specs/epics/`. No new interview — only clarify if something is genuinely ambiguous.
+
+## Modes
+
+| When | Read |
+|------|------|
+| A new requirement arrives, or epics need reordering | [REFERENCE-change.md](REFERENCE-change.md) |
 
 ## Outputs
 
@@ -129,7 +136,6 @@ tasks:
 ### 7b. Generate bug registry summary
 
 Read `specs/bugs/registry.yaml` and add a `bugs:` section to `release-plan.yaml` with totals by status (`fixed`, `deferred`, `wontfix`, `open`): `bugs: { total: N, fixed: N, deferred: N, wontfix: N, registry: specs/bugs/registry.yaml }`.
-
 ### 8. Sync execution status
 
 ```bash
@@ -142,4 +148,4 @@ Copy to `specs/product/snapshots/release-<version>/` when the user approves the 
 
 - Run `assess-impact` before `plan-work` for any story touching existing modules.
 - Run `plan-work` per story for detailed steps inside the epic shard.
-- Run `change-request` if a new requirement arrives mid-flight.
+- A new requirement mid-flight: [REFERENCE-change.md](REFERENCE-change.md).

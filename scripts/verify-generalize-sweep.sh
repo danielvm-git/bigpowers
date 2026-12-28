@@ -32,7 +32,7 @@ self_test() {
 }
 JSON
   validate_artifact "$sample"
-  grep -q 'generalize-fix' skills/validate-fix/SKILL.md
+  grep -q 'generalize-fix' skills/fix-bug/REFERENCE-prove.md
   echo "verify-generalize-sweep: self-test OK"
 }
 
