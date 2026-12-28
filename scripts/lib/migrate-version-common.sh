@@ -21,7 +21,7 @@ EOF
 }
 
 migrate_installed_version() {
-  node -e 'console.log(require(process.argv[1]).version)' "$BIGPOWERS_ROOT/package.json" 2>/dev/null || echo "unknown"
+  node "$BIGPOWERS_ROOT/scripts/lib/cli-version.js" "$BIGPOWERS_ROOT" 2>/dev/null || echo "unknown"
 }
 
 migrate_validate_version() {

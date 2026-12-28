@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # story: e83s05
+# story: e95s05
 # story: BUG-2026-12-08-tier1-scripts-need-python
 # check-spec-version-gap.sh — detect spec format gap (e44s02)
 set -euo pipefail
@@ -36,7 +37,7 @@ gap_emit_json() {
 }
 
 get_installed_version() {
-  node "$BP_YAML" get "$BP_ROOT/package.json" version 2>/dev/null || echo "unknown"
+  node "$SCRIPT_DIR/lib/cli-version.js" "$BP_ROOT" 2>/dev/null || echo "unknown"
 }
 
 gap_yaml_get() {
@@ -164,6 +165,12 @@ if yaml_value_set "$SV"; then
   gap_emit_json "$(gap_json "$APP" gap=true stamp=true "detected_version=\"$SV\"" detection_method=stamp \
     "installed_version=\"$IV\"" applicable_migrations= confidence=high active_work_blocked=false)"
   exit 1
+fi
+
+# bigpowers' own checkout records no version: its tag is the version, so nothing can lag it.
+if [[ "$PROJECT_DIR" == "$BP_ROOT" ]]; then
+  gap_emit_json '{"gap":false,"stamp":false,"detected_version":"'"$IV"'","installed_version":"'"$IV"'","detection_method":"tag","confidence":"high"}'
+  exit 0
 fi
 
 # Fingerprint
