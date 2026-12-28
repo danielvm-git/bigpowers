@@ -1,0 +1,17 @@
+story_id: e96s04
+title: Gate failures before green are recorded from CI
+status: failing
+bcps: 3
+depends_on:
+- e96s02
+spec: e96s04-gate-failures-from-ci.md
+tasks:
+- id: 1
+  description: 'RED then GREEN: fixture check-run listing with one red then green gate'
+  verify: bash scripts/test-record-at-merge.sh --gates
+  risk: P2
+  status: failing
+  allure:
+    severity: normal
+    categories:
+    - e96

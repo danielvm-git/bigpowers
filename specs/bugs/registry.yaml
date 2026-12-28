@@ -1243,3 +1243,31 @@ bugs:
     scope: release gate
     title: "merge-pr.sh dies with a jq parse error under gh >= 2.105 because the agent hint on stderr is folded into the JSON it reads"
     file: bugs/BUG-2026-12-26-merge-pr-gh-stderr-hint.md
+  - id: BUG-2026-12-28-host-git-guards-miss-commands
+    status: open
+    severity: high
+    scope: git guard
+    title: "Git guards of other hosts let destructive commands through and block harmless ones"
+    file: bugs/BUG-2026-12-28-host-git-guards-miss-commands.md
+    risk_level: "high"
+  - id: BUG-2026-12-28-merge-pr-needs-graphql
+    status: open
+    severity: low
+    scope: merge by risk
+    title: "merge-pr.sh cannot run where GitHub GraphQL is refused"
+    file: bugs/BUG-2026-12-28-merge-pr-needs-graphql.md
+    risk_level: "high"
+  - id: BUG-2026-12-28-new-blind-spot-passes-ci
+    status: open
+    severity: medium
+    scope: verification gates
+    title: "A new traceability blind spot does not fail CI"
+    file: bugs/BUG-2026-12-28-new-blind-spot-passes-ci.md
+    risk_level: "low"
+  - id: BUG-2026-12-28-recorded-version-behind-tag
+    status: open
+    severity: low
+    scope: release
+    title: "The version recorded on main is behind the last tag"
+    file: bugs/BUG-2026-12-28-recorded-version-behind-tag.md
+    risk_level: "low"

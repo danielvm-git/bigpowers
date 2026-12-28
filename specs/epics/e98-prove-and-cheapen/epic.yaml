@@ -1,14 +1,27 @@
 id: e98
-title: 'Prove the Gain and Cut the Cost'
+title: Prove the Gain and Cut the Cost
 wsjf: 5.0
-bcps: 0
+bcps: 5
 capsule_dir: epics/e98-prove-and-cheapen
 mode: capsule
 status: scoped
-source: 'Owner-approved roadmap order, 2026-12-23. Five A/B reports show 1.7x to 2.1x the cost of no harness and no pass-rate gain beyond noise, on DeepSeek models only.'
-note: Not yet sliced. Run plan-work before build-epic.
-stories: []
+source: Owner-approved roadmap order, 2026-12-23. Five A/B reports show 1.7x to 2.1x the cost of no harness
+  and no pass-rate gain beyond noise, on DeepSeek models only.
+stories:
+- id: e98s01
+  title: The A/B suite has tasks the agent alone fails some of the time
+  status: todo
+  bcps: 5
+  bcp_13d: none — planning estimate
+  risk: P1
+  delta: ADDED
+  depends_on: []
+  description: A suite where both arms pass everything cannot show a gain.
+  files:
+  - specs/benchmarks/ab/tasks/
+  - specs/benchmarks/HARDER-TASKS_LATEST.md
+  tasks: e98s01-tasks.yaml
+  verify: ls specs/benchmarks/reports/AB-2027-*.yaml
 planned_stories:
-  - working_title: 'Tasks hard enough that the agent alone fails some'
-  - working_title: 'A run on a frontier model, published whether good or bad'
-  - working_title: 'Cost at most 1.25x the vanilla arm; delete what shows no measured gain'
+- working_title: A run on a frontier model, published whether good or bad
+- working_title: Cost at most 1.25x the vanilla arm; delete what shows no measured gain

@@ -1,0 +1,16 @@
+story_id: e95s05
+title: Nothing reports a version older than the last release
+status: failing
+bcps: 2
+depends_on: []
+spec: e95s05-version-shown-matches-tag.md
+tasks:
+- id: 1
+  description: 'GREEN: readers use the tag; the version gap gates still pass'
+  verify: bash scripts/test-release-config-no-push.sh && bash scripts/check-spec-version-gap.sh
+  risk: P2
+  status: failing
+  allure:
+    severity: normal
+    categories:
+    - e95

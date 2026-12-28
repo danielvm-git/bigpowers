@@ -1,0 +1,17 @@
+story_id: e96s05
+title: Receipts leave out backfilled rows
+status: failing
+bcps: 2
+depends_on:
+- e96s02
+spec: e96s05-receipts-drop-backfilled.md
+tasks:
+- id: 1
+  description: 'RED then GREEN: fixture ledger with measured, backfilled and unsourced rows'
+  verify: bash scripts/test-build-receipts.sh
+  risk: P2
+  status: failing
+  allure:
+    severity: normal
+    categories:
+    - e96
