@@ -1,0 +1,8 @@
+{
+  "defect_class": "stderr-folded-into-parsed-stdout",
+  "grep_pattern": "\\$\\(gh [^|;)]*2>&1",
+  "match_count": 0,
+  "sweep_scope": "scripts hooks bin extensions skills .github",
+  "patched_in_pr": ["scripts/merge-pr.sh"],
+  "tracked_issues": []
+}
