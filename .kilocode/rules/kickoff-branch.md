@@ -13,12 +13,10 @@ description: "Create an isolated Git worktree/branch or Jujutsu workspace, then 
 > **HARD GATE** — Do NOT proceed with development until **Preflight** passes on the default branch. Red Preflight blocks branch creation and all forward work — invoke `quick-fix` or `fix-bug` per CONVENTIONS § Discovered Defects.
 
 Create an isolated Git worktree or Jujutsu workspace before code. **Preflight must be green** first — solo-default owns the whole tree.
-
 ## Modes
 | When | Read |
 |------|------|
 | Fresh clone or missing dependencies | [REFERENCE-setup.md](REFERENCE-setup.md) |
-
 ## Process
 ### 1. Confirm task name
 Ask if not already known: "What's the name of this feature or task?" Use it as the branch name slug (kebab-case, max 40 chars).
@@ -141,11 +139,12 @@ If Preflight is red, **stop** — route to `quick-fix` or `fix-bug`. Fix before 
 ### 5. Confirm readiness
 
 Report: `✓ Preflight green` + branch + worktree. Suggest next: `develop-tdd` or `build-epic --execute`.
-
 ## Handoff
 
 Gate: READY -> next: develop-tdd
 Writes: state.yaml handoff.next_skill = develop-tdd
+
+→ verify: `git rev-parse --is-inside-work-tree >/dev/null && git worktree list >/dev/null`
 
 ---
 

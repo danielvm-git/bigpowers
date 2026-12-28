@@ -196,10 +196,11 @@ fi
 echo ""
 echo "Results: $PASS PASS, $FAIL FAIL, $SKIP SKIP"
 
+# story: e56s14
 # SKIP ratchet: skills with no (or non-executable) → verify: are invisible to
 # this gate. Cap the count so the blind spot can only shrink. Lower the ceiling
 # as skills gain real directives; see issue #97.
-SKIP_CEILING="${SKILL_VERIFY_SKIP_CEILING:-34}"
+SKIP_CEILING="${SKILL_VERIFY_SKIP_CEILING:-2}"
 if [ -z "$TARGET" ] && [ "$SKIP" -gt "$SKIP_CEILING" ]; then
   echo "FAIL: SKIP count $SKIP exceeds ceiling $SKIP_CEILING — new skills must ship a → verify: directive"
   FAIL=$((FAIL + 1))

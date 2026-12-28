@@ -28,12 +28,12 @@
     },
     "define-language": {
       "description": "Extract a DDD-style ubiquitous language glossary from the current conversation, flagging ambiguities and proposing canonical terms. Saves to specs/UBIQUITOUS_LANGUAGE_LATEST.md. Use when user wants to define domain terms, build a glossary, harden terminology, create a ubiquitous language, or mentions \"domain model\" or \"DDD\".",
-      "sha256": "af835627e1c26cb2",
+      "sha256": "21b85e774e66981b",
       "path": "skills/define-language/SKILL.md"
     },
     "delegate-task": {
       "description": "\"Hand work to subagents: one task with two-stage review, several independent tasks in parallel (--parallel), or a diagnosis when a run stalls. Use to delegate, to dispatch agents, or when work appears hung.\"",
-      "sha256": "a19ae74d61a6050c",
+      "sha256": "b80e486bc5b391c0",
       "path": "skills/delegate-task/SKILL.md"
     },
     "deploy": {
@@ -48,7 +48,7 @@
     },
     "elaborate-spec": {
       "description": "\"Turn a rough idea into a clear spec and scope file through dialogue, with no code. Use for a vague idea, to say what is in and out of scope, to audit a foreign plan (--audit), or to map an effort too big for one session (--map).\"",
-      "sha256": "d73a9fa519dfe1f9",
+      "sha256": "eaae2a84de05be27",
       "path": "skills/elaborate-spec/SKILL.md"
     },
     "fix-bug": {
@@ -58,7 +58,7 @@
     },
     "grill-me": {
       "description": "\"Stress-test a plan by relentless questioning until every decision is resolved. Use when the user says grill me, wants a plan challenged against real library docs, or against the domain model (--domain).\"",
-      "sha256": "304cf74fd0fb6b02",
+      "sha256": "da49ced4391e8289",
       "path": "skills/grill-me/SKILL.md"
     },
     "guard-git": {
@@ -68,7 +68,7 @@
     },
     "kickoff-branch": {
       "description": "Create an isolated Git worktree/branch or Jujutsu workspace, then verify a clean test baseline before code. Use when starting a feature or task.",
-      "sha256": "246697d37f339c91",
+      "sha256": "8877b184c257484e",
       "path": "skills/kickoff-branch/SKILL.md"
     },
     "migrate-spec": {
@@ -78,7 +78,7 @@
     },
     "orchestrate-project": {
       "description": "\"Run a project through its six phases, advance the discover checklist, and chain skills into saved workflow recipes. Use to start or resume a whole initiative, or for a repeated skill sequence.\"",
-      "sha256": "af78fa8549a97074",
+      "sha256": "49fcac642a872569",
       "path": "skills/orchestrate-project/SKILL.md"
     },
     "plan-release": {
@@ -93,7 +93,7 @@
     },
     "quick-fix": {
       "description": "\"Streamlined fast-path for trivial data-only fixes — no TDD, no branching ceremony. Collapses 6 skills into 2 for changes that are purely data with no logic risk. Aborts with fallback to investigate-bug if guardrails trigger.\"",
-      "sha256": "87354a88deea6183",
+      "sha256": "cac23900cf0142e9",
       "path": "skills/quick-fix/SKILL.md"
     },
     "release-branch": {
@@ -118,7 +118,7 @@
     },
     "seed-conventions": {
       "description": "Generate AGENTS.md (with CLAUDE.md and GEMINI.md symlinks) and CONVENTIONS.md for a brand-new project through a brief interview, and create the specs/ directory with evolved bigpowers structure (product/, tech-architecture/, verifications/, epics/archive/). Entry point for greenfield projects. Use when starting a new project from scratch, when user asks to set up AI agent conventions, or when there is no AGENTS.md or CLAUDE.md yet.",
-      "sha256": "378d6e6bbfeec0d0",
+      "sha256": "416aa68aa721363e",
       "path": "skills/seed-conventions/SKILL.md"
     },
     "session-state": {
@@ -133,7 +133,7 @@
     },
     "spike-prototype": {
       "description": "Throw-away prototype for unknown problem spaces. Output is learning notes in specs/archive/spikes/SPIKE-<name>.md, not production code. Use when the domain or technology is unexplored, when estimates are impossible without experimentation, or when user says \"spike\", \"prototype\", or \"proof of concept\".",
-      "sha256": "822aa1edb85cb7df",
+      "sha256": "08471fff83b7e03c",
       "path": "skills/spike-prototype/SKILL.md"
     },
     "survey-context": {

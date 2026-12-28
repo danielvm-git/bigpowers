@@ -96,6 +96,8 @@ Check:
 
 Report the decision and rationale to the user.
 
+→ verify: `test -s specs/state.yaml && git rev-parse --is-inside-work-tree >/dev/null`
+
 ---
 
 # `--parallel`: several independent tasks at once

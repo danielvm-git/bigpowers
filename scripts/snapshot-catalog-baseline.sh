@@ -73,6 +73,7 @@ COUNT=0
 
 for skill_md in "$SKILLS_ROOT"/*/SKILL.md; do
   [[ -f "$skill_md" ]] || continue
+  is_tombstone "$skill_md" && continue
   ROWS="${ROWS}$(emit_skill_row "$skill_md")"
   COUNT=$((COUNT + 1))
 done

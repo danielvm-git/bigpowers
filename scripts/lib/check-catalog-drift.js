@@ -43,6 +43,8 @@ function liveCatalog(skillsRoot) {
   const live = new Map();
   const dirs = fs.existsSync(skillsRoot) ? fs.readdirSync(skillsRoot) : [];
   for (const skillMd of dirs.map((d) => path.join(skillsRoot, d, 'SKILL.md')).filter(isFile).sort()) {
+    // A retired-name stub is not part of the catalog.
+    if (/^description: "TOMBSTONE/m.test(readText(skillMd))) continue;
     live.set(path.basename(path.dirname(skillMd)), { path: skillMd, ...parseLive(skillMd) });
   }
   return live;

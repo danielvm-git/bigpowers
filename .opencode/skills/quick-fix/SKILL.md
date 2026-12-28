@@ -112,3 +112,5 @@ And a one-line verify confirms the key exists: grep -q "Bosnia" src/flags.js
 And a fix: commit is created with the skipped-skills rationale in the body
 And the change is ready for release-branch
 ```
+
+→ verify: `git log --no-merges -1 --format=%s | grep -qE '^[a-z]+(\([^)]*\))?!?: '`

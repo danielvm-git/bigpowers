@@ -70,9 +70,7 @@ See [REFERENCE.md](REFERENCE.md) for full mode behaviors.
 ## Verification
 
 All phases complete with artifacts:
-```bash
-verify: test -f specs/state.yaml && test -f specs/release-plan.yaml && test -f specs/product/SCOPE_LATEST.yaml && ls specs/epics/*.yaml 1>/dev/null && echo "✅ All phases complete"
-```
+→ verify: `test -f specs/state.yaml && test -f specs/release-plan.yaml && test -f specs/product/SCOPE_LATEST.yaml && ls specs/epics/*/epic.yaml >/dev/null`
 
 
 

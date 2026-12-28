@@ -77,3 +77,5 @@ When invoked again in the same conversation:
 3. Update definitions if understanding has evolved
 4. Re-flag any new ambiguities
 5. Rewrite the example dialogue to incorporate new terms
+
+→ verify: `test -s specs/product/GLOSSARY_LATEST.yaml || test -s specs/UBIQUITOUS_LANGUAGE_LATEST.md`

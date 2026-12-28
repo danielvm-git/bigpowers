@@ -127,6 +127,8 @@ Emit these fences in `AGENTS.md` (and therefore `CLAUDE.md` symlink) from `docs/
 - [ ] specs/bugs/registry.yaml exists
 - [ ] Confirm with user: "Does AGENTS.md accurately describe your project?"
 
+→ verify: `test -f CONVENTIONS.md && test -f specs/product/SCOPE_LATEST.yaml && test -f specs/bugs/registry.yaml`
+
 ---
 
 # story: e51s02 e37s01 e37s03 e37s14

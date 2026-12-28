@@ -170,7 +170,7 @@ stories:
   verify: bash scripts/verify-install.sh
 - id: e56s14
   title: The finished catalog has a new baseline and the 9 kept skills without verify lines get one
-  status: todo
+  status: done
   bcps: 3
   risk: P2
   delta: MODIFIED

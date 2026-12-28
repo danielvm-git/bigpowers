@@ -1,0 +1,195 @@
+# CATALOG-BASELINE-2026-12-28.yaml
+# frozen for e54-e59 migration; do not hand-edit
+snapshot_date: "2026-12-28"
+commit_hash: "3c1d54005ca5e8d53b5805646bca872435474f3e"
+total_skill_count: 31
+warnings:
+  []
+skills:
+  - name: "assess-impact"
+    path: "skills/assess-impact/SKILL.md"
+    phase: null
+    effort: standard
+    model: sonnet
+    description: "Analyze the blast radius of a proposed change before any code is written. Maps dependents, affected stories, and test coverage. Produces specs/IMPACT_LATEST.md. Use before plan-work on any non-trivial change, when touching a shared module, or when the user asks \"what does this break?\"."
+  - name: "audit-code"
+    path: "skills/audit-code/SKILL.md"
+    phase: null
+    effort: standard
+    model: haiku
+    description: "Self-review checklist for the coding agent to run before dispatching a reviewer. Checks CONVENTIONS.md compliance, Boy Scout Rule, test coverage, types, and SOLID. Produces a pass/fail checklist. Use before request-review, before committing, or when user asks for a code quality check."
+  - name: "build-epic"
+    path: "skills/build-epic/SKILL.md"
+    phase: null
+    effort: standard
+    model: sonnet
+    description: "Eight-step epic build cycle — reads state.yaml, execution-status.yaml, and one epic capsule; updates status via bp-yaml-set or direct edit. Resume mode runs one step per invocation. Use instead of ad-hoc execute-plan for release work."
+  - name: "craft-skill"
+    path: "skills/craft-skill/SKILL.md"
+    phase: null
+    effort: standard
+    model: sonnet
+    description: "Write a skill and pass its validators, change one behind a benchmark (--evolve), or audit the whole catalog (--audit). Use to create, improve or review skills."
+  - name: "deepen-architecture"
+    path: "skills/deepen-architecture/SKILL.md"
+    phase: null
+    effort: standard
+    model: sonnet
+    description: "Find refactors that turn shallow modules into deep ones, guided by the domain language and ADRs. Use to improve architecture, make code testable, or design an API or interface twice with parallel subagents."
+  - name: "define-language"
+    path: "skills/define-language/SKILL.md"
+    phase: null
+    effort: standard
+    model: sonnet
+    description: "Extract a DDD-style ubiquitous language glossary from the current conversation, flagging ambiguities and proposing canonical terms. Saves to specs/UBIQUITOUS_LANGUAGE_LATEST.md. Use when user wants to define domain terms, build a glossary, harden terminology, create a ubiquitous language, or mentions \"domain model\" or \"DDD\"."
+  - name: "delegate-task"
+    path: "skills/delegate-task/SKILL.md"
+    phase: null
+    effort: standard
+    model: sonnet
+    description: "Hand work to subagents: one task with two-stage review, several independent tasks in parallel (--parallel), or a diagnosis when a run stalls. Use to delegate, to dispatch agents, or when work appears hung."
+  - name: "deploy"
+    path: "skills/deploy/SKILL.md"
+    phase: null
+    effort: standard
+    model: sonnet
+    description: "Build → verify artifact → deploy → wait → smoke deployment pipeline. Platform-agnostic (MCP or CLI), with configurable timeout, retry with exponential backoff, and integrated health-check. The deploy half of CI/CD: run after build to push to production."
+  - name: "develop-tdd"
+    path: "skills/develop-tdd/SKILL.md"
+    phase: null
+    effort: standard
+    model: sonnet
+    description: "Test-driven development with red-green-refactor loop using vertical slices. Use for features (epic tasks) or bugs (specs/bugs/BUG-*.md)."
+  - name: "elaborate-spec"
+    path: "skills/elaborate-spec/SKILL.md"
+    phase: null
+    effort: standard
+    model: opus
+    description: "Turn a rough idea into a clear spec and scope file through dialogue, with no code. Use for a vague idea, to say what is in and out of scope, to audit a foreign plan (--audit), or to map an effort too big for one session (--map)."
+  - name: "fix-bug"
+    path: "skills/fix-bug/SKILL.md"
+    phase: null
+    effort: standard
+    model: sonnet
+    description: "Bug flow, from report to landed fix: log, root cause, red-green, prove, release. Use when the user reports a defect or a QA session, when a gate is red, or to ask whether a fix holds. Flags: --diagnose stops after the root cause; --log-only records reports without fixing."
+  - name: "grill-me"
+    path: "skills/grill-me/SKILL.md"
+    phase: null
+    effort: standard
+    model: sonnet
+    description: "Stress-test a plan by relentless questioning until every decision is resolved. Use when the user says grill me, wants a plan challenged against real library docs, or against the domain model (--domain)."
+  - name: "guard-git"
+    path: "skills/guard-git/SKILL.md"
+    phase: null
+    effort: standard
+    model: haiku
+    description: "Block dangerous git commands (push, force push, reset --hard, clean, branch -D, checkout/restore .) and enforce Conventional Commits & Branch Protection before an AI agent runs them. Installs hook scripts for Claude Code, Cursor, Cursor CLI, and Gemini CLI; documents Google Antigravity Terminal deny lists. Use when the user wants git safety hooks, to block git push or destructive git in agents, or to mirror the same policy across AI coding tools."
+  - name: "kickoff-branch"
+    path: "skills/kickoff-branch/SKILL.md"
+    phase: null
+    effort: standard
+    model: haiku
+    description: "Create an isolated Git worktree/branch or Jujutsu workspace, then verify a clean test baseline before code. Use when starting a feature or task."
+  - name: "migrate-spec"
+    path: "skills/migrate-spec/SKILL.md"
+    phase: null
+    effort: standard
+    model: sonnet
+    description: "Detect GSD, spec-kit, or BMAD spec artifacts and transform them into bigpowers YAML layout (state.yaml, release-plan.yaml, epics/, requirements/, plans/, ADRs). Use when migrating foreign spec docs."
+  - name: "orchestrate-project"
+    path: "skills/orchestrate-project/SKILL.md"
+    phase: null
+    effort: standard
+    model: sonnet
+    description: "Run a project through its six phases, advance the discover checklist, and chain skills into saved workflow recipes. Use to start or resume a whole initiative, or for a repeated skill sequence."
+  - name: "plan-release"
+    path: "skills/plan-release/SKILL.md"
+    phase: null
+    effort: standard
+    model: sonnet
+    description: "Sequence epics into specs/release-plan.yaml with WSJF order and BCP baselines. Use for a release index, when a requirement arrives mid-release, or to reorder the backlog."
+  - name: "plan-work"
+    path: "skills/plan-work/SKILL.md"
+    phase: null
+    effort: standard
+    model: opus
+    description: "Slice scoped work into vertical stories and plan each as tasks with runnable verify commands. Use before building, to plan a refactor (--refactor), a test plan (--tests) or AI evals (--evals)."
+  - name: "quick-fix"
+    path: "skills/quick-fix/SKILL.md"
+    phase: null
+    effort: standard
+    model: sonnet
+    description: "Streamlined fast-path for trivial data-only fixes — no TDD, no branching ceremony. Collapses 6 skills into 2 for changes that are purely data with no logic risk. Aborts with fallback to investigate-bug if guardrails trigger."
+  - name: "release-branch"
+    path: "skills/release-branch/SKILL.md"
+    phase: null
+    effort: standard
+    model: haiku
+    description: "Make the merge/PR/keep/discard decision for a feature branch, verify coverage gates, create the PR with gh, and clean up the worktree. Use when a feature is done and ready to ship, or when user says \"release\", \"merge\", or \"open a PR\"."
+  - name: "request-review"
+    path: "skills/request-review/SKILL.md"
+    phase: null
+    effort: standard
+    model: opus
+    description: "Dispatch a fresh reviewer agent with a clean context to critique the code after audit-code passes. The reviewer has no shared state with the coding agent and gives a genuine second opinion. Use after audit-code passes, before committing, or when user wants an independent code review."
+  - name: "research-first"
+    path: "skills/research-first/SKILL.md"
+    phase: null
+    effort: standard
+    model: sonnet
+    description: "Look-before-build — search registries, repo, existing skills, and web for prior art before implementing. Appends Prior Art to the spec. Use after survey-context and before elaborate-spec, when adding dependencies, or when the task may already be solved."
+  - name: "security-review"
+    path: "skills/security-review/SKILL.md"
+    phase: null
+    effort: standard
+    model: sonnet
+    description: "> AI-powered security analysis of code changes — traces data flow, detects injection, auth bypass, secrets exposure, and unsafe deserialization across files. Use when reviewing pending changes, before release-branch, during verify-work Phase 5, during build-epic Step 0 threat modeling, or when the user says \"security review\" or \"scan for vulns\"."
+  - name: "seed-conventions"
+    path: "skills/seed-conventions/SKILL.md"
+    phase: null
+    effort: standard
+    model: sonnet
+    description: "Generate AGENTS.md (with CLAUDE.md and GEMINI.md symlinks) and CONVENTIONS.md for a brand-new project through a brief interview, and create the specs/ directory with evolved bigpowers structure (product/, tech-architecture/, verifications/, epics/archive/). Entry point for greenfield projects. Use when starting a new project from scratch, when user asks to set up AI agent conventions, or when there is no AGENTS.md or CLAUDE.md yet."
+  - name: "session-state"
+    path: "skills/session-state/SKILL.md"
+    phase: null
+    effort: standard
+    model: haiku
+    description: "Track implementation decisions and progress in specs/state.yaml to prevent context rot. Use at the start of a session to load context, and whenever a significant decision is made or a milestone is reached."
+  - name: "simple-english"
+    path: "skills/simple-english/SKILL.md"
+    phase: Sustain
+    effort: standard
+    model: sonnet
+    description: "Write, edit and rewrite documents in simple English, with a lint script. Use to write a README or guide, tighten a document, or make docs easier to read."
+  - name: "spike-prototype"
+    path: "skills/spike-prototype/SKILL.md"
+    phase: null
+    effort: standard
+    model: sonnet
+    description: "Throw-away prototype for unknown problem spaces. Output is learning notes in specs/archive/spikes/SPIKE-<name>.md, not production code. Use when the domain or technology is unexplored, when estimates are impossible without experimentation, or when user says \"spike\", \"prototype\", or \"proof of concept\"."
+  - name: "survey-context"
+    path: "skills/survey-context/SKILL.md"
+    phase: null
+    effort: standard
+    model: haiku
+    description: "Read the project state and say where you are and what comes next. Use at session start, on a first run (--tour), or to map an unfamiliar codebase into the tech-stack doc (--map)."
+  - name: "verify-work"
+    path: "skills/verify-work/SKILL.md"
+    phase: null
+    effort: standard
+    model: haiku
+    description: "Multi-phase UAT gate — cold-start smoke, build, typecheck, lint, tests, step-by-step manual verification, gaps-closure loop. Use after build-epic or develop-tdd, before audit-code."
+  - name: "visual-dashboard"
+    path: "skills/visual-dashboard/SKILL.md"
+    phase: null
+    effort: standard
+    model: sonnet
+    description: "Start a browser-based dashboard that visualizes architecture, implementation plans, and project status. Persists artifacts in .bigpowers/dashboard/. Reads specs/state.yaml, release-plan.yaml, epics, and planning-status via HTTP API or opencode panel."
+  - name: "wire-ci"
+    path: "skills/wire-ci/SKILL.md"
+    phase: null
+    effort: standard
+    model: sonnet
+    description: "CI pipeline setup with bundled, forge-neutral templates and local validation. Detects the forge from the git remote, generates workflows for supported forges, and skips honestly for the rest. The CI equivalent of wire-observability."
+

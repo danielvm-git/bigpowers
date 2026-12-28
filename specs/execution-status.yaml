@@ -371,7 +371,7 @@ development_status:
   e56s11: done
   e56s12: done
   e56s13: done
-  e56s14: backlog
+  e56s14: done
   e57: deferred
   e58: done
   e58s01: done
@@ -4288,13 +4288,13 @@ stories:
     tasks_passing: 1
     tasks_failing: 0
   e56s14:
-    status: backlog
+    status: done
     title: 'The finished catalog has a new baseline and the 9 kept skills without verify lines get one'
     bcps: 3
     epic: e56
     tasks_total: 1
-    tasks_passing: 0
-    tasks_failing: 1
+    tasks_passing: 1
+    tasks_failing: 0
   e91s01:
     status: done
     title: frontmatter tags restored to YAML comments

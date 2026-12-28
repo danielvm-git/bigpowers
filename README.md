@@ -208,7 +208,7 @@ Run `npm run compliance` to audit all features. Score < 94% = hard stop.
 
 ## 📁 Project Structure
 
-- `skills/[skill-name]/`: Source files for each of the 80 skills.
+- `skills/[skill-name]/`: Source files for each skill, plus stubs for retired names.
 - `scripts/`: Installation, syncing, and compliance tools.
 - `specs/`: YAML cockpit — `state.yaml`, `release-plan.yaml`, `epics/`, `execution-status.yaml`, `requirements/`.
 - `specs/metrics/`: Cycle-time ledger (`cycle-times.yaml`) — per-story BCPs, timestamps, BCP/hr (v2.0.0).

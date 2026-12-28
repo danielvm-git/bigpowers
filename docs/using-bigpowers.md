@@ -1,6 +1,6 @@
 # Using bigpowers
 
-Welcome to **bigpowers** v2.0.0 — a lifecycle of **70** agent skills for production-ready, TDD-driven software by solo developers.
+Welcome to **bigpowers** v2.0.0 — a lifecycle of **31** agent skills for production-ready, TDD-driven software by solo developers.
 
 ## Install
 
@@ -28,8 +28,8 @@ ONE TIME    seed-conventions  (machine setup: CLAUDE.md, .claude/, .gemini/, ski
 ONCE/PROJECT orchestrate-project --mode standard
               │
               ├─ Ph1 DISCOVER   survey-context, research-first, elaborate-spec
-              ├─ Ph2 ELABORATE  model-domain, grill-me, define-language, deepen-architecture
-              ├─ Ph3 PLAN       scope-work, slice-tasks, plan-work → release-plan.yaml (BCP baseline)
+              ├─ Ph2 ELABORATE  grill-me --domain, define-language, deepen-architecture
+              ├─ Ph3 PLAN       elaborate-spec, plan-work → release-plan.yaml (BCP baseline)
               ├─ Ph4 BUILD      build-epic × N stories ─────────────────────────────────────────┐
               │                                                                                  │
               │  ONCE/STORY (8-step build-epic cycle)                                           │
@@ -39,11 +39,11 @@ ONCE/PROJECT orchestrate-project --mode standard
               │   4. develop-tdd      ← RED → GREEN → REFACTOR (vertical slices)                │
               │   5. verify-work      ← UAT gate (developer confirms)                           │
               │   6. audit-code       ← quality gate ≥ 94%                                      │
-              │   7. commit-message   ← Conventional Commits + semver bump                      │
+              │   7. commit           ← Conventional Commits + semver bump (release-branch)     │
               │   8. release-branch   ← land to main; stamps story_end + cycle-times.yaml ──────┘
               │
-              ├─ Ph5 VERIFY     run-evals, verify-work (project-level)
-              └─ Ph6 RELEASE    commit-message, release-branch, semantic-release → v1.0.0 MVP
+              ├─ Ph5 VERIFY     verify-work (project-level)
+              └─ Ph6 RELEASE    release-branch, semantic-release → v1.0.0 MVP
 ```
 
 **Semver convention (v2.0.0):** starts at `0.0.0-β`; each `feat:` story → minor bump (`0.1.0`, `0.2.0`…); developer declares MVP by allowing `1.0.0` tag.

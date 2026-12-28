@@ -238,7 +238,7 @@ bash scripts/verify-distribution.sh --strict
 # or: bash scripts/install.sh --verify
 ```
 
-Acceptance line for a clean install: `pi` starts with `bigpowers: 80 skills
+Acceptance line for a clean install: `pi` starts with `bigpowers: <N> skills
 loaded` and **zero** skill warnings, collisions, or ignored settings.
 
 A pending pi package update renders as `Package Updates Available` in the pi
