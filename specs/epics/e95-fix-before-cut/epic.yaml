@@ -1,15 +1,88 @@
 id: e95
-title: 'Fix What Survives the Cut'
+title: Fix What Survives the Cut
 wsjf: 8.0
-bcps: 0
+bcps: 18
 capsule_dir: epics/e95-fix-before-cut
 mode: capsule
 status: scoped
-source: 'Owner-approved roadmap order, 2026-12-23. Defects in hooks, scripts and CI that the catalog cut does not delete. Always Green asks for them before forward work.'
-note: Not yet sliced. Run plan-work before build-epic.
-stories: []
-planned_stories:
-  - working_title: 'Git guards of the other hosts and the shared core judge commands like the Claude guard does (PR 275 known limit, 9 scripts)'
-  - working_title: 'CI fails when a new traceability blind spot appears (PR 280)'
-  - working_title: 'Leftovers of GH #214 and #216: setup --verify or drop it from the text, and the doctor checks worth keeping'
-  - working_title: 'The recorded version matches the last tag'
+source: Owner-approved roadmap order, 2026-12-23. Defects in hooks, scripts and CI that the catalog cut
+  does not delete. Always Green asks for them before forward work.
+stories:
+- id: e95s01
+  title: Every host git guard gives the same verdict as the Claude guard
+  status: todo
+  bcps: 8
+  bcp_13d: none — planning estimate
+  risk: P0
+  delta: MODIFIED
+  depends_on: []
+  description: Closes BUG-2026-12-28-host-git-guards-miss-commands. Guards for other hosts match raw text;
+    they must judge the parsed command.
+  files:
+  - scripts/hooks/
+  - skills/guard-git/scripts/
+  - scripts/lib/git-argv.js
+  - scripts/test-host-guard-parity.sh
+  tasks: e95s01-tasks.yaml
+  verify: bash scripts/test-host-guard-parity.sh && node scripts/test-guard-git-normalize.js
+- id: e95s02
+  title: CI fails when a new traceability blind spot appears
+  status: todo
+  bcps: 2
+  bcp_13d: none — planning estimate
+  risk: P1
+  delta: MODIFIED
+  depends_on: []
+  description: Closes BUG-2026-12-28-new-blind-spot-passes-ci. CI tests the scanner and never runs the
+    scan.
+  files:
+  - scripts/lib/golden-suite-gates.sh
+  - .github/workflows/test-build-release.yml
+  - tests/test-blind-spots-status.sh
+  tasks: e95s02-tasks.yaml
+  verify: grep -q check-blind-spots scripts/lib/golden-suite-gates.sh && bash scripts/check-blind-spots.sh
+- id: e95s03
+  title: merge-pr.sh works where GraphQL is refused
+  status: todo
+  bcps: 3
+  bcp_13d: none — planning estimate
+  risk: P0
+  delta: MODIFIED
+  depends_on: []
+  description: Closes BUG-2026-12-28-merge-pr-needs-graphql.
+  files:
+  - scripts/merge-pr.sh
+  - scripts/test-merge-pr.sh
+  tasks: e95s03-tasks.yaml
+  verify: bash scripts/test-merge-pr.sh && bash scripts/test-merge-pr.sh --ci-lock && bash scripts/test-merge-guard-hook.sh
+- id: e95s04
+  title: setup --verify exists and doctor covers the duplicates of every host
+  status: todo
+  bcps: 3
+  bcp_13d: none — planning estimate
+  risk: P2
+  delta: MODIFIED
+  depends_on: []
+  description: 'The two acceptance gaps left in GH #214 and the checks of GH #216 worth keeping. This
+    is missing scope, not a defect.'
+  files:
+  - bin/bigpowers.js
+  - bin/setup.js
+  - scripts/verify-distribution.sh
+  tasks: e95s04-tasks.yaml
+  verify: node bin/bigpowers.js setup --verify
+- id: e95s05
+  title: Nothing reports a version older than the last release
+  status: todo
+  bcps: 2
+  bcp_13d: none — planning estimate
+  risk: P2
+  delta: MODIFIED
+  depends_on: []
+  description: Closes BUG-2026-12-28-recorded-version-behind-tag without committing from the release.
+  files:
+  - specs/state.yaml
+  - scripts/sync-version-mirrors.sh
+  - scripts/check-spec-version-gap.sh
+  tasks: e95s05-tasks.yaml
+  verify: bash scripts/test-release-config-no-push.sh && bash scripts/check-spec-version-gap.sh

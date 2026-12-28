@@ -1,0 +1,25 @@
+story_id: e98s01
+title: The A/B suite has tasks the agent alone fails some of the time
+status: failing
+bcps: 5
+depends_on: []
+spec: e98s01-tasks-the-agent-alone-fails.md
+tasks:
+- id: 1
+  description: Author the tasks; each passes its reference solution and fails the untouched fixture
+  verify: bash scripts/test-ab-eval.sh
+  risk: P1
+  status: failing
+  allure:
+    severity: high
+    categories:
+    - e98
+- id: 2
+  description: Maintainer runs the vanilla arm and commits the report
+  verify: ls specs/benchmarks/reports/AB-2027-*.yaml
+  risk: P1
+  status: failing
+  allure:
+    severity: high
+    categories:
+    - e98
