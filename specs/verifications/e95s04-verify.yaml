@@ -1,0 +1,11 @@
+story_id: e95s04
+epic_id: e95
+verified_at: '2026-12-28T19:26:33Z'
+risk: P2
+mode: capsule
+note: stdout holds the last lines.
+terminal_verdict:
+  command: node bin/bigpowers.js setup --verify
+  exit_code: 0
+  stdout: "verify-distribution:\n\n  pi has no bigpowers channel detected\n  ok: no duplicate copies for any host\n\
+    \nverify-distribution: clean (no duplicate copies for any host)"

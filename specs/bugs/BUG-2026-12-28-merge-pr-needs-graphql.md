@@ -1,6 +1,6 @@
 ---
 bug_id: BUG-2026-12-28-merge-pr-needs-graphql
-status: open
+status: fixed
 severity: low
 scope: merge by risk
 title: "merge-pr.sh cannot run where GitHub GraphQL is refused"

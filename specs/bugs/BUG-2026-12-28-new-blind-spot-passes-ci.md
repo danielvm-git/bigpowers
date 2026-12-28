@@ -1,6 +1,6 @@
 ---
 bug_id: BUG-2026-12-28-new-blind-spot-passes-ci
-status: open
+status: fixed
 severity: medium
 scope: verification gates
 title: "A new traceability blind spot does not fail CI"

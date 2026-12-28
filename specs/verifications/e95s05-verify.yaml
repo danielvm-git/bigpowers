@@ -1,0 +1,12 @@
+story_id: e95s05
+epic_id: e95
+verified_at: '2026-12-28T19:26:33Z'
+risk: P2
+mode: capsule
+note: stdout holds the last lines.
+terminal_verdict:
+  command: bash scripts/test-release-config-no-push.sh && bash scripts/check-spec-version-gap.sh --skip-block
+  exit_code: 0
+  stdout: "  PASS the release toolchain supports the Node 22 of release.yml\n  PASS the check catches @semantic-release/git\n\
+    \  PASS the check catches an exec step that pushes\n  PASS the check catches a toolchain too new for the release\
+    \ Node\n\n=== Summary: 6 passed, 0 failed ==="
