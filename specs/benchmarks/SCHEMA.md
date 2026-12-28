@@ -94,7 +94,7 @@ The harness is maintainer tooling: it needs Python and Docker and is not in the 
   or `null`. Tests an agent adds to visible files cannot raise it.
 - **Audit:** an optional `audit` command runs extra tests from `audit/` after grading. Its failures
   are `bugs_opened`, outside `pass` and `score`. Only `ab-20` uses it.
-- **Suite:** 17 tasks. `ab-01`–`ab-08` are small; the later ones have a `score`. Difficulty is
+- **Suite:** 22 tasks. `ab-01`–`ab-08` are small; the later ones have a `score`. Difficulty is
   reviewed in `TASK-REVIEW_LATEST.md`; candidates are in `HARDER-TASKS_LATEST.md`.
 - **Order and live records (e58s05):** runs go round-robin (run 1 of every task and arm, then run
   2, …). Each record is appended to `<out>/ab-live.jsonl` as it finishes, and each agent transcript

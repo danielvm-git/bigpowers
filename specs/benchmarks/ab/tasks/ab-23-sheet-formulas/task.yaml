@@ -1,0 +1,15 @@
+# story: e98s01
+# A formula language grown on a small existing evaluator: precedence, error values and their
+# priority, ranges, cycles, reference rewriting on row operations and copy, exact change lists.
+id: ab-23
+title: Spreadsheet formulas, errors and reference rewriting
+kind: feature
+prompt: |
+  Extend the spreadsheet as described in docs/SPEC-formulas.md. `npm test` must keep passing.
+protected:
+  - test/sheet.test.js
+  - test/api.test.js
+  - test/csv.test.js
+grade: node --test test/*.test.js test-hidden/*.test.js
+score: node --test --test-reporter=tap test-hidden/*.test.js
+timeout_s: 1800

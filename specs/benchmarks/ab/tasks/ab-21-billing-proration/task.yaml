@@ -1,0 +1,15 @@
+# story: e98s01
+# Stateful billing rules that interact: proration, deferred downgrades, credit balance, pause,
+# trials and month-end anchors. Rounding and tax conventions are only in the existing code.
+id: ab-21
+title: Mid-period subscription changes
+kind: feature
+prompt: |
+  Implement the subscription changes described in docs/SPEC-changes.md. `npm test` must keep passing.
+protected:
+  - test/billing.test.js
+  - test/api.test.js
+  - test/statement.test.js
+grade: node --test test/*.test.js test-hidden/*.test.js
+score: node --test --test-reporter=tap test-hidden/*.test.js
+timeout_s: 1800
