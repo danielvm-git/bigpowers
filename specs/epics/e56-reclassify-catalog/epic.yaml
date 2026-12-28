@@ -4,7 +4,7 @@ wsjf: 3.8
 bcps: 67
 capsule_dir: epics/e56-reclassify-catalog
 mode: capsule
-status: in_progress
+status: scoped
 elaborated: 2026-07-22
 elaboration: planning-context.yaml
 depends_on: [e53, e54, e55]
@@ -43,7 +43,7 @@ stories:
   verify: grep -q 'bp-subset' specs/benchmarks/reports/AB-*cut29.yaml
 - id: e56s02
   title: Stubs can point at a skill, script, rule or nowhere and stop counting as skills
-  status: todo
+  status: done
   bcps: 8
   risk: P1
   delta: MODIFIED
@@ -53,7 +53,7 @@ stories:
   verify: bash scripts/test-tombstone-mechanism.sh && test ! -d skills/define-success
 - id: e56s03
   title: One data file holds skill names and phases
-  status: todo
+  status: done
   bcps: 5
   risk: P2
   delta: MODIFIED
@@ -64,7 +64,7 @@ stories:
     SKILL-INDEX.md
 - id: e56s04
   title: Off-mission skills are removed
-  status: todo
+  status: done
   bcps: 2
   risk: P2
   delta: REMOVED
@@ -75,7 +75,7 @@ stories:
   verify: grep -q TOMBSTONE skills/harden-vps/SKILL.md
 - id: e56s05
   title: Three rules live in the constitution, not in skills
-  status: todo
+  status: done
   bcps: 3
   risk: P2
   delta: MODIFIED
@@ -85,7 +85,7 @@ stories:
   verify: grep -qi 'health check' constitution.md
 - id: e56s06
   title: Skills that wrap a script are replaced by the script
-  status: todo
+  status: done
   bcps: 5
   risk: P1
   delta: MODIFIED
@@ -95,7 +95,7 @@ stories:
   verify: bash scripts/validate-contracts.sh --self-test
 - id: e56s07
   title: The traceability decision table is a tested program
-  status: todo
+  status: done
   bcps: 5
   risk: P1
   delta: MODIFIED
@@ -115,7 +115,7 @@ stories:
   verify: node scripts/test-guard-git-normalize.js && node scripts/test-install-helpers.js
 - id: e56s09
   title: Four bug skills are one fix-bug
-  status: todo
+  status: done
   bcps: 5
   risk: P1
   delta: MODIFIED
@@ -126,7 +126,7 @@ stories:
   verify: bash scripts/verify-generalize-sweep.sh --self-test
 - id: e56s10
   title: Discovery and interview skills are merged
-  status: todo
+  status: done
   bcps: 6
   risk: P2
   delta: MODIFIED
@@ -137,7 +137,7 @@ stories:
   verify: node scripts/check-skill-links.js && bash tests/test-artifact-assertions.sh
 - id: e56s11
   title: Planning skills are merged into plan-work and plan-release
-  status: todo
+  status: done
   bcps: 6
   risk: P1
   delta: MODIFIED
@@ -148,7 +148,7 @@ stories:
   verify: bash scripts/audit-compliance.sh specs/verifications/features
 - id: e56s12
   title: Cycle and ship skills are merged and recipes updated
-  status: todo
+  status: done
   bcps: 6
   risk: P1
   delta: MODIFIED
@@ -160,7 +160,7 @@ stories:
   verify: bash scripts/generate-workflow-diagrams.sh && bash scripts/check-skill-size.sh
 - id: e56s13
   title: Review, delegation, survey, craft and document skills are merged
-  status: todo
+  status: done
   bcps: 5
   risk: P2
   delta: MODIFIED

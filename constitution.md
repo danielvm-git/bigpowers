@@ -59,6 +59,8 @@ Boy Scout Rule, Law of Demeter, error messages that carry a remediation hint.
 - **Test quality** (e56s05): tests are F.I.R.S.T. — `CONVENTIONS.md` §Tests. Every failing
   criterion is fixed and the suite re-run before the work is called done.
 
+<!-- story: e56s05 -->
+
 ## B2 · Think-First Behavior
 
 Understand before acting; act minimally. Assumptions get surfaced before code

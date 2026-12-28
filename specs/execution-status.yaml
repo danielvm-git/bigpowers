@@ -357,20 +357,20 @@ development_status:
   e55s01: done
   e55s02: done
   e55s03: done
-  e56: in_progress
+  e56: backlog
   e56s01: done
-  e56s02: backlog
-  e56s03: backlog
-  e56s04: backlog
-  e56s05: backlog
-  e56s06: backlog
-  e56s07: backlog
+  e56s02: done
+  e56s03: done
+  e56s04: done
+  e56s05: done
+  e56s06: done
+  e56s07: done
   e56s08: backlog
-  e56s09: backlog
-  e56s10: backlog
-  e56s11: backlog
-  e56s12: backlog
-  e56s13: backlog
+  e56s09: done
+  e56s10: done
+  e56s11: done
+  e56s12: done
+  e56s13: done
   e56s14: backlog
   e57: deferred
   e58: done
@@ -753,7 +753,7 @@ epics:
     wsjf: 6
     total_bcps: 0
   e56:
-    status: in_progress
+    status: backlog
     title: Reclassify Catalog — Purify Skill to Mean Only Procedure
     wsjf: 3.8
     total_bcps: 67
@@ -4192,53 +4192,53 @@ stories:
     tasks_passing: 1
     tasks_failing: 0
   e56s02:
-    status: backlog
+    status: done
     title: 'Stubs can point at a skill, script, rule or nowhere and stop counting as skills'
     bcps: 8
     epic: e56
     tasks_total: 1
-    tasks_passing: 0
-    tasks_failing: 1
+    tasks_passing: 1
+    tasks_failing: 0
   e56s03:
-    status: backlog
+    status: done
     title: 'One data file holds skill names and phases'
     bcps: 5
     epic: e56
     tasks_total: 1
-    tasks_passing: 0
-    tasks_failing: 1
+    tasks_passing: 1
+    tasks_failing: 0
   e56s04:
-    status: backlog
+    status: done
     title: 'Off-mission skills are removed'
     bcps: 2
     epic: e56
     tasks_total: 1
-    tasks_passing: 0
-    tasks_failing: 1
+    tasks_passing: 1
+    tasks_failing: 0
   e56s05:
-    status: backlog
+    status: done
     title: 'Three rules live in the constitution, not in skills'
     bcps: 3
     epic: e56
     tasks_total: 1
-    tasks_passing: 0
-    tasks_failing: 1
+    tasks_passing: 1
+    tasks_failing: 0
   e56s06:
-    status: backlog
+    status: done
     title: 'Skills that wrap a script are replaced by the script'
     bcps: 5
     epic: e56
     tasks_total: 1
-    tasks_passing: 0
-    tasks_failing: 1
+    tasks_passing: 1
+    tasks_failing: 0
   e56s07:
-    status: backlog
+    status: done
     title: 'The traceability decision table is a tested program'
     bcps: 5
     epic: e56
     tasks_total: 1
-    tasks_passing: 0
-    tasks_failing: 1
+    tasks_passing: 1
+    tasks_failing: 0
   e56s08:
     status: backlog
     title: 'bigpowers guard install sets up the git guard and guard-git is stubbed'
@@ -4248,45 +4248,45 @@ stories:
     tasks_passing: 0
     tasks_failing: 1
   e56s09:
-    status: backlog
+    status: done
     title: 'Four bug skills are one fix-bug'
     bcps: 5
     epic: e56
     tasks_total: 1
-    tasks_passing: 0
-    tasks_failing: 1
+    tasks_passing: 1
+    tasks_failing: 0
   e56s10:
-    status: backlog
+    status: done
     title: 'Discovery and interview skills are merged'
     bcps: 6
     epic: e56
     tasks_total: 1
-    tasks_passing: 0
-    tasks_failing: 1
+    tasks_passing: 1
+    tasks_failing: 0
   e56s11:
-    status: backlog
+    status: done
     title: 'Planning skills are merged into plan-work and plan-release'
     bcps: 6
     epic: e56
     tasks_total: 1
-    tasks_passing: 0
-    tasks_failing: 1
+    tasks_passing: 1
+    tasks_failing: 0
   e56s12:
-    status: backlog
+    status: done
     title: 'Cycle and ship skills are merged and recipes updated'
     bcps: 6
     epic: e56
     tasks_total: 1
-    tasks_passing: 0
-    tasks_failing: 1
+    tasks_passing: 1
+    tasks_failing: 0
   e56s13:
-    status: backlog
+    status: done
     title: 'Review, delegation, survey, craft and document skills are merged'
     bcps: 5
     epic: e56
     tasks_total: 1
-    tasks_passing: 0
-    tasks_failing: 1
+    tasks_passing: 1
+    tasks_failing: 0
   e56s14:
     status: backlog
     title: 'The finished catalog has a new baseline and the 9 kept skills without verify lines get one'

@@ -56,8 +56,8 @@ function refsOf(rel) {
   const src = fs.readFileSync(path.join(ROOT, rel), 'utf8');
   const out = new Set();
   const dir = path.posix.dirname(rel);
-  for (const m of src.matchAll(/scripts\/([A-Za-z0-9_./-]+\.(?:sh|js|cjs|mjs|py|yaml|json))/g)) out.add(`scripts/${m[1]}`);
-  for (const m of src.matchAll(/\blib\/([A-Za-z0-9_.-]+\.(?:sh|js|cjs|mjs|py|yaml|json))/g)) out.add(`scripts/lib/${m[1]}`);
+  for (const m of src.matchAll(/scripts\/([A-Za-z0-9_./-]+\.(?:sh|json|js|cjs|mjs|py|yaml))/g)) out.add(`scripts/${m[1]}`);
+  for (const m of src.matchAll(/\blib\/([A-Za-z0-9_.-]+\.(?:sh|json|js|cjs|mjs|py|yaml))/g)) out.add(`scripts/lib/${m[1]}`);
   for (const m of src.matchAll(/(?:SCRIPT_DIR|ROOT_DIR|REPO_ROOT|dirname[^)]*\))\}?\/([A-Za-z0-9_./-]+\.(?:sh|js|py))/g)) {
     for (const c of [path.posix.join(dir, m[1]), `scripts/${m[1]}`]) if (isFile(c)) { out.add(c); break; }
   }

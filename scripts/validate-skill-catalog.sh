@@ -60,6 +60,9 @@ catalog_validate_skill() {
   local name
   name=$(basename "$(dirname "$skill_md")")
 
+  # A retired-name stub keeps its old name and has nothing else to check (e56s02).
+  grep -q '^description: "TOMBSTONE' "$skill_md" && return 0
+
   catalog_validate_verb_noun "$name" || true
 
   if ! grep -q 'HARD GATE' "$skill_md" 2>/dev/null; then

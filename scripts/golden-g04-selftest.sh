@@ -40,10 +40,8 @@ done
 
 # ── Task 2: Artifact count assertion (72 per target) ──────────────────
 
-EXPECTED=$(jq '.skills | keys | length' skills-lock.json 2>/dev/null) || {
-  echo "FAIL cannot read skills-lock.json"
-  exit 1
-}
+# Every SKILL.md is rendered, retired-name stubs included; the lockfile lists live skills only (e56s02).
+EXPECTED=$(find skills -mindepth 2 -maxdepth 2 -name SKILL.md | wc -l | tr -d ' ')
 
 check_count() {
   local dir="$1"
