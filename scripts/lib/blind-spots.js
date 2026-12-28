@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // story: e53s01
 // story: e38s04
+// story: e95s02
 // story: BUG-2026-12-08-tier1-scripts-need-python
 // story: BUG-2026-12-08-blind-spots-status-parser-vacuous
 // story: BUG-2026-12-20-done-stories-missing-verify-evidence
@@ -18,6 +19,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { execFileSync } = require('child_process');
 const { loadYaml, pyDumps, pySuffix, pyStem, isoNow, pySlice, writeTextAtomic } = require('./py-compat');
 
 const [ROOT, BLIND_SPOTS_JSON, EXEC_STATUS, MATRIX_JSON, VERIFICATIONS_DIR, EPICS_DIR] = process.argv.slice(2);
@@ -82,22 +84,31 @@ const SKIP_DIRS = new Set(['.git', 'node_modules', '.cursor', '.gemini', '.pi', 
 const CODE_ONLY = new Set(['.sh', '.py', '.js', '.ts', '.jsx', '.tsx']);
 
 /** os.walk(ROOT) minus SKIP_DIRS; symlinked directories are listed but not entered. */
-function walkCode(dir, rel = '') {
-  const out = [];
-  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+function walkDisk(dir, rel = '') {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
     const abs = path.join(dir, e.name);
     const r = rel ? `${rel}/${e.name}` : e.name;
-    if (e.isDirectory()) {
-      if (!SKIP_DIRS.has(e.name)) out.push(...walkCode(abs, r));
-      continue;
-    }
-    if (e.isSymbolicLink() && isDir(abs)) continue;
-    // Python checked every part of the absolute path against SKIP_DIRS.
-    if (CODE_EXTENSIONS.has(pySuffix(e.name)) && !abs.split(path.sep).some((p) => SKIP_DIRS.has(p))) out.push(r);
-  }
-  return out;
+    if (e.isDirectory()) return SKIP_DIRS.has(e.name) ? [] : walkDisk(abs, r);
+    return e.isSymbolicLink() && isDir(abs) ? [] : [r];
+  });
 }
-const allCodeFiles = walkCode(ROOT);
+
+/**
+ * The files git would track, so ignored files and worktrees on one machine do not change the
+ * verdict on another (e95s02; same list as trace-stories.js). Outside git: the disk.
+ */
+function listRepoFiles() {
+  try {
+    const out = execFileSync('git', ['-C', ROOT, 'ls-files', '-z', '--cached', '--others', '--exclude-standard'],
+      { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] });
+    return [...new Set(out.split('\0'))].filter((r) => r && fs.existsSync(path.join(ROOT, r))
+      && !isDir(path.join(ROOT, r)));
+  } catch {
+    return walkDisk(ROOT);
+  }
+}
+const allCodeFiles = listRepoFiles().filter((r) => CODE_EXTENSIONS.has(pySuffix(path.basename(r)))
+  && !r.split('/').some((p) => SKIP_DIRS.has(p)));
 
 const TEST_PATTERNS = [/(^|\/)test(s)?\//i, /(^|\/)__tests__\//i, /\.test\./i, /\.spec\./i, /_test\./i, /test_/i];
 

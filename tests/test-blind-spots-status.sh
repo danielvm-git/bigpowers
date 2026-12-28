@@ -77,6 +77,37 @@ expect_rejected "an epic-wide entry" $'baselined_on: "2026-12-22"\narchived:\n  
 expect_rejected "an unverifiable story without a reason" $'baselined_on: "2026-12-22"\nunverifiable:\n  - id: e02s01'
 expect_rejected "a baseline without a date" $'archived:\n  e01: [e01s01]'
 
+# e95s02: the gate CI runs. A done story with no evidence fails it and is named; the run writes no
+# tracked report, and an ignored file never counts as a test.
+FIX="$TMP/repo"
+mkdir -p "$FIX/specs/verifications" "$FIX/specs/epics" "$FIX/src"
+cp -R "$REPO_ROOT/scripts" "$FIX/scripts"
+ln -s "$REPO_ROOT/node_modules" "$FIX/node_modules"
+printf 'release:\n  version: 1.0.0\nepics: []\n' > "$FIX/specs/release-plan.yaml"
+printf 'stories:\n  e01s01:\n    status: done\n' > "$FIX/specs/execution-status.yaml"
+git -C "$FIX" init -q
+gate() { bash "$FIX/scripts/check-blind-spots.sh" --gate 2>&1; }
+
+set +e; out="$(gate)"; rc=$?; set -e
+[[ $rc -eq 1 ]] || fail "gate passed a done story with no evidence (rc $rc)"
+grep -q 'verify-gap: Story e01s01' <<<"$out" || fail "gate does not name the story"
+[[ ! -e "$FIX/specs/blind-spots.json" && ! -e "$FIX/specs/traceability-matrix.json" ]] || fail "gate wrote a report into specs/"
+
+touch "$FIX/specs/verifications/e01s01-verify.yaml"
+set +e; out="$(gate)"; rc=$?; set -e
+[[ $rc -eq 0 ]] || fail "gate failed with evidence present (rc $rc)"
+
+# An active story whose only test is a git-ignored file is testless, as on a fresh clone.
+printf 'stories:\n  e01s02:\n    status: active\n' > "$FIX/specs/execution-status.yaml"
+mkdir -p "$FIX/specs/epics/e01-x"
+printf 'release:\n  version: 1.0.0\nepics:\n  - id: e01\n    capsule_dir: epics/e01-x\n' > "$FIX/specs/release-plan.yaml"
+printf 'id: e01\nstories:\n  - id: e01s02\n    title: thing\n' > "$FIX/specs/epics/e01-x/epic.yaml"
+printf '# story: %s\n' e01s02 > "$FIX/src/thing.sh"
+printf 'true\n' > "$FIX/src/thing.test.sh"
+printf 'src/thing.test.sh\nnode_modules\n' > "$FIX/.gitignore"
+set +e; out="$(gate)"; rc=$?; set -e
+[[ $rc -eq 1 ]] && grep -q 'bootstrap-testless' <<<"$out" || fail "an ignored test file changed the verdict (rc $rc)"
+
 if [[ $FAILURES -gt 0 ]]; then
   printf '%s\n' "$out"
   exit 1
