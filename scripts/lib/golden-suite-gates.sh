@@ -138,6 +138,12 @@ GOLDEN_GATES=(
   "deploy-ask-hook:bash scripts/test-deploy-ask-hook.sh:false"
   "secret-hook:bash scripts/test-secret-hook.sh:false"
   "specs-parse:bash scripts/validate-specs-yaml.sh:false"
+  # Delivery data is collected without typing (e96).
+  "story-trailer:bash scripts/test-add-story-trailer.sh:false"
+  "record-at-merge:bash scripts/test-record-at-merge.sh:false"
+  "record-at-merge-gates:bash scripts/test-record-at-merge.sh --gates:false"
+  "collect-usage:bash scripts/test-collect-usage.sh:false"
+  "build-receipts:bash scripts/test-build-receipts.sh:false"
   # CI's sync job validates OKF bundles in six specs/ dirs; the local gate set did
   # not, so a green Preflight coexisted with a red CI sync job (e83s03, source
   # "mixed" in receipts.json). Keep both lists identical.
