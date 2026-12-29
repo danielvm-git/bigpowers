@@ -8,6 +8,7 @@ const fs = require('fs');
 const path = require('path');
 const http = require('http');
 const { execFileSync } = require('child_process');
+const { lastTagVersion } = require('../../scripts/lib/cli-version'); // story: e95s05
 
 const args = process.argv.slice(2);
 const argVal = (flag, def) => {
@@ -177,6 +178,15 @@ function weekKey(d) {
 }
 const isDone = (s) => ['done', 'passing', 'released', 'fixed', 'resolved', 'closed'].includes(String(s || '').toLowerCase());
 
+/** The released version and tag: the last git tag, else what the specs record (they lag it). */
+function releasedVersion(recorded, state) {
+  const tagged = lastTagVersion(ROOT);
+  return {
+    version: tagged || recorded,
+    state: tagged ? { ...state, last_tag: `v${tagged}` } : state,
+  };
+}
+
 function buildModel() {
   const state = readYaml('specs/state.yaml') || {};
   const rp = readYaml('specs/release-plan.yaml') || {};
@@ -344,12 +354,13 @@ function buildModel() {
   else if (/release|activation/i.test(String(state.active_flow || '')) || (rp.release && rp.release.status === 'releasing')) phase = 'activation';
 
   const velWeeks = last4.map((w) => bcpByWeek[w]);
+  const released = releasedVersion((rp.release && rp.release.version) || pkg.version, state.release || {});
   return {
     generated_at: new Date().toISOString(),
     root: ROOT,
-    project: { name: pkg.name, version: (rp.release && rp.release.version) || pkg.version, codename: rp.release && rp.release.codename, next: rp.release && rp.release.next_release, release_status: rp.release && rp.release.status },
+    project: { name: pkg.name, version: released.version, codename: rp.release && rp.release.codename, next: rp.release && rp.release.next_release, release_status: rp.release && rp.release.status },
     phase,
-    state: { active_flow: state.active_flow, active_epic: state.active_epic, active_story: state.active_story, bug_id: state.bug_id, handoff: state.handoff || {}, release: state.release || {} },
+    state: { active_flow: state.active_flow, active_epic: state.active_epic, active_story: state.active_story, bug_id: state.bug_id, handoff: state.handoff || {}, release: released.state },
     health: { overall, dims },
     kpis: {
       epics_total: epics.length, epics_done: done.length, epics_open: open.length,
