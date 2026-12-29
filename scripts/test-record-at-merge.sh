@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# story: e96s02 e96s04
+# story: e96s02 e96s04 BUG-2026-12-29-record-merge-blocked-trigger
 # Tests for scripts/record-at-merge.sh: a fake gh serves two merged stories from fixtures, and
 # a local bare origin receives the metrics branch. Usage: test-record-at-merge.sh [--gates]
 set -uo pipefail
@@ -85,6 +85,10 @@ else
   check "one row per story, none twice or without a story" 2 "$(ledger | wc -l | tr -d ' ')"
   check "main is never pushed" "$MAIN_BEFORE" "$(git ls-remote origin main | cut -f1)"
   check "no worktree is left behind" 1 "$(git worktree list | wc -l | tr -d ' ')"
+  # GitHub blocks pull_request_target in public repositories: the run dies at startup.
+  WORKFLOW="$SCRIPTS/../.github/workflows/record-merge.yml"
+  check "the workflow does not use a blocked trigger" 0 "$(grep -c '^  pull_request_target:' "$WORKFLOW")"
+  check "the workflow runs on every push to main" 1 "$(grep -A1 '^  push:' "$WORKFLOW" | grep -c 'branches: \[main\]')"
 fi
 
 [ "$fails" -eq 0 ] && { echo "record-at-merge: all tests passed"; exit 0; }

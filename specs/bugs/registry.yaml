@@ -1271,3 +1271,10 @@ bugs:
     title: "The version recorded on main is behind the last tag"
     file: bugs/BUG-2026-12-28-recorded-version-behind-tag.md
     risk_level: "low"
+  - id: BUG-2026-12-29-record-merge-blocked-trigger
+    status: fixed
+    severity: medium
+    scope: delivery metrics
+    title: "The record-merge workflow fails at startup"
+    file: bugs/BUG-2026-12-29-record-merge-blocked-trigger.md
+    risk_level: "high"
