@@ -1,6 +1,6 @@
 story_id: e95s01
 title: Every host git guard gives the same verdict as the Claude guard
-status: failing
+status: passing
 bcps: 8
 depends_on: []
 spec: e95s01-host-guards-one-judge.md
@@ -10,7 +10,7 @@ tasks:
     each disagreement'
   verify: '! bash scripts/test-host-guard-parity.sh'
   risk: P0
-  status: failing
+  status: passing
   allure:
     severity: critical
     categories:
@@ -19,7 +19,7 @@ tasks:
   description: 'GREEN: all guards use the parsed-command judge'
   verify: bash scripts/test-host-guard-parity.sh && node scripts/test-guard-git-normalize.js
   risk: P0
-  status: failing
+  status: passing
   allure:
     severity: critical
     categories:

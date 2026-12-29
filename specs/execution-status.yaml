@@ -489,7 +489,7 @@ development_status:
   e94s04: done
   e94s05: done
   e95: backlog
-  e95s01: backlog
+  e95s01: done
   e95s02: backlog
   e95s03: backlog
   e95s04: backlog
@@ -4247,13 +4247,13 @@ stories:
     tasks_failing: 0
     risk_max: P1
   e95s01:
-    status: backlog
+    status: done
     title: Every host git guard gives the same verdict as the Claude guard
     bcps: 8
     epic: e95
     tasks_total: 2
-    tasks_passing: 0
-    tasks_failing: 2
+    tasks_passing: 2
+    tasks_failing: 0
     risk_max: P0
   e95s02:
     status: backlog

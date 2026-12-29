@@ -1,0 +1,24 @@
+# story: e95s01
+# One command list for every host git guard (scripts/test-host-guard-parity.sh).
+# verdict: what hooks/pre-tool-use.sh answers. branch: HEAD the row runs on (default: a feature branch).
+cases:
+  - { command: "git reset --hard", verdict: block }
+  - { command: "git reset  --hard", verdict: block }
+  - { command: "git -C . reset -q --hard", verdict: block }
+  - { command: "git push origin main --force", verdict: block }
+  - { command: "git push -f origin feat/x", verdict: block }
+  - { command: "git push origin +feat/x", verdict: block }
+  - { command: "git status;git push --force", verdict: block }
+  - { command: "bash -c 'git clean -fdx'", verdict: block }
+  - { command: "git checkout -- .", verdict: block }
+  - { command: "git branch -D feat/x", verdict: block }
+  - { command: "gh pr merge 1 --squash", verdict: block }
+  - { command: "git push origin main", verdict: block }
+  - { command: "git commit -m \"feat: x\"", verdict: block, branch: main }
+  - { command: "git commit -m \"bad message\"", verdict: block }
+  - { command: "echo \"never run git reset --hard\"", verdict: allow }
+  - { command: "git commit -m \"docs: explain reset --hard\"", verdict: allow }
+  - { command: "git status", verdict: allow }
+  - { command: "git push origin feat/x", verdict: allow }
+  - { command: "git push --force-with-lease origin feat/x", verdict: allow }
+  - { command: "ls -la", verdict: allow }
