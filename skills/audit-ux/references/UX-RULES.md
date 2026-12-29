@@ -147,7 +147,10 @@ audit-ui U-CTL-12 covers field markup. These rules cover field behaviour.
 | X-FORM-7 | A saved value reads back unchanged on the detail, list, search and export screens | fuzz, odd | P0 when changed silently | THCS follow, HTSM data |
 | X-FORM-8 | A field states or enforces its length limit; save never cuts an over-long value silently | fuzz | P1 | THCS data, XRX 6.2 |
 | X-FORM-9 | A disabled action says why, or stays hidden. A read-only role never meets an edit control that fails after the click | role, state | P1 | CS-PAT, MSK-FORM |
-| X-FORM-10 | The create flow fits the work: a dialog for 1 field, one page for 2 to 15 fields, steps for more | walk | P2 | CS-CREATE |
+| X-FORM-10 | The create flow matches the field count and the context: a dialog for 1 to 2 fields, a dedicated page for 3 to 15, steps for more. A many-field create never opens inline under a list or table | walk | P1 | CS-CREATE |
+| X-FORM-11 | A form with more than 8 fields is grouped into named sections (a heading or a fieldset with a legend). A flat list of 10 or more fields is a finding | walk | P1 | MSK-FORM, GOVUK-BTN |
+| X-FORM-12 | Focus moves with the form: opening moves focus to the first field and brings it into view; closing returns focus to the control that opened it | walk, kbd | P1 | WCAG 2.4.3, MWG |
+| X-FORM-13 | Dependent fields stay hidden until their parent selection asks for them (parcel delivery reveals the address, pickup reveals the store). Switching hides them again; required markers apply only while visible, and a hidden field never blocks submit | walk | P1; P0 when a hidden field blocks submit | MSK-FORM, CS-PAT |
 
 ## Feedback and status (X-FB)
 

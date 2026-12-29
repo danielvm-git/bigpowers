@@ -43,6 +43,7 @@ The proposal states impact and effort with one line of reasoning each. The owner
 | XP-ENTRY-7 | Clean pasted values | The walk pasted a formatted value (an IBAN with spaces, a tax number without hyphens, an amount with group spaces) and the form rejected it | Normalise on paste and on blur; show the canonical form | S | GOVUK-VAL, TOG efficiency, LUX Postel |
 | XP-ENTRY-8 | Look up from an identifier | An identifier lets the system fetch details: tax number to company name and address, postcode to city | Fetch on blur and fill editable fields; show the source of the values | M | MSK-FORM, NNG-ERR (reduce correction effort) |
 | XP-ENTRY-9 | Bulk import | The 0-item state of a list the persona already keeps elsewhere (clients, products) | Import from CSV or a spreadsheet, with a preview, a list of rejected rows and a partial import | L | THCS input method, NNG-EMPTY |
+| XP-ENTRY-10 | Dedicated create page with sections | A create flow opens inline under a long list, or a form lists 10 or more fields flat (X-FORM-10, X-FORM-11) | A route of its own, grouped into named sections, with focus in the first field and a way back that warns on unsaved work | M | CS-CREATE, MSK-FORM |
 
 ## Bulk work (XP-BULK)
 

@@ -18,7 +18,7 @@ The agent walks and judges. Scripts repeat what the agent recorded and vary one 
 10. Owner gives a verdict on each finding and each proposal.
 11. Fixes and tests, in the repo's style.
 12. Re-check of the affected steps and cases.
-13. Close: no open P0, every item answered.
+13. Close: no open P0, every P1 has a verdict, every item answered.
 
 ## Inputs
 
@@ -29,7 +29,7 @@ The agent walks and judges. Scripts repeat what the agent recorded and vary one 
 | Repo rules | Design system, CONVENTIONS, glossary, `ux-decisions.md` | Use the defaults in UX-RULES.md |
 | Scratch tenants, role accounts, seed and reset commands | Repo config | Stop and ask; offer to write the seeder as a task |
 | Never-trigger list | Repo config, plus every outbound action the walk finds | Treat issue, send, email and pay as never-trigger |
-| Budgets | Repo config | 60 agent steps, 15 machine minutes |
+| Budgets | Repo config | 60 agent steps, 30 machine minutes |
 
 ## Personas
 
@@ -69,7 +69,14 @@ The plan proposes a depth from the change type. The owner confirms it.
 | Depth | Change type | Agent steps | Machine passes |
 |---|---|---|---|
 | full | A new screen or a new flow | 60 | All passes that apply |
-| light | Changed behaviour on an existing screen | 20 | `flow`, `fault`, `fuzz` on changed fields, `sibling`, `log` |
+| delta | Changed behaviour on an existing screen | 20 | Only the new elements, plus open items on the screen |
+| delta | Machine minutes | 10 |  |
+
+A delta run starts from the screen, not the story. Find every `*-ux-review.md` with the screen's
+route template in `covered`. Only `verdict: pass` reports count as covered. Open findings from any
+report on the screen carry over. The diff decides what is new: new fields, actions and states get
+walked and fuzzed; everything else is listed as covered by its story. A change to shared code
+(a form kit, validation, the API client) makes it a full run.
 | waived | Copy, style or layout only, with no behaviour change | 0 | None; the plan records the reason |
 
 ## Budgets
@@ -85,7 +92,7 @@ The plan proposes a depth from the change type. The owner confirms it.
 ## Plan template
 
 ```
-UX plan: <story id> <title>          depth: full | light | waived
+UX plan: <story id> <title>          depth: full | delta | waived
 Budget   <n> agent steps / <m> machine minutes
 Persona  primary <id> (<name>); secondary <id> for <check> | none
 Screens  <route> (new | edited), ...
@@ -118,6 +125,8 @@ Not covered   <item>: <reason>
 - Record every action through the driver. The recording feeds the machine passes and the verify-work UAT script.
 - Walk each outbound flow once, for real, against the test system. Watch the status sequence it shows, for example queued, sent, accepted.
 - Note each proposal trigger at the step where it shows, with its XP ID.
+- When a form opens, record its place (route or inline), field count, grouping and focus landing. Check X-FORM-10, X-FORM-11 and X-FORM-12 there.
+- A parent selection with dependent fields gets one walk per option. Check X-FORM-13 on each branch.
 
 The questions follow the cognitive walkthrough (NNG-CW).
 
@@ -161,6 +170,8 @@ Every error code that the recorded endpoints can return gets one outcome in the 
 ## Machine passes
 
 Every pass replays the agent's recording. No pass invents its own path. The agent triages each anomaly into a finding, a duplicate or a non-issue, and records the reason.
+
+The run gets a check-in every 5 minutes: process alive, `coverage.json` growing, no `error` pass and no burst of `SCRIPT` anomalies. A broken run stops at once. The agent re-plans instead of waiting for the cap.
 
 | Pass | What it does | It reports an anomaly when | Needs |
 |---|---|---|---|

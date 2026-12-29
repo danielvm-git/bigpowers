@@ -19,24 +19,23 @@ audit-ux shares `specs/tech-architecture/ui-review.yaml` with audit-ui. It reads
 | `ux.log` | Command that prints the server log; `{since}` takes the run start time |
 | `ux.siblings` | New route to an existing route of the same kind |
 | `ux.fields` | Per field label: `class`, `fresh`, `reset`, `limit`, `expect` overrides |
-| `ux.budget` | `agent_steps` (60), `machine_minutes` (15), `light_steps` (20) |
+| `ux.budget` | `agent_steps` (60), `machine_minutes` (30), `delta_steps` (20), `delta_minutes` (10) |
 | `ux.api` | Path prefix of the app's own API calls; default `/api/` |
 | `ux.artifacts_dir` | Gitignored folder for recordings, traces and screenshots |
+| `setup` | The one-time repo setup marker (status, date, by). Setup writes `done`; audit-ux stops without it |
+| `setup` | The one-time repo setup marker (status, date, by). Setup writes `done`; audit-ux stops without it |
 
 Seed commands take `{n}`, `{values}` and `{status}`. An empty placeholder means "not given". `fixtures/app/ctl.mjs` shows the shape a repo seeder offers.
 
-## 2. Bootstrap (first run)
+## 2. Setup gate
 
-The first run creates what is missing, then shows it with the plan for one approval.
+Repo setup is one-time work, separate from a story. [references/SETUP.md](references/SETUP.md)
+holds the checklist: the discovered config, the personas, the sign-in commands,
+the `ux:` specifics and the readiness proof. It ends by writing `setup: done`
+into `ui-review.yaml`.
 
-| Missing | Draft from | Write to |
-|---|---|---|
-| `ux:` config | Run `discover-ui-review.mjs`; it fills `render` and the ux defaults from repo evidence | `ui-review.yaml` |
-| Personas | Product documents (scope, vision, persona notes), roles in the code | `PERSONAS.yaml`, 1 to 3 personas |
-| Decisions log | The template | `ux-decisions.md` |
-| Glossary path | `specs/product/GLOSSARY*` | `ux.glossary` |
-
-- NEVER write a persona the owner has not approved.
+- Missing or pending marker: stop. Point the owner to SETUP.md. Do not draft personas or config here.
+- Setup owns the first run. The plan gate in SKILL.md § 2 covers the story only.
 - A missing seeder stays missing. Plan its passes as not covered. Offer the seeder as a separate story through change-request.
 
 ## 3. Readiness check
@@ -56,9 +55,9 @@ Write `specs/verifications/<story>-ux-plan.md` from the template in WALK-METHOD 
 
 ```yaml
 story: eNNsYY
-depth: full | light | waived
+depth: full | delta | waived
 persona: P1
-budget: { agent_steps: 60, machine_minutes: 15 }
+budget: { agent_steps: 60, machine_minutes: 30 }
 status: proposed | approved
 ```
 
@@ -125,6 +124,8 @@ node <skill-dir>/scripts/replay.mjs --recording <dir>/recording.jsonl --plan <di
 
 Passes run in the order of `PASSES` in `scripts/lib/plan.mjs`. `log` brackets the run. At the minute cap, the remaining passes report `cut`.
 
+Check in every 5 minutes while the run is live. Confirm three things: the process still runs, `coverage.json` grows pass by pass, and no pass reports `error` or a burst of `SCRIPT` anomalies. A run that looks broken stops at once. Re-plan it. Never wait for the cap to learn it was broken.
+
 | Output | Content |
 |---|---|
 | `anomalies.json` | One entry per anomaly: `id`, `pass`, `rule`, the case, `evidence`, `trace` |
@@ -155,6 +156,12 @@ verdict: open | pass | waived
 persona: P1
 depth: full
 rounds: 1
+covered: []
+# covered lists what a later delta run may trust: one entry per walked path,
+# with the fields the machine passes checked. Example:
+#   - path: H1
+#     route: /clients/new
+#     fields: [Name, Tax number, Email]
 ---
 # UX review: <story title>
 
@@ -181,6 +188,11 @@ rounds: 1
 ## Rounds (round, new, fixed, open P0/P1/P2)
 ```
 
+The `covered` block is the baseline for the next delta run. It replaces a separate baseline file:
+the latest report with `verdict: pass` is the baseline. A delta run reads it, checks only what is
+new or changed, and lists the rest under Not walked (why) as covered by that story. Artifacts stay
+gitignored; a delta run re-walks the changed path and needs no old recording.
+
 ## 11. Verdicts, tasks and the decisions log
 
 - Ask once for every verdict. Record each verdict with its reason.
@@ -189,6 +201,10 @@ rounds: 1
 - Append every proposal verdict to the decisions log. A pattern accepted in two stories goes to the owner as a house-rule candidate.
 
 ## 12. Fixes and tests
+
+Fixes follow develop-tdd. One `eNNsYYxN` task per accepted group, with a `verify:` command and `status: failing`.
+RED test commit first, prove RED with `bash scripts/verify-tdd-red-commit.sh`, then the GREEN fix commit.
+Run `tests.preflight` from `ui-review.yaml` before close. A red preflight blocks the hand-off.
 
 - Fix only what an accepted item names. Keep routes, field names, `data-testid` and legal copy unless the item names them.
 - Find the nearest existing tests of the changed screen. Copy their runner, location, naming and assertion style.
@@ -199,8 +215,16 @@ rounds: 1
 
 ## 13. Re-check and close
 
-- Re-run `replay.mjs` with `--passes` limited to the failed passes and the passes the fix touches.
-- Re-walk only the touched steps. Re-record a step when its target changed.
+Re-run by fix kind. The failed cases always re-run.
+
+| Fix kind | Re-walk | Re-run |
+|---|---|---|
+| Structural: a new route, a modal becomes a page, steps added or removed, a field moves screens | The whole happy path; re-record the steps | flow, kbd, mobile, crawl, fuzz on the touched form, plus the failed passes |
+| Behaviour: validation, an error message, a default, a value read-back | The touched steps only | The failed cases and the passes that cover that behaviour (fuzz, fault, role, state) |
+| Look only: spacing, a label, a colour | None | The screenshot re-check; no machine passes |
+
+- A structural fix changes navigation, focus, back and the URL. Passes that only check field values miss all of it.
+- Re-record a step when its target changed.
 - Round 3 without a close means stop and ask the owner.
 - Close per SKILL.md § 8. Reset both tenants.
 

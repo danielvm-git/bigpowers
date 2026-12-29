@@ -28,7 +28,7 @@
     },
     "audit-ux": {
       "description": "Walks the screens a story built the way its users would and stress-tests them, every field, selection and path, empty and full lists (0, 3 and 300 records), wrong input, interruptions, server and network failures, other roles, record states, keyboard-only and phone use. The agent walks and judges each step as a defined persona, while scripts replay its recording with test values and injected faults. Starts from a budgeted plan the owner approves, then reports findings (P0 broken, P1 major or inconsistent, P2 polish) with evidence and a fix each, plus improvement proposals grounded in the walk, such as save-and-new for repeated entry. Applies the fixes the owner accepts and updates tests in the repo's own style. Use after develop-tdd on a story that changed screens or their behaviour, before audit-ui, or when the user asks for a UX review, a usability walkthrough, a stress test of a screen, or ideas to improve a flow.",
-      "sha256": "5279720319f2a559",
+      "sha256": "56228e6bbe81b905",
       "path": "skills/audit-ux/SKILL.md"
     },
     "build-epic": {
@@ -243,7 +243,7 @@
     },
     "plan-work": {
       "description": "\"PLANNING SPINE STEP 3 of 3 — Plan the work: write detailed implementation tasks into the active epic capsule (specs/epics/eNN-slug/). Produces countable-story-format .md specs and runnable -tasks.yaml files. Use after slice-tasks (step 2). Not a substitute for scope-work (step 1) or slice-tasks (step 2).\"",
-      "sha256": "038b5c3f6d723ac6",
+      "sha256": "f382839939cfdd58",
       "path": "skills/plan-work/SKILL.md"
     },
     "publish-package": {

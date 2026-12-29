@@ -221,3 +221,19 @@ bigpowers; the flag makes the guard a per-machine choice.
   with exactly three honest gaps: base URL, sign-in command, probe argument.
 - **Upstream PR:** candidate with FORK-014/015.
 
+## FORK-017 — audit-ux repo setup as a reference checklist, not story work
+
+- **Status:** active
+- **Files:** `skills/audit-ux/references/SETUP.md` (new),
+  `skills/audit-ux/SKILL.md` (setup gate, no persona drafting),
+  `skills/audit-ux/REFERENCE.md` § 1 (setup key) and § 2 (setup gate),
+  `skills/audit-ux/audit-ux.feature` (setup scenarios),
+  `scripts/discover-ui-review.mjs` in both skills (emits the `setup:`
+  marker block).
+- **Why:** the first story run used to mix repo setup with the audit:
+  personas, config and sign-in commands got drafted under story pressure.
+  Setup is now one-time, owner-triggered work in `references/SETUP.md`
+  (the render inlines only REFERENCE.md, so the skill body stays clean).
+  It ends with a `setup: done` marker; audit-ux stops without it.
+- **Upstream PR:** candidate with FORK-014/015/016.
+

@@ -40,7 +40,7 @@ export function checkPlan(plan) {
   need(typeof plan.base === 'string' && /^https?:\/\//.test(plan.base), `base '${plan.base}' is not an http(s) URL`, 'set base to the address the app answers on, e.g. "http://localhost:3000"');
   const bad = (plan.passes ?? []).filter((p) => !PASSES.includes(p));
   need(!bad.length, `unknown passes: ${bad.join(', ')}`, `use names from: ${PASSES.join(', ')}`);
-  need(plan.minutes === undefined || Number(plan.minutes) > 0, `minutes '${plan.minutes}' is not a positive number`, 'set the machine budget in minutes, e.g. 15');
+  need(plan.minutes === undefined || Number(plan.minutes) > 0, `minutes '${plan.minutes}' is not a positive number`, 'set the machine budget in minutes, e.g. 30');
   need(!plan.never || Array.isArray(plan.never), 'never is not a list', 'list the accessible names scripts MUST NOT press, e.g. ["Issue", "Send"]');
   checkEntities(plan.entities ?? {});
   checkRoles(plan.roles ?? {});

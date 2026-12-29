@@ -15,11 +15,17 @@ Feature: audit-ux walks and stress-tests the screens a story built
     Then it presents the plan with its budgets, persona, safety and not-covered list
     And it starts no driver, seed or replay until the owner approves
 
-  Scenario: Missing personas stop the plan
-    Given specs/product/PERSONAS.yaml does not exist
-    When audit-ux prepares the plan
-    Then it drafts 1 to 3 personas from the product documents and the roles in the code
-    And it writes the file only after the owner approves the draft
+  Scenario: Missing setup stops the story audit
+    Given ui-review.yaml has no setup marker
+    When audit-ux runs on a story
+    Then it stops and points to references/SETUP.md
+    And it drafts no personas, config or sign-in commands
+
+  Scenario: Setup creates the repo groundwork once
+    Given a repo with no ui-review.yaml and no PERSONAS.yaml
+    When the owner runs the setup checklist in references/SETUP.md
+    Then the config, 1 to 3 approved personas and the decisions log exist
+    And the readiness proof passes and the file says "status: done" 
 
   Scenario: A broken setup stops before the plan
     Given the seed command fails on the scratch tenant
@@ -34,10 +40,23 @@ Feature: audit-ux walks and stress-tests the screens a story built
     And the agent walks the issue flow once by hand on the test system
 
   Scenario: A budget cap stops the run
-    Given the machine budget is 15 minutes
-    When the passes reach 15 minutes
+    Given the machine budget is 30 minutes
+    When the passes reach 30 minutes
     Then the remaining passes report "cut"
     And the report lists them under "Not walked (why)"
+
+  Scenario: A delta run covers only new elements of a screen
+    Given a screen with a previous report at verdict pass
+    And the story adds one field to that screen
+    When audit-ux plans the run
+    Then the plan walks only the new field and its neighbours
+    And the report lists the rest as covered by the earlier story
+
+  Scenario: A machine run is checked every 5 minutes
+    Given replay.mjs runs in the background
+    When 5 minutes pass
+    Then the agent confirms the process runs, coverage grows and no pass errored
+    And a broken run stops at once instead of waiting for the cap
 
   Scenario: A lost input on a server error is a P0 finding
     Given the save request answers 500
@@ -57,8 +76,9 @@ Feature: audit-ux walks and stress-tests the screens a story built
     When audit-ux matches proposal triggers
     Then it does not propose "save and new" for "/clients/new" again
 
-  Scenario: An open P0 blocks the hand-off
+  Scenario: An open P0 or a verdict-less P1 blocks the hand-off
     Given a P0 finding has no fix and no dismissal
+    Or a P1 finding has no verdict
     When audit-ux tries to close
     Then the report keeps "verdict: open"
     And the hand-off to audit-ui does not happen

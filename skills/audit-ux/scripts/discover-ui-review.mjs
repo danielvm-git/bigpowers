@@ -144,8 +144,9 @@ export function discover(root) {
   L.push('packs: {}', '');
   L.push('# audit-ux (FORK-015): ux-only keys. Defaults apply when a key is absent.');
   L.push('ux:', '  personas: specs/product/PERSONAS.yaml', '  decisions: specs/product/ux-decisions.md', '  glossary: ', '  api: /api/', '  artifacts_dir: .audit-ux', `  locale: ${locale}  # ${locale === 'hu' ? 'detected i18n/hu' : 'default; set hu for Hungarian formats and collation'}`);
-  L.push('  budget:', '    agent_steps: 60', '    light_steps: 20', '    machine_minutes: 15');
-  L.push('  tenants: {}', '  roles: {}', '  entities: {}', '  never: []', '  outbound: {}', "  log: ''", '  siblings: {}', '  fields: {}');
+  L.push('  budget:', '    agent_steps: 60', '    delta_steps: 20', '    delta_minutes: 10', '    machine_minutes: 30');
+  L.push('  tenants: {}', '  roles: {}', '  entities: {}', '  never: []', '  outbound: {}', "  log: ''", '  siblings: {}', '  fields: {}', '', '# One-time repo setup (references/SETUP.md). audit-ux stops without status: done.',
+  'setup:', '  status: pending', "  date: ''", "  by: ''");
   return { yaml: L.join('\n') + '\n', needsOwner: needs };
 }
 

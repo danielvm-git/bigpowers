@@ -12,7 +12,7 @@ The agent judges each step. Scripts repeat the agent's recording and vary one th
 
 > **HARD GATE** — Run nothing before the owner approves the UX plan. The plan carries scope, persona, safety and budgets.
 >
-> **HARD GATE** — Walk as a defined persona. No `specs/product/PERSONAS.yaml` with 1 to 3 personas means stop and draft one.
+> **HARD GATE** — Run setup first. No `setup: done` marker in `ui-review.yaml` means stop and run [references/SETUP.md](references/SETUP.md).
 >
 > **HARD GATE** — Scripts NEVER press an outbound or never-trigger control. The agent walks each outbound flow once, on test systems.
 >
@@ -22,14 +22,14 @@ The agent judges each step. Scripts repeat the agent's recording and vary one th
 >
 > **HARD GATE** — Change no product file before the owner gives verdicts on the report.
 >
-> **HARD GATE** — Do NOT hand off while a P0 is open. NEVER edit, skip or delete a test to make a change pass.
+> **HARD GATE** — Do NOT hand off while a P0 is open or a P1 has no verdict. NEVER edit, skip or delete a test to make a change pass.
 
 ## Inputs and outputs
 
 | Item | Where |
 |---|---|
 | Config | `ux:` section of `specs/tech-architecture/ui-review.yaml`, from [templates/ui-review.yaml](templates/ui-review.yaml) |
-| Personas | `specs/product/PERSONAS.yaml`, from [templates/personas.yaml](templates/personas.yaml) |
+| Personas | `specs/product/PERSONAS.yaml`, created by [references/SETUP.md](references/SETUP.md) |
 | Decisions log | `specs/product/ux-decisions.md`, from [templates/ux-decisions.md](templates/ux-decisions.md) |
 | Method and rules | [references/WALK-METHOD.md](references/WALK-METHOD.md), [references/UX-RULES.md](references/UX-RULES.md), [references/UX-PATTERNS.md](references/UX-PATTERNS.md); credits in [references/SOURCES.md](references/SOURCES.md) |
 | Tools | `<skill-dir>/scripts/walk.mjs` (the agent's driver), `<skill-dir>/scripts/replay.mjs` (machine passes) |
@@ -49,19 +49,19 @@ The agent judges each step. Scripts repeat the agent's recording and vary one th
 2. List the changed screens and flows. Map each to a route.
 3. Nothing a user does changed (copy or style only): write the report with `verdict: waived`, hand off to audit-ui.
 
-### 1. Bootstrap and readiness
+### 1. Setup gate and readiness
 
-1. Create missing setup per REFERENCE § 2: the `ux:` config, personas, the decisions log. Draft from repo evidence.
+1. Check the `setup` marker in `ui-review.yaml`. Missing or pending means stop and run [references/SETUP.md](references/SETUP.md). Do not draft personas or config here.
 2. Run the readiness check of REFERENCE § 3. A failure stops the run. Report it with its remedy.
 
 ### 2. Plan
 
-1. Propose a depth: full, light or waived (WALK-METHOD § Depth). Pick one primary persona.
+1. Propose a depth: full, delta or waived (WALK-METHOD § Depth). Pick one primary persona.
 2. List happy paths from the acceptance criteria and the persona's top tasks.
 3. List unhappy samples from the three sources (WALK-METHOD § Unhappy paths).
-4. List machine passes with case counts. Mark each pass that lacks config as not covered.
+4. List machine passes with case counts. A delta lists only new elements and open items on the screen. Mark each pass that lacks config as not covered.
 5. Total both budgets. Over a cap, list ranked cuts.
-6. Write the plan file. Present it with any bootstrap drafts. Wait for one approval.
+6. Write the plan file. Present it. Wait for one approval.
 
 ### 3. Walk
 
@@ -75,8 +75,9 @@ The agent judges each step. Scripts repeat the agent's recording and vary one th
 
 1. Write `machine-plan.json` from the approved plan (REFERENCE § 7).
 2. Run `node <skill-dir>/scripts/replay.mjs` in the background on the machine tenant.
-3. Walk the unhappy samples by hand while it runs.
-4. Triage every anomaly into a finding, a duplicate or a non-issue. Record each reason.
+3. Check in every 5 minutes: process alive, `coverage.json` growing, no `error` pass, no burst of `SCRIPT` anomalies. A broken run stops at once and gets re-planned.
+4. Walk the unhappy samples by hand while it runs.
+5. Triage every anomaly into a finding, a duplicate or a non-issue. Record each reason.
 
 ### 5. Report
 
@@ -95,13 +96,13 @@ The agent judges each step. Scripts repeat the agent's recording and vary one th
 ### 7. Fix, test, re-check
 
 1. Fix per REFERENCE § 12. Write or update tests in the repo's own style.
-2. Give each behaviour fix a RED test commit before its GREEN fix commit.
-3. Re-run the failed machine cases and every pass the fix touches. Re-walk only the touched steps.
-4. Flip each task to `passing` when its verify command exits 0. Stop after round 3 and ask.
+2. Give each behaviour fix a RED test commit, prove RED with `verify-tdd-red-commit.sh`, then its GREEN fix commit.
+3. Re-run by fix kind (REFERENCE § 13). A structural fix re-walks the whole happy path. It re-runs flow, kbd, mobile and crawl. A behaviour fix re-runs the failed cases and the passes it touches.
+4. Flip each task to `passing` when its verify command exits 0. Run `tests.preflight`. Stop after round 3 and ask.
 
 ### 8. Close
 
-1. Close when every item has a verdict and a status, no P0 is open, and every audit-ux task passes.
+1. Close when every item has a verdict and a status. No P0 is open. Every P1 has a verdict. Every audit-ux task passes.
 2. Set `verdict: pass` in the report. Set `handoff.ux_review: closed` in `specs/state.yaml`.
 
 ## Priorities
@@ -109,7 +110,7 @@ The agent judges each step. Scripts repeat the agent's recording and vary one th
 | P | Means | Blocks |
 |---|---|---|
 | P0 | Broken: data lost, wrong or duplicated; a dead end; a false success; the task cannot finish; a WCAG A or AA failure in the flow | The hand-off |
-| P1 | Major friction, or behaviour that differs from sibling screens or repo rules | Until the owner gives a verdict |
+| P1 | Major friction, or behaviour that differs from sibling screens or repo rules | The hand-off, until fixed or given a verdict |
 | P2 | Polish | Never |
 | Proposal | An improvement the walk evidence supports | Never |
 
@@ -121,7 +122,7 @@ The agent judges each step. Scripts repeat the agent's recording and vary one th
 | "I will walk a few more steps past the budget." | Stop at the cap. Report what is left and ask. |
 | "This proposal is obviously good." | Without walk evidence it goes under ideas, unranked. |
 | "Seeding 300 records in the dev database is quicker." | Use the scratch tenants only. Reset them after the run. |
-| "The persona is obvious; skip the file." | Draft it, get approval, write it. Every judgment cites it. |
+| "Setup is missing; draft it in the plan." | Run SETUP.md. The plan gate covers the story, not repo setup. |
 
 ## Handoff
 
@@ -155,24 +156,23 @@ audit-ux shares `specs/tech-architecture/ui-review.yaml` with audit-ui. It reads
 | `ux.log` | Command that prints the server log; `{since}` takes the run start time |
 | `ux.siblings` | New route to an existing route of the same kind |
 | `ux.fields` | Per field label: `class`, `fresh`, `reset`, `limit`, `expect` overrides |
-| `ux.budget` | `agent_steps` (60), `machine_minutes` (15), `light_steps` (20) |
+| `ux.budget` | `agent_steps` (60), `machine_minutes` (30), `delta_steps` (20), `delta_minutes` (10) |
 | `ux.api` | Path prefix of the app's own API calls; default `/api/` |
 | `ux.artifacts_dir` | Gitignored folder for recordings, traces and screenshots |
+| `setup` | The one-time repo setup marker (status, date, by). Setup writes `done`; audit-ux stops without it |
+| `setup` | The one-time repo setup marker (status, date, by). Setup writes `done`; audit-ux stops without it |
 
 Seed commands take `{n}`, `{values}` and `{status}`. An empty placeholder means "not given". `fixtures/app/ctl.mjs` shows the shape a repo seeder offers.
 
-## 2. Bootstrap (first run)
+## 2. Setup gate
 
-The first run creates what is missing, then shows it with the plan for one approval.
+Repo setup is one-time work, separate from a story. [references/SETUP.md](references/SETUP.md)
+holds the checklist: the discovered config, the personas, the sign-in commands,
+the `ux:` specifics and the readiness proof. It ends by writing `setup: done`
+into `ui-review.yaml`.
 
-| Missing | Draft from | Write to |
-|---|---|---|
-| `ux:` config | Run `discover-ui-review.mjs`; it fills `render` and the ux defaults from repo evidence | `ui-review.yaml` |
-| Personas | Product documents (scope, vision, persona notes), roles in the code | `PERSONAS.yaml`, 1 to 3 personas |
-| Decisions log | The template | `ux-decisions.md` |
-| Glossary path | `specs/product/GLOSSARY*` | `ux.glossary` |
-
-- NEVER write a persona the owner has not approved.
+- Missing or pending marker: stop. Point the owner to SETUP.md. Do not draft personas or config here.
+- Setup owns the first run. The plan gate in SKILL.md § 2 covers the story only.
 - A missing seeder stays missing. Plan its passes as not covered. Offer the seeder as a separate story through change-request.
 
 ## 3. Readiness check
@@ -192,9 +192,9 @@ Write `specs/verifications/<story>-ux-plan.md` from the template in WALK-METHOD 
 
 ```yaml
 story: eNNsYY
-depth: full | light | waived
+depth: full | delta | waived
 persona: P1
-budget: { agent_steps: 60, machine_minutes: 15 }
+budget: { agent_steps: 60, machine_minutes: 30 }
 status: proposed | approved
 ```
 
@@ -261,6 +261,8 @@ node <skill-dir>/scripts/replay.mjs --recording <dir>/recording.jsonl --plan <di
 
 Passes run in the order of `PASSES` in `scripts/lib/plan.mjs`. `log` brackets the run. At the minute cap, the remaining passes report `cut`.
 
+Check in every 5 minutes while the run is live. Confirm three things: the process still runs, `coverage.json` grows pass by pass, and no pass reports `error` or a burst of `SCRIPT` anomalies. A run that looks broken stops at once. Re-plan it. Never wait for the cap to learn it was broken.
+
 | Output | Content |
 |---|---|
 | `anomalies.json` | One entry per anomaly: `id`, `pass`, `rule`, the case, `evidence`, `trace` |
@@ -291,6 +293,12 @@ verdict: open | pass | waived
 persona: P1
 depth: full
 rounds: 1
+covered: []
+# covered lists what a later delta run may trust: one entry per walked path,
+# with the fields the machine passes checked. Example:
+#   - path: H1
+#     route: /clients/new
+#     fields: [Name, Tax number, Email]
 ---
 # UX review: <story title>
 
@@ -317,6 +325,11 @@ rounds: 1
 ## Rounds (round, new, fixed, open P0/P1/P2)
 ```
 
+The `covered` block is the baseline for the next delta run. It replaces a separate baseline file:
+the latest report with `verdict: pass` is the baseline. A delta run reads it, checks only what is
+new or changed, and lists the rest under Not walked (why) as covered by that story. Artifacts stay
+gitignored; a delta run re-walks the changed path and needs no old recording.
+
 ## 11. Verdicts, tasks and the decisions log
 
 - Ask once for every verdict. Record each verdict with its reason.
@@ -325,6 +338,10 @@ rounds: 1
 - Append every proposal verdict to the decisions log. A pattern accepted in two stories goes to the owner as a house-rule candidate.
 
 ## 12. Fixes and tests
+
+Fixes follow develop-tdd. One `eNNsYYxN` task per accepted group, with a `verify:` command and `status: failing`.
+RED test commit first, prove RED with `bash scripts/verify-tdd-red-commit.sh`, then the GREEN fix commit.
+Run `tests.preflight` from `ui-review.yaml` before close. A red preflight blocks the hand-off.
 
 - Fix only what an accepted item names. Keep routes, field names, `data-testid` and legal copy unless the item names them.
 - Find the nearest existing tests of the changed screen. Copy their runner, location, naming and assertion style.
@@ -335,8 +352,16 @@ rounds: 1
 
 ## 13. Re-check and close
 
-- Re-run `replay.mjs` with `--passes` limited to the failed passes and the passes the fix touches.
-- Re-walk only the touched steps. Re-record a step when its target changed.
+Re-run by fix kind. The failed cases always re-run.
+
+| Fix kind | Re-walk | Re-run |
+|---|---|---|
+| Structural: a new route, a modal becomes a page, steps added or removed, a field moves screens | The whole happy path; re-record the steps | flow, kbd, mobile, crawl, fuzz on the touched form, plus the failed passes |
+| Behaviour: validation, an error message, a default, a value read-back | The touched steps only | The failed cases and the passes that cover that behaviour (fuzz, fault, role, state) |
+| Look only: spacing, a label, a colour | None | The screenshot re-check; no machine passes |
+
+- A structural fix changes navigation, focus, back and the URL. Passes that only check field values miss all of it.
+- Re-record a step when its target changed.
 - Round 3 without a close means stop and ask the owner.
 - Close per SKILL.md § 8. Reset both tenants.
 
