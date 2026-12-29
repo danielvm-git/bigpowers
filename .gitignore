@@ -56,3 +56,6 @@ specs/benchmarks/reports/traces/
 !.bigpowers/mcp.profile.yaml
 # Reviewed exceptions of the commit secret scan (e86s03).
 !.bigpowers/secret-allowlist
+
+# Local Claude Code usage per story (scripts/collect-usage.sh, e96s03)
+specs/metrics/usage.local.jsonl

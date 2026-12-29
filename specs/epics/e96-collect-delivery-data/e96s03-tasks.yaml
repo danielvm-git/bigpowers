@@ -1,6 +1,6 @@
 story_id: e96s03
 title: Cost and tokens per story and per skill come from Claude Code telemetry
-status: failing
+status: passing
 bcps: 5
 depends_on:
 - e96s01
@@ -10,7 +10,7 @@ tasks:
   description: 'RED then GREEN: parse a recorded sample export into totals per story and skill'
   verify: bash scripts/test-collect-usage.sh
   risk: P1
-  status: failing
+  status: passing
   allure:
     severity: high
     categories:

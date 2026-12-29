@@ -495,11 +495,11 @@ development_status:
   e95s04: backlog
   e95s05: backlog
   e96: backlog
-  e96s01: backlog
-  e96s02: backlog
-  e96s03: backlog
-  e96s04: backlog
-  e96s05: backlog
+  e96s01: in-progress
+  e96s02: in-progress
+  e96s03: in-progress
+  e96s04: in-progress
+  e96s05: in-progress
   e97: backlog
   e98: backlog
   e98s01: backlog
@@ -4292,49 +4292,49 @@ stories:
     tasks_failing: 1
     risk_max: P2
   e96s01:
-    status: backlog
+    status: in-progress
     title: 'Story commits carry the Story: trailer without anyone typing it'
     bcps: 5
     epic: e96
     tasks_total: 1
-    tasks_passing: 0
-    tasks_failing: 1
+    tasks_passing: 1
+    tasks_failing: 0
     risk_max: P1
   e96s02:
-    status: backlog
+    status: in-progress
     title: Lead time and rework are recorded at merge from git and the PR
     bcps: 5
     epic: e96
     tasks_total: 1
-    tasks_passing: 0
-    tasks_failing: 1
+    tasks_passing: 1
+    tasks_failing: 0
     risk_max: P1
   e96s03:
-    status: backlog
+    status: in-progress
     title: Cost and tokens per story and per skill come from Claude Code telemetry
     bcps: 5
     epic: e96
     tasks_total: 1
-    tasks_passing: 0
-    tasks_failing: 1
+    tasks_passing: 1
+    tasks_failing: 0
     risk_max: P1
   e96s04:
-    status: backlog
+    status: in-progress
     title: Gate failures before green are recorded from CI
     bcps: 3
     epic: e96
     tasks_total: 1
-    tasks_passing: 0
-    tasks_failing: 1
+    tasks_passing: 1
+    tasks_failing: 0
     risk_max: P2
   e96s05:
-    status: backlog
+    status: in-progress
     title: Receipts leave out backfilled rows
     bcps: 2
     epic: e96
     tasks_total: 1
-    tasks_passing: 0
-    tasks_failing: 1
+    tasks_passing: 1
+    tasks_failing: 0
     risk_max: P2
   e98s01:
     status: backlog
