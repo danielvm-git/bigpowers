@@ -1,6 +1,6 @@
 ---
 bug_id: BUG-2026-12-28-host-git-guards-miss-commands
-status: open
+status: fixed
 severity: high
 scope: git guard
 title: "Git guards of other hosts let destructive commands through and block harmless ones"
