@@ -1,12 +1,12 @@
-# story: e96s02 e96s04
+# story: e96s02 e96s04 BUG-2026-12-29-record-merge-blocked-trigger
 # Writes one metrics row per merged story to the `metrics` branch. It never pushes to main.
-# pull_request_target runs the base branch's scripts, never the pull request's code, so it
-# can hold a write token. workflow_dispatch fills in a row that a failed run left out.
+# A merge is a push to main. pull_request_target would fire too, but GitHub blocks it by
+# default in public repositories, and the run dies at startup.
+# workflow_dispatch fills in a row that a failed run left out.
 name: Record Merge
 
 on:
-  pull_request_target:
-    types: [closed]
+  push:
     branches: [main]
   workflow_dispatch:
     inputs:
@@ -22,7 +22,6 @@ permissions:
 
 jobs:
   record:
-    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true
     runs-on: ubuntu-22.04
     timeout-minutes: 10
     steps:
@@ -37,7 +36,7 @@ jobs:
       - name: Record the merged stories
         env:
           GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr }}
+          PR_NUMBER: ${{ inputs.pr }}
           GIT_AUTHOR_NAME: github-actions[bot]
           GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
           GIT_COMMITTER_NAME: github-actions[bot]
