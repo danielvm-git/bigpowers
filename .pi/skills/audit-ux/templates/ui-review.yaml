@@ -1,0 +1,92 @@
+# ui-review.yaml — UNIVERSAL template (FORK-016).
+# Copy to specs/tech-architecture/ui-review.yaml, then run
+#   node <skill-dir>/scripts/discover-ui-review.mjs
+# and merge the draft it prints. Every key below has a universal default:
+# a repo file only needs the keys that differ, plus the NEEDS OWNER lines.
+# audit-ui and audit-ux read this one file; audit-ux adds only the ux: block.
+# Identical copy in skills/audit-ux/templates/ui-review.yaml. Edit both.
+version: 1
+
+ui_paths:
+  include: ['^src/', '^app/', '^frontend/']
+  exclude: ['\.test\.', '\.spec\.', '/__tests__/', '\.stories\.']
+  extensions: 'css|scss|less|tsx|jsx|vue|svelte|html|astro'
+
+design_sources: []
+# Highest authority first. Remove what the repo does not have.
+#  - path: specs/designs/design-system.md
+#    sections: ['Direction']            # a long document: gate-carrying headings only
+#  - path: specs/tech-architecture/DESIGN_LATEST.md
+#  - path: apps/web/app/components/ui/
+#    kind: component-library
+#  - route: /design-system
+#    kind: reference-page
+
+surfaces:
+  - match: '^/$'
+    profile: marketing
+    read: 'marketing · <who chooses the product> · <mood>'
+  - match: '.*'
+    profile: product-ui
+    read: 'product-ui · <who works in the app> · <mood>'
+
+exemptions: []
+#  - match: '^/ops'
+#    rules: [U-CLR-3, U-CLR-4]
+#    reason: 'internal operator tool, recorded exception'
+
+route_map: {}
+#  'apps/web/app/invoices/': ['/invoices', '/invoices/INV-2026-0042']
+route_samples: {}
+#  '[id]': 'INV-2026-0042'
+
+render:
+  base_url: ''                  # NEEDS OWNER when no playwright config names one
+  start: ''                     # NEEDS OWNER when no dev script is found
+  widths: [320, 375, 768, 1024, 1440]
+  themes: [light]               # add dark when the product ships a dark theme
+  theme_attr: ''                # data-theme | class | '' (colour-scheme media query only)
+  storage_state: .audit-ux/owner.json
+  auth_command: ''              # NEEDS OWNER: the sign-in command; env var names only, never values
+  runner: local                 # local | docker (discover sets docker when a Playwright Docker wrapper exists)
+  docker_image: ''              # discover fills it from the wrapper, e.g. mcr.microsoft.com/playwright:v1.63.0-noble
+  sample_routes: []             # sibling routes for the house-style comparison
+  artifacts_dir: .audit-ui      # gitignored
+
+code_checks:
+  base_ref: origin/main
+  exclude: ['globals\.css$', 'tokens\.css$']   # token definition files
+  rules_file: ''                # extra house rules, scan-diff TSV columns: id prio match unless message
+
+priority_overrides: {}
+#  U-TXT-2: P1
+
+tests:
+  unit: 'npm test'
+  e2e: ''                       # discover fills it: the playwright-docker wrapper or the e2e script
+  preflight: 'npm test && npm run lint && npm run build'
+  style_examples: []            # existing tests whose style new and changed tests copy
+
+packs: {}
+#  hallmark: /path/to/hallmark/skills/hallmark
+
+# audit-ux (FORK-015): ux-only keys. Defaults apply when a key is absent.
+ux:
+  personas: specs/product/PERSONAS.yaml
+  decisions: specs/product/ux-decisions.md
+  glossary: ''                  # specs/product/GLOSSARY_LATEST.yaml when the repo has one
+  api: /api/
+  artifacts_dir: .audit-ux      # gitignored: recordings, traces, screenshots
+  locale: en                    # hu adds Hungarian formats, tax numbers and collation
+  budget:
+    agent_steps: 60
+    light_steps: 20
+    machine_minutes: 15
+  tenants: {}                   # walk and machine: two scratch tenants, never shared
+  roles: {}                     # role: sign-in command writing its storage state; env var names only
+  entities: {}                  # list, seed, reset, count, states, sort per list; no seeder = passes stay "Not covered"
+  never: []                     # accessible names scripts NEVER press, e.g. [Kiállítás, Send]
+  outbound: {}                  # channel: config key naming its target, e.g. tax_authority: NAV_MODE
+  log: ''                       # command printing the server log; {since} takes the run start time
+  siblings: {}                  # new route: existing route of the same kind
+  fields: {}                    # per field label: class, fresh, reset, limit, expect overrides

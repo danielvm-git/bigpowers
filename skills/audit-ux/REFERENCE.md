@@ -4,7 +4,7 @@
 
 ## 1. Config
 
-audit-ux shares `specs/tech-architecture/ui-review.yaml` with audit-ui. It reads `render` (address, start command, Docker runner, sign-in state) and owns the `ux:` section. The template is [templates/ui-review-ux.yaml](templates/ui-review-ux.yaml).
+audit-ux shares `specs/tech-architecture/ui-review.yaml` with audit-ui. It reads `render` (address, start command, Docker runner, sign-in state) and owns the `ux:` section. The template is the universal [templates/ui-review.yaml](templates/ui-review.yaml): every key has a default, and `node <skill-dir>/scripts/discover-ui-review.mjs` drafts the repo-specific ones. Ask the owner only for the draft's `NEEDS OWNER` lines.
 
 | Key | Meaning |
 |---|---|
@@ -31,7 +31,7 @@ The first run creates what is missing, then shows it with the plan for one appro
 
 | Missing | Draft from | Write to |
 |---|---|---|
-| `ux:` config | `render`, e2e scripts, environment keys, route files | `ui-review.yaml` |
+| `ux:` config | Run `discover-ui-review.mjs`; it fills `render` and the ux defaults from repo evidence | `ui-review.yaml` |
 | Personas | Product documents (scope, vision, persona notes), roles in the code | `PERSONAS.yaml`, 1 to 3 personas |
 | Decisions log | The template | `ux-decisions.md` |
 | Glossary path | `specs/product/GLOSSARY*` | `ux.glossary` |

@@ -197,3 +197,27 @@ bigpowers; the flag makes the guard a per-machine choice.
 - **Catalog freeze:** the SKILL.md carries a `freeze-exception` marker.
 - **Upstream PR:** candidate once proven on a fork project (ebilling).
 
+## FORK-016 — universal ui-review.yaml: one template, discovered per repo
+
+- **Status:** active
+- **Files:** `skills/audit-ui/templates/ui-review.yaml` (rewritten),
+  `skills/audit-ux/templates/ui-review.yaml` (identical copy; the old
+  `ui-review-ux.yaml` overlay is deleted), `scripts/discover-ui-review.mjs`
+  in both skills plus `fixtures/discover/{m2m,ebilling-like}` (identical
+  copies), `skills/audit-ui/REFERENCE.md` § 1, `skills/audit-ui/SKILL.md`
+  step 1 and verify, `skills/audit-ux/REFERENCE.md` § 1 and § 2,
+  `skills/audit-ux/SKILL.md` (config row and verify).
+- **Why:** the first audit-ux runs each rediscovered the same facts —
+  which package is the web app, the base URL, the Playwright Docker image,
+  the design document. The config is now universal: every key has a default
+  in one template, and `discover-ui-review.mjs` drafts the repo-specific
+  values from evidence (package files, Playwright config, Docker wrappers,
+  design documents, `.env.example`). It invents nothing: unseen values stay
+  empty with `NEEDS OWNER`. The owner sees only those lines.
+- **Proof:** `--self-test` (11 assertions over the two fixture trees) and
+  live runs against simpletax_m2m and ebilling: m2m produced a complete
+  draft (docker, `v1.63.0-noble`, `localhost:5173`, `^frontend/`); ebilling
+  produced a correct draft (`^apps/web/`, `v1.63.0-jammy`, clean-preflight)
+  with exactly three honest gaps: base URL, sign-in command, probe argument.
+- **Upstream PR:** candidate with FORK-014/015.
+

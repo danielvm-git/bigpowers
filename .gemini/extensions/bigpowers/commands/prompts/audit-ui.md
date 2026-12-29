@@ -45,7 +45,7 @@ UI iteration starts from seeing the built screen, so this step runs after the bu
 
 ### 1. Sources and Design Read
 
-1. Create the config from the template when it is missing. Show its `render` block to the owner.
+1. When the config is missing, run `discover-ui-review.mjs` and merge its draft. Ask the owner only for the `NEEDS OWNER` lines. Show its `render` block.
 2. Load the design sources in the order of REFERENCE § 2. Read long documents by heading only.
 3. Write one Design Read per changed surface. Apply only the rule groups its profile enables.
 4. Map the changed files to routes per REFERENCE § 3. Record the route set in the report.
@@ -127,7 +127,7 @@ Writes: state.yaml handoff.next_skill = verify-work; handoff.ui_review = closed 
 
 ## Verify
 
-→ verify: `bash skills/audit-ui/scripts/scan-diff.sh --self-test && grep -q 'probe-ui.mjs' skills/audit-ui/SKILL.md && echo OK`
+→ verify: `bash skills/audit-ui/scripts/scan-diff.sh --self-test && node skills/audit-ui/scripts/discover-ui-review.mjs --self-test && grep -q 'probe-ui.mjs' skills/audit-ui/SKILL.md && echo OK`
 
 ---
 
@@ -137,8 +137,12 @@ Writes: state.yaml handoff.next_skill = verify-work; handoff.ui_review = closed 
 
 ## 1. Config
 
-Copy [templates/ui-review.yaml](templates/ui-review.yaml) to `specs/tech-architecture/ui-review.yaml` on the first run.
-Fill it from the repo, then show the `render` block to the owner before the first probe.
+The config is universal. Every key has a default in [templates/ui-review.yaml](templates/ui-review.yaml);
+a repo file only carries the keys that differ. The two skills read one file.
+On the first run, run `node <skill-dir>/scripts/discover-ui-review.mjs` and merge its draft.
+The script reads the repo's package files, Playwright config, Docker wrappers, design documents
+and `.env.example`. It invents nothing: a value it cannot see stays empty with a `NEEDS OWNER` comment.
+Ask the owner only for those lines. Show the `render` block before the first probe.
 
 | Key | Holds |
 |---|---|

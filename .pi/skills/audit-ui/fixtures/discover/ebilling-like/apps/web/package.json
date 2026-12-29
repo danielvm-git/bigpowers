@@ -1,0 +1,1 @@
+{ "name": "web", "scripts": { "dev": "next dev", "test": "vitest run" }, "dependencies": { "next": "15" }, "devDependencies": { "vitest": "^3" } }

@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+exec docker run --rm --network host -v "$PWD/..":/workspace -w /workspace/frontend mcr.microsoft.com/playwright:v1.63.0-noble npx playwright "$@"

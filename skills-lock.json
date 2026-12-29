@@ -23,12 +23,12 @@
     },
     "audit-ui": {
       "description": "Reviews the UI a story built, new pages and edited screens, by rendering them and checking them against the repo design library, the house style of sibling pages when no library exists, and universal layout and accessibility rules (nothing covered, clipped or overflowing, even spacing, contrast, focus, tap targets), plus marketing rules on marketing pages. Combines code checks on the diff, rendered measurements and a fresh-context screenshot review into a prioritized report (P0 broken, P1 inconsistent, P2 polish) with a fix per finding, then applies the fixes the owner approves and updates the story's tests in the repo's own style. Use after audit-ux (or after develop-tdd when no user-facing behaviour changed) on a story that changed UI, before verify-work, or when the user asks for a UI, design, layout or visual review.",
-      "sha256": "7c9f7ca7db233ac0",
+      "sha256": "7ce6050ec1dc9a51",
       "path": "skills/audit-ui/SKILL.md"
     },
     "audit-ux": {
       "description": "Walks the screens a story built the way its users would and stress-tests them, every field, selection and path, empty and full lists (0, 3 and 300 records), wrong input, interruptions, server and network failures, other roles, record states, keyboard-only and phone use. The agent walks and judges each step as a defined persona, while scripts replay its recording with test values and injected faults. Starts from a budgeted plan the owner approves, then reports findings (P0 broken, P1 major or inconsistent, P2 polish) with evidence and a fix each, plus improvement proposals grounded in the walk, such as save-and-new for repeated entry. Applies the fixes the owner accepts and updates tests in the repo's own style. Use after develop-tdd on a story that changed screens or their behaviour, before audit-ui, or when the user asks for a UX review, a usability walkthrough, a stress test of a screen, or ideas to improve a flow.",
-      "sha256": "f6bdb20e80bfd1f3",
+      "sha256": "5279720319f2a559",
       "path": "skills/audit-ux/SKILL.md"
     },
     "build-epic": {

@@ -1,0 +1,1 @@
+{ "name": "frontend", "scripts": { "dev": "vite", "e2e": "playwright test", "test": "vitest" }, "dependencies": { "react": "^19" }, "devDependencies": { "@playwright/test": "^1.63.0", "vite": "^7" } }

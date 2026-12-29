@@ -29,7 +29,7 @@ The agent judges each step. Scripts repeat the agent's recording and vary one th
 
 | Item | Where |
 |---|---|
-| Config | `ux:` section of `specs/tech-architecture/ui-review.yaml`, from [templates/ui-review-ux.yaml](templates/ui-review-ux.yaml) |
+| Config | `ux:` section of `specs/tech-architecture/ui-review.yaml`, from [templates/ui-review.yaml](templates/ui-review.yaml) |
 | Personas | `specs/product/PERSONAS.yaml`, from [templates/personas.yaml](templates/personas.yaml) |
 | Decisions log | `specs/product/ux-decisions.md`, from [templates/ux-decisions.md](templates/ux-decisions.md) |
 | Method and rules | [references/WALK-METHOD.md](references/WALK-METHOD.md), [references/UX-RULES.md](references/UX-RULES.md), [references/UX-PATTERNS.md](references/UX-PATTERNS.md); credits in [references/SOURCES.md](references/SOURCES.md) |
@@ -131,4 +131,4 @@ Writes: state.yaml handoff.next_skill = audit-ui; handoff.ux_review = closed | w
 
 ## Verify
 
-→ verify: `node skills/audit-ux/scripts/check.mjs && grep -q 'walk.mjs' skills/audit-ux/SKILL.md && echo OK`
+→ verify: `node skills/audit-ux/scripts/check.mjs && node skills/audit-ux/scripts/discover-ui-review.mjs --self-test && grep -q 'walk.mjs' skills/audit-ux/SKILL.md && echo OK`

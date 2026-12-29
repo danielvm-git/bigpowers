@@ -4,8 +4,12 @@
 
 ## 1. Config
 
-Copy [templates/ui-review.yaml](templates/ui-review.yaml) to `specs/tech-architecture/ui-review.yaml` on the first run.
-Fill it from the repo, then show the `render` block to the owner before the first probe.
+The config is universal. Every key has a default in [templates/ui-review.yaml](templates/ui-review.yaml);
+a repo file only carries the keys that differ. The two skills read one file.
+On the first run, run `node <skill-dir>/scripts/discover-ui-review.mjs` and merge its draft.
+The script reads the repo's package files, Playwright config, Docker wrappers, design documents
+and `.env.example`. It invents nothing: a value it cannot see stays empty with a `NEEDS OWNER` comment.
+Ask the owner only for those lines. Show the `render` block before the first probe.
 
 | Key | Holds |
 |---|---|

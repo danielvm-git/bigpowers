@@ -30,7 +30,7 @@ The agent judges each step. Scripts repeat the agent's recording and vary one th
 
 | Item | Where |
 |---|---|
-| Config | `ux:` section of `specs/tech-architecture/ui-review.yaml`, from [templates/ui-review-ux.yaml](templates/ui-review-ux.yaml) |
+| Config | `ux:` section of `specs/tech-architecture/ui-review.yaml`, from [templates/ui-review.yaml](templates/ui-review.yaml) |
 | Personas | `specs/product/PERSONAS.yaml`, from [templates/personas.yaml](templates/personas.yaml) |
 | Decisions log | `specs/product/ux-decisions.md`, from [templates/ux-decisions.md](templates/ux-decisions.md) |
 | Method and rules | [references/WALK-METHOD.md](references/WALK-METHOD.md), [references/UX-RULES.md](references/UX-RULES.md), [references/UX-PATTERNS.md](references/UX-PATTERNS.md); credits in [references/SOURCES.md](references/SOURCES.md) |
@@ -132,7 +132,7 @@ Writes: state.yaml handoff.next_skill = audit-ui; handoff.ux_review = closed | w
 
 ## Verify
 
-→ verify: `node skills/audit-ux/scripts/check.mjs && grep -q 'walk.mjs' skills/audit-ux/SKILL.md && echo OK`
+→ verify: `node skills/audit-ux/scripts/check.mjs && node skills/audit-ux/scripts/discover-ui-review.mjs --self-test && grep -q 'walk.mjs' skills/audit-ux/SKILL.md && echo OK`
 
 ---
 
@@ -142,7 +142,7 @@ Writes: state.yaml handoff.next_skill = audit-ui; handoff.ux_review = closed | w
 
 ## 1. Config
 
-audit-ux shares `specs/tech-architecture/ui-review.yaml` with audit-ui. It reads `render` (address, start command, Docker runner, sign-in state) and owns the `ux:` section. The template is [templates/ui-review-ux.yaml](templates/ui-review-ux.yaml).
+audit-ux shares `specs/tech-architecture/ui-review.yaml` with audit-ui. It reads `render` (address, start command, Docker runner, sign-in state) and owns the `ux:` section. The template is the universal [templates/ui-review.yaml](templates/ui-review.yaml): every key has a default, and `node <skill-dir>/scripts/discover-ui-review.mjs` drafts the repo-specific ones. Ask the owner only for the draft's `NEEDS OWNER` lines.
 
 | Key | Meaning |
 |---|---|
@@ -169,7 +169,7 @@ The first run creates what is missing, then shows it with the plan for one appro
 
 | Missing | Draft from | Write to |
 |---|---|---|
-| `ux:` config | `render`, e2e scripts, environment keys, route files | `ui-review.yaml` |
+| `ux:` config | Run `discover-ui-review.mjs`; it fills `render` and the ux defaults from repo evidence | `ui-review.yaml` |
 | Personas | Product documents (scope, vision, persona notes), roles in the code | `PERSONAS.yaml`, 1 to 3 personas |
 | Decisions log | The template | `ux-decisions.md` |
 | Glossary path | `specs/product/GLOSSARY*` | `ux.glossary` |

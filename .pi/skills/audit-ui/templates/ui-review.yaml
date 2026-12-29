@@ -1,28 +1,27 @@
-# audit-ui configuration (FORK-014). Copy to specs/tech-architecture/ui-review.yaml,
-# fill it from the repo, and show the render block to the owner before the first probe.
-# Field reference: the audit-ui skill's REFERENCE.md, section 1.
+# ui-review.yaml — UNIVERSAL template (FORK-016).
+# Copy to specs/tech-architecture/ui-review.yaml, then run
+#   node <skill-dir>/scripts/discover-ui-review.mjs
+# and merge the draft it prints. Every key below has a universal default:
+# a repo file only needs the keys that differ, plus the NEEDS OWNER lines.
+# audit-ui and audit-ux read this one file; audit-ux adds only the ux: block.
+# Identical copy in skills/audit-ux/templates/ui-review.yaml. Edit both.
 version: 1
 
-# Which changed files count as UI. Regexes over repo-relative paths.
 ui_paths:
-  include: ['^src/', '^app/']
+  include: ['^src/', '^app/', '^frontend/']
   exclude: ['\.test\.', '\.spec\.', '/__tests__/', '\.stories\.']
   extensions: 'css|scss|less|tsx|jsx|vue|svelte|html|astro'
 
-# The design library, highest authority first. Remove what the repo does not have.
-design_sources:
-  - path: specs/tech-architecture/DESIGN_LATEST.md   # written by extract-design
-  # - path: specs/designs/design-system.md
-  #   sections: ['D8', 'D14', 'D15', '30']          # read only these headings
-  #   note: 'the Direction section wins over the older sections'
-  # - path: src/components/ui/
-  #   kind: component-library
-  # - route: /design-system
-  #   kind: reference-page
-  # - glob: 'specs/designs/{story}-*'                # the story's own mockups and copy sheets
+design_sources: []
+# Highest authority first. Remove what the repo does not have.
+#  - path: specs/designs/design-system.md
+#    sections: ['Direction']            # a long document: gate-carrying headings only
+#  - path: specs/tech-architecture/DESIGN_LATEST.md
+#  - path: apps/web/app/components/ui/
+#    kind: component-library
+#  - route: /design-system
+#    kind: reference-page
 
-# Route regex to Design Read; first match wins.
-# Profiles: product-ui | marketing | email | internal.
 surfaces:
   - match: '^/$'
     profile: marketing
@@ -31,46 +30,63 @@ surfaces:
     profile: product-ui
     read: 'product-ui · <who works in the app> · <mood>'
 
-# Rules switched off for a route, each with its recorded reason.
 exemptions: []
 #  - match: '^/ops'
 #    rules: [U-CLR-3, U-CLR-4]
 #    reason: 'internal operator tool, recorded exception'
 
-# Changed path prefix to the routes it renders; sample values for dynamic segments.
 route_map: {}
-#  'src/app/invoices/': ['/invoices', '/invoices/INV-2026-0042']
+#  'apps/web/app/invoices/': ['/invoices', '/invoices/INV-2026-0042']
 route_samples: {}
 #  '[id]': 'INV-2026-0042'
 
 render:
-  base_url: http://localhost:3000   # the address the probe reaches; some repos forbid 127.0.0.1
-  start: 'npm run dev'              # audit-ui asks the owner when the app is not running
+  base_url: ''                  # NEEDS OWNER when no playwright config names one
+  start: ''                     # NEEDS OWNER when no dev script is found
   widths: [320, 375, 768, 1024, 1440]
-  themes: [light]                   # add dark when the product ships a dark theme
-  theme_attr: ''                    # data-theme | class | '' (colour-scheme media query only)
-  storage_state: ''                 # Playwright storage state of a signed-in session
-  auth_command: ''                  # the command that writes storage_state
-  runner: local                     # local | docker
-  docker_image: mcr.microsoft.com/playwright:v1.63.0-jammy
-  sample_routes: []                 # sibling routes for the house-style comparison
-  artifacts_dir: .audit-ui          # gitignored: screenshots and probe.json per round
+  themes: [light]               # add dark when the product ships a dark theme
+  theme_attr: ''                # data-theme | class | '' (colour-scheme media query only)
+  storage_state: .audit-ux/owner.json
+  auth_command: ''              # NEEDS OWNER: the sign-in command; env var names only, never values
+  runner: local                 # local | docker (discover sets docker when a Playwright Docker wrapper exists)
+  docker_image: ''              # discover fills it from the wrapper, e.g. mcr.microsoft.com/playwright:v1.63.0-noble
+  sample_routes: []             # sibling routes for the house-style comparison
+  artifacts_dir: .audit-ui      # gitignored
 
 code_checks:
   base_ref: origin/main
   exclude: ['globals\.css$', 'tokens\.css$']   # token definition files
-  rules_file: ''                    # extra house rules, scan-diff TSV columns: id prio match unless message
+  rules_file: ''                # extra house rules, scan-diff TSV columns: id prio match unless message
 
-# Raise a rule's priority for this repo. A WCAG-backed P0 never drops.
 priority_overrides: {}
 #  U-TXT-2: P1
 
 tests:
-  unit: 'npm test -- {files}'
-  e2e: ''
+  unit: 'npm test'
+  e2e: ''                       # discover fills it: the playwright-docker wrapper or the e2e script
   preflight: 'npm test && npm run lint && npm run build'
-  style_examples: []                # existing tests whose style new and changed tests copy
+  style_examples: []            # existing tests whose style new and changed tests copy
 
-# Optional local copies of design packs a repo runs itself (audit-ui never downloads them).
 packs: {}
 #  hallmark: /path/to/hallmark/skills/hallmark
+
+# audit-ux (FORK-015): ux-only keys. Defaults apply when a key is absent.
+ux:
+  personas: specs/product/PERSONAS.yaml
+  decisions: specs/product/ux-decisions.md
+  glossary: ''                  # specs/product/GLOSSARY_LATEST.yaml when the repo has one
+  api: /api/
+  artifacts_dir: .audit-ux      # gitignored: recordings, traces, screenshots
+  locale: en                    # hu adds Hungarian formats, tax numbers and collation
+  budget:
+    agent_steps: 60
+    light_steps: 20
+    machine_minutes: 15
+  tenants: {}                   # walk and machine: two scratch tenants, never shared
+  roles: {}                     # role: sign-in command writing its storage state; env var names only
+  entities: {}                  # list, seed, reset, count, states, sort per list; no seeder = passes stay "Not covered"
+  never: []                     # accessible names scripts NEVER press, e.g. [Kiállítás, Send]
+  outbound: {}                  # channel: config key naming its target, e.g. tax_authority: NAV_MODE
+  log: ''                       # command printing the server log; {since} takes the run start time
+  siblings: {}                  # new route: existing route of the same kind
+  fields: {}                    # per field label: class, fresh, reset, limit, expect overrides
