@@ -59,6 +59,6 @@ function readPackageVersion(root) {
   return recorded || 'unknown';
 }
 
-module.exports = { readPackageVersion };
+module.exports = { readPackageVersion, lastTagVersion };
 
 if (require.main === module) console.log(readPackageVersion(path.resolve(process.argv[2] || '.')));
