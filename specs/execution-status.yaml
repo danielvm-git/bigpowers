@@ -488,7 +488,7 @@ development_status:
   e94s03: done
   e94s04: done
   e94s05: done
-  e95: backlog
+  e95: done
   e95s01: done
   e95s02: done
   e95s03: done
@@ -923,7 +923,7 @@ epics:
     title: Merge by risk — the agent merges what is safe and hands over what is not
     total_bcps: 34
   e95:
-    status: backlog
+    status: done
     title: Fix What Survives the Cut
     wsjf: 8.0
     total_bcps: 18
