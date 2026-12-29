@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // story: e50s03
 // story: e50s04
+// story: e95s04
 'use strict';
 /*
  * bigpowers doctor — runs every host-integration check, prints one row per check plus a
@@ -19,8 +20,8 @@ const HOME = process.env.HOME || os.homedir();
 // pi-mcp-adapter keys that pi's own mcp.json schema strips (issue #211, ADR-0010).
 const ADAPTER_ONLY_KEYS = ['directTools', 'toolExposure'];
 
-function runTool(args) {
-  const r = spawnSync(args[0], args.slice(1), { cwd: ROOT, encoding: 'utf8', env: { ...process.env, HOME } });
+function runTool(args, cwd = ROOT) {
+  const r = spawnSync(args[0], args.slice(1), { cwd, encoding: 'utf8', env: { ...process.env, HOME } });
   const lines = `${r.stdout || ''}${r.stderr || ''}`.trim().split('\n').filter(Boolean);
   return { code: r.status ?? 1, last: lines[lines.length - 1] || '', lines };
 }
@@ -30,11 +31,12 @@ function readJson(file) {
 }
 
 function checkInstallChannels() {
-  const r = runTool(['bash', path.join(ROOT, 'scripts', 'verify-distribution.sh'), '--strict']);
+  // Run where the user is: project-level copies are part of the check (e95s04).
+  const r = runTool(['bash', path.join(ROOT, 'scripts', 'verify-distribution.sh'), '--strict'], process.cwd());
   if (r.code === 0) return { status: 'ok', detail: r.last };
   const conflict = r.lines.find((l) => l.includes('CONFLICT')) || r.last;
   return { status: 'fail', detail: conflict.trim(),
-    fix: 'Keep one pi channel: remove the bigpowers entry from ~/.pi/agent/settings.json, or run `bigpowers setup` and drop pi' };
+    fix: 'Run `bigpowers setup --verify` for every path, then keep one copy per host (pi: remove the bigpowers entry from ~/.pi/agent/settings.json or drop pi from setup)' };
 }
 
 function checkClaudeSkillLinks() {

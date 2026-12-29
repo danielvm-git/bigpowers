@@ -11,10 +11,11 @@
 // story: e68s02
 // story: e90s04
 // story: e90s05
+// story: e95s04
 // bigpowers setup — interactive installer
 // Combines GSD simplicity with BMAD visual polish.
 
-const { execSync, spawn } = require('child_process');
+const { execSync, spawn, spawnSync } = require('child_process');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -282,6 +283,12 @@ async function main() {
   if (opts.help) {
     printSetupHelp();
     return;
+  }
+
+  if (opts.verify) {
+    // The same check as `scripts/install.sh --verify` (e95s04).
+    const check = spawnSync('bash', [path.join(ROOT, 'scripts', 'verify-distribution.sh'), '--strict'], { stdio: 'inherit' });
+    process.exit(check.status ?? 1);
   }
 
   const version = readPackageVersion(ROOT); // fresh: `update` may have replaced it

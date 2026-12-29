@@ -27,7 +27,7 @@ trap ta_cleanup EXIT
 
 echo "=== test-bigpowers-cli.sh ==="
 
-VERSION="$(node -p "require('./package.json').version")"
+VERSION="$(node scripts/lib/cli-version.js "$PWD")"
 CLI="$REPO_ROOT/bin/bigpowers.js"
 FAKE_HOME="$TA_TMPDIR/home"
 mkdir -p "$FAKE_HOME"

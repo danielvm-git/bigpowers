@@ -111,7 +111,7 @@ bash "$REPO_ROOT/scripts/migrate-version.sh" --project "$tmp4" --force --no-comm
 
 if [ -f "$tmp4/specs/state.yaml" ]; then
   stamped="$(state_version "$tmp4/specs/state.yaml")"
-  installed="$(node -e "console.log(require('$REPO_ROOT/package.json').version)" 2>/dev/null)"
+  installed="$(node "$REPO_ROOT/scripts/lib/cli-version.js" "$REPO_ROOT")"
   if [ "$stamped" = "$installed" ]; then
     pass "v2.20: stamp-only migration produced bigpowers_version=$stamped"
   else
@@ -140,7 +140,7 @@ git init --quiet && git config user.email "test@b.dev" && git config user.name "
 bash "$REPO_ROOT/scripts/migrate-version.sh" --project "$tmp5" --force --no-commit 2>&1 | tail -5 || true
 
 if [ -f "$tmp5/specs/state.yaml" ]; then
-  installed="$(node -e "console.log(require('$REPO_ROOT/package.json').version)" 2>/dev/null)"
+  installed="$(node "$REPO_ROOT/scripts/lib/cli-version.js" "$REPO_ROOT")"
   stamped="$(state_version "$tmp5/specs/state.yaml")"
   if [ "$stamped" = "$installed" ]; then
     pass "v2.0.0: stamp = $stamped after migration"

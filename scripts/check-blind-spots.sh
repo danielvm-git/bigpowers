@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # story: e38s04
+# story: e95s02
 # check-blind-spots.sh — TEA-inspired heuristic blind-spot detector.
 # Thin bash wrapper — the detection engine lives in scripts/lib/blind-spots.js (Node).
 # Reads execution-status.yaml + traceability-matrix.json, runs 7 structural
@@ -21,8 +22,11 @@ MATRIX_JSON="$REPO_ROOT/specs/traceability-matrix.json"
 VERIFICATIONS_DIR="$REPO_ROOT/specs/verifications"
 EPICS_DIR="$REPO_ROOT/specs/epics"
 
+GATE=0
+
 while [[ $# -gt 0 ]]; do
   case "$1" in
+    --gate) GATE=1; shift ;;
     --help|-h)
       cat <<'USAGE'
 Usage: check-blind-spots.sh [flags]
@@ -30,6 +34,8 @@ Usage: check-blind-spots.sh [flags]
 Run 7 heuristic blind-spot checks on the codebase.
 
 Flags:
+  --gate   CI mode: build a fresh traceability matrix, print HIGH findings only and
+           leave specs/ untouched.
   --help   Print this message and exit.
 
 Checks: verify-gap, test-gap, epic-orphan, stale-tag, double-tag, bootstrap-testless, sc-gap.
@@ -51,5 +57,22 @@ if [[ ! -f "$EXEC_STATUS" ]]; then
   exit 1
 fi
 
-exec node "$(dirname "${BASH_SOURCE[0]}")/lib/blind-spots.js" \
+LIB_DIR="$(dirname "${BASH_SOURCE[0]}")/lib"
+
+# The committed matrix can be older or newer than the checkout, so the gate traces its own.
+if [[ "$GATE" -eq 1 ]]; then
+  WORK="$(mktemp -d)"
+  trap 'rm -rf "$WORK"' EXIT
+  MATRIX_JSON="$WORK/traceability-matrix.json"
+  BLIND_SPOTS_JSON="$WORK/blind-spots.json"
+  node "$LIB_DIR/trace-stories.js" "$REPO_ROOT" "$MATRIX_JSON" "$WORK/TRACEABILITY.md" "$WORK/wiki" 0 json >/dev/null
+  rc=0
+  out="$(node "$LIB_DIR/blind-spots.js" "$REPO_ROOT" "$BLIND_SPOTS_JSON" "$EXEC_STATUS" "$MATRIX_JSON" \
+    "$VERIFICATIONS_DIR" "$EPICS_DIR" 2>&1)" || rc=$?
+  # HIGH lines, the summary and any error: a CI log keeps only the last lines of a failed gate.
+  grep -vE '^  \[(MEDIUM|LOW)\]|review specs/' <<<"$out" || true
+  exit "$rc"
+fi
+
+exec node "$LIB_DIR/blind-spots.js" \
   "$REPO_ROOT" "$BLIND_SPOTS_JSON" "$EXEC_STATUS" "$MATRIX_JSON" "$VERIFICATIONS_DIR" "$EPICS_DIR"

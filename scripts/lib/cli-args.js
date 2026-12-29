@@ -1,4 +1,5 @@
 // story: BUG-2026-11-03-cli-nontty-silent-noop
+// story: e95s04
 // cli-args.js — argument parsing for `bigpowers setup|install|update`.
 //
 // The installer used to ignore argv entirely and always prompt. With stdin at EOF
@@ -11,11 +12,12 @@
 const SUBCOMMANDS = new Set(['setup', 'install', 'update']);
 
 function parseArgs(argv) {
-  const opts = { help: false, yes: false, uninstall: false, scope: null, tools: null };
+  const opts = { help: false, yes: false, uninstall: false, verify: false, scope: null, tools: null };
   for (const arg of argv) {
     if (arg === '--help' || arg === '-h') opts.help = true;
     else if (arg === '--yes' || arg === '-y') opts.yes = true;
     else if (arg === '--uninstall') opts.uninstall = true;
+    else if (arg === '--verify') opts.verify = true;
     else if (arg === '--global') opts.scope = 'global';
     else if (arg === '--local') opts.scope = 'local';
     else if (arg.startsWith('--scope=')) opts.scope = arg.slice('--scope='.length);
@@ -40,6 +42,7 @@ Usage:
   bigpowers setup                 Interactive menu (needs a TTY)
   bigpowers setup --yes [flags]   Non-interactive install
   bigpowers update                Fetch the latest release, then re-sync what is installed
+  bigpowers setup --verify        Report duplicate copies for every host; installs nothing
   bigpowers setup --help
 
 Flags:
