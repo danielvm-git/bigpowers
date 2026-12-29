@@ -1,0 +1,15 @@
+story_id: e95s01
+epic_id: e95
+verified_at: '2026-12-29T07:18:43Z'
+risk: P0
+mode: capsule
+terminal_verdict:
+  command: >-
+    bash scripts/test-host-guard-parity.sh && node scripts/test-guard-git-normalize.js
+  exit_code: 0
+  stdout: |-
+    PASS: (b) TS extension matches all 621 fixture rows
+    PASS: (c) shell and TS agree on all 621 rows
+    PASS: (e) pi fallback hook matches all 587 feature-branch rows
+    PASS: (d) adjacent rules: commits, pushes, gemini JSON, pi fallback
+    5 passed, 0 failed
