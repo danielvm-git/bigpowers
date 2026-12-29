@@ -12,6 +12,8 @@ const fs = require('fs');
 const path = require('path');
 const { loadFile } = require(process.argv[2]);
 const root = process.argv[3];
+// The last release tag, when root is a git checkout (e95s05): release.version in release-plan.yaml lags it.
+const { lastTagVersion } = require(path.join(path.dirname(process.argv[2]), 'cli-version.js'));
 const out = path.join(root, 'allure-results');
 
 /** Load a specs YAML file; a missing or unparsable file yields the fallback. */
@@ -88,7 +90,7 @@ const devStatus = execStatus.development_status;
 const executor = {
   name: 'bigpowers',
   type: 'bigpowers',
-  buildName: release.version ?? 'unknown',
+  buildName: lastTagVersion(root) ?? release.version ?? 'unknown',
   buildOrder: isObj(devStatus) || Array.isArray(devStatus) ? Object.keys(devStatus).length : 0,
 };
 fs.writeFileSync(path.join(out, 'executor.json'), JSON.stringify(executor, null, 2));

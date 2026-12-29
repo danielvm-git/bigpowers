@@ -1265,9 +1265,12 @@ bugs:
     file: bugs/BUG-2026-12-28-new-blind-spot-passes-ci.md
     risk_level: "low"
   - id: BUG-2026-12-28-recorded-version-behind-tag
-    status: open
+    status: fixed
     severity: low
     scope: release
     title: "The version recorded on main is behind the last tag"
     file: bugs/BUG-2026-12-28-recorded-version-behind-tag.md
+    files_changed: "scripts/lib/cli-version.js, scripts/check-spec-version-gap.sh, scripts/lib/migrate-version-common.sh, dashboard/cps-cockpit/server.js, scripts/generate-allure-report.sh, specs/state.yaml"
+    approach: "Inside a git checkout every reader takes the version from the highest release tag; an installed package still reads package.json; the stale mirrors are removed from state.yaml; the release path and its no-push rule are unchanged"
     risk_level: "low"
+    commit_message: "fix(release): report the last release tag, not a version the release no longer commits"

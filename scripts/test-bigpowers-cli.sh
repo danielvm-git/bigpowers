@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# story: BUG-2026-11-03-cli-nontty-silent-noop
+# story: BUG-2026-11-03-cli-nontty-silent-noop e95s05
 # story: BUG-2026-11-03-cli-update-stale-version
 # test-bigpowers-cli.sh — the CLI must be usable from a shell with no TTY.
 #
@@ -27,7 +27,9 @@ trap ta_cleanup EXIT
 
 echo "=== test-bigpowers-cli.sh ==="
 
-VERSION="$(node -p "require('./package.json').version")"
+# The version the CLI reads from disk: the last release tag inside a checkout, package.json in an installed
+# package (e95s05). Asking the same reader keeps this test about the banner, not about how the version is chosen.
+VERSION="$(node -p "require('./scripts/lib/cli-version').readPackageVersion('.')")"
 CLI="$REPO_ROOT/bin/bigpowers.js"
 FAKE_HOME="$TA_TMPDIR/home"
 mkdir -p "$FAKE_HOME"

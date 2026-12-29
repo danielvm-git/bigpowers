@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# story: e83s05
+# story: e83s05 e95s05
 # story: BUG-2026-12-08-tier1-scripts-need-python
 # check-spec-version-gap.sh — detect spec format gap (e44s02)
 set -euo pipefail
@@ -35,8 +35,11 @@ gap_emit_json() {
   if $JSON_STDOUT; then echo "$1"; else echo "$1" >&2; fi
 }
 
+# Inside a checkout this is the last release tag, not package.json: the release does not commit back to
+# main, so the committed version lags (BUG-2026-12-28-recorded-version-behind-tag). An installed package
+# has no .git of its own and still answers with its package.json.
 get_installed_version() {
-  node "$BP_YAML" get "$BP_ROOT/package.json" version 2>/dev/null || echo "unknown"
+  node "$SCRIPT_DIR/lib/cli-version.js" "$BP_ROOT" 2>/dev/null || echo "unknown"
 }
 
 gap_yaml_get() {
@@ -151,6 +154,14 @@ TRIGGER=""
 if [[ -n "$TRIGGER" ]]; then
   gap_emit_json '{"gap":true,"blocked":true,"reason":"ACTIVE_WORK","trigger":"'"$TRIGGER"'","installed_version":"'"$IV"'"}'
   exit 3
+fi
+
+# bigpowers' own specs/ are the reference for the format, and carry no stamp: the version moves on every
+# release and the release does not commit. Checking them against the version would only compare a stale
+# number with a fresh one.
+if [[ "$PROJECT_DIR" == "$BP_ROOT" ]]; then
+  gap_emit_json '{"gap":false,"source_tree":true,"installed_version":"'"$IV"'","detection_method":"source_tree","confidence":"high"}'
+  exit 0
 fi
 
 SV=$(gap_yaml_get "$SPECS/state.yaml" "bigpowers_version")

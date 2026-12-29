@@ -1,0 +1,14 @@
+story_id: e95s05
+epic_id: e95
+verified_at: '2026-12-29T08:11:32Z'
+risk: P2
+mode: capsule
+terminal_verdict:
+  command: >-
+    bash scripts/test-release-config-no-push.sh && bash scripts/check-spec-version-gap.sh --skip-block && bash tests/test-repo-version.sh
+  exit_code: 0
+  stdout: |-
+    ok   T8 the gap check finds no gap and reports the checkout's version (2.103.4)
+    ok   T9 a project stamped 0.0.1 is still reported as a gap
+    PASS: 9/9 repo-version checks
+    {"gap":false,"source_tree":true,"installed_version":"2.103.4","detection_method":"source_tree","confidence":"high"}

@@ -18,8 +18,11 @@ Closes BUG-2026-12-28-recorded-version-behind-tag without committing from the re
 ## Acceptance
 
 ```bash
-bash scripts/test-release-config-no-push.sh && bash scripts/check-spec-version-gap.sh
+bash scripts/test-release-config-no-push.sh && bash scripts/check-spec-version-gap.sh --skip-block && bash tests/test-repo-version.sh
 ```
+
+`--skip-block` because a feature branch counts as active work and the check then exits 3 by design (e83s05);
+the command must give the same answer on any branch.
 
 ## Verification Script
 

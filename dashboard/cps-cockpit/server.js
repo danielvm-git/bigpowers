@@ -8,6 +8,7 @@ const fs = require('fs');
 const path = require('path');
 const http = require('http');
 const { execFileSync } = require('child_process');
+const { lastTagVersion } = require('../../scripts/lib/cli-version');
 
 const args = process.argv.slice(2);
 const argVal = (flag, def) => {
@@ -347,9 +348,9 @@ function buildModel() {
   return {
     generated_at: new Date().toISOString(),
     root: ROOT,
-    project: { name: pkg.name, version: (rp.release && rp.release.version) || pkg.version, codename: rp.release && rp.release.codename, next: rp.release && rp.release.next_release, release_status: rp.release && rp.release.status },
+    project: { name: pkg.name, version: lastTagVersion(ROOT) || (rp.release && rp.release.version) || pkg.version, codename: rp.release && rp.release.codename, next: rp.release && rp.release.next_release, release_status: rp.release && rp.release.status },
     phase,
-    state: { active_flow: state.active_flow, active_epic: state.active_epic, active_story: state.active_story, bug_id: state.bug_id, handoff: state.handoff || {}, release: state.release || {} },
+    state: { active_flow: state.active_flow, active_epic: state.active_epic, active_story: state.active_story, bug_id: state.bug_id, handoff: state.handoff || {}, release: { ...(state.release || {}), last_tag: lastTagVersion(ROOT) ? `v${lastTagVersion(ROOT)}` : (state.release || {}).last_tag } },
     health: { overall, dims },
     kpis: {
       epics_total: epics.length, epics_done: done.length, epics_open: open.length,

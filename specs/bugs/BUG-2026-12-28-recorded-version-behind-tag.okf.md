@@ -7,7 +7,7 @@ title: "The version recorded on main is behind the last tag"
 category: bug
 tier: extended
 severity: low
-status: open
+status: fixed
 generator: scripts/sync-bugs-registry.sh
 references:
     - specs/bugs/BUG-2026-12-28-recorded-version-behind-tag.md

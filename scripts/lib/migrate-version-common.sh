@@ -20,8 +20,15 @@ EOF
   exit 0
 }
 
+# The last release tag inside a checkout, package.json in an installed package (e95s05): the version
+# committed in a checkout lags the last tag because the release does not commit back to main.
 migrate_installed_version() {
-  node -e 'console.log(require(process.argv[1]).version)' "$BIGPOWERS_ROOT/package.json" 2>/dev/null || echo "unknown"
+  local reader="$BIGPOWERS_ROOT/scripts/lib/cli-version.js"
+  if [[ -f "$reader" ]]; then
+    node "$reader" "$BIGPOWERS_ROOT" 2>/dev/null || echo "unknown"
+  else
+    node -e 'console.log(require(process.argv[1]).version)' "$BIGPOWERS_ROOT/package.json" 2>/dev/null || echo "unknown"
+  fi
 }
 
 migrate_validate_version() {
