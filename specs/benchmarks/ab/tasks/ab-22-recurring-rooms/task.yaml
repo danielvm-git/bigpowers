@@ -1,0 +1,15 @@
+# story: e98s01
+# Recurring bookings on wall-clock time: DST gaps and repeats, skipped month days, exceptions
+# keyed by original start, series splits and all-or-nothing conflict checks across time zones.
+id: ab-22
+title: Recurring room bookings
+kind: feature
+prompt: |
+  Implement recurring bookings as described in docs/SPEC-recurring.md. `npm test` must keep passing.
+protected:
+  - test/bookings.test.js
+  - test/api.test.js
+  - test/ics.test.js
+grade: node --test test/*.test.js test-hidden/*.test.js
+score: node --test --test-reporter=tap test-hidden/*.test.js
+timeout_s: 1800

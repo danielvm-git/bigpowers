@@ -1,0 +1,15 @@
+# story: e98s01
+# Two time axes over FIFO costing: backdated events, amendments, voids and "as known at" queries.
+# A running-total design has to become a replay, and the rules on ties and shortages matter.
+id: ab-25
+title: Backdated and corrected stock movements
+kind: feature
+prompt: |
+  Accounting needs what docs/REQUEST.md describes. Implement it. `npm test` must keep passing.
+protected:
+  - test/stock.test.js
+  - test/api.test.js
+  - test/valuation.test.js
+grade: node --test test/*.test.js test-hidden/*.test.js
+score: node --test --test-reporter=tap test-hidden/*.test.js
+timeout_s: 1800

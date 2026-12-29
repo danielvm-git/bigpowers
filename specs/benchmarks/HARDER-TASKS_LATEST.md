@@ -164,3 +164,28 @@ solution passes before any agent runs it. For partial-credit tasks, also record 
 - Aider polyglot (Exercism, contamination risk): https://github.com/Aider-AI/polyglot-benchmark
 - usamadar/coding-agent-benchmark — hidden-test harness design:
   https://github.com/usamadar/coding-agent-benchmark
+
+## Round 3 (e98s01, 2026-12-28): ab-21 to ab-25
+
+Status: written and calibrated, **not yet measured**. No model has run them, so nothing here says
+vanilla scores below 0.7.
+
+| Task | What makes it hard | Hidden tests | Fixture passes |
+|---|---|---|---|
+| ab-21 billing-proration | 15 interacting rules over subscription state; rounding and tax only in the code | 21 | 3 |
+| ab-22 recurring-rooms | daylight saving gaps and repeats, skipped month days, series splits | 21 | 2 |
+| ab-23 sheet-formulas | a parser, error priority, cycles, reference rewriting | 22 | 2 |
+| ab-24 access-decisions | six decision records that partly replace each other | 22 | 6 |
+| ab-25 backdated-stock | two time axes over FIFO costing | 21 | 4 |
+
+Where these depart from the design rules above:
+
+- **Fewer regression tests.** Two per task instead of about half. With half, a run that keeps the
+  old behaviour and gets 60% of the new rules would still score 0.8, so the 0.7 target of e98s01
+  would be close to unreachable.
+- **Size.** Fixtures are at the small end of the 300–1500 line range or below it (about 250–420
+  lines with docs), and some have more than 15 files.
+
+After the run, keep the tasks with a vanilla mean score below 0.7. Before trusting a low score,
+read a few transcripts: a hidden test that asks for something the spec does not say is a defect
+in the task, not difficulty.

@@ -71,6 +71,21 @@ another. The catalog, the scripts and the model's price may have changed since.
 | of which `vanilla` | 60 | $0.44 | 1.3 h | same |
 | 8 small tasks (`ab-01`–`ab-08`), 2 arms, k=10 | 160 | $0.60 | 0.8 h | `ab-runs-2026-11-02-deepseek-v4.1-flash-k10.jsonl` (opencode, no Docker) |
 
+## Calibrate ab-21 to ab-25 (e98s01)
+
+Vanilla only, 50 runs. After step 4 above:
+
+```bash
+caffeinate -i bash scripts/run-ab-eval.sh --arms vanilla --tasks ab-21,ab-22,ab-23,ab-24,ab-25 \
+  --k 10 --out /tmp/bp-ab-calibrate
+D=$(date +%F)
+cp /tmp/bp-ab-calibrate/AB-*.yaml specs/benchmarks/reports/AB-$D-pi-docker-flash-k10-calibrate.yaml
+cp /tmp/bp-ab-calibrate/ab-runs-*.jsonl specs/benchmarks/reports/ab-runs-$D-pi-docker-flash-k10-calibrate.jsonl
+```
+
+Read `per_task_score`. The e98s01 check looks for `AB-2027-*.yaml`, so a run dated 2026 will not
+satisfy it.
+
 ## Compare a cut catalog (epic e56)
 
 List the skills to keep, one per line, then add the `bp-subset` arm:

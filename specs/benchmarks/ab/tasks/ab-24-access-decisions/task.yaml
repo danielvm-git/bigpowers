@@ -1,0 +1,16 @@
+# story: e98s01
+# Rules spread over decision records that partly supersede each other, on an existing
+# role check: the agent has to work out which sentence is still in force.
+id: ab-24
+title: Access decisions from the accepted records
+kind: feature
+prompt: |
+  The access check has to catch up with the decisions recorded in docs/decisions/. Bring the code
+  in line with them. `npm test` must keep passing.
+protected:
+  - test/access.test.js
+  - test/api.test.js
+  - test/import-policy.test.js
+grade: node --test test/*.test.js test-hidden/*.test.js
+score: node --test --test-reporter=tap test-hidden/*.test.js
+timeout_s: 1800

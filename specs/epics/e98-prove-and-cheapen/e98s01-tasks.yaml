@@ -9,7 +9,7 @@ tasks:
   description: Author the tasks; each passes its reference solution and fails the untouched fixture
   verify: bash scripts/test-ab-eval.sh
   risk: P1
-  status: failing
+  status: passing
   allure:
     severity: high
     categories:
