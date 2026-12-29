@@ -7,7 +7,7 @@ title: "Git guards of other hosts let destructive commands through and block har
 category: bug
 tier: extended
 severity: high
-status: open
+status: fixed
 generator: scripts/sync-bugs-registry.sh
 references:
     - specs/bugs/BUG-2026-12-28-host-git-guards-miss-commands.md

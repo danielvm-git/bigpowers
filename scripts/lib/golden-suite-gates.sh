@@ -148,6 +148,9 @@ GOLDEN_GATES=(
   # Gemini CLI and Antigravity both installed to ~/.gemini/config/plugins/bigpowers, so the
   # last one won and uninstalling either removed the other (BUG-2026-12-20-gemini-agy-install-path-clash).
   "gemini-agy-no-clash:bash tests/test-gemini-agy-no-clash.sh:false"
+  # Guards for hosts other than Claude Code matched raw text, so they allowed what the Claude guard
+  # blocks and blocked what it allows (BUG-2026-12-28-host-git-guards-miss-commands).
+  "host-guard-parity:bash scripts/test-host-guard-parity.sh:false"
   # P1: hooks and land-branch.sh block AI attribution, but neither runs when a PR
   # is merged with `gh pr merge`, so the rule was enforced only on the solo-local
   # path. This gate covers the commits a change introduces.

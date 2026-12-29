@@ -1244,12 +1244,15 @@ bugs:
     title: "merge-pr.sh dies with a jq parse error under gh >= 2.105 because the agent hint on stderr is folded into the JSON it reads"
     file: bugs/BUG-2026-12-26-merge-pr-gh-stderr-hint.md
   - id: BUG-2026-12-28-host-git-guards-miss-commands
-    status: open
+    status: fixed
     severity: high
     scope: git guard
     title: "Git guards of other hosts let destructive commands through and block harmless ones"
     file: bugs/BUG-2026-12-28-host-git-guards-miss-commands.md
+    files_changed: "scripts/hooks/{codex,codebuddy,qwen,trae,windsurf}/pre-tool-git-guard.sh, scripts/hooks/hermes/shell/block-dangerous-terminal.sh, scripts/hooks/{cline,kilocode}/plugin/guard-git-plugin.ts, scripts/test-host-guard-parity.sh"
+    approach: "Every host guard calls scripts/lib/git-argv.js, the judge of hooks/pre-tool-use.sh; it blocks and says why when node or the judge is missing; templates find the judge through BIGPOWERS_GIT_ARGV, BIGPOWERS_ROOT, the checkout above them, or the bigpowers command"
     risk_level: "high"
+    commit_message: "fix(hooks): give every host git guard the verdict of the Claude guard"
   - id: BUG-2026-12-28-merge-pr-needs-graphql
     status: open
     severity: low
