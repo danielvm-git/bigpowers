@@ -10,7 +10,7 @@ source: Owner-approved roadmap order, 2026-12-23. cycle-times.yaml has had no en
 stories:
 - id: e96s01
   title: 'Story commits carry the Story: trailer without anyone typing it'
-  status: todo
+  status: in-progress
   bcps: 5
   bcp_13d: none — planning estimate
   risk: P1
@@ -24,7 +24,7 @@ stories:
   verify: bash scripts/test-add-story-trailer.sh
 - id: e96s02
   title: Lead time and rework are recorded at merge from git and the PR
-  status: todo
+  status: in-progress
   bcps: 5
   bcp_13d: none — planning estimate
   risk: P1
@@ -40,7 +40,7 @@ stories:
   verify: bash scripts/test-record-at-merge.sh
 - id: e96s03
   title: Cost and tokens per story and per skill come from Claude Code telemetry
-  status: todo
+  status: in-progress
   bcps: 5
   bcp_13d: none — planning estimate
   risk: P1
@@ -55,7 +55,7 @@ stories:
   verify: bash scripts/test-collect-usage.sh
 - id: e96s04
   title: Gate failures before green are recorded from CI
-  status: todo
+  status: in-progress
   bcps: 3
   bcp_13d: none — planning estimate
   risk: P2
@@ -71,7 +71,7 @@ stories:
   verify: bash scripts/test-record-at-merge.sh --gates
 - id: e96s05
   title: Receipts leave out backfilled rows
-  status: todo
+  status: in-progress
   bcps: 2
   bcp_13d: none — planning estimate
   risk: P2

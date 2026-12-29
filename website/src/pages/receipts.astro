@@ -104,6 +104,9 @@ function formatTimestamp(ts: string): string {
           </header>
 
           <div class="card-body">
+            {section.excluded_rows > 0 && (
+              <p class="freshness">{section.excluded_rows} rows left out: backfilled or without a source</p>
+            )}
             {isAbsent ? (
               <p class="not-yet">not yet measured</p>
             ) : (
