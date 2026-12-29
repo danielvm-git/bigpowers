@@ -14,7 +14,7 @@
 // bigpowers setup — interactive installer
 // Combines GSD simplicity with BMAD visual polish.
 
-const { execSync, spawn } = require('child_process');
+const { execSync, spawn, spawnSync } = require('child_process');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -281,6 +281,14 @@ async function main() {
   const opts = parseArgs(process.argv.slice(2));
   if (opts.help) {
     printSetupHelp();
+    return;
+  }
+
+  if (opts.verify) {
+    // The same check as `scripts/install.sh --verify`; it installs nothing and prints each duplicate it finds.
+    const r = spawnSync('bash', [path.join(ROOT, 'scripts', 'verify-distribution.sh'), '--strict'], { stdio: 'inherit' });
+    if (r.error) throw new Error(`cannot run scripts/verify-distribution.sh (needs bash): ${r.error.message}`);
+    process.exitCode = r.status ?? 1;
     return;
   }
 

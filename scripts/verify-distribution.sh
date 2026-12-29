@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# story: BUG-2026-11-06-install-multi-channel-collisions
+# story: BUG-2026-11-06-install-multi-channel-collisions e95s04
 # verify-distribution.sh — report when more than one install channel owns the
 # same host. Issue #208: the catalog shipped to ~/.pi/agent/skills (symlinks)
 # AND via pi's package setting, so pi loaded the same 80 skill names twice and
@@ -79,6 +79,27 @@ elif [[ "$pi_symlinks" -eq 1 ]]; then
   ok "pi has exactly one install channel (symlinks)"
 else
   info "pi has no bigpowers channel detected"
+fi
+
+# 3. leftover copies, for every host in distribution-targets.yaml (e95s04, GH #214 / #216): a copy
+# standing where bigpowers should have a link, or a bigpowers entry in a discovery root no host owns.
+# pi's two-channel check above is the one that needs the host's settings file; this covers the rest.
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+if command -v node >/dev/null 2>&1 && [[ -f "$REPO_ROOT/scripts/lib/distribution-leftovers.js" ]]; then
+  leftovers="$(node "$REPO_ROOT/scripts/lib/distribution-leftovers.js" "$REPO_ROOT" "$HOME" 2>/dev/null || true)"
+  if [[ -n "$leftovers" ]]; then
+    echo ""
+    while IFS=$'\t' read -r host path reason; do
+      [[ -n "$path" ]] || continue
+      warn "$host: $path: $reason"
+    done <<<"$leftovers"
+  else
+    echo ""
+    ok "no leftover copies in any host path or in ~/.agents/skills"
+  fi
+else
+  echo ""
+  info "leftover copies were not checked: node or scripts/lib/distribution-leftovers.js is missing"
 fi
 
 echo ""

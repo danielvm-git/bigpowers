@@ -25,7 +25,7 @@ stories:
     files:
       - scripts/verify-distribution.sh
       - tests/test-verify-distribution.sh
-    verify: bash scripts/verify-distribution.sh --strict
+    verify: HOME=$(mktemp -d) bash scripts/verify-distribution.sh --strict
     tags: ["story: e50s01"]
   - id: e50s02
     title: render-target and install-manifest checks
@@ -50,7 +50,7 @@ stories:
     files:
       - scripts/doctor.sh
       - bin/bigpowers.js
-    verify: bash scripts/doctor.sh --json
+    verify: HOME=$(mktemp -d) bash scripts/doctor.sh --json
     tags: ["story: e50s03"]
   - id: e50s04
     title: frontmatter + MCP placement checks in doctor
@@ -61,5 +61,5 @@ stories:
       ownership checks into the doctor.
     files:
       - scripts/doctor.sh
-    verify: bash scripts/doctor.sh
+    verify: HOME=$(mktemp -d) bash scripts/doctor.sh
     tags: ["story: e50s04"]

@@ -157,6 +157,8 @@ GOLDEN_GATES=(
   "story-status-drift:bash tests/test-story-status-drift.sh:false"
   # verify-gap fires for a new done story; the baseline hides only the stories it lists.
   "blind-spots-status:bash tests/test-blind-spots-status.sh:false"
+  # setup --verify and doctor name the leftover duplicate copies of every host, not only pi (e95s04).
+  "verify-leftovers:bash tests/test-verify-leftovers.sh:false"
   # One owner and one path per host in distribution-targets.yaml, matching what installGlobal()
   # writes (e90s03, GH #214).
   "distribution-targets:bash tests/test-validate-distribution-targets.sh:false"

@@ -19,8 +19,11 @@ The two acceptance gaps left in GH #214 and the checks of GH #216 worth keeping.
 ## Acceptance
 
 ```bash
-node bin/bigpowers.js setup --verify
+HOME=$(mktemp -d) node bin/bigpowers.js setup --verify && bash tests/test-verify-leftovers.sh
 ```
+
+The check reads the real `$HOME`, so the command runs against an empty one: it must pass on any machine. On a
+live machine, run `bigpowers setup --verify` itself to list that machine's leftovers.
 
 ## Verification Script
 

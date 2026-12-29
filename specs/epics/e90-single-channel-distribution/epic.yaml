@@ -26,7 +26,7 @@ stories:
       - scripts/verify-distribution.sh
       - scripts/install.sh
       - docs/references/agent-tooling.md
-    verify: bash scripts/verify-distribution.sh --strict
+    verify: HOME=$(mktemp -d) bash scripts/verify-distribution.sh --strict
     tags: ["story: e90s01"]
   - id: e90s02
     title: Antigravity render relocated out of pi discovery

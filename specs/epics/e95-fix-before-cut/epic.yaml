@@ -4,7 +4,7 @@ wsjf: 8.0
 bcps: 18
 capsule_dir: epics/e95-fix-before-cut
 mode: capsule
-status: scoped
+status: in_progress
 source: Owner-approved roadmap order, 2026-12-23. Defects in hooks, scripts and CI that the catalog cut
   does not delete. Always Green asks for them before forward work.
 stories:
@@ -57,7 +57,7 @@ stories:
   verify: bash scripts/test-merge-pr.sh && bash scripts/test-merge-pr.sh --ci-lock && bash scripts/test-merge-guard-hook.sh
 - id: e95s04
   title: setup --verify exists and doctor covers the duplicates of every host
-  status: todo
+  status: done
   bcps: 3
   bcp_13d: none — planning estimate
   risk: P2
@@ -70,7 +70,7 @@ stories:
   - bin/setup.js
   - scripts/verify-distribution.sh
   tasks: e95s04-tasks.yaml
-  verify: node bin/bigpowers.js setup --verify
+  verify: HOME=$(mktemp -d) node bin/bigpowers.js setup --verify && bash tests/test-verify-leftovers.sh
 - id: e95s05
   title: Nothing reports a version older than the last release
   status: todo

@@ -189,7 +189,7 @@ epics:
     bcps: 0
     capsule_dir: epics/e95-fix-before-cut
     mode: capsule
-    status: scoped
+    status: in_progress
     source: Owner-approved roadmap order, 2026-12-23
   - id: e96
     title: 'Collect Delivery Data Without Typing'

@@ -1,0 +1,14 @@
+story_id: e95s04
+epic_id: e95
+verified_at: '2026-12-29T07:23:21Z'
+risk: P2
+mode: capsule
+terminal_verdict:
+  command: >-
+    HOME=$(mktemp -d) node bin/bigpowers.js setup --verify && bash tests/test-verify-leftovers.sh
+  exit_code: 0
+  stdout: |-
+    ok   T8 (clean) setup --verify exits 0, as install.sh --verify does
+    ok   T8 (dirty) setup --verify exits 1, as install.sh --verify does
+    ok   T9 doctor names the leftover copy
+    PASS: 10/10 leftover-copy checks
