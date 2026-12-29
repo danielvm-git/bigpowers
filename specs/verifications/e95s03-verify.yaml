@@ -1,0 +1,12 @@
+story_id: e95s03
+epic_id: e95
+verified_at: '2026-12-28T19:26:33Z'
+risk: P0
+mode: capsule
+note: stdout holds the last lines.
+terminal_verdict:
+  command: bash scripts/test-merge-pr.sh && bash scripts/test-merge-pr.sh --ci-lock && bash scripts/test-merge-guard-hook.sh
+  exit_code: 0
+  stdout: "  PASS a helper that gives no verdict blocks the command\n  PASS the pi fallback blocks when the helper\
+    \ gives no verdict\n  PASS a 1.2 MB command is read whole and the merge in it is denied\n  PASS a 1.2 MB command\
+    \ is judged in under 20 s\n\n=== Summary: 18 passed, 0 failed ==="

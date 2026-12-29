@@ -1,6 +1,6 @@
 ---
 bug_id: BUG-2026-12-28-recorded-version-behind-tag
-status: open
+status: fixed
 severity: low
 scope: release
 title: "The version recorded on main is behind the last tag"

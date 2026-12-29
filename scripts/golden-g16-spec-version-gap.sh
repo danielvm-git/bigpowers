@@ -8,8 +8,8 @@
 # or fingerprinted in their specs/), the same class of check as G-12, but it
 # had no gate of its own and was reachable from nothing (G-13). Running it
 # against this repo's own specs/ is the natural self-test the tool already
-# supports via --project: bigpowers' own package.json version and its own
-# specs/state.yaml bigpowers_version stamp must always agree.
+# supports via --project. bigpowers' own state.yaml records no version (e95s05:
+# the last git tag is the version); a stamp added back must equal it.
 #
 # Usage: bash scripts/golden-g16-spec-version-gap.sh [--self-test]
 # Exit 0: no gap (or, under --self-test, a deliberately injected gap was
@@ -67,6 +67,6 @@ if [[ $RC -eq 0 ]]; then
   echo "G-16: PASS"
   exit 0
 fi
-echo -e "${RED}FAIL${NC} bigpowers' own specs/ disagree with its own package.json version (exit $RC)"
+echo -e "${RED}FAIL${NC} bigpowers' own specs/ disagree with its own version (exit $RC)"
 echo "G-16: FAIL"
 exit 1

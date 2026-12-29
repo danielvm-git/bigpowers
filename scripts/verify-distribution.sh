@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # story: BUG-2026-11-06-install-multi-channel-collisions
+# story: e95s04
 # verify-distribution.sh — report when more than one install channel owns the
 # same host. Issue #208: the catalog shipped to ~/.pi/agent/skills (symlinks)
 # AND via pi's package setting, so pi loaded the same 80 skill names twice and
 # ranked a copy the maintainer does not edit. This check names the active
-# channels and fails when two overlap for one host.
+# channels and fails when two overlap for one host, then lists the duplicate copies of
+# every host in distribution-targets.yaml (e95s04).
 #
 # Usage:
 #   bash scripts/verify-distribution.sh           # human-readable report
@@ -81,11 +83,20 @@ else
   info "pi has no bigpowers channel detected"
 fi
 
+# 3. every host: two different copies across its $HOME path and this project's.
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+if ! duplicates="$(node "$REPO_ROOT/scripts/lib/duplicate-copies.js" "$REPO_ROOT" "$PWD")"; then
+  warn "the duplicate-copy check could not run"
+else
+  printf '%s\n' "$duplicates"
+  conflicts=$((conflicts + $(grep -c '^  CONFLICT:' <<<"$duplicates" || true)))
+fi
+
 echo ""
 if [[ "$conflicts" -gt 0 ]]; then
   echo "verify-distribution: $conflicts conflict(s) found"
   [[ "$STRICT" -eq 1 ]] && exit 1
   exit 0
 fi
-echo "verify-distribution: clean (exactly one channel per host)"
+echo "verify-distribution: clean (no duplicate copies for any host)"
 exit 0
