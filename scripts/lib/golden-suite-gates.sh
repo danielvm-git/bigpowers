@@ -157,6 +157,10 @@ GOLDEN_GATES=(
   "story-status-drift:bash tests/test-story-status-drift.sh:false"
   # verify-gap fires for a new done story; the baseline hides only the stories it lists.
   "blind-spots-status:bash tests/test-blind-spots-status.sh:false"
+  # CI tested the scanner and never ran the scan, so a new HIGH finding passed. This runs it on the repository;
+  # the baseline in specs/verifications/verify-gap-baseline.yaml hides only the stories it lists (e95s02).
+  "blind-spots-scan:bash scripts/check-blind-spots.sh:false"
+  "blind-spots-gate:bash tests/test-blind-spots-gate.sh:false"
   # One owner and one path per host in distribution-targets.yaml, matching what installGlobal()
   # writes (e90s03, GH #214).
   "distribution-targets:bash tests/test-validate-distribution-targets.sh:false"

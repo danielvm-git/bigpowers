@@ -4,7 +4,7 @@ wsjf: 8.0
 bcps: 18
 capsule_dir: epics/e95-fix-before-cut
 mode: capsule
-status: scoped
+status: in_progress
 source: Owner-approved roadmap order, 2026-12-23. Defects in hooks, scripts and CI that the catalog cut
   does not delete. Always Green asks for them before forward work.
 stories:
@@ -27,7 +27,7 @@ stories:
   verify: bash scripts/test-host-guard-parity.sh && node scripts/test-guard-git-normalize.js
 - id: e95s02
   title: CI fails when a new traceability blind spot appears
-  status: todo
+  status: done
   bcps: 2
   bcp_13d: none — planning estimate
   risk: P1

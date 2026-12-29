@@ -1258,12 +1258,15 @@ bugs:
     file: bugs/BUG-2026-12-28-merge-pr-needs-graphql.md
     risk_level: "high"
   - id: BUG-2026-12-28-new-blind-spot-passes-ci
-    status: open
+    status: fixed
     severity: medium
     scope: verification gates
     title: "A new traceability blind spot does not fail CI"
     file: bugs/BUG-2026-12-28-new-blind-spot-passes-ci.md
+    files_changed: "scripts/lib/golden-suite-gates.sh, tests/test-blind-spots-gate.sh"
+    approach: "Register scripts/check-blind-spots.sh in the golden suite that CI runs; a test runs the real scan on a fresh clone, clean and with a new done story that has no evidence"
     risk_level: "low"
+    commit_message: "fix(gates): fail CI on a new traceability blind spot"
   - id: BUG-2026-12-28-recorded-version-behind-tag
     status: open
     severity: low

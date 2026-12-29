@@ -1,6 +1,6 @@
 story_id: e95s02
 title: CI fails when a new traceability blind spot appears
-status: failing
+status: passing
 bcps: 2
 depends_on: []
 spec: e95s02-ci-fails-new-blind-spot.md
@@ -9,7 +9,7 @@ tasks:
   description: 'RED: a self-test adds a done story with no evidence and expects the gate to fail'
   verify: '! grep -q check-blind-spots scripts/lib/golden-suite-gates.sh'
   risk: P1
-  status: failing
+  status: passing
   allure:
     severity: high
     categories:
@@ -18,7 +18,7 @@ tasks:
   description: 'GREEN: register the gate'
   verify: grep -q check-blind-spots scripts/lib/golden-suite-gates.sh && bash scripts/check-blind-spots.sh
   risk: P1
-  status: failing
+  status: passing
   allure:
     severity: high
     categories:

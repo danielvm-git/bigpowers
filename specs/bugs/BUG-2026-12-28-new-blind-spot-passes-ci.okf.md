@@ -7,7 +7,7 @@ title: "A new traceability blind spot does not fail CI"
 category: bug
 tier: extended
 severity: medium
-status: open
+status: fixed
 generator: scripts/sync-bugs-registry.sh
 references:
     - specs/bugs/BUG-2026-12-28-new-blind-spot-passes-ci.md

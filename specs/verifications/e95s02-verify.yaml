@@ -1,0 +1,14 @@
+story_id: e95s02
+epic_id: e95
+verified_at: '2026-12-29T06:54:08Z'
+risk: P1
+mode: capsule
+terminal_verdict:
+  command: >-
+    grep -q check-blind-spots scripts/lib/golden-suite-gates.sh && bash scripts/check-blind-spots.sh
+  exit_code: 0
+  stdout: |-
+      [MEDIUM] double-tag: File 'specs/epics/e96-collect-delivery-data/e96s02-tasks.yaml' is tagged with multiple stories: e96s
+      [MEDIUM] double-tag: File 'specs/epics/e96-collect-delivery-data/e96s03-tasks.yaml' is tagged with multiple stories: e96s
+      [MEDIUM] double-tag: File 'specs/epics/e96-collect-delivery-data/e96s04-tasks.yaml' is tagged with multiple stories: e96s
+      [MEDIUM] double-tag: File 'specs/epics/e96-collect-delivery-data/e96s05-tasks.yaml' is tagged with multiple stories: e96s
