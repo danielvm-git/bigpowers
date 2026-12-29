@@ -7,7 +7,7 @@ title: "merge-pr.sh cannot run where GitHub GraphQL is refused"
 category: bug
 tier: extended
 severity: low
-status: open
+status: fixed
 generator: scripts/sync-bugs-registry.sh
 references:
     - specs/bugs/BUG-2026-12-28-merge-pr-needs-graphql.md

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# story: e94s02 e94s03
+# story: e94s02 e94s03 e95s03
 # merge-pr.sh — the one sanctioned way for an agent to merge a pull request.
 #
 # Usage: merge-pr.sh <pr-number> [--dry-run] [--delete-branch] [--timeout SECONDS] [--interval SECONDS]
@@ -16,6 +16,9 @@
 #       passed, 5 head moved after the checks, 64 bad usage.
 # Fails closed: if the tier cannot be read, the PR is handed to the human.
 # Defaults: --timeout 1500, --interval 30. With no checks at all it waits at most 60 s for CI to start.
+# Every GitHub call is REST (`gh api`), never GraphQL: a Claude Code cloud session refuses GraphQL (403),
+# and `gh pr view|checks|merge` all use it (BUG-2026-12-28-merge-pr-needs-graphql). An answer that cannot
+# be read blocks the merge.
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/lib/skill-common.sh"
 source "$(dirname "${BASH_SOURCE[0]}")/lib/land-risk-engine.sh"
@@ -50,12 +53,18 @@ read_pr() {
   # agent caller, and jq cannot read text in front of the JSON: folded in with 2>&1, every run died
   # with a parse error (exit 5) before any verdict. gh's own error text is still written to stderr,
   # right above the BLOCKED line.
-  view="$(gh pr view "$PR" --json baseRefName,headRefOid,state,isDraft,url)" \
+  view="$(gh api "repos/{owner}/{repo}/pulls/$PR")" \
     || blocked "cannot read PR #$PR"
-  BASE="$(jq -r '.baseRefName' <<<"$view")"; HEAD_SHA="$(jq -r '.headRefOid' <<<"$view")"
-  URL="$(jq -r '.url' <<<"$view")"
-  [ "$(jq -r '.state' <<<"$view")" = OPEN ] || blocked "PR #$PR is not open"
-  [ "$(jq -r '.isDraft' <<<"$view")" = false ] || blocked "PR #$PR is a draft"
+  jq -e 'type == "object"' <<<"$view" >/dev/null 2>&1 || blocked "cannot read PR #$PR"
+  BASE="$(jq -r '.base.ref // empty' <<<"$view")"; HEAD_SHA="$(jq -r '.head.sha // empty' <<<"$view")"
+  HEAD_REF="$(jq -r '.head.ref // empty' <<<"$view")"
+  # A branch is deleted after the merge only when it lives in the base repository, never a fork's.
+  SAME_REPO=false
+  [ "$(jq -r '.head.repo.full_name // "a"' <<<"$view")" = "$(jq -r '.base.repo.full_name // "b"' <<<"$view")" ] && SAME_REPO=true
+  URL="$(jq -r '.html_url // empty' <<<"$view")"
+  [ "$(jq -r '.state // empty' <<<"$view")" = open ] || blocked "PR #$PR is not open"
+  # `.draft // empty` would turn a real false into "missing"; tostring keeps false and shows a missing value as null.
+  [ "$(jq -r '.draft | tostring' <<<"$view")" = false ] || blocked "PR #$PR is a draft or its state is unreadable"
   [[ "$BASE" =~ ^[A-Za-z0-9._/-]+$ && "$BASE" != -* ]] || blocked "odd base branch name"
   [[ "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]] || blocked "cannot read the PR head commit"
 }
@@ -100,11 +109,29 @@ judge_checks() {
   [ "$passed" -gt 0 ] || fail_code 4 "no check passed on PR #$PR (only skipped ones)"
 }
 
+# read_checks: the checks of HEAD_SHA as a JSON array of {name, bucket}, the shape judge_checks reads.
+# Check runs and commit statuses both count, as they do in `gh pr checks`. A check run that is not
+# completed, or a status that is pending, is "pending"; only success is "pass", skipped and neutral are
+# "skipping", everything else, including a value this script does not know, is "fail". A list shorter than
+# its total_count is cut off by paging, so it is unreadable: nothing is returned and the caller blocks.
+read_checks() {
+  local runs statuses
+  runs="$(gh api "repos/{owner}/{repo}/commits/$HEAD_SHA/check-runs?per_page=100" 2>/dev/null)" || return 1
+  statuses="$(gh api "repos/{owner}/{repo}/commits/$HEAD_SHA/status?per_page=100" 2>/dev/null)" || return 1
+  jq -cn --argjson r "$runs" --argjson s "$statuses" '
+    def rb: if .status != "completed" then "pending" elif .conclusion == "success" then "pass"
+            elif (.conclusion == "skipped" or .conclusion == "neutral") then "skipping" else "fail" end;
+    def sb: if .state == "success" then "pass" elif .state == "pending" then "pending" else "fail" end;
+    if ($r.total_count | type) != "number" or ($r.check_runs | length) < $r.total_count
+       or (($s.total_count // 0) > ($s.statuses | length)) then error("incomplete")
+    else [$r.check_runs[] | {name, bucket: rb}] + [$s.statuses[] | {name: .context, bucket: sb}] end' 2>/dev/null
+}
+
 wait_for_checks() {
   local deadline=$((SECONDS + TIMEOUT)) json grace_end
   grace_end=$((SECONDS + (TIMEOUT < 60 ? TIMEOUT : 60)))
   while :; do
-    json="$(gh pr checks "$PR" --json name,bucket 2>/dev/null || true)"
+    json="$(read_checks || true)"
     # Test for an empty reply in the shell: jq -e on empty input exits 4 in some versions and 0 in others.
     if [ -n "$json" ] && jq -e 'type == "array" and length > 0' <<<"$json" >/dev/null 2>&1; then
       if judge_checks "$json"; then return 0; fi
@@ -117,7 +144,7 @@ wait_for_checks() {
   done
 }
 
-head_now() { gh pr view "$PR" --json headRefOid 2>/dev/null | jq -r '.headRefOid // empty' 2>/dev/null || true; }
+head_now() { gh api "repos/{owner}/{repo}/pulls/$PR" 2>/dev/null | jq -r '.head.sha // empty' 2>/dev/null || true; }
 
 require_same_head() {
   local now; now="$(head_now)"
@@ -125,13 +152,23 @@ require_same_head() {
 }
 
 merge() {
-  local args=(pr merge "$PR" --squash --match-head-commit "$HEAD_SHA")
-  [ "$DELETE_BRANCH" = true ] && args+=(--delete-branch)
-  if ! gh "${args[@]}"; then
+  local out
+  # sha pins the merge to the head whose checks were judged: GitHub answers 409 if the head moved.
+  if ! out="$(gh api -X PUT "repos/{owner}/{repo}/pulls/$PR/merge" -f merge_method=squash -f sha="$HEAD_SHA" 2>&1)"; then
     [ "$(head_now)" = "$HEAD_SHA" ] || fail_code 5 "the head of PR #$PR moved; the merge was not retried"
-    blocked "gh pr merge failed"
+    printf '%s\n' "$out" | tr -d '[:cntrl:]' | cut -c1-300 >&2
+    blocked "the merge of PR #$PR was refused"
   fi
+  jq -e '.merged == true' <<<"$out" >/dev/null 2>&1 || blocked "GitHub did not confirm the merge of PR #$PR"
   echo "merge-pr: merged PR #$PR (tier: $TIER) at head $HEAD_SHA"
+  if [ "$DELETE_BRANCH" = true ]; then
+    if [ "$SAME_REPO" = true ] && [[ "$HEAD_REF" =~ ^[A-Za-z0-9._/-]+$ ]] \
+       && gh api -X DELETE "repos/{owner}/{repo}/git/refs/heads/$HEAD_REF" >/dev/null 2>&1; then
+      echo "merge-pr: deleted branch $HEAD_REF"
+    else
+      echo "merge-pr: the branch was not deleted (a fork's branch, or GitHub refused); delete it yourself if you want" >&2
+    fi
+  fi
 }
 
 main() {

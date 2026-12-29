@@ -4,7 +4,7 @@ wsjf: 8.0
 bcps: 18
 capsule_dir: epics/e95-fix-before-cut
 mode: capsule
-status: scoped
+status: in_progress
 source: Owner-approved roadmap order, 2026-12-23. Defects in hooks, scripts and CI that the catalog cut
   does not delete. Always Green asks for them before forward work.
 stories:
@@ -43,7 +43,7 @@ stories:
   verify: grep -q check-blind-spots scripts/lib/golden-suite-gates.sh && bash scripts/check-blind-spots.sh
 - id: e95s03
   title: merge-pr.sh works where GraphQL is refused
-  status: todo
+  status: done
   bcps: 3
   bcp_13d: none — planning estimate
   risk: P0

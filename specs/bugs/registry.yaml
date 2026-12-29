@@ -1251,12 +1251,15 @@ bugs:
     file: bugs/BUG-2026-12-28-host-git-guards-miss-commands.md
     risk_level: "high"
   - id: BUG-2026-12-28-merge-pr-needs-graphql
-    status: open
+    status: fixed
     severity: low
     scope: merge by risk
     title: "merge-pr.sh cannot run where GitHub GraphQL is refused"
     file: bugs/BUG-2026-12-28-merge-pr-needs-graphql.md
+    files_changed: "scripts/merge-pr.sh, scripts/test-merge-pr.sh"
+    approach: "Read the PR, its checks and the head, and merge, over REST (gh api) only; block on any answer that cannot be read; the test's fake gh refuses every gh pr call"
     risk_level: "high"
+    commit_message: "fix(scripts): make merge-pr.sh work where GraphQL is refused"
   - id: BUG-2026-12-28-new-blind-spot-passes-ci
     status: open
     severity: medium

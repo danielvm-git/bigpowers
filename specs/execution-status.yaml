@@ -488,10 +488,10 @@ development_status:
   e94s03: done
   e94s04: done
   e94s05: done
-  e95: backlog
+  e95: in_progress
   e95s01: backlog
   e95s02: backlog
-  e95s03: backlog
+  e95s03: done
   e95s04: backlog
   e95s05: backlog
   e96: backlog
@@ -923,7 +923,7 @@ epics:
     title: Merge by risk — the agent merges what is safe and hands over what is not
     total_bcps: 34
   e95:
-    status: backlog
+    status: in_progress
     title: Fix What Survives the Cut
     wsjf: 8.0
     total_bcps: 18
@@ -4265,13 +4265,13 @@ stories:
     tasks_failing: 2
     risk_max: P1
   e95s03:
-    status: backlog
+    status: done
     title: 'merge-pr.sh works where GraphQL is refused'
     bcps: 3
     epic: e95
     tasks_total: 2
-    tasks_passing: 0
-    tasks_failing: 2
+    tasks_passing: 2
+    tasks_failing: 0
     risk_max: P0
   e95s04:
     status: backlog

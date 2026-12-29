@@ -25,31 +25,52 @@ trap 'rm -rf "$TMP"' EXIT
 FX="$TMP/fx"; BIN="$TMP/bin"; GHLOG="$TMP/gh.log"
 mkdir -p "$FX" "$BIN"
 
-# A fake gh: answers from fixtures and logs every call. It serves `gh api .../pulls/N/files`, so the
-# real classifier runs end to end. `pr checks` walks a sequence (one entry per call) and, like the
-# real gh, exits 8 while pending and 1 on a failure, with the JSON still on stdout.
+# A fake gh that behaves like a Claude Code cloud session: GraphQL is refused, so every `gh pr`
+# call fails, and only REST (`gh api`) answers. It serves the fixtures as REST bodies and logs every
+# call. The pull request, its check runs and its commit statuses come from the same fixtures the
+# GraphQL-era tests used, so each case is the one that was already tested. `pr merge` is a PUT to
+# .../pulls/N/merge; a merge-N.fail fixture makes it answer 409 like GitHub does for a moved head.
 cat > "$BIN/gh" <<'SHIM'
 #!/usr/bin/env bash
 echo "$*" >> "$GHLOG"
 counter() { local f="$FX/$1-$2"; local c; c="$(cat "$f" 2>/dev/null || echo 0)"; echo $((c + 1)) > "$f"; echo "$c"; }
-case "$1 $2" in
-  "pr view")
-    c="$(counter views "$3")"
-    f="$FX/view-$3.$c.json"; [ -f "$f" ] || f="$FX/view-$3.json"   # view-N.<call>.json overrides one call
-    [ ! -f "$FX/hint-$3" ] || cat "$FX/hint-$3" >&2                  # gh >= 2.105: the agent hint, on stderr
-    cat "$f" 2>/dev/null || { echo "no such pull request" >&2; exit 1; } ;;
-  "pr checks")
-    c="$(counter polls "$3")"
-    f="$FX/checks-$3.$c"; [ -f "$f" ] || f="$FX/checks-$3.last"
-    body="$(cat "$f")"
-    if [ "$body" = NONE ]; then echo "no checks reported on the 'x' branch" >&2; exit 1; fi
-    printf '%s\n' "$body"
-    case "$body" in *'"pending"'*) exit 8 ;; *'"fail"'*|*'"cancel"'*) exit 1 ;; esac
-    exit 0 ;;
-  "pr merge")
-    if [ -f "$FX/merge-$3.fail" ]; then echo "Head branch was modified. Review and try the merge again." >&2; exit 1; fi
-    echo "merged"; exit 0 ;;
-  api*) n="$(printf '%s' "$2" | sed -E 's#.*/pulls/([0-9]+)/files.*#\1#')"; cat "$FX/files-$n.jsonl" ;;
+if [ "$1" = pr ]; then
+  echo "GraphQL: Resource not accessible by integration (HTTP 403)" >&2; exit 1
+fi
+[ "$1" = api ] || { echo "unexpected gh call: $*" >&2; exit 99; }
+path=""; method=GET
+for a in "$@"; do case "$a" in repos/*) path="$a" ;; esac; done
+[ "$2" != -X ] || method="$3"
+case "$method $path" in
+  GET*/pulls/*/files*)
+    n="$(printf '%s' "$path" | sed -E 's#.*/pulls/([0-9]+)/files.*#\1#')"; cat "$FX/files-$n.jsonl" ;;
+  GET*/pulls/*)
+    n="${path##*/pulls/}"; n="${n%%[?/]*}"
+    c="$(counter views "$n")"
+    f="$FX/view-$n.$c.json"; [ -f "$f" ] || f="$FX/view-$n.json"   # view-N.<call>.json overrides one call
+    [ ! -f "$FX/hint-$n" ] || cat "$FX/hint-$n" >&2                  # gh >= 2.105: the agent hint, on stderr
+    if [ ! -f "$f" ]; then echo "gh: Not Found (HTTP 404)" >&2; exit 1; fi
+    jq -c '{number: 0, state: (.state | ascii_downcase), draft: .isDraft, html_url: .url,
+            base: {ref: .baseRefName, repo: {full_name: "o/r"}}, head: {sha: .headRefOid, ref: "feature/x", repo: {full_name: "o/r"}}}' < "$f"
+    echo "$n" > "$FX/sha-$(jq -r .headRefOid < "$f")" ;;
+  GET*/commits/*/check-runs*)
+    sha="${path#*/commits/}"; sha="${sha%%/*}"; n="$(cat "$FX/sha-$sha" 2>/dev/null || echo 0)"
+    c="$(counter polls "$n")"
+    f="$FX/checks-$n.$c"; [ -f "$f" ] || f="$FX/checks-$n.last"
+    body="$(cat "$f" 2>/dev/null || echo NONE)"
+    if [ "$body" = NONE ]; then echo '{"total_count":0,"check_runs":[]}'; exit 0; fi
+    # fixture buckets -> REST: pending is not completed; any bucket gh does not know becomes an odd conclusion
+    jq -c '{total_count: length, check_runs: [.[] | {name, status: (if .bucket == "pending" then "in_progress" else "completed" end),
+        conclusion: (if .bucket == "pass" then "success" elif .bucket == "fail" then "failure" elif .bucket == "cancel" then "cancelled"
+                     elif .bucket == "skipping" then "skipped" elif .bucket == "pending" then null else .bucket end)}]}' <<<"$body" ;;
+  GET*/commits/*/status*)
+    sha="${path#*/commits/}"; sha="${sha%%/*}"; n="$(cat "$FX/sha-$sha" 2>/dev/null || echo 0)"
+    if [ -f "$FX/status-$n" ]; then cat "$FX/status-$n"; else echo '{"total_count":0,"statuses":[]}'; fi ;;
+  PUT*/pulls/*/merge)
+    n="${path##*/pulls/}"; n="${n%%/*}"
+    if [ -f "$FX/merge-$n.fail" ]; then echo "gh: Head branch was modified. Review and try the merge again. (HTTP 409)" >&2; exit 1; fi
+    echo '{"merged":true,"message":"Pull Request successfully merged"}'; exit 0 ;;
+  DELETE*/git/refs/heads/*) exit 0 ;;
   *) echo "unexpected gh call: $*" >&2; exit 99 ;;
 esac
 SHIM
@@ -126,8 +147,8 @@ run_lax_jq() {
   OUT="$(cd "$CLONE" && PATH="$JQ_LAX:$BIN:$PATH" FX="$FX" GHLOG="$GHLOG" bash "$MERGE" "$@" 2>&1)" || CODE=$?
 }
 
-merged() { grep -q '^pr merge' "$GHLOG"; }
-polls() { grep -c '^pr checks' "$GHLOG" || true; }
+merged() { grep -q 'PUT repos/.*/pulls/[0-9]*/merge' "$GHLOG"; }
+polls() { grep -c 'commits/.*/check-runs' "$GHLOG" || true; }
 
 expect() {
   local label="$1" want_code="$2" want_merge="$3"
@@ -137,7 +158,7 @@ expect() {
 
 # expect_attempt <label> <code>: the merge call was made once and refused, so only the exit code is judged
 expect_attempt() {
-  if [ "$CODE" -eq "$2" ] && [ "$(grep -c '^pr merge' "$GHLOG")" -eq 1 ]; then ok "$1"; else bad "$1" "exit $CODE (want $2), merge calls $(grep -c '^pr merge' "$GHLOG"): $OUT"; fi
+  if [ "$CODE" -eq "$2" ] && [ "$(grep -c 'PUT repos/.*/pulls/[0-9]*/merge' "$GHLOG")" -eq 1 ]; then ok "$1"; else bad "$1" "exit $CODE (want $2), merge calls $(grep -c 'PUT repos/.*/pulls/[0-9]*/merge' "$GHLOG"): $OUT"; fi
 }
 
 expect_out() {
@@ -213,7 +234,8 @@ expect_out "the handoff names the rule" "hooks"
 expect_out "the handoff gives the human's command" "gh pr merge 7 --squash"
 pr 8 pass docs/x.md;                      run 8
 expect "a low PR with green checks merges" 0 yes
-if grep -q "^pr merge 8 --squash --match-head-commit $SHA" "$GHLOG"; then ok "the merge is a squash pinned to the verified head"; else bad "the merge is a squash pinned to the verified head" "$(cat "$GHLOG")"; fi
+if grep -q "PUT repos/{owner}/{repo}/pulls/8/merge" "$GHLOG" && grep -q "merge_method=squash" "$GHLOG" && grep -q "sha=$SHA" "$GHLOG"; then ok "the merge is a squash pinned to the verified head"; else bad "the merge is a squash pinned to the verified head" "$(cat "$GHLOG")"; fi
+if grep -q '^pr ' "$GHLOG"; then bad "no gh pr (GraphQL) call is made" "$(grep '^pr ' "$GHLOG")"; else ok "no gh pr (GraphQL) call is made"; fi
 pr 9 pass docs/x.md;                      run 9 --dry-run
 expect "--dry-run never merges" 0 no
 expect_out "--dry-run says what it would do" "would merge"
@@ -288,7 +310,7 @@ run 50 $FAST;                           expect "a hint on stderr before the JSON
 expect_out "the tier is read despite the hint" "tier: low"
 printf '%s\n' "$HINT" > "$FX/hint-99"
 run 99;                                expect "an unreadable PR with a hint is still exit 1" 1 no
-expect_out "gh's own error text is still shown" "no such pull request"
+expect_out "gh's own error text is still shown" "Not Found"
 printf '%s\n' "$OUT" | grep -q "parse error" && bad "no jq parse error is printed" "$OUT" || ok "no jq parse error is printed"
 
 checks_gate_tests

@@ -1,6 +1,6 @@
 story_id: e95s03
 title: merge-pr.sh works where GraphQL is refused
-status: failing
+status: passing
 bcps: 3
 depends_on: []
 spec: e95s03-merge-pr-over-rest.md
@@ -9,7 +9,7 @@ tasks:
   description: 'RED: the gh shim refuses every `gh pr` call and the low-tier case still has to merge'
   verify: '! bash scripts/test-merge-pr.sh'
   risk: P0
-  status: failing
+  status: passing
   allure:
     severity: critical
     categories:
@@ -18,7 +18,7 @@ tasks:
   description: 'GREEN: read and merge over REST'
   verify: bash scripts/test-merge-pr.sh && bash scripts/test-merge-pr.sh --ci-lock && bash scripts/test-merge-guard-hook.sh
   risk: P0
-  status: failing
+  status: passing
   allure:
     severity: critical
     categories:
