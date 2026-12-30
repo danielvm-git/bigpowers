@@ -502,18 +502,18 @@ development_status:
   e94s03: done
   e94s04: done
   e94s05: done
-  e95: backlog
-  e95s01: backlog
-  e95s02: backlog
-  e95s03: backlog
-  e95s04: backlog
-  e95s05: backlog
+  e95: done
+  e95s01: done
+  e95s02: done
+  e95s03: done
+  e95s04: done
+  e95s05: done
   e96: backlog
-  e96s01: backlog
-  e96s02: backlog
-  e96s03: backlog
-  e96s04: backlog
-  e96s05: backlog
+  e96s01: in-progress
+  e96s02: in-progress
+  e96s03: in-progress
+  e96s04: in-progress
+  e96s05: in-progress
   e97: backlog
   e98: backlog
   e98s01: backlog
@@ -937,7 +937,7 @@ epics:
     title: Merge by risk — the agent merges what is safe and hands over what is not
     total_bcps: 34
   e95:
-    status: backlog
+    status: done
     title: Fix What Survives the Cut
     wsjf: 8.0
     total_bcps: 18
@@ -4373,94 +4373,94 @@ stories:
     tasks_failing: 0
     risk_max: P1
   e95s01:
-    status: backlog
+    status: done
     title: Every host git guard gives the same verdict as the Claude guard
     bcps: 8
     epic: e95
     tasks_total: 2
-    tasks_passing: 0
-    tasks_failing: 2
+    tasks_passing: 2
+    tasks_failing: 0
     risk_max: P0
   e95s02:
-    status: backlog
+    status: done
     title: CI fails when a new traceability blind spot appears
     bcps: 2
     epic: e95
     tasks_total: 2
-    tasks_passing: 0
-    tasks_failing: 2
+    tasks_passing: 2
+    tasks_failing: 0
     risk_max: P1
   e95s03:
-    status: backlog
+    status: done
     title: 'merge-pr.sh works where GraphQL is refused'
     bcps: 3
     epic: e95
     tasks_total: 2
-    tasks_passing: 0
-    tasks_failing: 2
+    tasks_passing: 2
+    tasks_failing: 0
     risk_max: P0
   e95s04:
-    status: backlog
+    status: done
     title: 'setup --verify exists and doctor covers the duplicates of every host'
     bcps: 3
     epic: e95
     tasks_total: 2
-    tasks_passing: 0
-    tasks_failing: 2
+    tasks_passing: 2
+    tasks_failing: 0
     risk_max: P2
   e95s05:
-    status: backlog
+    status: done
     title: Nothing reports a version older than the last release
     bcps: 2
     epic: e95
     tasks_total: 1
-    tasks_passing: 0
-    tasks_failing: 1
+    tasks_passing: 1
+    tasks_failing: 0
     risk_max: P2
   e96s01:
-    status: backlog
+    status: in-progress
     title: 'Story commits carry the Story: trailer without anyone typing it'
     bcps: 5
     epic: e96
     tasks_total: 1
-    tasks_passing: 0
-    tasks_failing: 1
+    tasks_passing: 1
+    tasks_failing: 0
     risk_max: P1
   e96s02:
-    status: backlog
+    status: in-progress
     title: Lead time and rework are recorded at merge from git and the PR
     bcps: 5
     epic: e96
     tasks_total: 1
-    tasks_passing: 0
-    tasks_failing: 1
+    tasks_passing: 1
+    tasks_failing: 0
     risk_max: P1
   e96s03:
-    status: backlog
+    status: in-progress
     title: Cost and tokens per story and per skill come from Claude Code telemetry
     bcps: 5
     epic: e96
     tasks_total: 1
-    tasks_passing: 0
-    tasks_failing: 1
+    tasks_passing: 1
+    tasks_failing: 0
     risk_max: P1
   e96s04:
-    status: backlog
+    status: in-progress
     title: Gate failures before green are recorded from CI
     bcps: 3
     epic: e96
     tasks_total: 1
-    tasks_passing: 0
-    tasks_failing: 1
+    tasks_passing: 1
+    tasks_failing: 0
     risk_max: P2
   e96s05:
-    status: backlog
+    status: in-progress
     title: Receipts leave out backfilled rows
     bcps: 2
     epic: e96
     tasks_total: 1
-    tasks_passing: 0
-    tasks_failing: 1
+    tasks_passing: 1
+    tasks_failing: 0
     risk_max: P2
   e98s01:
     status: backlog

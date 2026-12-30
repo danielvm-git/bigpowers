@@ -1,6 +1,6 @@
 story_id: e96s02
 title: Lead time and rework are recorded at merge from git and the PR
-status: failing
+status: passing
 bcps: 5
 depends_on:
 - e96s01
@@ -10,7 +10,7 @@ tasks:
   description: 'RED then GREEN: fixture repository with two merged stories'
   verify: bash scripts/test-record-at-merge.sh
   risk: P1
-  status: failing
+  status: passing
   allure:
     severity: high
     categories:

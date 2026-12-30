@@ -335,6 +335,15 @@ pi update --extensions   # refresh installed pi packages, including bigpowers
 
 *Install uses symlinks — re-running setup refreshes links without duplicating files.*
 
+### Check for duplicate copies
+
+```bash
+bigpowers setup --verify   # installs nothing; same check as bash scripts/install.sh --verify
+```
+
+It names every host that loads two different copies of bigpowers, across your home directory and the current
+project, and exits `1` when it finds one. `bigpowers doctor` runs the same check.
+
 ### Non-interactive (agents, CI, no TTY)
 
 ```bash

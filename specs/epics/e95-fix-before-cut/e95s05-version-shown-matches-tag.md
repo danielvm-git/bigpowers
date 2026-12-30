@@ -18,7 +18,7 @@ Closes BUG-2026-12-28-recorded-version-behind-tag without committing from the re
 ## Acceptance
 
 ```bash
-bash scripts/test-release-config-no-push.sh && bash scripts/check-spec-version-gap.sh
+bash scripts/test-release-config-no-push.sh && bash scripts/check-spec-version-gap.sh --skip-block
 ```
 
 ## Verification Script

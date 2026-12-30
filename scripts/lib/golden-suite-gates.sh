@@ -138,6 +138,12 @@ GOLDEN_GATES=(
   "deploy-ask-hook:bash scripts/test-deploy-ask-hook.sh:false"
   "secret-hook:bash scripts/test-secret-hook.sh:false"
   "specs-parse:bash scripts/validate-specs-yaml.sh:false"
+  # Delivery data is collected without typing (e96).
+  "story-trailer:bash scripts/test-add-story-trailer.sh:false"
+  "record-at-merge:bash scripts/test-record-at-merge.sh:false"
+  "record-at-merge-gates:bash scripts/test-record-at-merge.sh --gates:false"
+  "collect-usage:bash scripts/test-collect-usage.sh:false"
+  "build-receipts:bash scripts/test-build-receipts.sh:false"
   # CI's sync job validates OKF bundles in six specs/ dirs; the local gate set did
   # not, so a green Preflight coexisted with a red CI sync job (e83s03, source
   # "mixed" in receipts.json). Keep both lists identical.
@@ -157,6 +163,9 @@ GOLDEN_GATES=(
   "story-status-drift:bash tests/test-story-status-drift.sh:false"
   # verify-gap fires for a new done story; the baseline hides only the stories it lists.
   "blind-spots-status:bash tests/test-blind-spots-status.sh:false"
+  # e95s02: the self-test above proves the scanner; this runs it on the repository, so a new HIGH
+  # finding fails CI (BUG-2026-12-28-new-blind-spot-passes-ci).
+  "blind-spots-scan:bash scripts/check-blind-spots.sh --gate:false"
   # One owner and one path per host in distribution-targets.yaml, matching what installGlobal()
   # writes (e90s03, GH #214).
   "distribution-targets:bash tests/test-validate-distribution-targets.sh:false"

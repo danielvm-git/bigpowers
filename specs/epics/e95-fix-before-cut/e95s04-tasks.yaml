@@ -1,6 +1,6 @@
 story_id: e95s04
 title: setup --verify exists and doctor covers the duplicates of every host
-status: failing
+status: passing
 bcps: 3
 depends_on: []
 spec: e95s04-verify-and-doctor-leftovers.md
@@ -9,7 +9,7 @@ tasks:
   description: 'RED: a test with a fixture home holding a duplicate for a non-pi host'
   verify: '! node bin/bigpowers.js setup --verify'
   risk: P2
-  status: failing
+  status: passing
   allure:
     severity: normal
     categories:
@@ -18,7 +18,7 @@ tasks:
   description: 'GREEN: add the flag and widen the duplicate check'
   verify: node bin/bigpowers.js setup --verify
   risk: P2
-  status: failing
+  status: passing
   allure:
     severity: normal
     categories:

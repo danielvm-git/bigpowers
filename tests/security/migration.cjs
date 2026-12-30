@@ -35,7 +35,8 @@ function copyFile(relative, destination) {
 }
 function installFixture(destination) {
   for (const relative of ['package.json', 'scripts/migrate-version.sh',
-    'scripts/lib/bp-yaml.js', 'scripts/lib/migrate-bundle.js', ...['common', 'plan', 'run', 'post', 'execute', 'transforms']
+    'scripts/lib/bp-yaml.js', 'scripts/lib/cli-version.js',
+    'scripts/lib/migrate-bundle.js', ...['common', 'plan', 'run', 'post', 'execute', 'transforms']
       .map(name => `scripts/lib/migrate-version-${name}.sh`)]) copyFile(relative, destination);
   // The Node helpers resolve js-yaml from the installation, as in a real install.
   fs.symlinkSync(path.join(repo, 'node_modules'), path.join(destination, 'node_modules'), 'dir');

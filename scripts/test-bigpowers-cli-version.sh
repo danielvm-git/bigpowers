@@ -52,6 +52,42 @@ else
   ta_fail "(1) version read followed the require cache: got '$CACHE_OUT' (want '2.88.5|2.92.0')"
 fi
 
+# ── 1b. a git checkout is never older than its last release tag (e95s05) ─────
+TAGGED="$TA_TMPDIR/tagged"
+mkdir -p "$TAGGED"
+printf '{"version":"2.99.3"}\n' > "$TAGGED/package.json"
+git -C "$TAGGED" init -q
+git -C "$TAGGED" -c user.name=t -c user.email=t@t commit -q --allow-empty -m release
+git -C "$TAGGED" tag v2.99.3
+git -C "$TAGGED" tag v2.103.3
+seen() { node "$REPO_ROOT/scripts/lib/cli-version.js" "$TAGGED"; }
+BEHIND="$(seen)"
+printf '{"version":"2.104.0"}\n' > "$TAGGED/package.json"   # a release bumps before it tags
+AHEAD="$(seen)"
+rm -rf "$TAGGED/.git"
+INSTALLED="$(seen)"
+if [ "$BEHIND|$AHEAD|$INSTALLED" = "2.103.3|2.104.0|2.104.0" ]; then
+  ta_pass "(1b) the last tag wins over an older package.json, and only in a checkout"
+else
+  ta_fail "(1b) got '$BEHIND|$AHEAD|$INSTALLED' (want '2.103.3|2.104.0|2.104.0')"
+fi
+
+# ── 1c. the Allure build name is the last tag, not release-plan.yaml (e95s05) ─
+REPORTED="$TA_TMPDIR/allure"
+mkdir -p "$REPORTED/specs" "$REPORTED/scripts"
+cp -R "$REPO_ROOT/scripts/generate-allure-report.sh" "$REPO_ROOT/scripts/lib" "$REPORTED/scripts/"
+ln -s "$REPO_ROOT/node_modules" "$REPORTED/node_modules"
+printf 'release:\n  version: 1.0.0\nepics: []\n' > "$REPORTED/specs/release-plan.yaml"
+git -C "$REPORTED" init -q
+git -C "$REPORTED" -c user.name=t -c user.email=t@t commit -q --allow-empty -m release
+git -C "$REPORTED" tag v1.4.0
+(cd "$REPORTED" && bash scripts/generate-allure-report.sh >/dev/null 2>&1) || true
+if grep -q '"buildName": "1.4.0"' "$REPORTED/allure-results/executor.json" 2>/dev/null; then
+  ta_pass "(1c) the Allure report names the last tag"
+else
+  ta_fail "(1c) executor.json does not name tag 1.4.0"
+fi
+
 # ── 2. the banner an `update` run prints carries the new version ────────────
 # Drive the exact sequence bin/bigpowers.js uses: read package.json at startup,
 # let `npm install -g bigpowers@latest` replace it, then require bin/setup.js —

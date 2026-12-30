@@ -186,10 +186,10 @@ epics:
   - id: e95
     title: 'Fix What Survives the Cut'
     wsjf: 8.0
-    bcps: 0
+    bcps: 18
     capsule_dir: epics/e95-fix-before-cut
     mode: capsule
-    status: scoped
+    status: done
     source: Owner-approved roadmap order, 2026-12-23
   - id: e96
     title: 'Collect Delivery Data Without Typing'

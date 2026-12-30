@@ -1,6 +1,6 @@
 story_id: e96s01
 title: 'Story commits carry the Story: trailer without anyone typing it'
-status: failing
+status: passing
 bcps: 5
 depends_on: []
 spec: e96s01-story-trailer-automatic.md
@@ -9,7 +9,7 @@ tasks:
   description: 'RED then GREEN: tests for one active story, none, two, and a squash merge'
   verify: bash scripts/test-add-story-trailer.sh
   risk: P1
-  status: failing
+  status: passing
   allure:
     severity: high
     categories:

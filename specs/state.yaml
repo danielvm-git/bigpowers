@@ -2,14 +2,13 @@ active_flow: null
 active_epic: null
 active_story: null
 bug_id: null
-bigpowers_version: 2.99.3
 bug_cycle: null
 handoff:
   next_skill: plan-work
   context: >-
     Roadmap order approved by the owner on 2026-12-23: e95 (fix what survives the cut), e96
     (collect delivery data), e56 with e91, e97 (Claude Code plugin), e49, e98 (prove and cheapen),
-    then e87s03, e88s02 and GH #167. Start by logging and slicing e95. See build_order_notes in
+    then e87s03, e88s02 and GH #167. e95 is done (PRs 296, 299 and 306). See build_order_notes in
     release-plan.yaml.
   epic: null
 epic_cycle:
@@ -121,7 +120,6 @@ release:
   ci_verified: true
   last_commit: 2be64ecc
   last_epic: e79-simple-english-skill
-  last_tag: v2.99.3
   last_publish: '2026-11-04T01:52:15Z'
 git:
   branch: main
