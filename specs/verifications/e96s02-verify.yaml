@@ -1,0 +1,12 @@
+story_id: e96s02
+epic_id: e96
+verified_at: '2026-12-30T02:40:09Z'
+risk: P1
+mode: capsule
+note: stdout holds the last lines.
+terminal_verdict:
+  command: bash scripts/test-record-at-merge.sh
+  exit_code: 0
+  stdout: "  PASS one row per story, none twice or without a story\n  PASS main is never pushed\n  PASS no worktree\
+    \ is left behind\n  PASS the workflow does not use a blocked trigger\n  PASS the workflow runs on every push\
+    \ to main\nrecord-at-merge: all tests passed"

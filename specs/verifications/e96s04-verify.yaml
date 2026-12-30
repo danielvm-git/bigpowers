@@ -1,0 +1,11 @@
+story_id: e96s04
+epic_id: e96
+verified_at: '2026-12-30T02:40:09Z'
+risk: P2
+mode: capsule
+note: stdout holds the last lines.
+terminal_verdict:
+  command: bash scripts/test-record-at-merge.sh --gates
+  exit_code: 0
+  stdout: "PASS failed runs are counted per gate, cancelled ones not\n  PASS a PR that never failed counts zero\
+    \ gates\n  PASS unreadable check runs are null with a reason\nrecord-at-merge: all tests passed\nHTTP 404: repos/o/r/commits/b1/check-runs?filter=all&per_page=100&page=1"
