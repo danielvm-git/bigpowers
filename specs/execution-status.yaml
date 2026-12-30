@@ -494,12 +494,13 @@ development_status:
   e95s03: done
   e95s04: done
   e95s05: done
-  e96: done
+  e96: in_progress
   e96s01: done
   e96s02: done
   e96s03: done
   e96s04: done
   e96s05: done
+  e96s06: backlog
   e97: backlog
   e98: backlog
   e98s01: backlog
@@ -928,10 +929,10 @@ epics:
     wsjf: 8.0
     total_bcps: 18
   e96:
-    status: done
+    status: in_progress
     title: Collect Delivery Data Without Typing
     wsjf: 7.0
-    total_bcps: 20
+    total_bcps: 23
   e97:
     status: backlog
     title: Install bigpowers as a Claude Code Plugin
@@ -4336,6 +4337,15 @@ stories:
     tasks_passing: 1
     tasks_failing: 0
     risk_max: P2
+  e96s06:
+    status: backlog
+    title: Usage collection and the Story trailer are set up without a manual step
+    bcps: 3
+    epic: e96
+    tasks_total: 2
+    tasks_passing: 0
+    tasks_failing: 2
+    risk_max: P1
   e98s01:
     status: backlog
     title: The A/B suite has tasks the agent alone fails some of the time
