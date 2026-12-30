@@ -62,7 +62,9 @@ bash scripts/merge-pr.sh <pr> [--dry-run] [--timeout 1500] [--interval 30]
 | 64 | bad usage | fix the call |
 
 The script waits for every check to finish, refuses a PR with no checks or only skipped ones, re-reads the
-head just before merging, and pins the merge to the head it checked. **The wait can take up to 25
+head just before merging, and pins the merge to the head it checked. It talks to GitHub over REST only
+(`gh api`), so it also works where GraphQL is refused; `--delete-branch` removes the remote branch and leaves
+the local one. **The wait can take up to 25
 minutes: run it in the background**, not as one blocking command.
 
 The policy is read from the PR's base branch, so a PR cannot loosen the rule it is judged by.

@@ -7,7 +7,7 @@ title: "Git guards of other hosts let destructive commands through and block har
 category: bug
 tier: extended
 severity: high
-status: open
+status: fixed
 generator: scripts/sync-bugs-registry.sh
 references:
     - specs/bugs/BUG-2026-12-28-host-git-guards-miss-commands.md
@@ -15,7 +15,7 @@ references:
 
 # Git guards of other hosts let destructive commands through and block harmless ones
 
-**Bug:** BUG-2026-12-28-host-git-guards-miss-commands | **Severity:** high | **Status:** open | **Scope:** git guard
+**Bug:** BUG-2026-12-28-host-git-guards-miss-commands | **Severity:** high | **Status:** fixed | **Scope:** git guard
 **Tier:** extended
 
 See `specs/bugs/BUG-2026-12-28-host-git-guards-miss-commands.md` for full investigation and fix details.
