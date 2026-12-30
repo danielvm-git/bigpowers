@@ -59,7 +59,7 @@ build_order_notes:
   e49: >-
     Dashboards and process metrics stay in scope. Join the three existing dashboards on one model
     (s10). e49s07 also shows tokens and cost from e96. e49s09 drops playbook coverage points.
-    found_in (part of e49s08) is built in e96.
+    found_in (part of e49s08) waits for e56; e96 left it out.
   verification_last: >-
     After e98: e87s03 (rollback), e88s02 (security scan) and GH #167 (reading external test
     results). e87s01, e88s01 and e88s03 are deferred; e87s02 is dropped.
@@ -197,7 +197,7 @@ epics:
     bcps: 0
     capsule_dir: epics/e96-collect-delivery-data
     mode: capsule
-    status: scoped
+    status: done
     source: Owner-approved roadmap order, 2026-12-23
   - id: e97
     title: 'Install bigpowers as a Claude Code Plugin'

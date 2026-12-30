@@ -494,12 +494,12 @@ development_status:
   e95s03: done
   e95s04: done
   e95s05: done
-  e96: backlog
-  e96s01: in-progress
-  e96s02: in-progress
-  e96s03: in-progress
-  e96s04: in-progress
-  e96s05: in-progress
+  e96: done
+  e96s01: done
+  e96s02: done
+  e96s03: done
+  e96s04: done
+  e96s05: done
   e97: backlog
   e98: backlog
   e98s01: backlog
@@ -928,7 +928,7 @@ epics:
     wsjf: 8.0
     total_bcps: 18
   e96:
-    status: backlog
+    status: done
     title: Collect Delivery Data Without Typing
     wsjf: 7.0
     total_bcps: 20
@@ -4292,7 +4292,7 @@ stories:
     tasks_failing: 0
     risk_max: P2
   e96s01:
-    status: in-progress
+    status: done
     title: 'Story commits carry the Story: trailer without anyone typing it'
     bcps: 5
     epic: e96
@@ -4301,7 +4301,7 @@ stories:
     tasks_failing: 0
     risk_max: P1
   e96s02:
-    status: in-progress
+    status: done
     title: Lead time and rework are recorded at merge from git and the PR
     bcps: 5
     epic: e96
@@ -4310,7 +4310,7 @@ stories:
     tasks_failing: 0
     risk_max: P1
   e96s03:
-    status: in-progress
+    status: done
     title: Cost and tokens per story and per skill come from Claude Code telemetry
     bcps: 5
     epic: e96
@@ -4319,7 +4319,7 @@ stories:
     tasks_failing: 0
     risk_max: P1
   e96s04:
-    status: in-progress
+    status: done
     title: Gate failures before green are recorded from CI
     bcps: 3
     epic: e96
@@ -4328,7 +4328,7 @@ stories:
     tasks_failing: 0
     risk_max: P2
   e96s05:
-    status: in-progress
+    status: done
     title: Receipts leave out backfilled rows
     bcps: 2
     epic: e96
