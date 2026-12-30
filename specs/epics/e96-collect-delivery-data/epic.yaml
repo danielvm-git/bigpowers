@@ -4,13 +4,13 @@ wsjf: 7.0
 bcps: 20
 capsule_dir: epics/e96-collect-delivery-data
 mode: capsule
-status: scoped
+status: done
 source: Owner-approved roadmap order, 2026-12-23. cycle-times.yaml has had no entry since 2026-08-05,
   so the receipts page and any dashboard read old or backfilled data.
 stories:
 - id: e96s01
   title: 'Story commits carry the Story: trailer without anyone typing it'
-  status: in-progress
+  status: done
   bcps: 5
   bcp_13d: none — planning estimate
   risk: P1
@@ -24,7 +24,7 @@ stories:
   verify: bash scripts/test-add-story-trailer.sh
 - id: e96s02
   title: Lead time and rework are recorded at merge from git and the PR
-  status: in-progress
+  status: done
   bcps: 5
   bcp_13d: none — planning estimate
   risk: P1
@@ -40,7 +40,7 @@ stories:
   verify: bash scripts/test-record-at-merge.sh
 - id: e96s03
   title: Cost and tokens per story and per skill come from Claude Code telemetry
-  status: in-progress
+  status: done
   bcps: 5
   bcp_13d: none — planning estimate
   risk: P1
@@ -55,7 +55,7 @@ stories:
   verify: bash scripts/test-collect-usage.sh
 - id: e96s04
   title: Gate failures before green are recorded from CI
-  status: in-progress
+  status: done
   bcps: 3
   bcp_13d: none — planning estimate
   risk: P2
@@ -71,7 +71,7 @@ stories:
   verify: bash scripts/test-record-at-merge.sh --gates
 - id: e96s05
   title: Receipts leave out backfilled rows
-  status: in-progress
+  status: done
   bcps: 2
   bcp_13d: none — planning estimate
   risk: P2

@@ -1,0 +1,12 @@
+story_id: e96s01
+epic_id: e96
+verified_at: '2026-12-30T02:40:09Z'
+risk: P1
+mode: capsule
+note: stdout holds the last lines.
+terminal_verdict:
+  command: bash scripts/test-add-story-trailer.sh
+  exit_code: 0
+  stdout: "  PASS empty message still aborts\n  PASS local squash on main keeps it\n  PASS GitHub squash body keeps\
+    \ it\n  PASS no AI attribution added\n  PASS an existing hook is not overwritten\nadd-story-trailer: all tests\
+    \ passed"

@@ -1,0 +1,11 @@
+story_id: e96s03
+epic_id: e96
+verified_at: '2026-12-30T02:40:09Z'
+risk: P1
+mode: capsule
+note: stdout holds the last lines.
+terminal_verdict:
+  command: bash scripts/test-collect-usage.sh
+  exit_code: 0
+  stdout: "  PASS totals per story\n  PASS totals per skill\n  PASS the receiver accepts an export\n  PASS and stores\
+    \ it under the active story\n  PASS env is opt-in and local\ncollect-usage: all tests passed"

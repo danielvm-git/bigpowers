@@ -1,0 +1,12 @@
+story_id: e96s05
+epic_id: e96
+verified_at: '2026-12-30T02:40:09Z'
+risk: P2
+mode: capsule
+note: stdout holds the last lines.
+terminal_verdict:
+  command: bash scripts/test-build-receipts.sh
+  exit_code: 0
+  stdout: "  PASS the count left out is shown\n  PASS what is left is measured\n  PASS merge rows are counted\n\
+    \  PASS unmeasured rework stays empty\n  PASS nothing usable reads as absent, with the count\nbuild-receipts:\
+    \ all tests passed"
