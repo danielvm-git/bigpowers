@@ -1251,21 +1251,21 @@ bugs:
     file: bugs/BUG-2026-12-28-host-git-guards-miss-commands.md
     risk_level: "high"
   - id: BUG-2026-12-28-merge-pr-needs-graphql
-    status: open
+    status: fixed
     severity: low
     scope: merge by risk
     title: "merge-pr.sh cannot run where GitHub GraphQL is refused"
     file: bugs/BUG-2026-12-28-merge-pr-needs-graphql.md
     risk_level: "high"
   - id: BUG-2026-12-28-new-blind-spot-passes-ci
-    status: open
+    status: fixed
     severity: medium
     scope: verification gates
     title: "A new traceability blind spot does not fail CI"
     file: bugs/BUG-2026-12-28-new-blind-spot-passes-ci.md
     risk_level: "low"
   - id: BUG-2026-12-28-recorded-version-behind-tag
-    status: open
+    status: fixed
     severity: low
     scope: release
     title: "The version recorded on main is behind the last tag"
