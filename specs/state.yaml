@@ -6,16 +6,19 @@ bug_cycle: null
 handoff:
   next_skill: plan-work
   context: >-
-    Roadmap order approved by the owner on 2026-12-23: e95 (fix what survives the cut), e96
-    (collect delivery data), e56 with e91, e97 (Claude Code plugin), e49, e98 (prove and cheapen),
-    then e87s03, e88s02 and GH #167. Start by logging and slicing e95. See build_order_notes in
-    release-plan.yaml.
+    Roadmap order approved by the owner on 2026-12-30: close e96 (e96s06), e98 (prove the gain),
+    e97 (Claude Code plugin), e88s02 and e87s03, e49 (all stories), then the cut (e56, e91,
+    GH #167). Next: e98s01, PR 298 and its calibration run from 2027-01-01. See build_order_notes
+    in release-plan.yaml.
   epic: null
 epic_cycle:
   step: 0
   story_bcps: 0
   audit_result: null
 decisions:
+  - gate: roadmap-order-2026-12-30
+    reason: >-
+      Owner chose on a decision card: new order with e49 whole. Prove the gain first, cut last.
   - gate: roadmap-review-2026-12-23
     reason: >-
       Owner approved: fix before the cut, collect data before the cut, dashboards and process metrics

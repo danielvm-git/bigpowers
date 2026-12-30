@@ -1,0 +1,27 @@
+story_id: e96s06
+title: Usage collection and the Story trailer are set up without a manual step
+status: failing
+bcps: 3
+depends_on:
+- e96s01
+- e96s03
+spec: e96s06-collection-without-setup.md
+tasks:
+- id: 1
+  description: 'RED then GREEN: setup installs the trailer hook once and twice in a fixture clone'
+  verify: bash scripts/test-setup-collection.sh
+  risk: P1
+  status: failing
+  allure:
+    severity: high
+    categories:
+    - e96
+- id: 2
+  description: 'RED then GREEN: setup wires usage collection for a Claude Code session on loopback'
+  verify: bash scripts/test-setup-collection.sh --usage
+  risk: P1
+  status: failing
+  allure:
+    severity: high
+    categories:
+    - e96

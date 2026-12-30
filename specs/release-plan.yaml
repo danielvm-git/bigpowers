@@ -37,32 +37,34 @@ build_order:
   - e86
   - e95
   - e96
+  - e98
+  - e97
+  - e88
+  - e87
+  - e49
   - e56
   - e91
-  - e97
-  - e49
-  - e98
-  - e87
-  - e88
 build_order_notes:
-  date: '2026-12-23'
+  date: '2026-12-30'
   rule: >-
-    Owner-approved order. Fix what survives the cut, then collect data, then cut. WSJF stays as
-    reference only. Do not fix what lives in a skill that e56 deletes.
-  e95_first: >-
-    The defects are in hooks, scripts and CI, which the cut keeps. None is logged in the bug
-    registry yet; log each one before fixing it.
-  e96_before_e56: So the cut has a before and after measure.
-  e56: >-
-    Cut list approved and A/B run done (PR 287). Add verify lines to the 9 kept skills that have
-    none, not to skills being removed. e91s03 and e91s04 follow in the same slot.
+    Owner-approved order, by mission: prove the gain first and run the catalog cut last. WSJF stays
+    as reference only. Do not fix what lives in a skill that e56 deletes.
+  e96_first: >-
+    Close e96, then e96s06: usage collection and the Story: trailer must work without a manual step.
+  e98_next: >-
+    Merge PR 298, calibrate from 2027-01-01, then run a frontier model with vanilla, bigpowers and
+    the 29-skill subset. Cost is 2.1x vanilla with no gain beyond noise (AB-2026-12-22).
+  e97: >-
+    Claude Code plugin, before the cut. Users of it will later see retired names become stubs.
+  verification: >-
+    Then e88s02 (security scan) and e87s03 (rollback). e87s01, e88s01 and e88s03 are deferred;
+    e87s02 is dropped.
   e49: >-
-    Dashboards and process metrics stay in scope. Join the three existing dashboards on one model
-    (s10). e49s07 also shows tokens and cost from e96. e49s09 drops playbook coverage points.
-    found_in (part of e49s08) waits for e56; e96 left it out.
-  verification_last: >-
-    After e98: e87s03 (rollback), e88s02 (security scan) and GH #167 (reading external test
-    results). e87s01, e88s01 and e88s03 are deferred; e87s02 is dropped.
+    All ten stories stay. Review them before building: they predate the merge ledger, e49s08
+    found_in is not built, and e49s09 still names playbook coverage points, which were dropped.
+  cut_last: >-
+    e56, e91 and GH #167 go last. The list was approved on 2026-12-22 and the A/B condition was met.
+    The work is on branch danielvm-git/project-thread-97x12r without a PR; e56s08 is left.
 parked:
   - id: e57
     reason: Dropped 2026-12-23. Internal reorganisation with no gain for users.
@@ -197,7 +199,7 @@ epics:
     bcps: 0
     capsule_dir: epics/e96-collect-delivery-data
     mode: capsule
-    status: done
+    status: in_progress
     source: Owner-approved roadmap order, 2026-12-23
   - id: e97
     title: 'Install bigpowers as a Claude Code Plugin'

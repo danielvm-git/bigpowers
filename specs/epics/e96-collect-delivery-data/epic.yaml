@@ -1,10 +1,10 @@
 id: e96
 title: Collect Delivery Data Without Typing
 wsjf: 7.0
-bcps: 20
+bcps: 23
 capsule_dir: epics/e96-collect-delivery-data
 mode: capsule
-status: done
+status: in_progress
 source: Owner-approved roadmap order, 2026-12-23. cycle-times.yaml has had no entry since 2026-08-05,
   so the receipts page and any dashboard read old or backfilled data.
 stories:
@@ -84,3 +84,21 @@ stories:
   - scripts/build-receipts.sh
   tasks: e96s05-tasks.yaml
   verify: bash scripts/test-build-receipts.sh
+- id: e96s06
+  title: Usage collection and the Story trailer are set up without a manual step
+  status: todo
+  bcps: 3
+  bcp_13d: none — planning estimate
+  risk: P1
+  delta: ADDED
+  depends_on:
+  - e96s01
+  - e96s03
+  description: Today add-story-trailer.sh --install runs once per clone by hand, and cost and tokens
+    are recorded only if someone starts collect-usage.sh and exports variables before claude.
+  files:
+  - scripts/add-story-trailer.sh
+  - scripts/collect-usage.sh
+  - scripts/setup-collection.sh
+  tasks: e96s06-tasks.yaml
+  verify: bash scripts/test-setup-collection.sh
