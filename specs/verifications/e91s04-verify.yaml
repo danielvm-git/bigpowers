@@ -1,0 +1,19 @@
+story_id: e91s04
+epic_id: e91
+verified_at: '2026-12-30T12:06:51Z'
+risk: P2
+mode: capsule
+note: Run on the merged branch after merging main. stdout holds the last lines.
+terminal_verdict:
+  command: grep -q 'R6' scripts/validate-skill-yaml.js && grep -q 'T6' tests/test-skill-frontmatter-strict.sh && bash tests/test-skill-frontmatter-strict.sh
+  exit_code: 0
+  stdout: 'ok   T4 accepts HTML story tag in the body
+
+    ok   T6 rejects a bigpowers tier in the host''s effort field (R6)
+
+    ok   T7 rejects a key outside the allowlist (R7)
+
+    ok   T5 repository SKILL.md frontmatter passes strict rules
+
+
+    PASS: 7/7 frontmatter strictness checks'

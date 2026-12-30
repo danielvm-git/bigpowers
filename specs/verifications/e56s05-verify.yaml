@@ -1,0 +1,21 @@
+story_id: e56s05
+epic_id: e56
+verified_at: '2026-12-30T11:59:46Z'
+risk: P2
+mode: capsule
+note: Run on the merged branch after merging main. stdout holds the last lines.
+terminal_verdict:
+  command: grep -qi 'health check' constitution.md && bash scripts/sync-skills.sh && bash scripts/validate-tombstones.sh && bash scripts/run-skill-verify.sh && bash scripts/golden-g13-script-orphans.sh
+    && bash scripts/trace-stories.sh --strict && npm run compliance
+  exit_code: 0
+  stdout: 'Use jq --help for help with command-line options,
+
+    or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+
+    Exception ignored in: <_io.TextIOWrapper name=6 encoding=''UTF-8''>
+
+    BrokenPipeError: [Errno 32] Broken pipe
+
+    yq: Error running jq: BrokenPipeError: [Errno 32] Broken pipe.
+
+    python-env: Using python3'

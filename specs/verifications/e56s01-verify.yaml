@@ -1,0 +1,10 @@
+story_id: e56s01
+epic_id: e56
+verified_at: '2026-12-30T11:56:34Z'
+risk: P2
+mode: capsule
+note: Run on the merged branch after merging main. stdout holds the last lines.
+terminal_verdict:
+  command: grep -q 'bp-subset' specs/benchmarks/reports/AB-*cut29.yaml
+  exit_code: 0
+  stdout: ''
