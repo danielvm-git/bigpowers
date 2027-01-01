@@ -237,3 +237,23 @@ bigpowers; the flag makes the guard a per-machine choice.
   It ends with a `setup: done` marker; audit-ux stops without it.
 - **Upstream PR:** candidate with FORK-014/015/016.
 
+
+## FORK-018 — release-branch merges directly, no merge-pr.sh gate
+
+- **Status:** active
+- **Files:** `skills/release-branch/SKILL.md` (Ship path, Step 6, Step 8),
+  regenerated renders via `scripts/sync-skills.sh`.
+- **Why:** Step 6 sent every merge through upstream e94's
+  `scripts/merge-pr.sh` (risk tier from `specs/risk-paths.yaml`, exit 3
+  handing the exact `gh pr merge` command to a human). That was the
+  FORK-008 adoption of the upstream rebase, and it undid the FORK-007
+  ship path (`gh pr create` → `gh pr merge --squash`). Step 6 now
+  verifies the exact head with `wait-for-ci.sh --commit` (or the repo's
+  local preflight where there is no GitHub Actions) and merges directly
+  with `--squash --delete-branch --match-head-commit`, so a moved head
+  fails instead of merging unchecked. FORK-007/010/011 (permanent
+  team-pr, sync-main, on-branch bookkeeping) are unchanged. The
+  `merge-pr.sh` / classifier / guard rules themselves are untouched:
+  this fork change removes the skill mandate only; the guard is a
+  per-machine choice via FORK-013.
+- **Upstream PR:** no (fork-only reversal of the e94 adoption).

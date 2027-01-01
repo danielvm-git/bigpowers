@@ -15,7 +15,7 @@ Finalize a completed feature branch: verify coverage gates, integrate onto `main
 
 ## Ship path — permanent team-pr
 
-Always `gh pr create` → `bash scripts/merge-pr.sh <pr-number>` (Step 6).
+Always `gh pr create` → verify the head → `gh pr merge --squash --delete-branch --match-head-commit <head-sha>` (Step 6).
 
 ## Process
 
@@ -97,7 +97,7 @@ Create the pull request with a **literal provenance marker** in the body so agen
 <!-- bigpowers-provenance: agent-generated -->
 ```
 
-Place the marker on its own line immediately after the `## Summary` heading. Then merge with the script:
+Place the marker on its own line immediately after the `## Summary` heading. Then verify the exact head and merge directly:
 
 ```bash
 gh pr create --title "..." --body "$(cat <<'EOF'
@@ -111,10 +111,12 @@ gh pr create --title "..." --body "$(cat <<'EOF'
 
 EOF
 )"
-bash scripts/merge-pr.sh <pr-number>
+HEAD_SHA=$(gh pr view <pr-number> --json headRefOid --jq .headRefOid)
+bash scripts/wait-for-ci.sh --timeout 600 --interval 30 --commit "$HEAD_SHA"
+gh pr merge <pr-number> --squash --delete-branch --match-head-commit "$HEAD_SHA"
 ```
 
-`merge-pr.sh` decides who merges from the files the PR changes (`specs/risk-paths.yaml`). It waits for every check to finish, so run it in the background. **Exit 3 means a human must merge:** stop, report the reasons it printed and the command it gave, and look for no other way. Never run `gh pr merge` yourself; the hook denies it. Other exit codes and the tuning guide: [Merge by risk](REFERENCE.md#merge-by-risk).
+Merge only after CI is green on that exact head; `--match-head-commit` makes the merge fail instead of merging a moved head. No risk tier, no `merge-pr.sh`. Repos without GitHub Actions run their local preflight on `$HEAD_SHA` instead of `wait-for-ci.sh` (e.g. pi-berszi’s `scripts/local-preflight.sh`).
 
 `semantic-release` auto-detects the commit, bumps SemVer, tags the repo, generates release notes.
 
@@ -139,7 +141,7 @@ bash scripts/wait-for-ci.sh --timeout 600 --interval 30
 
 ### 8. Return to main
 
-`bash scripts/merge-pr.sh` (Step 6) merges and deletes the branch. Return to `main`. Cycle-time: see [REFERENCE.md](REFERENCE.md#cycle-time).
+`gh pr merge --squash --delete-branch` (Step 6) merges and deletes the branch. Return to `main`. Cycle-time: see [REFERENCE.md](REFERENCE.md#cycle-time).
 
 Report: "Branch released."
 

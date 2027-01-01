@@ -258,7 +258,7 @@
     },
     "release-branch": {
       "description": "Make the merge/PR/keep/discard decision for a feature branch, verify coverage gates, create the PR with gh, and delete the branch. Use when a feature is done and ready to ship, or when user says \"release\", \"merge\", or \"open a PR\".",
-      "sha256": "c4ce6143a6636724",
+      "sha256": "787078223ce63535",
       "path": "skills/release-branch/SKILL.md"
     },
     "request-review": {
