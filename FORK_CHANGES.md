@@ -1,7 +1,7 @@
 # Fork Changes Ledger
 
 Stable IDs for every intentional difference between this fork
-(`bertalanv/bigpowers`) and upstream (`danielvm-git/bigpowers`).
+(`bertalanv/bigpowers-berszi`) and upstream (`danielvm-git/bigpowers`).
 
 Rules:
 

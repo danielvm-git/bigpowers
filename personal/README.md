@@ -1,4 +1,4 @@
-# Fork Operations — bertalanv/bigpowers
+# Fork Operations — bertalanv/bigpowers-berszi
 
 This file is the **only tracked file** in `personal/` (see the `.gitignore` exception).
 It documents how this fork is operated — for humans and for cold-start agents on any
@@ -17,18 +17,18 @@ upstream as possible — personal changes are few, deliberate, and tracked in
 
 ```
 upstream → danielvm-git/bigpowers   (base — upstream publishes here)
-origin   → bertalanv/bigpowers      (this fork — pi-berszi's lock pins a commit of its main)
+origin   → bertalanv/bigpowers-berszi      (this fork — pi-berszi's lock pins a commit of its main)
 ```
 
 - One local clone plus the pi agent clone, both on two named remotes.
 - Local `main` = upstream + personal commits, linear history.
-- The fork is referenced by URL (`github:bertalanv/bigpowers`), so moving the
+- The fork is referenced by URL (`github:bertalanv/bigpowers-berszi`), so moving the
   local clone changes nothing (done 2026-10-12: `~/Documents/notebooks/bigpowers` →
   `~/dev/bigpowers`, to leave the iCloud-sync zone).
 
 ## Fleet install & update (per machine)
 
-bigpowers ships as a **dependency of pi-berszi** (`github:bertalanv/bigpowers` in its
+bigpowers ships as a **dependency of pi-berszi** (`github:bertalanv/bigpowers-berszi` in its
 `package.json`) — one install, one update channel for the whole personal setup:
 
 ```bash
@@ -46,9 +46,9 @@ fleet to a new bigpowers `main`: rebase + push here, then in pi-berszi run
 `npm install` (refreshes the lock), bump its version, commit + push — the fleet
 picks it up on its next `pi update`.
 
-(2026-12-17: migrated from the standalone `pi install git:github.com/bertalanv/bigpowers`
+(2026-12-17: migrated from the standalone `pi install git:github.com/bertalanv/bigpowers-berszi`
 channel. Machines still on the old install: `pi update` pi-berszi first, then
-`pi remove git:github.com/bertalanv/bigpowers`, so skills load from one place.)
+`pi remove git:github.com/bertalanv/bigpowers-berszi`, so skills load from one place.)
 
 ## Syncing upstream (manual, review built in)
 
