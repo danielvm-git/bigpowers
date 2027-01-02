@@ -81,3 +81,8 @@ hosts:
     owner: install
     path: .codex/AGENTS.md
     mode: file-link
+  # story: e100s02
+  - id: vibe
+    owner: install
+    path: .vibe/skills
+    mode: skill-links

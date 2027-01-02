@@ -258,6 +258,17 @@ function installGlobal(tool, repoRoot) {
       linkFile(agentsSrc, agentsDst);
       break;
     }
+    case 'vibe': {
+      // story: e100s02
+      const renderedDir = path.join(repoRoot, '.vibe', 'skills');
+      const targetDir = path.join(homeDir, '.vibe', 'skills');
+      linkRenderedSkills(renderedDir, targetDir);
+      const agentsSrc = path.join(repoRoot, 'AGENTS.md');
+      const agentsDst = path.join(homeDir, '.vibe', 'AGENTS.md');
+      fs.mkdirSync(path.dirname(agentsDst), { recursive: true });
+      linkFile(agentsSrc, agentsDst);
+      break;
+    }
     case 'antigravity':
     case 'agy': {
       // story: BUG-2026-11-26-agy-plugin-install
@@ -456,6 +467,17 @@ function installLocal(tool, repoRoot) {
       linkFile(agentsSrc, agentsDst);
       break;
     }
+    case 'vibe': {
+      // story: e100s02
+      const renderedDir = path.join(repoRoot, '.vibe', 'skills');
+      const targetDir = path.join(cwd, '.vibe', 'skills');
+      linkRenderedSkills(renderedDir, targetDir);
+      const agentsSrc = path.join(repoRoot, 'AGENTS.md');
+      const agentsDst = path.join(cwd, '.vibe', 'AGENTS.md');
+      fs.mkdirSync(path.dirname(agentsDst), { recursive: true });
+      linkFile(agentsSrc, agentsDst);
+      break;
+    }
     case 'antigravity':
     case 'agy': {
       const renderedDir = path.join(repoRoot, '.bigpowers', 'rendered', 'antigravity', 'skills');
@@ -633,6 +655,23 @@ function uninstallTool(toolId, repoRoot) {
       removeSymlink(path.join(homeDir, '.mimocode', 'AGENTS.md'));
       removeManagedSkillLinks(path.join(cwd, '.mimocode', 'skills'), repoRoot);
       removeSymlink(path.join(cwd, '.mimocode', 'AGENTS.md'));
+      break;
+    }
+    case 'vibe': {
+      // story: e100s02
+      const skillsDir = path.join(homeDir, '.vibe', 'skills');
+      if (fs.existsSync(skillsDir)) {
+        for (const entry of fs.readdirSync(skillsDir, { withFileTypes: true })) {
+          if (!entry.isSymbolicLink()) continue;
+          const target = fs.readlinkSync(path.join(skillsDir, entry.name));
+          if (target.includes('bigpowers') || target.includes('.vibe/skills')) {
+            removeSymlink(path.join(skillsDir, entry.name));
+          }
+        }
+      }
+      removeSymlink(path.join(homeDir, '.vibe', 'AGENTS.md'));
+      removeManagedSkillLinks(path.join(cwd, '.vibe', 'skills'), repoRoot);
+      removeSymlink(path.join(cwd, '.vibe', 'AGENTS.md'));
       break;
     }
     case 'antigravity':

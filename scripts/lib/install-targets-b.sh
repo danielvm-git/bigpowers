@@ -217,3 +217,46 @@ uninstall_qwen() {
   unlink_if_managed "$QWEN_CONTEXT" "$REPO_ROOT/"
   unlink_if_managed "$QWEN_HOOKS_DIR/pre-tool-git-guard.sh" "$REPO_ROOT/"
 }
+
+# ── Mistral Vibe (e100s02) ──────────────────────────────────────────────────
+# story: e100s02
+
+VIBE_CONFIG_DIR="$HOME/.vibe"
+VIBE_SKILLS_DIR="$VIBE_CONFIG_DIR/skills"
+VIBE_RENDERED="$REPO_ROOT/.vibe/skills"
+VIBE_AGENTS="$VIBE_CONFIG_DIR/AGENTS.md"
+
+install_vibe() {
+  echo ""
+  echo "Mistral Vibe → $VIBE_SKILLS_DIR/"
+  if [[ ! -d "$VIBE_RENDERED" ]]; then
+    echo "  WARNING: $VIBE_RENDERED not found — run sync-skills.sh first"
+    return
+  fi
+  local count=0
+  for skill_dir in "$VIBE_RENDERED"/*/; do
+    [[ -f "${skill_dir}SKILL.md" ]] || continue
+    local name; name="$(basename "$skill_dir")"
+    link "$skill_dir" "$VIBE_SKILLS_DIR/$name"
+    count=$((count + 1))
+  done
+  echo "  $count skills installed"
+
+  echo "Mistral Vibe → context symlink $VIBE_AGENTS"
+  source "$REPO_ROOT/scripts/lib/context-wire.sh"
+  local vibe_agents_src="$REPO_ROOT/AGENTS.md"
+  [[ -f "$vibe_agents_src" ]] || vibe_agents_src="$REPO_ROOT/docs/templates/AGENTS.md"
+  wire_context_mode symlink "$VIBE_AGENTS" "" read "$vibe_agents_src"
+}
+
+uninstall_vibe() {
+  echo ""
+  echo "Mistral Vibe → removing management from $VIBE_CONFIG_DIR/"
+  if [[ -d "$VIBE_SKILLS_DIR" ]]; then
+    for dst in "$VIBE_SKILLS_DIR"/*/; do
+      [[ -L "${dst%/}" ]] || continue
+      unlink_if_managed "${dst%/}" "$REPO_ROOT/"
+    done
+  fi
+  unlink_if_managed "$VIBE_AGENTS" "$REPO_ROOT/"
+}
