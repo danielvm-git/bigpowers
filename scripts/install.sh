@@ -24,6 +24,8 @@
 #   Hermes Agent → ~/.hermes/skills/<name>/ (symlink rendered .hermes/skills/)
 #   ZCode        → ~/.zcode/skills/<name>/ (symlink rendered .zcode/skills/)
 #   MiMo Code    → ~/.mimocode/skills/<name>/ (symlink rendered .mimocode/skills/)
+#   Mistral Vibe → ~/.vibe/skills/<name>/ (symlink rendered .vibe/skills/)
+# story: e100s02
 #   Antigravity  → ~/.gemini/config/plugins/bigpowers (native plugin; Gemini CLI uses ~/.gemini/extensions/)
 #   Cursor       → ~/.cursor/rules/ (one dir symlink; per-project note printed)
 #

@@ -22,6 +22,8 @@ const CATALOGUE = [
   { id: 'gemini', name: 'Gemini', globalPath: '~/.gemini/extensions/bigpowers', localPath: '.gemini' },
   { id: 'hermes', name: 'Hermes Agent', globalPath: '~/.hermes', localPath: '.hermes' },
   { id: 'mimo', name: 'MiMo Code', globalPath: '~/.mimocode', localPath: '.mimocode' },
+  // story: e100s02
+  { id: 'vibe', name: 'Mistral Vibe', globalPath: '~/.vibe', localPath: '.vibe' },
   { id: 'kilo', name: 'Kilo', globalPath: '~/.config/kilo', localPath: '.config/kilo' },
   { id: 'opencode', name: 'OpenCode', globalPath: '~/.config/opencode', localPath: '.config/opencode' },
   { id: 'pi', name: 'pi', globalPath: '~/.pi/agent/skills', localPath: '.pi/skills' },

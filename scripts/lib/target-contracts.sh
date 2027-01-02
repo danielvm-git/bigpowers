@@ -82,6 +82,17 @@ assert_agy_skills_nonempty() {
   return 1
 }
 
+# story: e100s01
+assert_vibe_skills_nonempty() {
+  local id="$1"
+  if [[ -d .vibe/skills ]] && [[ -n "$(ls -A .vibe/skills 2>/dev/null)" ]]; then
+    echo "PASS $id:vibe_skills_nonempty"
+    return 0
+  fi
+  echo "FAIL $id:vibe_skills_nonempty — .vibe/skills empty (run sync-skills.sh)"
+  return 1
+}
+
 # Generic hooks-manifest assertion for every target that ships one under
 # scripts/hooks/<target>/. Before this existed, cline/codebuddy/codex/kilocode/
 # qwen/trae/windsurf all declared <target>_hooks_manifest in targets.yaml and
@@ -123,6 +134,7 @@ run_contract() {
     *_hooks_manifest) assert_hooks_manifest "$id" "$contract" ;;
     pi_skills_nonempty) assert_pi_skills_nonempty "$id" ;;
     agy_skills_nonempty) assert_agy_skills_nonempty "$id" ;;
+    vibe_skills_nonempty) assert_vibe_skills_nonempty "$id" ;;
     aider_bridge) assert_aider_bridge "$id" ;;
     # A contract declared in targets.yaml with no assertion behind it is a
     # broken contract, not a no-op. Failing here is what makes the registry an

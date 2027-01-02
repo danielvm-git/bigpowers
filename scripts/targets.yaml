@@ -204,15 +204,18 @@ targets:
       - agents_md_exists
 
   - id: vibe
-    name: Vibe
-    tier: optional
-    skill: null
+    name: Mistral Vibe
+    tier: opt_in
+    skill:
+      adapter: vibe
+      output: .vibe/skills
     context:
       adapter: vibe
       mode: symlink
       file: AGENTS.md
     contracts:
       - agents_md_exists
+      - vibe_skills_nonempty
 
   - id: shai
     name: Shai

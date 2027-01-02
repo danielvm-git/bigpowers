@@ -160,6 +160,12 @@ install_grep -q 'uninstall_mimo()' && ta_pass "source: uninstall_mimo()" || ta_f
 install_grep -q 'MIMO_SKILLS_DIR=' && ta_pass "source: targets ~/.mimocode/skills/" || ta_fail "source: wrong mimo target"
 setup_supports mimo && ta_pass "setup.js: mimo supported" || ta_fail "setup.js: mimo not in SUPPORTED_IDS"
 grep -q "case 'mimo'" "$REPO_ROOT/scripts/lib/install-helpers.js" && ta_pass "install-helpers: mimo case" || ta_fail "install-helpers: missing mimo case"
+# story: e100s03
+install_grep -q 'install_vibe()' && ta_pass "source: install_vibe()" || ta_fail "source: missing install_vibe()"
+install_grep -q 'uninstall_vibe()' && ta_pass "source: uninstall_vibe()" || ta_fail "source: missing uninstall_vibe()"
+install_grep -q 'VIBE_SKILLS_DIR=' && ta_pass "source: targets ~/.vibe/skills/" || ta_fail "source: wrong vibe target"
+setup_supports vibe && ta_pass "setup.js: vibe supported" || ta_fail "setup.js: vibe not in SUPPORTED_IDS"
+grep -q "case 'vibe'" "$REPO_ROOT/scripts/lib/install-helpers.js" && ta_pass "install-helpers: vibe case" || ta_fail "install-helpers: missing vibe case"
 install_grep -q 'install_gemini()' && ta_pass "source: install_gemini()" || ta_fail "source: missing install_gemini()"
 install_grep -q 'uninstall_gemini()' && ta_pass "source: uninstall_gemini()" || ta_fail "source: missing uninstall_gemini()"
 install_grep -q 'before-tool-git-guard.sh' && ta_pass "source: gemini Wave A hook templates" || ta_fail "source: missing gemini hook templates"
